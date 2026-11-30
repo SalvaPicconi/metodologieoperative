@@ -115,28 +115,22 @@
 .aa-avviso {
     display: inline-flex;
     align-items: center;
-    gap: .35rem;
+    gap: .28rem;
     margin-inline-start: .45rem;
-    padding: .2rem .55rem;
+    padding: .22rem .3rem;
     vertical-align: middle;
     color: #9a1b29;
-    background: #fff0f1;
-    border: 1px solid #eeb6bc;
-    border-radius: 999px;
+    background: transparent;
+    border: 0;
+    border-radius: .25rem;
     font: 700 .8rem/1.35 var(--font-body, system-ui);
     white-space: nowrap;
     cursor: pointer;
 }
-.aa-avviso:hover { background: #ffe1e4; }
+.aa-avviso:hover { text-decoration: underline; }
 .aa-avviso:focus-visible { outline: 2px solid #9a1b29; outline-offset: 2px; }
 .aa-avviso-icona {
-    display: inline-grid;
-    place-items: center;
-    width: 1.05rem;
-    height: 1.05rem;
-    border-radius: 50%;
-    background: #9a1b29;
-    color: #fff;
+    font-size: 1.15em;
 }
 .aa-lavoro-info { margin: .15rem 0 0; color: var(--color-ink-soft); font-size: .92rem; }
 .aa-lavoro-nota { color: var(--color-ink-soft); font-size: .9rem; }
@@ -328,6 +322,8 @@
 .aa-riprendi .aa-primario { background: linear-gradient(135deg, #ec166c, #d6105f); }
 .aa-comp { border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 14px 28px -24px rgba(23, 56, 90, .55), inset 0 1px 0 #fff; }
 .aa-comp summary { display: flex; align-items: center; gap: .75rem; padding: .85rem .95rem; }
+.aa-comp summary::after { content: '▾'; margin-inline-start: auto; color: var(--color-primary); }
+.aa-comp[open] summary::after { transform: rotate(180deg); }
 .aa-comp-simbolo { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px;
                    background: rgba(255, 255, 255, .85); color: #17385a; box-shadow: inset 0 1px 0 #fff, 0 6px 12px -8px rgba(23, 56, 90, .5); }
 .aa-comp-nome { color: #17385a; }
@@ -337,6 +333,13 @@
 .aa-tinta-2 { background: linear-gradient(150deg, #e9f8f1, #d3f1e4); }
 .aa-tinta-3 { background: linear-gradient(150deg, #f1edff, #e2dbff); }
 .aa-tinta-4 { background: linear-gradient(150deg, #e8f3ff, #d6e9ff); }
+.aa-lavoro-competenze { margin-top: .45rem; }
+#aa-riprendi-competenze:empty { display: none; }
+.aa-lavoro-competenze summary { cursor: pointer; color: var(--color-primary); }
+.aa-lavoro-competenze-label { font-size: .84rem; font-weight: 700; }
+.aa-lavoro-competenze-etichette { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .28rem; }
+.aa-lavoro-competenza { padding: .18rem .5rem; border-radius: .4rem; color: #17385a; font-size: .86rem; font-weight: 700; }
+.aa-lavoro-competenze ul { padding-inline-start: 1.2rem; margin: .45rem 0 0; color: var(--color-ink); font-size: .88rem; }
 .aa-comp:hover { transform: translateY(-2px); }
 .aa-lavoro::before { background: linear-gradient(#ffd25e, #f7a8c4, #a8e6cf); }
 .aa-lavoro { background: linear-gradient(#fff, #fffdf8); }

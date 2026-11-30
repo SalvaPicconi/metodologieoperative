@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Novembre 2026
 
+- **2026-11-30** · GPT · In «I miei lavori» le schede del curricolo si affiancano alle competenze delle singole attività, con le abilità da esercitare. In Area docente → Classe → Avvisi si possono leggere, pubblicare e aggiornare i promemoria degli alunni. (commit di questa voce) [GPT 2026-11-30 14:26]
+
 - **2026-11-30** · GPT · In «I miei lavori», il pulsante rosso «Avviso» accanto al titolo apre il promemoria individuale del docente. (commit di questa voce) [GPT 2026-11-30 08:01]
 
 - **2026-11-28** · GPT · Nell’Area docente ogni attività apre una griglia con i voti pubblicati e i livelli di competenza. «Entra nel dettaglio» apre l’elenco degli alunni e le correzioni, collaudati online con dati di prova. Commit `92b3195`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46119286234). [GPT 2026-11-28 08:05]

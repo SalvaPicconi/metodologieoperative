@@ -81,7 +81,8 @@
 }
 
 .docente-period label,
-.docente-student-search label {
+.docente-student-search label,
+.docente-avvisi label {
     color: var(--color-primary);
     font-size: .92rem;
     font-weight: 700;
@@ -614,7 +615,9 @@
 }
 
 .docente-activity-picker select,
-.docente-code-form select {
+.docente-code-form select,
+.docente-avvisi select,
+.docente-avvisi textarea {
     min-width: 0;
     width: 100%;
     min-height: 2.75rem;
@@ -811,3 +814,19 @@
 .docente-correzione-stato { font-size: .85rem; padding: .1rem .5rem; border-radius: 999px; background: #fdecec; color: #8a1f1f; }
 .docente-correzione-stato[data-stato="bozza"] { background: #fff4d6; color: #7a5300; }
 .docente-correzione-stato[data-stato="visibile"] { background: #e3f5ea; color: #1d6b3b; }
+.docente-avvisi form {
+    display: grid;
+    gap: .5rem;
+    max-width: 42rem;
+    margin-bottom: 1.25rem;
+    padding: clamp(.8rem, 2vw, 1.2rem);
+    border-radius: .65rem;
+    background: #edf6f9;
+}
+.docente-avvisi form[hidden] { display: none; }
+.docente-avvisi textarea { resize: vertical; }
+.docente-avvisi form button { justify-self: start; }
+.docente-avvisi ul { display: grid; gap: .65rem; list-style: none; margin: 0; padding: 0; }
+.docente-avvisi ul:empty { display: none; }
+.docente-avvisi li { padding: .9rem 1rem; border-inline-start: 3px solid #b67624; border-radius: .55rem; background: #fff6e5; }
+.docente-avvisi li p { white-space: pre-wrap; overflow-wrap: anywhere; }

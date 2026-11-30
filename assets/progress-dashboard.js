@@ -522,6 +522,11 @@ function renderDashboard() {
             detail: { classCode: code, schoolYear: selectedSchoolYear() }
         }));
     }
+    if (dashboardState.view === 'avvisi') {
+        window.dispatchEvent(new CustomEvent('mo:docente-avvisi', {
+            detail: { classCode: code, schoolYear: selectedSchoolYear() }
+        }));
+    }
 }
 
 function renderClassList(classes) {

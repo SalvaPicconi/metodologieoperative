@@ -263,6 +263,50 @@ await sql('update private.verifiche_correzioni set pubblicata=$1::jsonb where pr
     [JSON.stringify(bozzaV), idV]);
 prova('Un normale riscontro pubblicato sostituisce l’avviso', (await avvisoV())?.meta?.avvisoDocente !== true);
 
+gruppo = 'Avvisi manuali dell’Area docente';
+await db.exec(readFileSync(join(qui, '..', 'docente-avvisi.sql'), 'utf8'));
+await sql('update private.verifiche_correzioni set pubblicata=$1::jsonb where progress_id=$2',
+    [bozzaAvviso, idV]);
+const avvisiDocente = token => rpc('docente_avvisi_elenco', { p_token: token, p_classe: '3sb' });
+let gestione = val(await avvisiDocente(tok), 'docente_avvisi_elenco');
+const iscrG = gestione.alunni.find(a => a.codice === 'ROSSIG').id;
+const iscrA = gestione.alunni.find(a => a.codice === 'ROSSIA').id;
+prova('Il docente vede il testo del promemoria già pubblicato', gestione.avvisi.some(a => a.lavoro === idV && a.testo === notaAvviso));
+const nuovo = { p_token: tok, p_classe: '3SB', p_iscrizione: iscrG, p_pagina: VT, p_lavoro: idV,
+    p_testo: 'Completa B1 entro venerdì.', p_precedente: notaAvviso };
+prova('Il token di un alunno non consente di leggere o pubblicare avvisi altrui',
+    !(await avvisiDocente(tA)).ok && !(await rpc('docente_avviso_salva', { ...nuovo, p_token: tA })).ok);
+prova('Il lavoro deve appartenere all’alunno scelto', !(await rpc('docente_avviso_salva', { ...nuovo, p_iscrizione: iscrA })).ok);
+prova('Il docente aggiorna il promemoria', val(await rpc('docente_avviso_salva', nuovo), 'docente_avviso_salva') === idV);
+prova('Il nuovo avviso lascia intatta la nota della correzione',
+    (await avvisoV())?.meta?.avvisoDocente === true
+    && val(await rpc('alunni_correzione', { p_token: tG, p_id: idV }), 'alunni_correzione')?.avviso_docente === nuovo.p_testo
+    && (await sql('select pubblicata from private.verifiche_correzioni where progress_id=$1', [idV]))[0].pubblicata.nota === notaAvviso);
+prova('Una scheda con il testo precedente non sovrascrive', !(await rpc('docente_avviso_salva', nuovo)).ok);
+await sql("insert into private.verifiche_elenco (page_path,chiave,titolo) values ($1,'percorsi-demo','Percorsi di apprendimento') on conflict (page_path) do nothing", [P.a]);
+const lavoroA = (await rpc('alunni_lavori', { p_token: tA })).rows.find(l => l.page_path === P.a);
+const idNuovo = val(await rpc('docente_avviso_salva', {
+    ...nuovo, p_iscrizione: iscrA, p_pagina: P.a, p_lavoro: null, p_precedente: null, p_testo: 'Completa il tuo lavoro.'
+}), 'docente_avviso_salva');
+prova('Avviso per un lavoro avviato senza correzione', Boolean(lavoroA) && idNuovo === lavoroA.id
+    && val(await rpc('alunni_correzione', { p_token: tA, p_id: idNuovo }), 'alunni_correzione')?.avviso_docente === 'Completa il tuo lavoro.'
+    && val(await rpc('alunni_correzione', { p_token: tG, p_id: idNuovo }), 'alunni_correzione') === null);
+const nuovaAttivita = '/materiali/quarto/guida-avviso-demo.html';
+await sql("insert into private.verifiche_elenco (page_path,chiave,titolo) values ($1,'avviso-demo','Attività dimostrativa')", [nuovaAttivita]);
+await sql("insert into private.alunni_pagine (page_path,titolo,abilitata) values ($1,'Attività dimostrativa',true)", [nuovaAttivita]);
+const idVuoto = val(await rpc('docente_avviso_salva', {
+    ...nuovo, p_pagina: nuovaAttivita, p_lavoro: null, p_precedente: null
+}), 'docente_avviso_salva');
+const afterAvviso = await rpc('alunni_lavori', { p_token: tG });
+prova('Il destinatario può ricevere un avviso prima del primo salvataggio',
+    Boolean(idVuoto) && afterAvviso.rows.some(l => l.id === idVuoto && l.meta?.avvisoDocente && l.compilati === 0));
+const aperturaAvviso = val(await rpc('alunni_lavoro_apri', { p_token: tG, p_page_path: nuovaAttivita, p_id: idVuoto }), 'alunni_lavoro_apri');
+const salvataggioAvviso = val(await rpc('alunni_lavoro_salva', {
+    p_token: tG, p_page_path: nuovaAttivita, p_id: idVuoto, p_versione: aperturaAvviso.versione, p_data: { risposta: 'Prima risposta' }
+}), 'alunni_lavoro_salva');
+prova('Il primo salvataggio conserva l’avviso e registra la risposta', salvataggioAvviso?.id === idVuoto
+    && (await rpc('alunni_lavori', { p_token: tG })).rows.some(l => l.id === idVuoto && l.meta?.avvisoDocente && l.compilati === 1));
+
 // ---------------------------------------------------------------------------
 gruppo = 'Permessi';
 for (const [descr, q] of [['anon non legge progress', 'select count(*) from public.progress'],

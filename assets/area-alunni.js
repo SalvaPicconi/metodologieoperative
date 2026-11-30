@@ -30,6 +30,7 @@ const COMPETENZE = {
     C7: 'Informazione e orientamento ai servizi', C8: 'Attività educative e di animazione',
     C9: 'Sostegno e tutela della persona fragile', C10: 'Dati e documentazione professionale'
 };
+const TINTE_COMPETENZE = { C1: 0, C2: 2, C3: 4, C4: 1, C5: 3, C6: 0, C7: 2, C8: 3, C9: 1, C10: 4 };
 const ANNI = { 1: 'Primo anno', 2: 'Secondo anno', 3: 'Terzo anno', 4: 'Quarto anno', 5: 'Quinto anno' };
 let curricolo = new Map();
 
@@ -54,6 +55,7 @@ function titolo(path) {
 // Stessa regola dell'Area docente: percentuale solo se la pagina la registra davvero.
 function statoLavoro(lavoro) {
     const meta = lavoro.meta || {};
+    if (meta.origine === 'avviso_docente' && lavoro.compilati === 0) return 'Da iniziare';
     const p = meta.percentuale;
     if (Number.isFinite(p) && p >= 0 && p <= 100) return `${Math.round(p)}% completato`;
     const f = meta.campiCompilati;
@@ -143,6 +145,36 @@ function simbolo(codice) {
     return span;
 }
 
+function competenzeDelLavoro(lavoro, annoCorso) {
+    const voci = (curricolo.get(lavoro.page_path) || []).filter(v => COMPETENZE[v.competenza]);
+    const anno = ANNI[annoCorso];
+    const vociAnno = voci.filter(v => v.anno === anno);
+    // Un materiale usato in un’altra classe conserva l’aggancio se il curricolo lo associa a un solo anno.
+    const annoUnico = new Set(voci.map(v => v.anno)).size === 1;
+    const pertinenti = vociAnno.length || !annoUnico ? vociAnno : voci;
+    const perCompetenza = new Map();
+    for (const voce of pertinenti) {
+        if (!perCompetenza.has(voce.competenza)) perCompetenza.set(voce.competenza, new Set());
+        const abilita = perCompetenza.get(voce.competenza);
+        for (const descrizione of voce.abilita || []) abilita.add(descrizione);
+    }
+    if (!perCompetenza.size) return null;
+
+    const dettaglio = elemento('details', null, 'aa-lavoro-competenze');
+    const sintesi = elemento('summary');
+    sintesi.append(elemento('span', 'Competenze dell’attività', 'aa-lavoro-competenze-label'));
+    const etichette = elemento('span', null, 'aa-lavoro-competenze-etichette');
+    const abilita = elemento('ul');
+    for (const [codice, descrizioni] of perCompetenza) {
+        etichette.append(elemento('span', COMPETENZE[codice], `aa-lavoro-competenza aa-tinta-${TINTE_COMPETENZE[codice]}`));
+        for (const descrizione of descrizioni) abilita.append(elemento('li', descrizione));
+    }
+    sintesi.append(etichette);
+    if (!abilita.childElementCount) return etichette;
+    dettaglio.append(sintesi, abilita);
+    return dettaglio;
+}
+
 // Competenze dell'anno: solo i nomi e che cosa si impara, nessuna misura.
 function disegnaCompetenze(profilo) {
     const anno = profilo && ANNI[profilo.anno_corso];
@@ -159,9 +191,9 @@ function disegnaCompetenze(profilo) {
     const griglia = $('aa-comp-griglia');
     griglia.replaceChildren();
     const ordinate = [...perComp.entries()].sort((a, b) => Number(a[0].slice(1)) - Number(b[0].slice(1)));
-    ordinate.forEach(([codice, intermedia], i) => {
+    ordinate.forEach(([codice, intermedia]) => {
         const card = document.createElement('details');
-        card.className = `aa-comp aa-tinta-${i % 5}`;
+        card.className = `aa-comp aa-tinta-${TINTE_COMPETENZE[codice]}`;
         const sum = document.createElement('summary');
         const nome = document.createElement('span'); nome.className = 'aa-comp-nome'; nome.textContent = COMPETENZE[codice];
         sum.append(simbolo(codice), nome);
@@ -239,7 +271,7 @@ function scriviTitoloLavoro(elementoTitolo, lavoro) {
     elementoTitolo.append(' ', badge);
 }
 
-function voceLavoro(lavoro) {
+function voceLavoro(lavoro, annoCorso) {
     const li = document.createElement('li');
     li.className = 'aa-lavoro';
     const testo = document.createElement('div');
@@ -251,6 +283,8 @@ function voceLavoro(lavoro) {
     const p = percento(lavoro);
     info.textContent = `${formatData(lavoro.updated_at)} · ${statoLavoro(lavoro)}${lavoro.classe ? ` · classe ${String(lavoro.classe).replace(/\s/g, '').toLowerCase()}` : ''}`;
     testo.append(nome, info);
+    const competenze = competenzeDelLavoro(lavoro, annoCorso);
+    if (competenze) testo.append(competenze);
     li.append(testo);
     const href = hrefPagina(lavoro.page_path);
     if (corrette.has(lavoro.id)) {
@@ -302,6 +336,8 @@ function disegna(profilo, lavori) {
     if (riprendibile) {
         scriviTitoloLavoro($('aa-riprendi-nome'), riprendibile);
         $('aa-riprendi-data').textContent = `Ultimo salvataggio: ${formatData(riprendibile.updated_at)} · ${statoLavoro(riprendibile)}`;
+        const competenze = competenzeDelLavoro(riprendibile, profilo?.anno_corso);
+        $('aa-riprendi-competenze').replaceChildren(...(competenze ? [competenze] : []));
         const link = $('aa-riprendi-link');
         link.href = hrefPagina(riprendibile.page_path);
         apri(riprendibile, link);
@@ -326,10 +362,13 @@ function disegna(profilo, lavori) {
     const anni = [...perAnno.keys()].sort((a, b) => b - a);
     const contenitore = $('aa-anni');
     for (const anno of anni) {
+        const corrente = Boolean(profilo) && anno === profilo.anno_corrente;
         const elenco = document.createElement('ul');
         elenco.className = 'aa-elenco';
-        perAnno.get(anno).forEach(l => elenco.append(voceLavoro(l)));
-        const corrente = Boolean(profilo) && anno === profilo.anno_corrente;
+        perAnno.get(anno).forEach(l => {
+            const annoCorso = corrente ? profilo.anno_corso : String(l.classe || '').trim().match(/^[1-5]/)?.[0];
+            elenco.append(voceLavoro(l, annoCorso));
+        });
         const blocco = document.createElement(corrente ? 'section' : 'details');
         blocco.className = 'aa-anno';
         const intestazione = document.createElement(corrente ? 'h3' : 'summary');
@@ -400,7 +439,7 @@ async function mostraCorrezione(id, { soloAvviso = false } = {}) {
     h.id = 'aa-correzione-titolo';
     corpo.append(h);
     if (soloAvviso) {
-        corpo.append(elemento('p', c.nota || 'L’avviso non è disponibile.', 'aa-commento'));
+        corpo.append(elemento('p', c.avviso_docente || c.nota || 'L’avviso non è disponibile.', 'aa-commento'));
         return;
     }
     // Il compito ha solo commenti: niente voto né punti.
