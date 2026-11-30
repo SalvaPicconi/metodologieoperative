@@ -243,6 +243,27 @@ prova('«Rendi riservata» la nasconde di nuovo', (await rpc('alunni_correzioni'
 prova('Senza sessione docente nessun accesso agli elaborati', !(await rpc('verifiche_docente_elaborati', { p_token: 'x'.repeat(64), p_chiave: 'sommativa-terzo' })).ok);
 
 // ---------------------------------------------------------------------------
+gruppo = 'Avvisi del docente';
+await db.exec(readFileSync(join(qui, '..', 'area-alunni-avvisi.sql'), 'utf8'));
+const notaAvviso = 'Attività da completare.\n\nAvviso del docente — consegna entro venerdì';
+const bozzaAvviso = JSON.stringify({ nota: notaAvviso });
+const avvisoV = async () => (await rpc('alunni_lavori', { p_token: tG })).rows.find(l => l.id === idV);
+await sql('update private.verifiche_correzioni set bozza=$1::jsonb where progress_id=$2', [bozzaAvviso, idV]);
+prova('La bozza rimane riservata', (await avvisoV())?.meta?.avvisoDocente !== true);
+await sql('update private.verifiche_correzioni set pubblicata=bozza where progress_id=$1', [idV]);
+prova('L’avviso pubblicato produce solo un indicatore nel riepilogo',
+    JSON.stringify((await avvisoV())?.meta) === '{"avvisoDocente":true}');
+await sql(`update public.progress set data = data || '{"_meta":{"avvisoDocente":true,"percentuale":20}}'::jsonb
+    where student_code='rossia' and page_path=$1`, [VT]);
+const altriLavori = await rpc('alunni_lavori', { p_token: tA });
+prova('Un compagno non vede l’avviso e non può marcarlo nei suoi metadati',
+    altriLavori.ok && !altriLavori.rows.some(l => l.id === idV || l.meta?.avvisoDocente)
+        && altriLavori.rows.some(l => l.page_path === VT && l.meta?.percentuale === 20));
+await sql('update private.verifiche_correzioni set pubblicata=$1::jsonb where progress_id=$2',
+    [JSON.stringify(bozzaV), idV]);
+prova('Un normale riscontro pubblicato sostituisce l’avviso', (await avvisoV())?.meta?.avvisoDocente !== true);
+
+// ---------------------------------------------------------------------------
 gruppo = 'Permessi';
 for (const [descr, q] of [['anon non legge progress', 'select count(*) from public.progress'],
     ['anon non legge le iscrizioni', 'select * from private.alunni_iscrizioni'],

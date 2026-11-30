@@ -225,13 +225,27 @@ function apri(lavoro, link) {
 
 let annoCorrente = null;
 
+function scriviTitoloLavoro(elementoTitolo, lavoro) {
+    const nome = titolo(lavoro.page_path);
+    elementoTitolo.textContent = nome;
+    if (lavoro.meta?.avvisoDocente !== true) return;
+    const badge = elemento('button', null, 'aa-avviso');
+    badge.type = 'button';
+    badge.setAttribute('aria-label', `Leggi l’avviso: ${nome}`);
+    const icona = elemento('span', '!', 'aa-avviso-icona');
+    icona.setAttribute('aria-hidden', 'true');
+    badge.append(icona, 'Avviso');
+    badge.addEventListener('click', () => mostraCorrezione(lavoro.id, { soloAvviso: true }));
+    elementoTitolo.append(' ', badge);
+}
+
 function voceLavoro(lavoro) {
     const li = document.createElement('li');
     li.className = 'aa-lavoro';
     const testo = document.createElement('div');
     const nome = document.createElement('p');
     nome.className = 'aa-lavoro-nome';
-    nome.textContent = titolo(lavoro.page_path);
+    scriviTitoloLavoro(nome, lavoro);
     const info = document.createElement('p');
     info.className = 'aa-lavoro-info';
     const p = percento(lavoro);
@@ -262,7 +276,7 @@ function voceLavoro(lavoro) {
         const daContinuare = !lavoro.modificabile && lavoro.school_year === annoCorrente;
         a.className = lavoro.modificabile || daContinuare ? 'aa-azione' : 'aa-azione aa-azione-lettura';
         a.textContent = lavoro.modificabile ? 'Riprendi' : daContinuare ? 'Apri' : 'Rileggi';
-        a.setAttribute('aria-label', `${a.textContent}: ${nome.textContent}`);
+        a.setAttribute('aria-label', `${a.textContent}: ${titolo(lavoro.page_path)}`);
         if (!daContinuare) apri(lavoro, a);
         li.append(a);
     } else {
@@ -286,7 +300,7 @@ function disegna(profilo, lavori) {
 
     const riprendibile = lavori.find(l => l.modificabile && hrefPagina(l.page_path));
     if (riprendibile) {
-        $('aa-riprendi-nome').textContent = titolo(riprendibile.page_path);
+        scriviTitoloLavoro($('aa-riprendi-nome'), riprendibile);
         $('aa-riprendi-data').textContent = `Ultimo salvataggio: ${formatData(riprendibile.updated_at)} · ${statoLavoro(riprendibile)}`;
         const link = $('aa-riprendi-link');
         link.href = hrefPagina(riprendibile.page_path);
@@ -369,19 +383,26 @@ function elemento(tag, testo, classe) {
     return el;
 }
 
-async function mostraCorrezione(id) {
+async function mostraCorrezione(id, { soloAvviso = false } = {}) {
     const dialogo = $('aa-correzione');
     const corpo = $('aa-correzione-corpo');
-    corpo.replaceChildren(elemento('p', 'Carico la correzione…'));
+    corpo.replaceChildren(elemento('p', soloAvviso ? 'Carico l’avviso…' : 'Carico la correzione…'));
     dialogo.showModal();
     let c;
     try { c = await AreaAlunni.correzione(id); } catch { c = null; }
     corpo.replaceChildren();
-    if (!c) { corpo.append(elemento('p', 'La correzione non è disponibile.')); return; }
+    if (!c) {
+        corpo.append(elemento('p', soloAvviso ? 'L’avviso non è disponibile.' : 'La correzione non è disponibile.'));
+        return;
+    }
     const compito = c.tipo === 'compito';
     const h = elemento('h2', c.titolo || (compito ? 'Il tuo compito corretto' : 'La tua verifica corretta'));
     h.id = 'aa-correzione-titolo';
     corpo.append(h);
+    if (soloAvviso) {
+        corpo.append(elemento('p', c.nota || 'L’avviso non è disponibile.', 'aa-commento'));
+        return;
+    }
     // Il compito ha solo commenti: niente voto né punti.
     if (!compito) corpo.append(elemento('p', `Voto: ${c.voto || '—'}`, 'aa-voto'),
         elemento('p', `Punti: ${String(c.totale).replace('.', ',')} su ${c.max}`, 'aa-nota'));
