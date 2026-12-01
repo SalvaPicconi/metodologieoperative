@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-01** · GPT · Lo stato dei Servizi sociosanitari riconosce i quiz salvati anche nelle versioni precedenti. Nel collage lo stato online si riferisce ai quattro campi della preparazione a casa. (commit di questa voce) [GPT 2026-12-01 22:21]
+
 - **2026-12-01** · GPT · «La strada delle competenze» diventa un cartellone di classe con sei incarichi. Ogni gruppo apre una scheda breve, fa emergere il suo tratto scegliendo conoscenze e competenze e può salvare e riprendere il lavoro. Commit `c4cb6e7`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46711464377). [GPT 2026-12-01 19:11]
 
 - **2026-12-01** · GPT · In Laboratorio la quinta trova «La strada delle competenze», il cartellone digitale dei cinque anni con testi da riportare sul rotolo, spunti autobiografici e consegna per gli Open Day. (commit di questa voce) [GPT 2026-12-01 16:19]
