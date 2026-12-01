@@ -162,6 +162,11 @@ export const AreaAlunni = {
     },
 
     lavori: () => chiama('alunni_lavori'),
+    laboratorioSsasApri: tappa => chiama('laboratorio_ssas_apri', { p_tappa: tappa }),
+    laboratorioSsasSalva: (tappa, dati, versione) => chiama('laboratorio_ssas_salva', {
+        p_tappa: tappa, p_dati: dati, p_versione: versione
+    }),
+
 
     // Correzioni delle verifiche che il docente ha reso visibili.
     correzioni: () => chiama('alunni_correzioni'),

@@ -51,6 +51,8 @@ ALIAS = {
     "lab_infanzia.html": ("laboratorio.html", "Attività educative per l’infanzia"),
     "lab_dipendenze.html": ("laboratorio.html", "Un primo colloquio al SerD"),
     "lab_animazione.html": ("laboratorio.html", "Animazione ludico-ricreativa"),
+    "percorso_quinquennale_ssas.html": ("laboratorio.html", "La strada delle competenze"),
+    "percorso_quinquennale_gruppo.html": ("laboratorio.html", "Scheda del gruppo SSAS"),
     "stroop_statistiche.html": ("area_docente.html", "Statistiche Test di Stroop"),
     "verifiche_correzione.html": ("area_docente.html", "Correzione delle verifiche"),
 }

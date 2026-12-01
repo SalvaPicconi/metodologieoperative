@@ -9,6 +9,10 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-01** · GPT · «La strada delle competenze» diventa un cartellone di classe con sei incarichi. Ogni gruppo apre una scheda breve, fa emergere il suo tratto scegliendo conoscenze e competenze e può salvare e riprendere il lavoro. (commit di questa voce) [GPT 2026-12-01 16:59]
+
+- **2026-12-01** · GPT · In Laboratorio la quinta trova «La strada delle competenze», il cartellone digitale dei cinque anni con testi da riportare sul rotolo, spunti autobiografici e consegna per gli Open Day. (commit di questa voce) [GPT 2026-12-01 16:19]
+
 - **2026-12-01** · GPT · Le attività con criteri di completamento configurati entrano in «Da correggere» quando l’alunno ha svolto almeno l’85% delle risposte richieste. «I miei lavori» mostra lo stesso stato e le due aree si aggiornano automaticamente. (commit di questa voce) [GPT 2026-12-01 13:01]
 
 ## Novembre 2026
