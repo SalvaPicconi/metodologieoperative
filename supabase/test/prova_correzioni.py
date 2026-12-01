@@ -79,7 +79,7 @@ def ambiente(browser, root, elaborato, attesa_ms=150, api=None, sessione=True, r
             messaggioErrore: errore => errore.message,
             async chiama(nome, args) {{
                 if (nome === 'docente_riepilogo_valutazioni') {{
-                    const riepilogo = {json.dumps(riepilogo, ensure_ascii=False)};
+                    const riepilogo = window.__riepilogoMock || {json.dumps(riepilogo, ensure_ascii=False)};
                     if (riepilogo) return riepilogo;
                     throw Object.assign(new Error('Riepilogo non disponibile'), {{code: 'PGRST202'}});
                 }}
@@ -300,6 +300,59 @@ def verifica_riepilogo_voti(browser, root):
         assert '3SB · ALUNNO01' in page.locator('#elenco option').last.text_content()
 
 
+def verifica_soglia_compiti(browser, root):
+    orologio = datetime(2026, 12, 1, 10, tzinfo=timezone.utc)
+    stato = {'lavoro': 'in_corso'}
+    riga = {'id': ID, 'class_code': '3SB', 'student_code': 'alunnodiprova', 'school_year': 2026,
+            'page_path': PAGINA, 'updated_at': orologio.isoformat(), 'valutazione': {'stato': 'in_corso'}}
+    quadro = {'soglia_completamento': 85, 'lavori': [riga], 'operatore': []}
+
+    def api(nome, _richiesta):
+        if nome == 'alunni_profilo':
+            return {'pseudonimo': 'alunnodiprova', 'classe': '3SB', 'anno_corrente': 2026, 'anno_corso': 3}
+        if nome == 'alunni_lavori':
+            return [{'id': ID, 'classe': '3SB', 'school_year': 2026, 'page_path': PAGINA, 'modificabile': True,
+                     'updated_at': orologio.isoformat(), 'meta': {'statoLavoro': stato['lavoro']}}]
+        if nome == 'alunni_correzioni':
+            return [{'id': ID}] if stato['lavoro'] == 'pubblicata' else []
+        return NotImplemented
+
+    with ambiente(browser, root, ELABORATO, riepilogo=quadro) as docente:
+        with browser.new_context(service_workers='block') as alunno:
+            sito(alunno, root, api)
+            alunno.add_init_script("sessionStorage.setItem('mo:alunno-sessione', JSON.stringify({token: 'b'.repeat(64), scade: '2026-12-01T18:00:00Z'}))")
+            area = docente.new_page()
+            area.clock.install(time=orologio)
+            area.goto(f'{ORIGINE}/area_docente.html')
+            area.get_by_role('button', name='Classe 3SB').click()
+            area.get_by_role('button', name='Da correggere', exact=True).click()
+            area.get_by_text('Nessun lavoro da correggere per il periodo selezionato.').wait_for()
+
+            lavori = alunno.new_page()
+            lavori.clock.install(time=orologio)
+            lavori.goto(f'{ORIGINE}/area_alunni.html')
+            lavori.locator('.aa-lavoro').get_by_text('Da completare', exact=False).wait_for()
+            assert lavori.locator('#aa-riprendi').is_visible()
+
+            stato['lavoro'] = 'da_correggere'
+            riga['valutazione']['stato'] = stato['lavoro']
+            area.evaluate('quadro => window.__riepilogoMock = quadro', quadro)
+            area.clock.fast_forward(31000)
+            lavori.clock.fast_forward(31000)
+            area.get_by_role('link', name='Correggi', exact=True).wait_for()
+            lavori.get_by_text('Completato · in attesa di correzione', exact=False).wait_for()
+            assert lavori.locator('.aa-lavoro').count() == 1
+            assert not lavori.locator('#aa-riprendi').is_visible()
+
+            stato['lavoro'] = 'pubblicata'
+            riga['valutazione']['stato'] = stato['lavoro']
+            area.evaluate('quadro => window.__riepilogoMock = quadro', quadro)
+            area.clock.fast_forward(30000)
+            lavori.clock.fast_forward(30000)
+            area.get_by_text('Nessun lavoro da correggere per il periodo selezionato.').wait_for()
+            lavori.get_by_role('link', name='Vedi la correzione', exact=True).wait_for()
+
+
 def censimento(browser, root):
     configurazione = json.loads((root / 'assets/verifiche-correzione.json').read_text())
     for verifica in configurazione['verifiche']:
@@ -321,6 +374,7 @@ if __name__ == '__main__':
         browser = p.chromium.launch()
         verifica_servizi(browser, root)
         verifica_riepilogo_voti(browser, root)
+        verifica_soglia_compiti(browser, root)
         verifica_alunno(browser, root, personale=False)
         verifica_alunno(browser, root, personale=True)
         verifica_archivi(browser, root)

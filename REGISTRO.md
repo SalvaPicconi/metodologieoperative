@@ -7,6 +7,10 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ---
 
+## Dicembre 2026
+
+- **2026-12-01** · GPT · Le attività con criteri di completamento configurati entrano in «Da correggere» quando l’alunno ha svolto almeno l’85% delle risposte richieste. «I miei lavori» mostra lo stesso stato e le due aree si aggiornano automaticamente. (commit di questa voce) [GPT 2026-12-01 13:01]
+
 ## Novembre 2026
 
 - **2026-11-30** · GPT · In «I miei lavori» le schede del curricolo si affiancano alle competenze delle singole attività, con le abilità da esercitare. In Area docente → Classe → Avvisi si possono leggere, pubblicare e aggiornare i promemoria degli alunni. (commit di questa voce) [GPT 2026-11-30 14:26]

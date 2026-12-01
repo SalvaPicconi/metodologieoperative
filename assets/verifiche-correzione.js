@@ -10,7 +10,8 @@
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const annoLabel = a => `${a}/${String((Number(a) + 1) % 100).padStart(2, '0')}`;
-const STATI = { da_correggere: 'da correggere', bozza: 'corretta', visibile: 'corretta · visibile all’alunno' };
+const STATI = { da_correggere: 'Da correggere', in_corso: 'Da completare',
+    da_verificare: 'Completamento da verificare', bozza: 'In correzione', visibile: 'Corretto' };
 const chiama = (nome, args) => window.MODocente.chiama(nome, args);
 
 let config = [];

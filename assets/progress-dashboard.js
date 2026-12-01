@@ -23,6 +23,7 @@ const PAGE_ALIAS_OVERRIDES = {
 };
 
 const PROGRESS_LIMIT = 1000;
+const AGGIORNAMENTO_LAVORI_MS = 30000;
 const ASSESSMENT_LIMIT = 200;
 const RECENT_DAYS = 30;
 const UNKNOWN_CLASS = 'Senza classe';
@@ -43,6 +44,7 @@ const dashboardState = {
     records: [],
     verificheOperatore: [],
     riepilogoDisponibile: false,
+    sogliaDisponibile: false,
     assessments: [],
     assessmentUnavailable: false,
     ready: false,
@@ -50,6 +52,7 @@ const dashboardState = {
     assessmentIndex: new Map(),
     titles: new Map(),
     limits: [],
+    ultimoElenco: null,
     session: 0
 };
 
@@ -82,6 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     elements.loginForm.addEventListener('submit', handleLogin);
     elements.refreshBtn.addEventListener('click', refreshDashboard);
+    window.setInterval(aggiornaLavoriInVista, AGGIORNAMENTO_LAVORI_MS);
+    document.addEventListener('visibilitychange', aggiornaLavoriInVista);
     elements.schoolYear.addEventListener('change', () => changePeriod(elements.schoolYear.value));
     elements.period.addEventListener('change', () => changePeriod(elements.period.value));
     elements.back.addEventListener('click', () => {
@@ -167,9 +172,11 @@ function mostraDashboard() {
 function mostraAccesso(messaggio) {
     dashboardState.session++;
     dashboardState.ready = false;
+    dashboardState.ultimoElenco = null;
     dashboardState.records = [];
     dashboardState.verificheOperatore = [];
     dashboardState.riepilogoDisponibile = false;
+    dashboardState.sogliaDisponibile = false;
     dashboardState.assessments = [];
     dashboardState.progressIndex.clear();
     dashboardState.codeLinks.clear();
@@ -234,33 +241,47 @@ async function cambiaPasswordDocente() {
     }
 }
 
-async function refreshDashboard() {
+function aggiornaLavoriInVista() {
+    if (document.hidden || !dashboardState.ready || !window.MODocente?.attivo()) return;
+    if (dashboardState.classCode && !['activities', 'students', 'correggere'].includes(dashboardState.view)) return;
+    if (document.querySelector('dialog[open]')) return;
+    refreshDashboard(null, true);
+}
+
+async function refreshDashboard(_event, automatico = false) {
     if (elements.refreshBtn.disabled) return;
     const session = dashboardState.session;
     elements.refreshBtn.disabled = true;
-    elements.lastRefresh.textContent = 'Caricamento dati…';
+    if (!automatico) elements.lastRefresh.textContent = 'Caricamento dati…';
     const initial = !dashboardState.ready;
     if (initial) renderDashboard();
     try {
         const [dati, stroop, titles, codeLinks] = await Promise.all([
             fetchLavoriEValutazioni(),
-            fetchAssessmentData(),
+            automatico ? null : fetchAssessmentData(),
             initial ? fetchActivityTitles() : dashboardState.titles,
-            fetchCodeLinks()
+            automatico ? null : fetchCodeLinks()
         ]);
         if (session !== dashboardState.session) return;
+
+        const firma = JSON.stringify(dati);
+        if (automatico && (firma === dashboardState.ultimoElenco || !Array.isArray(dati.operatore))) return;
+        dashboardState.ultimoElenco = firma;
 
         const records = (dati.lavori || []).map(record => normalizeProgressRecord(record, parseProgressData(record?.meta)));
         dashboardState.records = records.filter(Boolean);
         dashboardState.riepilogoDisponibile = Array.isArray(dati.operatore);
+        dashboardState.sogliaDisponibile = dati.soglia_completamento === 85;
         dashboardState.verificheOperatore = (dati.operatore || []).map(record => normalizeProgressRecord({
             ...record, page_path: VERIFICA_OPERATORE_PATH
         })).filter(Boolean);
-        dashboardState.assessments = (stroop || []).map(normalizeAssessmentRecord).filter(Boolean);
-        dashboardState.assessmentUnavailable = stroop === null;
+        if (!automatico) {
+            dashboardState.assessments = (stroop || []).map(normalizeAssessmentRecord).filter(Boolean);
+            dashboardState.assessmentUnavailable = stroop === null;
+            dashboardState.codeLinksUnavailable = codeLinks === null;
+        }
         dashboardState.titles = titles;
         dashboardState.progressIndex = new Map(dashboardState.records.map(entry => [String(entry.id), entry]));
-        dashboardState.codeLinksUnavailable = codeLinks === null;
         if (codeLinks) dashboardState.codeLinkEntries = codeLinks;
         dashboardState.codeLinks = resolveCodeLinks();
         dashboardState.assessmentIndex = new Map(dashboardState.assessments.map(entry => [String(entry.id), entry]));
@@ -513,6 +534,7 @@ function renderDashboard() {
     }
     if (dashboardState.view === 'activities') renderActivities(activities);
     if (dashboardState.view === 'students') renderStudents(records);
+    if (dashboardState.view === 'correggere') renderDaCorreggere(lavoriClasse);
     aggiornaCorrezioni();
     if (dashboardState.view === 'codes') renderCodeReview();
     if (dashboardState.view === 'stroop') renderStroop(code);
@@ -612,11 +634,29 @@ function renderActivities(activities) {
 
 const STATI_VALUTAZIONE = {
     in_corso: 'Da completare',
+    da_verificare: 'Completamento da verificare',
     pubblicata: 'Corretto senza voto',
     bozza: 'In correzione',
     da_correggere: 'Da correggere',
     senza_valutazione: '—'
 };
+
+function renderDaCorreggere(lavori) {
+    const pronti = lavori.filter(record => record.valutazione?.stato === 'da_correggere');
+    const elenco = byId('dashboard-correggere-list');
+    if (!dashboardState.sogliaDisponibile || !pronti.length) {
+        elenco.innerHTML = emptyMessage(dashboardState.sogliaDisponibile
+            ? 'Nessun lavoro da correggere per il periodo selezionato.' : 'Elenco dei lavori da correggere non disponibile.');
+        return;
+    }
+    elenco.innerHTML = `<ul class="docente-work-list">${pronti.map(record => {
+        if (record.page_path !== VERIFICA_OPERATORE_PATH) return renderWork(record, 'queue');
+        const href = `${SITE_ROOT}${VERIFICA_OPERATORE_PATH}?docente=1&doc_class=${encodeURIComponent(record.class_code)}&anno=${encodeURIComponent(record.year)}&elaborato=${encodeURIComponent(record.id)}`;
+        return `<li class="docente-work docente-work--coda"><div class="docente-work-name"><strong>Verifica · L’operatore sociale</strong>
+            <span>${escapeHtml(attributedCode(record))}</span></div>
+            <div class="docente-actions"><a class="docente-button docente-primary" href="${escapeHtml(href)}">Correggi</a></div></li>`;
+    }).join('')}</ul>`;
+}
 
 function renderValutazioni(records, titolo) {
     if (!dashboardState.riepilogoDisponibile) return emptyMessage('Riepilogo dei voti non disponibile.');
@@ -913,20 +953,22 @@ function renderWork(record, mode) {
     const activity = formatActivityName(record.page_path);
     const student = escapeHtml(attributedCode(record) || 'Senza codice');
     const linked = attributedCode(record) !== record.student_code;
-    const title = mode === 'activity' ? escapeHtml(activity) : record.student_code
+    const inCoda = mode === 'queue';
+    const title = inCoda || mode === 'activity' ? escapeHtml(activity) : record.student_code
         ? `<button type="button" class="btn-link" data-show-student="${escapeHtml(studentKey(record))}"
             data-student-class="${escapeHtml(record.class_code)}">${student}</button>`
         : student;
-    return `<li class="docente-work">
-        <div class="docente-work-name"><strong>${title}</strong><span>${formatDateTime(record.updated_at)}</span>${linked ? `<span>Salvato come ${escapeHtml(record.student_code)}</span>` : ''}</div>
-        <div class="docente-progress">${renderProgressBar(record.progressMeta)}</div>
+    return `<li class="docente-work${inCoda ? ' docente-work--coda' : ''}">
+        <div class="docente-work-name"><strong>${title}</strong>${inCoda ? `<span>${student}</span>` : ''}<span>${formatDateTime(record.updated_at)}</span>${linked ? `<span>Salvato come ${escapeHtml(record.student_code)}</span>` : ''}</div>
+        ${inCoda ? '' : `<div class="docente-progress">${renderProgressBar(record.progressMeta)}</div>`}
         <div class="docente-actions">
-            ${canOpenWork(record) ? `<button type="button" class="docente-button docente-primary" data-open-as-docente
+            ${!inCoda && canOpenWork(record) ? `<button type="button" class="docente-button docente-primary" data-open-as-docente
                 data-class-code="${escapeHtml(record.original_class)}"
                 data-student-code="${escapeHtml(record.student_code)}"
                 data-page-path="${escapeHtml(record.original_path)}">Vedi il lavoro</button>` : ''}
-            ${record.id != null ? `<button type="button" class="docente-button" data-progress-detail="${escapeHtml(record.id)}">Risposte salvate</button>` : ''}
+            ${!inCoda && record.id != null ? `<button type="button" class="docente-button" data-progress-detail="${escapeHtml(record.id)}">Risposte salvate</button>` : ''}
             ${record.id != null ? `<span class="docente-correzione" data-correzione-slot="${escapeHtml(record.id)}"
+                ${inCoda ? 'data-in-coda' : ''}
                 data-correzione-path="${escapeHtml(record.original_path || record.page_path)}"></span>` : ''}
         </div>
     </li>`;
@@ -1657,7 +1699,8 @@ function openActivityAsDocente(dataset = {}) {
    stanno in assets/verifiche-correzione.json; gli stati arrivano da verifiche_docente_elaborati.
    La correzione non crea una seconda copia del lavoro: è un livello separato, legato al salvataggio.
    ===================================================================== */
-const STATI_CORREZIONE = { da_correggere: 'da correggere', bozza: 'corretta', visibile: 'corretta · visibile all’alunno' };
+const STATI_CORREZIONE = { da_correggere: 'Da correggere', in_corso: 'Da completare',
+    da_verificare: 'Completamento da verificare', bozza: 'In correzione', visibile: 'Corretto' };
 let correzioniConfig = null;
 let correzioniGiro = 0;
 
@@ -1689,6 +1732,7 @@ async function aggiornaCorrezioni() {
     });
     const stati = new Map();
     await Promise.all([...perChiave.keys()].map(async chiave => {
+        if (dashboardState.riepilogoDisponibile) return;
         try {
             const righe = await window.MODocente.chiama('verifiche_docente_elaborati', { p_chiave: chiave }) || [];
             righe.forEach(r => stati.set(String(r.id), r));
@@ -1697,12 +1741,16 @@ async function aggiornaCorrezioni() {
     if (giro !== correzioniGiro) return;
     document.querySelectorAll('[data-correzione-slot]').forEach(slot => {
         const v = config.get(percorsoCorrezione(slot.dataset.correzionePath));
-        const riga = stati.get(slot.dataset.correzioneSlot);
+        const record = dashboardState.progressIndex.get(slot.dataset.correzioneSlot);
+        const esito = record?.valutazione?.stato;
+        const riga = esito ? { stato: esito === 'pubblicata' ? 'visibile' : esito,
+            class_code: record.original_class, student_code: record.student_code } : stati.get(slot.dataset.correzioneSlot);
         const stato = riga && riga.stato;
-        if (!v || !stato) { slot.innerHTML = ''; return; }
+        if (!v || !stato || stato === 'senza_valutazione') { slot.innerHTML = ''; return; }
         // La correzione si fa nella pagina dell'attività, con le risposte dell'alunno (assets/correzione-in-pagina.js).
         const href = `${v.pagina}?docente=1&doc_class=${encodeURIComponent(riga.class_code)}&doc_student=${encodeURIComponent(riga.student_code)}&correzione=${encodeURIComponent(slot.dataset.correzioneSlot)}`;
-        slot.innerHTML = `<a class="docente-button${stato === 'da_correggere' ? ' docente-primary' : ''}" href="${href}">${stato === 'da_correggere' ? 'Correggi' : 'Apri la correzione'}</a>
-            <span class="docente-correzione-stato" data-stato="${escapeHtml(stato)}">${escapeHtml(STATI_CORREZIONE[stato] || stato)}</span>`;
+        const azione = stato === 'da_correggere' ? 'Correggi' : stato === 'in_corso' || stato === 'da_verificare' ? 'Dai un riscontro' : 'Apri la correzione';
+        slot.innerHTML = `<a class="docente-button${stato === 'da_correggere' ? ' docente-primary' : ''}" href="${href}">${azione}</a>
+            ${slot.hasAttribute('data-in-coda') ? '' : `<span class="docente-correzione-stato" data-stato="${escapeHtml(stato)}">${escapeHtml(STATI_CORREZIONE[stato] || stato)}</span>`}`;
     });
 }

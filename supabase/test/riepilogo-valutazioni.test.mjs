@@ -1,7 +1,7 @@
 // Collaudo del riepilogo sulla struttura PostgreSQL descritta dalle migrazioni del sito.
 // Eseguire da supabase/test con Node dopo aver installato le dipendenze.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 
@@ -71,6 +71,61 @@ try {
     assert.equal(quadro.operatore.find(r => r.edizione === 1).school_year, 2025);
     assert(!/RISPOSTA_PRIVATA|COMMENTO_PRIVATO/.test(JSON.stringify(quadro)));
     console.log('Riepilogo verificato: accesso docente, voti pubblicati, bozza esclusa, grafie collegate e verifiche A/B.');
+
+    await db.exec('reset role');
+    await db.exec(leggi('../docente-avvisi.sql'));
+    const nomeMigrazione = readdirSync(new URL('../migrations/', import.meta.url))
+        .find(nome => nome.endsWith('_completamento_compiti_85.sql'));
+    const impronta = () => db.query('select id, data, updated_at from public.progress order by id');
+    const prima = await impronta();
+    await db.exec(leggi('../migrations/' + nomeMigrazione));
+    assert.deepEqual(await impronta(), prima);
+    await db.exec(`
+        create or replace function private.alunni_anno_corrente() returns integer
+            language sql stable set search_path to '' as $$ select 2026; $$;
+        insert into private.regole_completamento_lavori values
+            ('prova-a', array(select 'q' || i from generate_series(1,20) i));
+        insert into private.verifica_operatore_edizioni(numero,sezioni) values (9, jsonb_build_array(
+            jsonb_build_object('elementi', (select jsonb_agg(jsonb_build_object('id','q'|| i)) from generate_series(1,20) i))));
+        insert into private.verifica_operatore_elaborati(classe,codice,chiave_hash,edizione)
+            values ('3sb','fittizio',extensions.digest(repeat('e',64),'sha256'),9);
+    `);
+    const { rows: [{ id }] } = await db.query(`select id from public.progress where student_code='secondo' and page_path='/esercizio-a.html'`);
+    await db.query(`insert into private.docente_avvisi(progress_id,testo) values ($1,'Promemoria')`, [id]);
+    await db.exec('set role anon');
+    const { rows: [studente] } = await db.query(`select * from public.alunni_accesso('3sb','secondo')`);
+    assert.equal(studente.esito, 'ok');
+    await assert.rejects(db.query('select * from public.alunni_lavori($1)', [accesso.token]), error => error.code === '42501');
+    const risposte = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [`q${i + 1}`, i === 0 ? '0' : 'Risposta']));
+    const stati = async () => {
+        const { rows: [alunno] } = await db.query('select * from public.alunni_lavori($1) where id = $2', [studente.token, id]);
+        const { rows: [docente] } = await db.query('select * from public.verifiche_docente_elaborati($1, $2) where id = $3', [accesso.token, 'prova-a', id]);
+        const { rows: [{ dati }] } = await db.query('select public.docente_riepilogo_valutazioni($1) dati', [accesso.token]);
+        assert.equal(dati.soglia_completamento, 85);
+        assert.equal(alunno.meta.avvisoDocente, true);
+        return [alunno.meta.statoLavoro, docente.stato, dati.lavori.find(r => r.id === id).valutazione.stato];
+    };
+    const salva = dati => db.query('select public.progress_salva($1,$2,$3,$4)', ['3SB', 'secondo', '/esercizio-a.html', dati]);
+    await salva({ ...risposte(16), q17: ' \n\t ', extra: 'facoltativo', _meta: { percentuale: 100 } });
+    assert.deepEqual(await stati(), ['in_corso', 'in_corso', 'in_corso']);
+    await salva(risposte(17));
+    assert.deepEqual(await stati(), ['da_correggere', 'da_correggere', 'da_correggere']);
+    await db.exec('reset role');
+    await db.query(`update private.verifiche_correzioni set pubblicata='{"nota":"Riscontro finale"}' where progress_id=$1`, [id]);
+    await db.exec('set role anon');
+    assert.deepEqual(await stati(), ['pubblicata', 'visibile', 'pubblicata']);
+    assert.equal((await db.query('select * from public.verifiche_docente_elaborati($1,$2)', [accesso.token, 'prova-b'])).rows
+        .find(r => r.student_code === 'quarto').stato, 'da_verificare');
+
+    const consegna = async n => (await db.query('select public.verifica_operatore_salva($1,$2,true) esito', ['e'.repeat(64), risposte(n)])).rows[0].esito;
+    assert.deepEqual(await consegna(16), { consegnato_il: null, minimo: 17, svolte: 16 });
+    assert.ok((await consegna(17)).consegnato_il);
+    await db.exec('reset role');
+    const { rows: [tecnico] } = await db.query(`select private.valore_unita_lavoro('{"act":"{\\"0\\":{\\"f\\":0}}"}', 'act|0|f') v,
+        private.minimo_unita_compiti(7) a, private.minimo_unita_compiti(20) b`);
+    assert.equal(tecnico.v, 0);
+    assert.deepEqual([Number(tecnico.a), Number(tecnico.b)], [6, 17]);
+    console.log('Soglia verificata su cruscotto, archivio, correzione, avvisi e consegna separata.');
 } finally {
     await db.close();
 }

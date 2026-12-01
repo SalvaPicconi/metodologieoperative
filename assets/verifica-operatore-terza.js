@@ -632,7 +632,9 @@
                     });
                     if (reply.consegnato_il) {
                         lock();
-                        say('Verifica consegnata il ' + formatDate(reply.consegnato_il) + '.');
+                        say('Verifica consegnata · in attesa di correzione.');
+                    } else if (submit && Number.isInteger(reply.minimo)) {
+                        say(`Risposte salvate. Per consegnare servono almeno ${reply.minimo} risposte. Ora ne hai ${reply.svolte}.`);
                     } else {
                         say(dirty ? 'Ci sono modifiche da salvare…' : 'Risposte salvate.');
                     }
@@ -676,12 +678,14 @@
                 protectFields();
                 login.hidden = true;
                 form.hidden = false;
+                let restituita = false;
                 if (data.consegnato_il) {
                     lock();
                     byId('istruzioni-prova').textContent = 'La correzione comparirà qui quando il docente la renderà disponibile.';
                     try {
                         const returned = await rpc('verifica_operatore_restituzione_leggi', { p_chiave: key });
                         if (returned?.valutazione) {
+                            restituita = true;
                             riepilogoAlunno(data, returned.valutazione);
                             render(byId('domande'), data.sezioni, data.risposte, true, edition,
                                 returned.chiave_scelte, { commenti: returned.commenti, studente: true });
@@ -691,7 +695,7 @@
                         byId('istruzioni-prova').textContent = 'La verifica è consegnata. Riaprila per controllare la correzione.';
                     }
                 }
-                say(delivered ? 'Verifica consegnata il ' + formatDate(data.consegnato_il) + '.'
+                say(delivered ? (restituita ? 'Corretto · la restituzione è disponibile.' : 'Verifica consegnata · in attesa di correzione.')
                     : (edition < 3 ? 'Hai ripreso l’edizione precedente con le tue risposte salvate.'
                     : 'Verifica aperta. Le risposte si salvano durante la compilazione.'));
             } catch (error) {
@@ -830,6 +834,7 @@
                 && (!filtroAnno || String(row.school_year) === filtroAnno));
         }
 
+        let elaboratoRichiesto = params.get('elaborato');
         async function refresh() {
             resetDetail();
             select.replaceChildren();
@@ -843,6 +848,11 @@
                 review.hidden = false;
                 const count = select.options.length - 1;
                 say(count ? `Elaborati disponibili: ${count}.` : 'Non ci sono ancora elaborati.');
+                if (elaboratoRichiesto && rows.some(row => row.id === elaboratoRichiesto)) {
+                    select.value = elaboratoRichiesto;
+                    elaboratoRichiesto = null;
+                    select.dispatchEvent(new Event('change'));
+                }
             } catch (error) { failure(error); }
         }
         const previewButton = byId('anteprima-docente');

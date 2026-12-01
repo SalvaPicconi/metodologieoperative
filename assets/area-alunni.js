@@ -36,6 +36,17 @@ let curricolo = new Map();
 
 let titoli = new Map();
 let corrette = new Set();
+let caricamenti = 0;
+let firmaElenco = '';
+let aggiornamentoInCorso = false;
+
+const STATI_LAVORO = {
+    in_corso: 'Da completare',
+    da_verificare: 'Lavoro salvato',
+    da_correggere: 'Completato · in attesa di correzione',
+    bozza: 'Completato · in attesa di correzione',
+    pubblicata: 'Corretto'
+};
 
 function annoLabel(anno) {
     return Number.isInteger(anno) ? `${anno}/${String((anno + 1) % 100).padStart(2, '0')}` : 'anno non indicato';
@@ -56,6 +67,8 @@ function titolo(path) {
 function statoLavoro(lavoro) {
     const meta = lavoro.meta || {};
     if (meta.origine === 'avviso_docente' && lavoro.compilati === 0) return 'Da iniziare';
+    if (STATI_LAVORO[meta.statoLavoro]) return STATI_LAVORO[meta.statoLavoro];
+    if (meta.statoLavoro === 'senza_valutazione') return 'Lavoro salvato';
     const p = meta.percentuale;
     if (Number.isFinite(p) && p >= 0 && p <= 100) return `${Math.round(p)}% completato`;
     const f = meta.campiCompilati;
@@ -64,6 +77,10 @@ function statoLavoro(lavoro) {
         return f === t ? 'Completato' : `${Math.min(99, Math.round(100 * f / t))}% completato`;
     }
     return 'Lavoro salvato';
+}
+
+function prontoOCorretto(lavoro) {
+    return ['da_correggere', 'bozza', 'pubblicata'].includes(lavoro.meta?.statoLavoro);
 }
 
 // Si apre solo un indirizzo vero del sito; gli identificativi interni restano consultabili dal docente.
@@ -243,6 +260,8 @@ function svuotaArea() {
 }
 
 function mostraIngresso(errore = '') {
+    caricamenti++;
+    firmaElenco = '';
     svuotaArea();
     mostra('aa-area', false);
     mostra('aa-ingresso', true);
@@ -252,7 +271,7 @@ function mostraIngresso(errore = '') {
 }
 
 function apri(lavoro, link) {
-    link.addEventListener('click', () => AreaAlunni.preparaApertura(lavoro.id, lavoro.page_path));
+    link.onclick = () => AreaAlunni.preparaApertura(lavoro.id, lavoro.page_path);
 }
 
 let annoCorrente = null;
@@ -274,6 +293,7 @@ function scriviTitoloLavoro(elementoTitolo, lavoro) {
 function voceLavoro(lavoro, annoCorso) {
     const li = document.createElement('li');
     li.className = 'aa-lavoro';
+    li.dataset.lavoroId = lavoro.id;
     const testo = document.createElement('div');
     const nome = document.createElement('p');
     nome.className = 'aa-lavoro-nome';
@@ -300,16 +320,18 @@ function voceLavoro(lavoro, annoCorso) {
             b.addEventListener('click', () => mostraCorrezione(lavoro.id));
         }
         b.className = 'aa-azione';
-        b.textContent = 'Vedi la correzione';
+        b.textContent = lavoro.meta?.statoLavoro === 'in_corso' ? 'Vedi il riscontro' : 'Vedi la correzione';
         li.append(b);
     }
     if (href) {
         const a = document.createElement('a');
         a.href = href;
+        const concluso = prontoOCorretto(lavoro);
         // Quest'anno, su un'attività non collegata all'area: si apre e si continua come sempre.
         const daContinuare = !lavoro.modificabile && lavoro.school_year === annoCorrente;
         a.className = lavoro.modificabile || daContinuare ? 'aa-azione' : 'aa-azione aa-azione-lettura';
-        a.textContent = lavoro.modificabile ? 'Riprendi' : daContinuare ? 'Apri' : 'Rileggi';
+        a.textContent = concluso && lavoro.school_year === annoCorrente ? 'Apri il lavoro'
+            : lavoro.modificabile ? 'Riprendi' : daContinuare ? 'Apri' : 'Rileggi';
         a.setAttribute('aria-label', `${a.textContent}: ${titolo(lavoro.page_path)}`);
         if (!daContinuare) apri(lavoro, a);
         li.append(a);
@@ -332,7 +354,7 @@ function disegna(profilo, lavori) {
     const lavoriAnno = lavori.filter(l => profilo && l.school_year === profilo.anno_corrente);
     disegnaCompetenze(profilo);
 
-    const riprendibile = lavori.find(l => l.modificabile && hrefPagina(l.page_path));
+    const riprendibile = lavori.find(l => l.modificabile && !prontoOCorretto(l) && hrefPagina(l.page_path));
     if (riprendibile) {
         scriviTitoloLavoro($('aa-riprendi-nome'), riprendibile);
         $('aa-riprendi-data').textContent = `Ultimo salvataggio: ${formatData(riprendibile.updated_at)} · ${statoLavoro(riprendibile)}`;
@@ -371,6 +393,7 @@ function disegna(profilo, lavori) {
         });
         const blocco = document.createElement(corrente ? 'section' : 'details');
         blocco.className = 'aa-anno';
+        blocco.dataset.anno = String(anno);
         const intestazione = document.createElement(corrente ? 'h3' : 'summary');
         const n = perAnno.get(anno).length;
         intestazione.textContent = `${corrente ? 'Quest’anno' : 'Anno scolastico'} ${annoLabel(anno)} · ${n} ${n === 1 ? 'lavoro' : 'lavori'}`;
@@ -387,17 +410,38 @@ function disegna(profilo, lavori) {
     mostra('aa-archivio', true);
 }
 
-async function caricaArea() {
-    svuotaArea();
-    mostra('aa-ingresso', false);
-    mostra('aa-area', true);
-    messaggio('Carico i tuoi lavori…');
+async function caricaArea(aggiorna = false) {
+    const giro = ++caricamenti;
+    if (!aggiorna) {
+        svuotaArea();
+        firmaElenco = '';
+        mostra('aa-ingresso', false);
+        mostra('aa-area', true);
+        messaggio('Carico i tuoi lavori…');
+    }
     try {
         const [profilo, lavori, correzioni] = await Promise.all([
-            AreaAlunni.profilo(), AreaAlunni.lavori(), AreaAlunni.correzioni().catch(() => []), caricaTitoli(), caricaCurricolo()]);
-        corrette = new Set((correzioni || []).map(c => c.id));
+            AreaAlunni.profilo(), AreaAlunni.lavori(), AreaAlunni.correzioni().catch(() => null),
+            aggiorna ? null : caricaTitoli(), aggiorna ? null : caricaCurricolo()]);
+        if (giro !== caricamenti || !AreaAlunni.attiva() || $('aa-area').hidden) return;
+        const idCorretti = correzioni ? correzioni.map(c => c.id) : aggiorna ? [...corrette] : [];
+        const firma = JSON.stringify([profilo, lavori, idCorretti]);
+        if (aggiorna && firma === firmaElenco) return;
+        firmaElenco = firma;
+        corrette = new Set(idCorretti);
         messaggio('');
+        const attivo = document.activeElement;
+        const idAttivo = attivo?.closest('[data-lavoro-id]')?.dataset.lavoroId;
+        const riprendiAttivo = attivo === $('aa-riprendi-link');
+        const anniAperti = [...document.querySelectorAll('details.aa-anno[open]')].map(el => el.dataset.anno);
+        if (aggiorna) svuotaArea();
         disegna(profilo, Array.isArray(lavori) ? lavori : []);
+        if (aggiorna) {
+            document.querySelectorAll('details.aa-anno').forEach(el => { el.open = anniAperti.includes(el.dataset.anno); });
+            if (idAttivo) document.querySelector(`[data-lavoro-id="${CSS.escape(idAttivo)}"] .aa-azione`)?.focus({ preventScroll: true });
+            if (riprendiAttivo && !$('aa-riprendi').hidden) $('aa-riprendi-link').focus({ preventScroll: true });
+            return;
+        }
         // Comparsa a cascata delle sezioni (se l'utente non ha ridotto le animazioni).
         document.querySelectorAll('#aa-area > section:not([hidden]), .aa-comp, .aa-lavoro').forEach((el, i) => {
             el.style.setProperty('--ritardo', `${Math.min(i, 14) * 60}ms`);
@@ -405,14 +449,22 @@ async function caricaArea() {
         });
         $('aa-saluto').focus();
     } catch (errore) {
+        if (giro !== caricamenti) return;
         if (errore.hint === 'sessione') {
             mostraIngresso('La sessione è scaduta: inserisci di nuovo il codice.');
         } else if (errore.hint === 'non_disponibile') {
             mostraIngresso('L’area «I miei lavori» non è disponibile in questo momento.');
-        } else {
+        } else if (!aggiorna) {
             messaggio('Non riesco a raggiungere il sito dei salvataggi. Controlla la connessione e ricarica la pagina.');
         }
     }
+}
+
+async function aggiornaAreaInVista() {
+    if (document.hidden || !AreaAlunni.attiva() || $('aa-area').hidden || !firmaElenco
+        || aggiornamentoInCorso || $('aa-correzione').open) return;
+    aggiornamentoInCorso = true;
+    try { await caricaArea(true); } finally { aggiornamentoInCorso = false; }
 }
 
 function elemento(tag, testo, classe) {
@@ -531,8 +583,12 @@ $('aa-esci').addEventListener('click', async () => {
 window.addEventListener('mo:alunno-sessione-scaduta', () => mostraIngresso('La sessione è scaduta: inserisci di nuovo il codice.'));
 // Tornando indietro dalla cache del browser dopo l'uscita, i dati non devono ricomparire.
 window.addEventListener('pageshow', event => {
-    if (event.persisted && !AreaAlunni.attiva()) mostraIngresso('');
+    if (!event.persisted) return;
+    if (!AreaAlunni.attiva()) mostraIngresso('');
+    else aggiornaAreaInVista();
 });
+document.addEventListener('visibilitychange', aggiornaAreaInVista);
+window.setInterval(aggiornaAreaInVista, 30000);
 
 // Se lo studente è già entrato in un'attività con classe e codice, entra direttamente anche qui.
 async function avvio() {

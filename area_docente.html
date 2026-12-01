@@ -6,7 +6,7 @@
     <title>Area docente · Metodologie Operative</title>
     <meta name="description" content="Pannello di controllo per monitorare i progressi degli studenti nelle attività di Metodologie Operative.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/area-docente.css?v=20261130b">
+    <link rel="stylesheet" href="assets/area-docente.css?v=20261201">
 </head>
 <body>
     <header class="testata">
@@ -128,6 +128,7 @@
                         <dl id="dashboard-stats" class="docente-metrics"></dl>
                         <div class="docente-views" role="group" aria-label="Viste della classe">
                             <button type="button" data-class-view="activities" aria-pressed="true">Attività e riepilogo</button>
+                            <button type="button" data-class-view="correggere" aria-pressed="false">Da correggere</button>
                             <button type="button" data-class-view="students" aria-pressed="false">Alunni e lavori</button>
                             <button type="button" data-class-view="codes" aria-pressed="false">Verifica codici</button>
                             <button type="button" data-class-view="accessi" aria-pressed="false">Accessi alunni</button>
@@ -147,6 +148,11 @@
                                 <input type="search" id="dashboard-student-search">
                             </div>
                             <div id="dashboard-student-list"></div>
+                        </section>
+
+                        <section id="dashboard-correggere" class="docente-panel" aria-labelledby="dashboard-correggere-title" hidden>
+                            <h3 id="dashboard-correggere-title">Da correggere</h3>
+                            <div id="dashboard-correggere-list"></div>
                         </section>
 
                         <section id="dashboard-codes" class="docente-panel" aria-labelledby="dashboard-codes-title" hidden>
@@ -241,7 +247,7 @@
     </footer>
 
     <script src="assets/docente-accesso.js?v=20261121"></script>
-    <script type="module" src="assets/progress-dashboard.js?v=20261130a"></script>
+    <script type="module" src="assets/progress-dashboard.js?v=20261201"></script>
     <script type="module" src="assets/area-alunni-docente.js?v=20261121"></script>
     <script type="module" src="assets/docente-avvisi.js?v=20261130a"></script>
 
