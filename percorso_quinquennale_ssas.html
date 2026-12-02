@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#081725">
   <link rel="canonical" href="https://www.metodologieoperativessas.it/percorso_quinquennale_ssas.html">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/percorso-quinquennale-ssas.css">
-  <script src="assets/percorso-quinquennale-ssas.js" defer></script>
+  <link rel="stylesheet" href="assets/percorso-quinquennale-ssas.css?v=20261202">
+  <script type="module" src="assets/percorso-quinquennale-ssas.js?v=20261202"></script>
 </head>
 <body class="ssas-road">
   <a class="road-skip" href="#contenuto">Salta al contenuto</a>
@@ -78,7 +78,7 @@
           <p class="road-payoff">Cinque anni di conoscenze, competenze, trasformazioni, esperienze e nuove possibilità.</p>
           <div class="road-actions">
             <a class="road-button road-button-main" href="#consegna">Leggi la consegna</a>
-            <a class="road-button road-button-glass" href="#tappe">Scegli il tuo gruppo</a>
+            <a class="road-button road-button-glass" href="#cartellone">Guarda la montagna della classe</a>
           </div>
         </div>
         <div class="road-hero-art" aria-hidden="true">
@@ -91,7 +91,7 @@
       <div class="road-wrap">
         <a href="#consegna">Consegna</a>
         <a href="#tappe">Gruppi</a>
-        <a href="#cartellone">Cartellone</a>
+        <a href="#cartellone">Montagna della classe</a>
         <a href="#esporre">Prima di esporre</a>
       </div>
     </nav>
@@ -102,8 +102,8 @@
       <p class="road-work-lead">Costruite sul rotolo del plotter la montagna dei cinque anni e presentatela agli Open Day.</p>
       <ol class="road-work-steps">
         <li><strong>Dividetevi i compiti.</strong> Due compagni disegnano la montagna e la strada. Gli altri si dividono in sei gruppi.</li>
-        <li><strong>Preparate il vostro pezzo.</strong> Aprite la scheda del gruppo. Scegliete le conoscenze e le competenze che usate, svolgete la prova e scrivete una breve sintesi.</li>
-        <li><strong>Montate la montagna.</strong> Portate il testo e l’esempio ai disegnatori. Aggiungete, se volete, un ramo personale con un colore o un simbolo.</li>
+        <li><strong>Preparate il vostro pezzo.</strong> Ogni gruppo aggiunge un esempio alla strada delle dieci competenze. Il portavoce lo porta sulla montagna della classe.</li>
+        <li><strong>Aggiungete i rami personali.</strong> Scegliete una tappa. Con una frase, un disegno o un simbolo raccontate che cosa avete imparato e quale esperienza ve l’ha fatto capire.</li>
       </ol>
     </section>
 
@@ -149,17 +149,62 @@
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Ingrandisci
           </button>
         </div>
+        <div class="road-class-access">
+          <form method="post" data-class-login>
+            <p>Entra con il tuo codice di «I miei lavori» per vedere i contributi della classe e aggiungere il tuo ramo.</p>
+            <label>Classe <input name="classe" autocomplete="off" maxlength="5" required></label>
+            <label>Codice alunno <input name="codice" type="password" autocomplete="off" maxlength="60" required></label>
+            <button type="submit" class="road-button road-button-main">Entra nella montagna</button>
+          </form>
+          <div class="road-class-actions" data-class-actions hidden>
+            <strong data-class-name>Montagna della classe</strong>
+            <a class="road-button road-button-main" href="#ramo-personale">Aggiungi il tuo ramo</a>
+            <button class="road-button road-button-glass" type="button" data-class-refresh>Aggiorna</button>
+            <button class="road-button road-button-glass" type="button" data-class-logout>Esci</button>
+          </div>
+          <p data-class-status role="status"></p>
+        </div>
+        <section class="road-branch-editor" id="ramo-personale" aria-labelledby="titolo-ramo" hidden>
+          <h3 id="titolo-ramo">Il tuo ramo</h3>
+          <p>Che cosa ho imparato? Quale esperienza me l’ha fatto capire?</p>
+          <form method="post" data-branch-form>
+            <div class="road-branch-choices">
+              <label>Tappa <select name="tappa" required></select></label>
+              <label>Simbolo <select name="simbolo">
+                <option value="">Scegli, se vuoi</option>
+                <option value="foglia">❧ Foglia</option>
+                <option value="stella">★ Stella</option>
+                <option value="ponte">⌒ Ponte</option>
+                <option value="scintilla">✦ Scintilla</option>
+                <option value="passo">● Passo</option>
+              </select></label>
+            </div>
+            <label>Una frase, se vuoi
+              <textarea name="testo" rows="2" maxlength="220" placeholder="Quella volta ho capito che…"></textarea>
+            </label>
+            <p>La bozza resta in questa scheda del browser. Condividi con la classe solo ciò che vuoi raccontare. Usa parole che lascino anonime le altre persone.</p>
+            <div class="road-class-actions">
+              <button type="submit" class="road-button road-button-main">Condividi con la classe</button>
+              <button type="button" class="road-button road-button-glass" data-branch-withdraw hidden>Ritira il ramo</button>
+              <button type="button" class="road-button road-button-glass" data-branch-reload hidden>Ricarica il ramo condiviso</button>
+            </div>
+            <p data-branch-status role="status"></p>
+          </form>
+        </section>
+
         <div class="road-atlas-grid">
           <figure class="road-map-figure">
             <div class="road-map" id="mappa-visiva">
               <img src="assets/percorso-quinquennale-montagna.svg" width="780" height="1010" alt="Una strada luminosa sale dalla base della montagna verso il diploma. Dai tornanti partono sentieri colorati per i vostri racconti. Oltre la cima si aprono quattro strade.">
+              <div class="road-map-contributions" data-map-contributions aria-hidden="true"></div>
+              <svg class="road-map-branches" data-map-branches viewBox="0 0 780 1010" aria-hidden="true"></svg>
               <div class="road-map-markers" aria-label="Collegamenti sulla mappa">
-                <a class="road-marker road-marker-1" href="percorso_quinquennale_gruppo.html?tappa=1"><b>1</b><span>Scoprire<br>la persona</span></a>
-                <a class="road-marker road-marker-2 road-marker-left" href="percorso_quinquennale_gruppo.html?tappa=2"><b>2</b><span>Comprendere<br>gli altri</span></a>
-                <a class="road-marker road-marker-3" href="percorso_quinquennale_gruppo.html?tappa=3"><b>3</b><span>Conoscere salute<br>e servizi</span></a>
-                <a class="road-marker road-marker-4 road-marker-left" href="percorso_quinquennale_gruppo.html?tappa=4"><b>4</b><span>Imparare a<br>prendersi cura</span></a>
-                <a class="road-marker road-marker-5" href="percorso_quinquennale_gruppo.html?tappa=5"><b>5</b><span>Agire<br>professionalmente</span></a>
-                <a class="road-marker road-marker-top" href="percorso_quinquennale_gruppo.html?tappa=6"><b aria-hidden="true">✦</b><span>Diploma<br>e nuove possibilità</span></a>
+                <a class="road-marker road-marker-1" href="#montagna-tappa-1" data-map-stage="1"><b>1</b><span>Scoprire<br>la persona</span></a>
+                <a class="road-marker road-marker-2 road-marker-left" href="#montagna-tappa-2" data-map-stage="2"><b>2</b><span>Comprendere<br>gli altri</span></a>
+                <a class="road-marker road-marker-3" href="#montagna-tappa-3" data-map-stage="3"><b>3</b><span>Conoscere salute<br>e servizi</span></a>
+                <a class="road-marker road-marker-4 road-marker-left" href="#montagna-tappa-4" data-map-stage="4"><b>4</b><span>Imparare a<br>prendersi cura</span></a>
+                <a class="road-marker road-marker-5" href="#montagna-tappa-5" data-map-stage="5"><b>5</b><span>Agire<br>professionalmente</span></a>
+                <a class="road-marker road-marker-top" href="#montagna-tappa-6" data-map-stage="6"><b aria-hidden="true">✦</b><span>Diploma<br>e nuove possibilità</span></a>
               </div>
             </div>
             <figcaption class="road-map-key">
@@ -169,13 +214,10 @@
             </figcaption>
           </figure>
           <div class="road-atlas-copy">
-            <h3>Per chi disegna</h3>
-            <ol class="road-drawing">
-              <li>Tracciate la montagna e la strada a matita.</li>
-              <li>Lasciate spazio per le cinque tappe lungo la strada e per il diploma in cima.</li>
-              <li>Montate i sei contributi e collegate i rami personali alla tappa scelta.</li>
-            </ol>
-            <a class="road-summit-link" href="#tappe">Vai ai sei gruppi</a>
+            <h3>Le tappe e i rami</h3>
+            <p data-class-progress hidden></p>
+            <ol class="road-class-stages" data-class-stages></ol>
+            <a class="road-summit-link" href="#competenze">Leggi la legenda delle dieci competenze</a>
           </div>
         </div>
       </div>
@@ -190,7 +232,7 @@
       </ul>
       <details class="road-reference" id="diramazioni">
         <summary>Spunti per i rami personali</summary>
-        <p>Scegliete liberamente una parola, un disegno, una foto o un episodio. Tenete per voi quello che preferite. Se ricordate un tirocinio, usate simboli e togliete i dettagli che rendono riconoscibili le persone. Gli episodi personali si aggiungono soltanto sul rotolo.</p>
+        <p>Scegliete liberamente una parola, un disegno, una foto o un episodio. Tenete per voi quello che preferite. Se ricordate un tirocinio, usate simboli e togliete i dettagli che rendono riconoscibili le persone. Sul rotolo puoi disegnare il tuo ramo. Nella montagna digitale puoi condividere con la classe una frase o un simbolo.</p>
         <div class="road-prompt-list">
           <details><summary>Conoscenza di sé</summary>
             <ul>

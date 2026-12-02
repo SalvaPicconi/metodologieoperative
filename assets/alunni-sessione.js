@@ -168,6 +168,14 @@ export const AreaAlunni = {
     }),
 
 
+    laboratorioSsasMontagna: () => chiama('laboratorio_ssas_montagna'),
+    laboratorioSsasTappaPronta: (tappa, versione) =>
+        chiama('laboratorio_ssas_tappa_pronta', { p_tappa: tappa, p_versione: versione }),
+    laboratorioSsasCondividiRamo: (tappa, testo, simbolo, versione) =>
+        chiama('laboratorio_ssas_ramo', {
+            p_tappa: tappa, p_testo: testo, p_simbolo: simbolo, p_versione: versione
+        }),
+
     // Correzioni delle verifiche che il docente ha reso visibili.
     correzioni: () => chiama('alunni_correzioni'),
     correzione: id => chiama('alunni_correzione', { p_id: id }),

@@ -1,3 +1,5 @@
+import { avviaMontagna } from './percorso-quinquennale-classe.js';
+
 const map = document.querySelector('#mappa-visiva');
 const mapDialog = document.querySelector('.road-map-dialog');
 const openMap = document.querySelector('[data-open-map]');
@@ -46,3 +48,5 @@ if (typeof mapDialog.showModal === 'function') {
     if (event.target.closest('a')) mapDialog.close();
   });
 }
+
+avviaMontagna();
