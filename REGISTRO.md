@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-02** · GPT · Nella «Strada delle competenze» la classe vede le tappe sulla stessa montagna e ciascuno può condividere il proprio ramo. Le spunte sono visibili prima dell’accesso. (commit di questa voce) [GPT 2026-12-02 10:53]
+- **2026-12-02** · GPT · Nella «Strada delle competenze» la classe vede le tappe sulla stessa montagna e ciascuno può condividere il proprio ramo. Le spunte sono visibili prima dell’accesso. Commit `8460f6e`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46855904094). [GPT 2026-12-02 10:53]
 
 - **2026-12-02** · GPT · Per la 5SA lo stato dei compiti di Welfare e Bisogni considera le parti assegnate alla classe. Gli elaborati completati compaiono con lo stesso stato nell’Area docente e in «I miei lavori». Commit `91d1a69`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46808329160). [GPT 2026-12-02 05:12]
 
