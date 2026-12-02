@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quattro gesti per modellare le statuette del presepe. Laboratorio di Metodologie Operative per la 3ª SA e la 3ª SB.">
+  <title>Le statuette del presepe in DAS · Metodologie Operative</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --night: #071724;
+      --mint: #a3f2d4;
+      --gold: #f5d490;
+      --paper: #f5f4ed;
+      --ink: #12282d;
+      --leaf: #086247;
+      --line: #c9d7d0;
+      --serif: Georgia, serif;
+      --photos: url("statuette-das-passaggi.webp");
+      font: 100%/1.45 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, figure, blockquote { margin: 0; }
+    a { color: var(--leaf); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #a51753; outline-offset: 4px; }
+    .wrap { width: min(100% - 2rem, 67rem); margin-inline: auto; }
+    .hero {
+      color: #fffaf0;
+      background: radial-gradient(ellipse at 87% -27%, #615067, transparent 62%), linear-gradient(122deg, var(--night) 17%, #132941 76%, #184144);
+    }
+    .hero-inner { padding-block: clamp(1.45rem, 5vw, 3.25rem); }
+    .course { color: var(--mint); font-weight: 720; font-size: .86rem; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -.035em; }
+    h1 { margin: .55rem 0 .45rem; font-size: clamp(2.5rem, 7vw, 5.2rem); text-wrap: balance; }
+    h1 em, .hero a { color: var(--mint); }
+    .lead { max-width: 46ch; font-size: clamp(1.05rem, 2.4vw, 1.18rem); }
+    .quote { margin-top: .85rem; padding-left: .7rem; border-left: 2px solid var(--gold); }
+    .quote blockquote { color: var(--gold); font-family: var(--serif); }
+    .quote a { font-size: .82rem; }
+    .hero :focus-visible { outline-color: var(--gold); }
+    main { padding-block: 1.25rem 1.7rem; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.7rem); }
+    .materials { margin: .5rem 0 1rem; color: #354c47; }
+    .materials strong { color: var(--ink); }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+    .step {
+      --mark: #69d6b3;
+      overflow: clip;
+      border: 1px solid #274757;
+      border-radius: 1rem;
+      color: #fffaf0;
+      background: radial-gradient(ellipse at 100% -50%, #526677, transparent 75%), linear-gradient(155deg, #193847, #0d2332 60%);
+      box-shadow: inset 0 1px #ffffff28, 0 5px 13px #12282d20;
+    }
+    .step:nth-child(2) { --mark: #8ce2da; }
+    .step:nth-child(3) { --mark: #ffa8cf; }
+    .step:nth-child(4) { --mark: #f5d490; }
+    .step-photo { aspect-ratio: 1; background: #d3c7b9 var(--photos) no-repeat var(--position) / 200% 200%; }
+    .base { --position: left top; }
+    .shape { --position: right top; }
+    .detail { --position: left bottom; }
+    .finish { --position: right bottom; }
+    .step-copy { padding: .8rem .85rem .95rem; }
+    .step h3 { margin-bottom: .35rem; color: var(--mark); font-size: 1.03rem; line-height: 1.16; }
+    .step h3 span { display: inline-block; margin-right: .25em; font-variant-numeric: tabular-nums; }
+    .step p { font-size: 1.05rem; line-height: 1.38; }
+    .step p strong { color: #fff; font-weight: 780; }
+    .demos { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1.1rem; margin-top: .55rem; }
+    .demos a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+    .choice { margin-top: .65rem; padding: .85rem 0 .85rem .8rem; border-left: 3px solid #409f83; }
+    .choice h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: .22rem; }
+    .notes { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1.3rem; padding-top: .85rem; margin-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+    .notes h2 { grid-column: 1 / -1; margin-bottom: .15rem; font-size: 1.35rem; }
+    .note-source { font-size: .82rem; }
+    .return { margin-top: 1rem; }
+    .return a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    @media (max-width: 49rem) {
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 37rem) {
+      .steps { grid-template-columns: 1fr; gap: .55rem; }
+      .step { display: grid; grid-template-columns: clamp(5.1rem, 24vw, 7.3rem) 1fr; align-items: stretch; }
+      .step-photo { align-self: center; }
+      .step-copy { padding: .6rem .65rem; }
+      .step h3 { margin-bottom: .2rem; }
+      .notes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <p class="course">Metodologie Operative · 3ª SA e 3ª SB</p>
+      <h1>Statuette del <em>presepe in DAS</em></h1>
+      <p class="lead">Fate una <strong>statuetta per il presepe</strong>. Scegliete un dettaglio che racconti qualcosa di oggi.</p>
+      <figure class="quote">
+        <blockquote>«Ho riscritto il mio Trio in si maggiore.»</blockquote>
+        <figcaption><a href="https://www.henle.de/de/Klaviertrios/HN-9245">Johannes Brahms, lettera a Clara Schumann</a></figcaption>
+      </figure>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="passaggi">
+      <h2 id="passaggi">Al banco di lavoro</h2>
+      <p class="materials"><strong>Sul tavolo</strong> · <a href="https://www.fila.it/it/it/prodotto/das-bianco/">DAS Bianco</a>, piano liscio, acqua, spatolina, pennello e tempere.</p>
+      <ol class="steps" role="list">
+        <li class="step">
+          <div class="step-photo base" role="img" aria-label="Una mano appiattisce il fondo del cono di pasta bianca."></div>
+          <div class="step-copy"><h3><span aria-hidden="true">1</span> Fate la base</h3><p>Fate un <strong>cono basso</strong>. <strong>Appiattite il fondo</strong> per farlo stare in piedi.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-photo shape" role="img" aria-label="Le dita stringono il collo sotto la testa della figura."></div>
+          <div class="step-copy"><h3><span aria-hidden="true">2</span> Date forma</h3><p>Fate il <strong>collo</strong> stringendo la pasta. Fate la <strong>testa</strong> arrotondando la parte sopra.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-photo detail" role="img" aria-label="Un piccolo oggetto viene premuto contro il corpo della statuetta."></div>
+          <div class="step-copy"><h3><span aria-hidden="true">3</span> Unite un dettaglio</h3><p><strong>Graffiate</strong> appena le due parti da unire. <strong>Bagnatele</strong> con poca acqua e <strong>premete</strong>.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-photo finish" role="img" aria-label="Il pennello colora il piccolo oggetto sulla statuetta asciutta."></div>
+          <div class="step-copy"><h3><span aria-hidden="true">4</span> Asciugate e colorate</h3><p>Lasciate <strong>asciugare all’aria</strong> per circa 12–24 ore. <strong>Dipingete</strong> quando la figura è asciutta.</p></div>
+        </li>
+      </ol>
+      <div class="demos">
+        <a href="https://www.fila.it/it/it/diario-creativo/das-per-un-bianco-natale-da-modellare/">Guarda mani e strumenti · FILA</a>
+        <a href="https://www.youtube.com/watch?v=ARTB5pITHmA">Guarda il video sul DAS</a>
+      </div>
+    </section>
+    <section class="choice" aria-labelledby="scelte">
+      <h2 id="scelte">La vostra figura</h2>
+      <p>Concordate la grandezza tra le due terze. Postura, abito e oggetti li scegliete voi.</p>
+    </section>
+    <section class="notes" aria-labelledby="teoria">
+      <h2 id="teoria">Due idee da ricordare</h2>
+      <p><strong>Creatività.</strong> Inventare una soluzione originale che comunichi l’idea. <a class="note-source" href="https://doi.org/10.1080/10400419.2012.650092">Runco e Jaeger</a></p>
+      <p><strong>Motricità fine.</strong> Controllare i piccoli movimenti di dita e mani, come quando lisciate un bordo. <a class="note-source" href="https://www.ncbi.nlm.nih.gov/medgen/356863">NLM</a></p>
+    </section>
+    <p class="return"><a href="laboratori-manipolativi.html">Torna ai Laboratori manipolativi</a></p>
+  </main>
+</body>
+</html>

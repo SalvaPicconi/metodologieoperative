@@ -12,6 +12,15 @@
         body .t-rosa .num, body .t-verde .num, body .indice .t-rosa a .n, body .indice .t-verde a .n { color: #fff; }
         .sezione > ol.passi { max-width: none; }
         .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: .9rem; color: var(--color-ink-soft); }
+        .guida-statuette {
+            display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+            margin: 0 0 16px; padding: 12px 16px; min-height: 44px;
+            border-radius: 12px; color: #fffaf0;
+            background: linear-gradient(125deg, #102637, #20434e);
+            text-decoration: none;
+        }
+        .guida-statuette strong { color: #a3f2d4; text-decoration: underline; text-underline-offset: .2em; }
+        .guida-statuette:focus-visible { outline: 3px solid #9c1751; outline-offset: 3px; }
 
         /* Stato del percorso: la lista di controllo si salva */
         .progress-section { margin: 22px 0 0; padding: 14px 18px; background: var(--color-surface); border: 1px solid var(--color-line); }
@@ -84,6 +93,13 @@
             <div class="meta"><span>📚 Manuale in uso: il capitolo sui laboratori</span><span>⏱️ 6-8 ore</span><span>🎯 Livello 1</span><span>👥 Terzo anno</span></div>
         </div>
     </header>
+
+    <div class="shell">
+        <a id="guida-das" class="guida-statuette" href="statuette-presepe-das.html">
+            <strong>Statuette del presepe in DAS</strong>
+            <span>Guida pratica per 3ª SA e 3ª SB</span>
+        </a>
+    </div>
 
     <nav class="indice steps-nav" aria-label="Fasi del percorso">
         <ol class="shell">
