@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-02** · GPT · La guida alle statuette in DAS cita Khalil Gibran e aggiunge tempi di modellazione e asciugatura e indicazioni pratiche in ogni passaggio. (commit di questa voce) [GPT 2026-12-02 14:12]
+
 - **2026-12-02** · GPT · In «Laboratori manipolativi», 3ª SA e 3ª SB possono aprire la guida illustrata per modellare le statuette del presepe in DAS. Commit `a577b62`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46856694253). [GPT 2026-12-02 10:57]
 
 - **2026-12-02** · GPT · Nella «Strada delle competenze» la classe vede le tappe sulla stessa montagna e ciascuno può condividere il proprio ramo. Le spunte sono visibili prima dell’accesso. Commit `8460f6e`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46855904094). [GPT 2026-12-02 10:53]

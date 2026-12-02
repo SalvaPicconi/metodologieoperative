@@ -44,6 +44,11 @@
     h2 { font-size: clamp(1.7rem, 4vw, 2.7rem); }
     .materials { margin: .5rem 0 1rem; color: #354c47; }
     .materials strong { color: var(--ink); }
+    .timing { margin: .85rem 0 1.15rem; padding: .8rem 1rem; border-left: 3px solid #409f83; background: #e8eee7; }
+    .timing h3 { margin: 0 0 .45rem; font-size: 1.1rem; }
+    .time-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.15rem; }
+    .time-pair strong { display: block; color: var(--leaf); font-size: 1.12rem; }
+    .timing-note { margin-top: .65rem; padding-top: .6rem; border-top: 1px solid var(--line); }
     .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
     .step {
       --mark: #69d6b3;
@@ -66,11 +71,13 @@
     .step h3 { margin-bottom: .35rem; color: var(--mark); font-size: 1.03rem; line-height: 1.16; }
     .step h3 span { display: inline-block; margin-right: .25em; font-variant-numeric: tabular-nums; }
     .step p { font-size: 1.05rem; line-height: 1.38; }
+    .step p + p { margin-top: .4rem; }
     .step p strong { color: #fff; font-weight: 780; }
     .demos { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1.1rem; margin-top: .55rem; }
     .demos a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
     .choice { margin-top: .65rem; padding: .85rem 0 .85rem .8rem; border-left: 3px solid #409f83; }
     .choice h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: .22rem; }
+    .choice p + p { margin-top: .35rem; }
     .notes { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1.3rem; padding-top: .85rem; margin-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
     .notes h2 { grid-column: 1 / -1; margin-bottom: .15rem; font-size: 1.35rem; }
     .note-source { font-size: .82rem; }
@@ -94,10 +101,10 @@
     <div class="wrap hero-inner">
       <p class="course">Metodologie Operative · 3ª SA e 3ª SB</p>
       <h1>Statuette del <em>presepe in DAS</em></h1>
-      <p class="lead">Fate una <strong>statuetta per il presepe</strong>. Scegliete un dettaglio che racconti qualcosa di oggi.</p>
+      <p class="lead">Fate una <strong>statuetta per il presepe di attualità</strong>. Scegliete un personaggio e un dettaglio che faccia capire qualcosa di lui.</p>
       <figure class="quote">
-        <blockquote>«Ho riscritto il mio Trio in si maggiore.»</blockquote>
-        <figcaption><a href="https://www.henle.de/de/Klaviertrios/HN-9245">Johannes Brahms, lettera a Clara Schumann</a></figcaption>
+        <blockquote>«Il lavoro è amore reso visibile.»</blockquote>
+        <figcaption><a href="https://standardebooks.org/ebooks/kahlil-gibran/the-prophet/text/on-work">Khalil Gibran, «Il lavoro», <cite>Il Profeta</cite> (traduzione)</a></figcaption>
       </figure>
     </div>
   </header>
@@ -105,22 +112,30 @@
     <section aria-labelledby="passaggi">
       <h2 id="passaggi">Al banco di lavoro</h2>
       <p class="materials"><strong>Sul tavolo</strong> · <a href="https://www.fila.it/it/it/prodotto/das-bianco/">DAS Bianco</a>, piano liscio, acqua, spatolina, pennello e tempere.</p>
+      <div class="timing">
+        <h3>Quanto tempo serve?</h3>
+        <div class="time-pair">
+          <p><strong>20–30 minuti</strong>Da prevedere al banco per modellare una statuetta semplice.</p>
+          <p><strong>12–24 ore circa</strong>Per indurire all’aria. Una figura spessa può richiedere più tempo. <a href="https://www.fila.it/it/it/prodotto/das-bianco/">Indicazioni FILA</a></p>
+        </div>
+        <p class="timing-note"><strong>Appena aperto, il DAS è pronto da modellare.</strong> Prendete un pezzo alla volta e richiudete la confezione. Se la superficie comincia a seccarsi mentre lavorate, lisciatela con un dito appena umido.</p>
+      </div>
       <ol class="steps" role="list">
         <li class="step">
           <div class="step-photo base" role="img" aria-label="Una mano appiattisce il fondo del cono di pasta bianca."></div>
-          <div class="step-copy"><h3><span aria-hidden="true">1</span> Fate la base</h3><p>Fate un <strong>cono basso</strong>. <strong>Appiattite il fondo</strong> per farlo stare in piedi.</p></div>
+          <div class="step-copy"><h3><span aria-hidden="true">1</span> Fate la base</h3><p>Fate un <strong>cono basso</strong> e <strong>appiattite il fondo</strong>.</p><p>Appoggiatelo sul piano. Se traballa, allargate un po’ la base.</p></div>
         </li>
         <li class="step">
           <div class="step-photo shape" role="img" aria-label="Le dita stringono il collo sotto la testa della figura."></div>
-          <div class="step-copy"><h3><span aria-hidden="true">2</span> Date forma</h3><p>Fate il <strong>collo</strong> stringendo la pasta. Fate la <strong>testa</strong> arrotondando la parte sopra.</p></div>
+          <div class="step-copy"><h3><span aria-hidden="true">2</span> Date forma</h3><p>Stringete la pasta dove volete il <strong>collo</strong>. Arrotondate la parte sopra per fare la <strong>testa</strong>.</p><p>Girate la statuetta per controllare la forma anche di lato.</p></div>
         </li>
         <li class="step">
           <div class="step-photo detail" role="img" aria-label="Un piccolo oggetto viene premuto contro il corpo della statuetta."></div>
-          <div class="step-copy"><h3><span aria-hidden="true">3</span> Unite un dettaglio</h3><p><strong>Graffiate</strong> appena le due parti da unire. <strong>Bagnatele</strong> con poca acqua e <strong>premete</strong>.</p></div>
+          <div class="step-copy"><h3><span aria-hidden="true">3</span> Aggiungete un dettaglio</h3><p>Potete disegnare una piega con la spatolina oppure aggiungere un oggetto.</p><p>Per unire due pezzi di pasta fresca, <strong>graffiate</strong> appena le due parti, <strong>bagnatele</strong> con poca acqua e <strong>premete</strong>.</p></div>
         </li>
         <li class="step">
           <div class="step-photo finish" role="img" aria-label="Il pennello colora il piccolo oggetto sulla statuetta asciutta."></div>
-          <div class="step-copy"><h3><span aria-hidden="true">4</span> Asciugate e colorate</h3><p>Lasciate <strong>asciugare all’aria</strong> per circa 12–24 ore. <strong>Dipingete</strong> quando la figura è asciutta.</p></div>
+          <div class="step-copy"><h3><span aria-hidden="true">4</span> Asciugate e colorate</h3><p>Lasciate <strong>asciugare all’aria</strong> su un piano, in un luogo asciutto e ventilato.</p><p>Controllate anche il fondo. Se è ancora morbido, aspettate. <strong>Dipingete con le tempere</strong> a figura completamente asciutta.</p></div>
         </li>
       </ol>
       <div class="demos">
@@ -131,11 +146,12 @@
     <section class="choice" aria-labelledby="scelte">
       <h2 id="scelte">La vostra figura</h2>
       <p>Concordate la grandezza tra le due terze. Postura, abito e oggetti li scegliete voi.</p>
+      <p>Per esempio, una figura può portare uno zaino da viaggio oppure tendere la mano a un’altra persona. Quale gesto o oggetto racconta meglio il vostro personaggio?</p>
     </section>
     <section class="notes" aria-labelledby="teoria">
       <h2 id="teoria">Due idee da ricordare</h2>
-      <p><strong>Creatività.</strong> Inventare una soluzione originale che comunichi l’idea. <a class="note-source" href="https://doi.org/10.1080/10400419.2012.650092">Runco e Jaeger</a></p>
-      <p><strong>Motricità fine.</strong> Controllare i piccoli movimenti di dita e mani, come quando lisciate un bordo. <a class="note-source" href="https://www.ncbi.nlm.nih.gov/medgen/356863">NLM</a></p>
+      <p><strong>Creatività.</strong> Trovare un’idea originale e adatta a ciò che volete dire. Qui la usate quando scegliete il dettaglio che aiuta chi guarda a capire il personaggio. <a class="note-source" href="https://doi.org/10.1080/10400419.2012.650092">Runco e Jaeger</a></p>
+      <p><strong>Motricità fine.</strong> Controllare i piccoli movimenti delle mani e delle dita. La usate quando unite due pezzi, dosate la pressione o lisciate un bordo. <a class="note-source" href="https://www.ncbi.nlm.nih.gov/medgen/356863">Riferimento</a></p>
     </section>
     <p class="return"><a href="laboratori-manipolativi.html">Torna ai Laboratori manipolativi</a></p>
   </main>
