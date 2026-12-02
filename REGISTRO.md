@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-02** · GPT · Per la 5SA lo stato dei compiti di Welfare e Bisogni considera le parti assegnate alla classe. Gli elaborati completati compaiono con lo stesso stato nell’Area docente e in «I miei lavori». (commit di questa voce) [GPT 2026-12-02 05:12]
+
 - **2026-12-01** · GPT · Lo stato dei Servizi sociosanitari riconosce i quiz salvati anche nelle versioni precedenti. Nel collage lo stato online si riferisce ai quattro campi della preparazione a casa. Commit `807537b`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46759555921). [GPT 2026-12-01 22:21]
 
 - **2026-12-01** · GPT · «La strada delle competenze» diventa un cartellone di classe con sei incarichi. Ogni gruppo apre una scheda breve, fa emergere il suo tratto scegliendo conoscenze e competenze e può salvare e riprendere il lavoro. Commit `c4cb6e7`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46711464377). [GPT 2026-12-01 19:11]
