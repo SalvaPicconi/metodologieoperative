@@ -36,6 +36,8 @@
     h1 { margin: .55rem 0 .45rem; font-size: clamp(2.5rem, 7vw, 5.2rem); text-wrap: balance; }
     h1 em, .hero a { color: var(--mint); }
     .lead { max-width: 46ch; font-size: clamp(1.05rem, 2.4vw, 1.18rem); }
+    .work-links { display: flex; flex-wrap: wrap; gap: .35rem .7rem; margin-top: .55rem; }
+    .work-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
     .quote { margin-top: .85rem; padding-left: .7rem; border-left: 2px solid var(--gold); }
     .quote blockquote { color: var(--gold); font-family: var(--serif); }
     .quote a { font-size: .82rem; }
@@ -78,6 +80,15 @@
     .choice { margin-top: .65rem; padding: .85rem 0 .85rem .8rem; border-left: 3px solid #409f83; }
     .choice h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: .22rem; }
     .choice p + p { margin-top: .35rem; }
+    .scene { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .scene > p { margin-top: .45rem; }
+    .scene-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1.6rem; margin-top: .8rem; }
+    .scene-layout h3 { margin-bottom: .3rem; color: var(--leaf); font-size: 1.1rem; }
+    .scene-layout p + p { margin-top: .55rem; }
+    .scene-layout ol { margin: 0; padding-left: 1.35rem; }
+    .scene-layout li + li { margin-top: .35rem; }
+    .scene-layout li::marker { color: var(--leaf); font-weight: 700; }
+    .sources { margin-top: .55rem; font-size: .88rem; }
     .notes { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1.3rem; padding-top: .85rem; margin-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
     .notes h2 { grid-column: 1 / -1; margin-bottom: .15rem; font-size: 1.35rem; }
     .note-source { font-size: .82rem; }
@@ -92,7 +103,7 @@
       .step-photo { align-self: center; }
       .step-copy { padding: .6rem .65rem; }
       .step h3 { margin-bottom: .2rem; }
-      .notes { grid-template-columns: 1fr; }
+      .notes, .scene-layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -101,11 +112,15 @@
     <div class="wrap hero-inner">
       <p class="course">Metodologie Operative · 3ª SA e 3ª SB</p>
       <h1>Statuette del <em>presepe in DAS</em></h1>
-      <p class="lead">Fate una <strong>statuetta per il presepe di attualità</strong>. Scegliete un personaggio e un dettaglio che faccia capire qualcosa di lui.</p>
+      <p class="lead">Le due terze preparano insieme un <strong>presepe di attualità</strong>. Potete modellare le figure o preparare la scena e lo scritto.</p>
       <figure class="quote">
         <blockquote>«Il lavoro è amore reso visibile.»</blockquote>
         <figcaption><a href="https://standardebooks.org/ebooks/kahlil-gibran/the-prophet/text/on-work">Khalil Gibran, «Il lavoro», <cite>Il Profeta</cite> (traduzione)</a></figcaption>
       </figure>
+      <nav class="work-links" aria-label="Le parti del lavoro">
+        <a href="#passaggi">Statuette in DAS</a>
+        <a href="#allestimento">Scena e testo</a>
+      </nav>
     </div>
   </header>
   <main class="wrap">
@@ -145,8 +160,28 @@
     </section>
     <section class="choice" aria-labelledby="scelte">
       <h2 id="scelte">La vostra figura</h2>
-      <p>Concordate la grandezza tra le due terze. Postura, abito e oggetti li scegliete voi.</p>
+      <p>Concordate la grandezza tra le due terze. Scegliete un personaggio e un dettaglio che racconti qualcosa di quella persona.</p>
       <p>Per esempio, una figura può portare uno zaino da viaggio oppure tendere la mano a un’altra persona. Quale gesto o oggetto racconta meglio il vostro personaggio?</p>
+    </section>
+    <section class="scene" aria-labelledby="allestimento">
+      <h2 id="allestimento">La scena e il suo messaggio</h2>
+      <p>Un gruppo può preparare <strong>lo spazio per le statuette</strong> e <strong>lo scritto per chi visita il presepe</strong>. Concordate le misure con chi modella le figure.</p>
+      <div class="scene-layout">
+        <div>
+          <h3>Perché Francesco fece il presepe</h3>
+          <p>Nel Natale del <strong>1223 a Greccio</strong>, Francesco d’Assisi fece preparare una mangiatoia con del fieno. Accanto c’erano un bue e un asino. Nel racconto di Tommaso da Celano voleva far vedere i disagi di Gesù neonato, a cui mancava il necessario.</p>
+          <p>Nel presepe cristiano <strong>Dio si fa vicino nella fragilità di un bambino</strong>. Nel 2023 papa Francesco ha ripreso Greccio come invito alla sobrietà e a mettere <strong>le persone prima delle cose</strong> anche quando il Natale diventa una corsa agli acquisti.</p>
+          <p class="sources"><a href="https://www.ofs-monza.it/vita-prima-di-tommaso-da-celano.html">Tommaso da Celano, <cite>Vita prima</cite>, §§ 84–85</a> · <a href="https://www.vatican.va/content/francesco/it/audiences/2023/documents/20231220-udienza-generale.html">Papa Francesco, Greccio e la sobrietà</a></p>
+        </div>
+        <div>
+          <h3>Un’idea per allestire</h3>
+          <ol>
+            <li>Provate una <strong>grotta essenziale</strong>, anche in cartone di recupero, con Maria, Giuseppe e Gesù bambino ben visibili.</li>
+            <li>Mettete <strong>lo scritto accanto alla scena</strong>. Dategli un titolo chiaro e usate lettere che si leggano stando in piedi davanti al presepe.</li>
+            <li>Scegliete voi forme, colori e materiali. Decidete che cosa volete dire oggi. Potete partire da una domanda come <strong>«Che cosa serve perché una famiglia si senta accolta?»</strong></li>
+          </ol>
+        </div>
+      </div>
     </section>
     <section class="notes" aria-labelledby="teoria">
       <h2 id="teoria">Due idee da ricordare</h2>
