@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-02** · GPT · La guida alle statuette in DAS cita Khalil Gibran e aggiunge tempi di modellazione e asciugatura e indicazioni pratiche in ogni passaggio. (commit di questa voce) [GPT 2026-12-02 14:12]
+- **2026-12-02** · GPT · La guida alle statuette in DAS cita Khalil Gibran e aggiunge tempi di modellazione e asciugatura e indicazioni pratiche in ogni passaggio. Commit `7bb76cc`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46889123975). [GPT 2026-12-02 14:12]
 
 - **2026-12-02** · GPT · In «Laboratori manipolativi», 3ª SA e 3ª SB possono aprire la guida illustrata per modellare le statuette del presepe in DAS. Commit `a577b62`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46856694253). [GPT 2026-12-02 10:57]
 
