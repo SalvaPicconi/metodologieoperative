@@ -1,0 +1,139 @@
+.collage-open-day .road-hero h1 {
+  font-size: clamp(4rem, 8.7vw, 8.5rem);
+}
+.collage-open-day .road-hero-art {
+  inset: 0 -12% 0 31%;
+}
+.collage-open-day .road-hero-art img {
+  object-position: 76% 57%;
+  mix-blend-mode: normal;
+}
+.collage-open-day .road-hero-art::after {
+  background: linear-gradient(90deg, #091726 0%, #091726bd 20%, transparent 58%),
+    linear-gradient(0deg, #071724 0%, transparent 24%);
+}
+.collage-open-day .road-payoff { max-width: 39ch; }
+.collage-open-day .road-work-steps { max-width: none; }
+.open-table { padding-bottom: clamp(3rem, 7vw, 6rem); }
+.open-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(1.4rem, 5vw, 4.1rem);
+  align-items: start;
+  margin-top: 1.85rem;
+}
+.open-plan {
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid #c0d8c8;
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: center;
+}
+.open-plan-sign {
+  width: 82%;
+  margin-inline: auto;
+  padding: .5rem;
+  border-radius: .55rem .55rem 0 0;
+  background: var(--night-2);
+  color: #fff;
+  font-weight: 700;
+}
+.open-plan-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  padding: .65rem;
+  border: 1px solid #b1cfc3;
+  border-radius: .55rem;
+  background: #e0ece3;
+}
+.open-plan-items > div {
+  padding: .6rem .45rem;
+  border-radius: .38rem;
+  background: var(--stage-wash);
+  line-height: 1.4;
+}
+.open-plan-items strong { display: block; color: var(--stage-accent); }
+.open-plan-front { margin-top: .55rem; font-weight: 700; }
+.open-plan figcaption { margin-top: .45rem; color: var(--soft); font-size: .9rem; }
+.open-notes { padding-inline-start: 1rem; border-inline-start: 3px solid #8cc6ad; }
+.open-notes p { margin-block: .45rem .75rem; }
+.open-notes h3:not(:first-child) { margin-top: 1.05rem; }
+.open-poster-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.open-poster-directions { color: #e0ebed; }
+.open-poster-directions ol { padding: .8rem 0 0 1.4rem; }
+.open-poster-directions li + li { margin-top: .65rem; }
+.open-poster-directions li::marker { color: var(--mint); font-weight: 700; }
+.open-poster {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-top: 7px solid #82c9ad;
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 22px 65px #020b13a0;
+}
+.open-poster .road-kicker { color: var(--green); margin-bottom: .45rem; }
+.open-poster p + p { margin-top: .65rem; }
+.open-poster p strong { display: block; color: var(--green); }
+.open-poster-class { margin: .35rem 0 .65rem; color: var(--soft); }
+.open-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 1.35rem 0;
+  list-style: none;
+}
+.open-roles li {
+  padding: .9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #c0d8c8;
+  background: var(--stage-wash);
+}
+.open-roles strong { color: var(--stage-accent); }
+.open-roles p { margin-top: .3rem; }
+.open-rehearsal {
+  max-width: 76ch;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #c0d8c8;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.open-rehearsal blockquote { margin-top: .7rem; }
+.open-rehearsal p + p { margin-top: .5rem; }
+.open-finish { padding-top: 2rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+
+@media (max-width: 760px) {
+  .collage-open-day .road-hero-inner { display: block; min-height: 0; }
+  .collage-open-day .road-hero-copy { padding: 4.65rem 0 1.25rem; }
+  .collage-open-day .road-hero h1 { font-size: clamp(2.85rem, 10.8vw, 4.85rem); }
+  .collage-open-day .road-hero-art {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 1.75;
+    margin-inline: -1rem;
+    mask-image: none;
+  }
+  .collage-open-day .road-hero-art img { mask-image: none; object-position: 87% 64%; }
+  .collage-open-day .road-hero-art::after {
+    background: linear-gradient(180deg, #132941 0%, transparent 32%, transparent 77%, #071724 100%);
+  }
+  .open-grid, .open-roles { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  @page { margin: 14mm; }
+  .collage-open-day { font-size: 10.5pt; background: white; }
+  .collage-open-day :is(.testata, .road-back, .road-index, .road-brand, .road-actions, .road-hero-art, .road-footer, .road-skip) { display: none; }
+  .collage-open-day .road-wrap { width: 100%; }
+  .collage-open-day :is(.road-hero, .road-atlas) { background: white; color: var(--ink); }
+  .collage-open-day :is(.road-subtitle, .road-payoff, .road-hero h1 em, .road-atlas h2 em, .open-poster-directions) { color: var(--ink); text-shadow: none; }
+  .collage-open-day .open-poster-directions li::marker { color: var(--ink); }
+  .collage-open-day .road-hero-inner { min-height: 0; }
+  .collage-open-day .road-hero-copy, .collage-open-day :is(.road-section, .road-atlas) { padding-block: .85rem; }
+  .collage-open-day .road-hero h1 { font-size: 28pt; text-shadow: none; }
+  .collage-open-day main h2 { font-size: 20pt; }
+  .open-poster { box-shadow: none; }
+  .open-plan, .open-poster, .open-rehearsal { break-inside: avoid; }
+  .open-plan-sign { background: white; color: var(--ink); border: 1px solid #b1cfc3; }
+}
