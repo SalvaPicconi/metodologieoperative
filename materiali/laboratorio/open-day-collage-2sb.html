@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il collage autobiografico all’Open Day · 2ª SB</title>
+  <meta name="description" content="La guida della 2ª SB per allestire il tavolo del collage autobiografico e presentare i lavori della classe all’Open Day.">
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("../../assets/collage-fonts/dm-sans-regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("../../assets/collage-fonts/dm-sans-semibold.ttf") format("truetype");
+      font-weight: 600 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DM Serif";
+      src: url("../../assets/collage-fonts/dm-serif-display.ttf") format("truetype");
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --white: #fffdf9;
+      --ink: #202c3b;
+      --blue: #17385a;
+      --muted: #505c67;
+      --line: #d7d9d8;
+      --pale: #eaf0f4;
+      --terracotta: #95442e;
+      --serif: "DM Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 "DM Sans", sans-serif; }
+    h1, h2, h3, p, figure, blockquote { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; color: var(--blue); line-height: 1.08; }
+    h1 { font-size: clamp(2.65rem, 6vw, 5.55rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.018em; }
+    h3 { font-size: 1.12rem; line-height: 1.35; color: var(--blue); }
+    a { color: var(--blue); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 4px; }
+    ol, ul { margin: 0; padding-inline-start: 1.3em; }
+    li + li { margin-top: .6rem; }
+    .wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+    .skip { position: absolute; top: .75rem; left: 1rem; padding: .5rem 1rem; background: var(--white); z-index: 1; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .top, .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem 1.5rem; }
+    .top { border-bottom: 1px solid var(--line); padding-block: 1.05rem; font-size: .9rem; }
+    .top a, .index a { font-weight: 600; }
+    .top span, .muted, figcaption { color: var(--muted); }
+    .hero, .section-grid { display: grid; align-items: start; gap: clamp(1.7rem, 5vw, 4rem); }
+    .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; padding-block: clamp(2.5rem, 6vw, 5.2rem) clamp(2rem, 4vw, 3.2rem); }
+    .kicker { color: var(--terracotta); font-weight: 700; font-size: .83rem; letter-spacing: .085em; text-transform: uppercase; margin-bottom: .85rem; }
+    .hero p:last-child { max-width: 46ch; margin-top: 1.1rem; font-size: clamp(1.06rem, 2vw, 1.25rem); }
+    .floor-plan { border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 2.4vw, 1.6rem); background: var(--white); }
+    .floor-plan figcaption { margin-top: .9rem; font-size: .88rem; }
+    .plan-sign, .plan-front { text-align: center; font-weight: 600; font-size: .9rem; }
+    .plan-sign { display: block; width: 82%; margin: 0 auto; padding: .55rem; background: var(--blue); color: white; border-radius: .32rem .32rem 0 0; }
+    .plan-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; padding: .75rem; border: 1px solid #b5c3c6; border-radius: .32rem; background: var(--pale); }
+    .plan-table div { display: grid; gap: .16rem; align-content: center; min-height: 4.7rem; padding: .65rem; background: var(--white); border: 1px solid var(--line); border-radius: .24rem; font-size: .88rem; line-height: 1.35; }
+    .plan-table strong { color: var(--blue); }
+    .plan-front { padding-top: .65rem; }
+    .index { display: flex; flex-wrap: wrap; gap: 0 1.8rem; border-block: 1px solid var(--line); padding-block: .35rem; }
+    .index a { display: inline-flex; align-items: center; min-height: 44px; }
+    .step { padding-block: clamp(2rem, 5vw, 3.55rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .step h2 { margin-bottom: 1rem; }
+    .section-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .stack > * + * { margin-top: .9rem; }
+    .aside { border-left: 3px solid var(--terracotta); padding-left: 1rem; }
+    .aside + .aside { margin-top: 1.35rem; }
+    .aside h3 { margin-bottom: .45rem; }
+    .poster {
+      padding: clamp(1.15rem, 3vw, 1.85rem);
+      border: 1px solid var(--line);
+      border-top: 6px solid var(--blue);
+      border-radius: .35rem;
+      background: var(--white);
+      box-shadow: 0 7px 18px #202c3b0d;
+    }
+    .poster h3 { font: 400 clamp(1.65rem, 3.4vw, 2.35rem)/1.14 var(--serif); }
+    .poster-label { font-size: .83rem; color: var(--terracotta); font-weight: 700; }
+    .poster .poster-id { color: var(--muted); margin-top: .35rem; font-size: .87rem; }
+    .poster p { line-height: 1.48; margin-top: .8rem; }
+    .poster p strong { display: block; color: var(--blue); margin-bottom: .15rem; }
+    .script { padding: clamp(1rem, 2vw, 1.45rem); background: var(--pale); border-radius: .4rem; }
+    .script h3 { margin-bottom: .45rem; }
+    .script blockquote { padding-top: .4rem; }
+    .footer { padding-block: 1.5rem 2rem; font-size: .94rem; }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .section-grid { grid-template-columns: 1fr; }
+      .index { column-gap: 1.25rem; font-size: .94rem; }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      body, .poster, .floor-plan, .script { background: white; }
+      body { font-size: 10.5pt; }
+      .wrap { width: 100%; }
+      .top, .index, .footer, .skip { display: none; }
+      .hero, .step { padding-block: .85rem; }
+      .hero, .section-grid { grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+      h1 { font-size: 30pt; }
+      h2 { font-size: 20pt; }
+      .poster, .floor-plan, .script { break-inside: avoid; box-shadow: none; }
+      h2, h3 { break-after: avoid; }
+      .plan-sign { color: var(--blue); background: var(--pale); border: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai alla consegna</a>
+  <div class="top wrap">
+    <a href="../../laboratorio.html#arg-espressivi">← Laboratorio</a>
+    <span>Metodologie Operative · IIS Meucci-Mattei, Decimomannu</span>
+  </div>
+
+  <header class="hero wrap">
+    <div>
+      <p class="kicker">Open Day · 2ª SB</p>
+      <h1>Il collage autobiografico</h1>
+      <p>Allestite un tavolo del laboratorio con i collage della classe e un cartellone per chi visita la scuola. Una rappresentanza della 2ª SB accoglie i visitatori e presenta i lavori propri e dei compagni.</p>
+    </div>
+
+    <figure class="floor-plan">
+      <div class="plan-sign">Cartellone sul fondo</div>
+      <div class="plan-table">
+        <div><strong>A sinistra</strong><span>Ritagli e supporto</span></div>
+        <div><strong>Al centro e a destra</strong><span>Collage e didascalie</span></div>
+      </div>
+      <div class="plan-front">Davanti al tavolo · lato visitatori</div>
+      <figcaption>Lasciate libero il passaggio. Chi presenta si mette di lato, così le opere restano visibili.</figcaption>
+    </figure>
+  </header>
+
+  <nav class="index wrap" aria-label="In questa pagina">
+    <a href="#tavolo">Il tavolo</a>
+    <a href="#cartellone">Il cartellone</a>
+    <a href="#presentazione">La presentazione</a>
+    <a href="#prova">La prova generale</a>
+  </nav>
+
+  <main class="wrap" id="contenuto">
+    <section class="step" id="tavolo" aria-labelledby="titolo-tavolo">
+      <h2 id="titolo-tavolo">Preparate il tavolo</h2>
+      <div class="section-grid">
+        <ol>
+          <li><strong>Scegliete i lavori.</strong> Raccogliete collage da chi sarà allo stand e da chi non ci sarà. Ogni autore indica che cosa desidera esporre e approva la frase con cui presenterete la sua opera.</li>
+          <li><strong>Disponete i collage.</strong> Mettetene alcuni in vista su supporti stabili e tenete gli altri in una cartellina da sfogliare. Accanto a ogni opera mettete un cartoncino con il titolo e una frase sul significato di un dettaglio, concordata con chi l’ha fatta.</li>
+          <li><strong>Mostrate come si costruisce.</strong> Lasciate un cartoncino di prova e qualche ritaglio già pronto. Con gli stessi pezzi fate vedere prima un accostamento, poi una sovrapposizione.</li>
+        </ol>
+        <div>
+          <div class="aside">
+            <h3>Che cosa vi serve</h3>
+            <p>Un tavolo del laboratorio, un cartellone, pennarelli, nastro di carta o supporti, cartoncini per le didascalie, ritagli e una cartellina.</p>
+          </div>
+          <div class="aside">
+            <h3>Una didascalia di esempio</h3>
+            <p><strong>Un nuovo sentiero.</strong> Il ritaglio della strada rappresenta la scelta di provare qualcosa di nuovo.</p>
+            <p class="muted">Usate un titolo o un nome scelto dall’autore. Prima di esporre foto in cui si riconoscono delle persone, chiedete al docente. Lasciate all’autore la scelta di quali parti della propria storia condividere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="cartellone" aria-labelledby="titolo-cartellone">
+      <h2 id="titolo-cartellone">Fate un cartellone per i visitatori</h2>
+      <div class="section-grid">
+        <div class="stack">
+          <p>Usate un cartoncino grande, per esempio da <strong>50 × 70 cm</strong>. Mettete in alto il titolo e subito sotto classe e materia. Dividete il resto in tre riquadri brevi.</p>
+          <ol>
+            <li>Segnate a matita gli spazi e tenete i testi allineati a sinistra. Scrivete il titolo con il pennarello più grosso e usate pennarelli scuri su fondo chiaro.</li>
+            <li>Copiate o adattate i testi qui accanto. Nel riquadro <strong>Come lo abbiamo fatto</strong> incollate un piccolo esempio con due ritagli sovrapposti.</li>
+            <li>Provate a leggere il titolo e i tre riquadri da davanti al tavolo. Sistemate il cartellone in verticale dietro le opere, su un supporto stabile.</li>
+          </ol>
+        </div>
+        <article class="poster" aria-labelledby="titolo-modello">
+          <div class="poster-label">Modello da ricopiare</div>
+          <h3 id="titolo-modello">Il collage autobiografico</h3>
+          <div class="poster-id">Classe 2ª SB · Metodologie Operative</div>
+          <p>Al nostro tavolo potete vedere i collage della classe e osservare come si combinano i ritagli.</p>
+          <p><strong>Che cos’è</strong> È un’opera che racconta qualcosa di noi attraverso immagini, parole e materiali incollati su un supporto.</p>
+          <p><strong>Come lo abbiamo fatto</strong> Siamo partiti da un’esperienza o da qualcosa che ci rappresenta. Abbiamo scelto i ritagli, li abbiamo accostati o sovrapposti e poi li abbiamo incollati su un cartoncino.</p>
+          <p><strong>Che cosa abbiamo imparato</strong> A scegliere immagini per comunicare qualcosa di noi e ad ascoltare il racconto degli altri. In un laboratorio socioeducativo, le immagini possono aiutare chi preferisce esprimersi anche senza parole.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="step" id="presentazione" aria-labelledby="titolo-presentazione">
+      <h2 id="titolo-presentazione">Presentate i lavori della classe</h2>
+      <div class="section-grid">
+        <div class="stack">
+          <p>In classe scegliete chi vi rappresenta. Distribuitevi questi compiti e alternatevi durante l’Open Day. Se siete in pochi, la stessa persona può svolgerne due.</p>
+          <ul>
+            <li><strong>Accogliete.</strong> Salutate e indicate il cartellone per spiegare che cos’è un collage autobiografico.</li>
+            <li><strong>Mostrate la tecnica.</strong> Spostate due ritagli sul cartoncino di prova e fate vedere che cosa cambia quando si sovrappongono.</li>
+            <li><strong>Presentate le opere.</strong> Mostrate un vostro collage e almeno quello di un compagno o di una compagna. Spiegate una scelta visiva per ciascuno, usando la frase concordata per l’opera altrui.</li>
+          </ul>
+        </div>
+        <div class="script">
+          <h3>Una presentazione da circa un minuto</h3>
+          <blockquote class="stack">
+            <p>«Ciao, siamo della 2ª SB. In Metodologie Operative abbiamo raccontato qualcosa di noi scegliendo immagini, parole e materiali.»</p>
+            <p>«Nel mio collage ho messo questa immagine al centro perché… In quest’altro lavoro, chi l’ha fatto ha scelto questo ritaglio per raccontare…»</p>
+            <p>«Quale dettaglio vi ha colpito? Che cosa avete visto che vi fa dire questo?»</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="prova" aria-labelledby="titolo-prova">
+      <h2 id="titolo-prova">Fate una prova generale</h2>
+      <div class="section-grid">
+        <p>Una coppia fa da pubblico. Dopo un minuto deve riuscire a spiegare <strong>che cos’è il collage autobiografico</strong> e indicare <strong>una scelta fatta in un’opera</strong>. Se resta un dubbio, cambiate la frase o mostrate meglio il dettaglio e riprovate.</p>
+        <div class="aside">
+          <h3>Prima di aprire</h3>
+          <p>Controllate che il cartellone si legga, che le opere abbiano la loro didascalia, che il passaggio sia libero e che ogni persona sappia quando tocca a lei.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a href="collage_autobiografico.html">Riprendi il percorso sul collage</a>
+    <a href="collage_autobiografico_teoria.html">Rileggi la teoria del collage</a>
+  </footer>
+</body>
+</html>

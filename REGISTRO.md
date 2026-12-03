@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-03** · GPT · In Laboratorio la 2ª SB trova la guida per allestire il tavolo del collage autobiografico e presentare i lavori della classe all’Open Day. (commit di questa voce) [GPT 2026-12-03 17:31]
+
 - **2026-12-02** · GPT · La guida alle statuette in DAS include il lavoro di allestimento, lo scritto per i visitatori e un richiamo a Francesco d’Assisi e al presepe di Greccio. Commit `3a20f17`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46910265540). [GPT 2026-12-02 16:04]
 
 - **2026-12-02** · GPT · La guida alle statuette in DAS cita Khalil Gibran e aggiunge tempi di modellazione e asciugatura e indicazioni pratiche in ogni passaggio. Commit `7bb76cc`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/46889123975). [GPT 2026-12-02 14:12]
