@@ -47,7 +47,7 @@ LIVELLI = [
         ("Valutazione artefatti", "valutazione-artefatti.html"),
         ("Programmi SSAS", "programmi.html"),
         ("Programmazione individuale", "programmazione.html"),
-        ("Programmazione Carola", "programmi-carola.html"),
+        ("Programmazione condivisa", "programmi-carola.html"),
     ]),
 ]
 

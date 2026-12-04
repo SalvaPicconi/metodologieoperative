@@ -29,6 +29,9 @@ NON_PUBBLICATI = {
     # File di lavoro senza link e con percorsi rotti: modello di verifica ed esempio tecnico.
     "materiali/verifica_template.html",
     "materiali/compresenza/docs/ESEMPIO_INTEGRAZIONE.html",
+    # Anno di prova: fuori da menu e home dal 24/10/2026, con la password nel codice (titolare, 4/12/2026).
+    "anno-di-prova.html",
+    "anno-di-prova-presentazione.html",
 }
 
 

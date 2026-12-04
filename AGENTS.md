@@ -80,7 +80,7 @@ Tre livelli, in quest'ordine, sia in home sia nel menu:
 2. **Metodi e laboratori** (tendina) — laboratorio, lezioni partecipate, peer tutoring, compresenza,
    intelligenza artificiale, educazione civica, orientamento, glossario;
 3. **Docente** (tendina) — area docente, correzione verifiche e compiti, valutazione artefatti,
-   programmi SSAS, programmazione individuale, programmazione Carola. Gli strumenti di ogni giorno
+   programmi SSAS, programmazione individuale, programmazione condivisa (`programmi-carola.html`). Gli strumenti di ogni giorno
    vengono prima della programmazione. La pagina `anno-di-prova.html` resta nel sito ma fuori da menu e
    home (24 ottobre 2026).
 
