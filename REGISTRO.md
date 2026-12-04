@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-04** · Claude · Riordino della navigazione: «I miei lavori» è nel menu, gli strumenti del docente (correzione, valutazione artefatti) stanno tutti in Docente e ogni pagina anno mostra anche le attività delle sue UDA che prima si trovavano solo in Laboratorio, IA o Compresenza (IA in 2ª, 3ª e 4ª, collage e Stroop nel biennio, laboratorio autobiografico in 3ª, animazione ed équipe in 4ª). Sistemati i link rotti della lezione sui bisogni e il ritorno dalla guida al presepe; i vecchi testi delle verifiche non sono più online. (commit di questa voce)
+
 - **2026-12-04** · GPT · In «Laboratori espressivi e autobiografici» le classi terze trovano una scheda per aprire direttamente la guida «Statuette del presepe in DAS». Commit `6dc2218`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47296028584). [GPT 2026-12-04 09:12]
 
 - **2026-12-03** · GPT · La guida della 2ª SB riassume come preparare lo stand e cosa dire ai visitatori, con gli obiettivi del collage sul cartellone e nella presentazione. Commit `3a55ab6`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47213068556). [GPT 2026-12-03 18:16]

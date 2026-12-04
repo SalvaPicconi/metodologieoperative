@@ -19,6 +19,9 @@ VERSIONE = "20261024"
 # I tre livelli del sito, nell'ordine della home.
 # (titolo, ancora in home, modo, [(voce, link), ...])
 # "piatto" mette le voci direttamente nella barra, "tendina" le raccoglie in un sottomenu.
+# Voce fissa subito dopo «Home»: l'ingresso degli alunni ai propri lavori.
+IN_EVIDENZA = ("I miei lavori", "area_alunni.html")
+
 LIVELLI = [
     ("Le classi", "classi", "piatto", [
         ("Biennio", "biennio.html"),
@@ -26,22 +29,25 @@ LIVELLI = [
         ("Quarto anno", "quarto.html"),
         ("Quinto anno", "quinto.html"),
     ]),
+    # Prima i metodi, poi i percorsi che attraversano gli anni, infine lo strumento di studio.
     ("Metodi e laboratori", "metodi", "tendina", [
-        ("Lezioni partecipate", "lezioni-partecipate.html"),
         ("Laboratorio", "laboratorio.html"),
-        ("Valutazione artefatti e attività laboratoriali", "valutazione-artefatti.html"),
+        ("Lezioni partecipate", "lezioni-partecipate.html"),
         ("Peer tutoring", "peer_tutoring.html"),
         ("Compresenza Scienze umane", "compresenza.html"),
-        ("Attività di orientamento", "orientamento.html"),
-        ("Educazione civica", "educazione-civica.html"),
         ("Intelligenza artificiale", "intelligenza-artificiale.html"),
+        ("Educazione civica", "educazione-civica.html"),
+        ("Orientamento", "orientamento.html"),
         ("Glossario", "glossario.html"),
     ]),
+    # Prima gli strumenti di ogni giorno, poi la programmazione.
     ("Docente", "docente", "tendina", [
+        ("Area docente", "area_docente.html"),
+        ("Correzione verifiche e compiti", "verifiche_correzione.html"),
+        ("Valutazione artefatti", "valutazione-artefatti.html"),
         ("Programmi SSAS", "programmi.html"),
         ("Programmazione individuale", "programmazione.html"),
         ("Programmazione Carola", "programmi-carola.html"),
-        ("Area docente", "area_docente.html"),
     ]),
 ]
 
@@ -54,7 +60,6 @@ ALIAS = {
     "percorso_quinquennale_ssas.html": ("laboratorio.html", "La strada delle competenze"),
     "percorso_quinquennale_gruppo.html": ("laboratorio.html", "Scheda del gruppo SSAS"),
     "stroop_statistiche.html": ("area_docente.html", "Statistiche Test di Stroop"),
-    "verifiche_correzione.html": ("area_docente.html", "Correzione delle verifiche"),
 }
 
 TESTATA = """<header class="testata">
@@ -79,7 +84,8 @@ def link(voce, href, attivo, extra=""):
 
 def render_nav(corrente):
     righe = ["<nav>", '        <ul>',
-             f'            <li>{link("Home", "index.html", corrente == "index.html")}</li>']
+             f'            <li>{link("Home", "index.html", corrente == "index.html")}</li>',
+             f'            <li class="nav-alunni">{link(IN_EVIDENZA[0], IN_EVIDENZA[1], corrente == IN_EVIDENZA[1])}</li>']
     for titolo, ancora, modo, voci in LIVELLI:
         if modo == "piatto":
             for i, (nome, href) in enumerate(voci):

@@ -117,7 +117,8 @@ async function caricaCurricolo(cacheBustParam) {
 }
 
 function renderCurricolo(file) {
-    const voci = CURRICOLO_MATERIALI[file];
+    // La stessa pagina può comparire con un'ancora (#…) o una variante (?versione=b).
+    const voci = CURRICOLO_MATERIALI[file] || CURRICOLO_MATERIALI[String(file || '').split(/[?#]/)[0]];
     if (!voci || !voci.length) return '';
     const sigle = voci.map(v => `${ANNO_BREVE[v.anno] || v.anno} · UDA ${v.n}`);
     const sintesi = sigle.length > 3 ? `${sigle.slice(0, 3).join(', ')} e altre ${sigle.length - 3}` : sigle.join(', ');

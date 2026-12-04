@@ -20,7 +20,16 @@ OLD = "https://salvapicconi.github.io/metodologieoperative"
 EXCLUDED = {".claude", ".github", "scripts", "supabase", "programmi-src", "PWA-Metodologie-Operative"}
 # File che restano nel repository ma non vanno online: non si esportano e l'.htaccess
 # risponde 410, perche la pubblicazione non cancella mai i file gia presenti sul server.
-NON_PUBBLICATI = {"materiali/quarto/verifica_sommativa_4SSAS.pdf"}  # testo della verifica protetta da password
+NON_PUBBLICATI = {
+    "materiali/quarto/verifica_sommativa_4SSAS.pdf",  # testo della verifica protetta da password
+    # Testi cartacei delle verifiche 2025/26, senza link: restano nel repository per il docente.
+    "materiali/biennio/Verifica_Sommativa_2SSAS_Servizi_v3.pdf",
+    "materiali/terzo/Verifica_Sommativa_3SSAS.pdf",
+    "materiali/terzo/Sezione_E_Laboratorio_Autobiografico_3SSAS.pdf",
+    # File di lavoro senza link e con percorsi rotti: modello di verifica ed esempio tecnico.
+    "materiali/verifica_template.html",
+    "materiali/compresenza/docs/ESEMPIO_INTEGRAZIONE.html",
+}
 
 
 class Fields(HTMLParser):

@@ -74,14 +74,23 @@ lavoro, o subito dopo se serve l'hash; se in un giorno si fanno più cose distin
 
 Tre livelli, in quest'ordine, sia in home sia nel menu:
 
+0. **I miei lavori** (`area_alunni.html`) — voce fissa subito dopo Home (`IN_EVIDENZA` in `scripts/nav.py`),
+   l'ingresso degli alunni ai propri lavori; in home resta anche il riquadro in testa (4 dicembre 2026);
 1. **Le classi** — `biennio.html`, `terzo.html`, `quarto.html`, `quinto.html`, direttamente nella barra;
-2. **Metodi e laboratori** (tendina) — lezioni partecipate, laboratorio, peer tutoring, compresenza,
-   attività di orientamento, educazione civica, intelligenza artificiale, glossario;
-3. **Docente** (tendina) — programmi SSAS, programmazione individuale, programmazione Carola,
-   area docente. La pagina `anno-di-prova.html` resta nel sito ma fuori da menu e home (24 ottobre 2026).
+2. **Metodi e laboratori** (tendina) — laboratorio, lezioni partecipate, peer tutoring, compresenza,
+   intelligenza artificiale, educazione civica, orientamento, glossario;
+3. **Docente** (tendina) — area docente, correzione verifiche e compiti, valutazione artefatti,
+   programmi SSAS, programmazione individuale, programmazione Carola. Gli strumenti di ogni giorno
+   vengono prima della programmazione. La pagina `anno-di-prova.html` resta nel sito ma fuori da menu e
+   home (24 ottobre 2026).
 
-La home mostra **solo le voci da aprire**, negli stessi tre livelli e nello stesso ordine del menu:
-niente descrizioni lunghe, niente riquadri speciali. Una pagina nuova si aggiunge prima in `LIVELLI`.
+Ogni pagina anno elenca **tutti** i materiali delle sue UDA, anche quelli che vivono in una sezione
+trasversale (Laboratorio, Intelligenza artificiale, Compresenza): in `materiali.json` la stessa voce si
+ripete nella sezione dell'anno con l'argomento `uda-<anno>-<n>`, senza copiare né spostare il file.
+Nel biennio i titoli degli argomenti cominciano con «1ª ·» o «2ª ·».
+
+La home mostra **solo le voci da aprire**, negli stessi tre livelli e nello stesso ordine del menu,
+con al più una riga breve sotto ciascuna: niente descrizioni lunghe, niente riquadri speciali. Una pagina nuova si aggiunge prima in `LIVELLI`.
 
 Testata, menu e briciole **non si modificano a mano**: si cambia `LIVELLI` (e `ALIAS` per le
 sottopagine, come `lab_infanzia.html`) in `scripts/nav.py` e si lancia `python3 scripts/nav.py`,
