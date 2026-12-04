@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-04** · GPT · In «Laboratori espressivi e autobiografici» le classi terze trovano una scheda per aprire direttamente la guida «Statuette del presepe in DAS». (commit di questa voce) [GPT 2026-12-04 09:12]
+
 - **2026-12-03** · GPT · La guida della 2ª SB riassume come preparare lo stand e cosa dire ai visitatori, con gli obiettivi del collage sul cartellone e nella presentazione. Commit `3a55ab6`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47213068556). [GPT 2026-12-03 18:16]
 
 - **2026-12-03** · GPT · La guida Open Day della 2ª SB riprende la grafica della quinta e mostra un esempio illustrato del tavolo del collage. (commit di questa voce) [GPT 2026-12-03 17:45]
