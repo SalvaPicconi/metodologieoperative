@@ -102,10 +102,13 @@ sottopagine, come `lab_infanzia.html`) in `scripts/nav.py` e si lancia `python3 
 che riscrive in tutte le pagine la testata, il `<nav>`, le briciole «Home › livello › pagina» con la
 voce precedente e la successiva, e il richiamo ad `assets/nav.js` (menu nei telefoni).
 
-La veste grafica è **rosa e blu**: blu notte `#17385a`, il rosa del logo SSAS `#ec166c` per gli elementi
-decorativi e `#d6105f` per testi e pulsanti (leggibile), fondo `#f5f6fa` e superfici bianche; DM Serif per
-i titoli e DM Sans per il testo, serviti da `assets/collage-fonts/` (decisione del titolare, 24 ottobre 2026) —
-ed è fissata nei token di `:root` e nella sezione «Veste editoriale» in fondo a `style.css`.
+La veste grafica è **quella del video promozionale** (decisione del titolare, 5 dicembre 2026): testata, menu e
+piede scuri — raggiera blu notte `#17385a` e prugna `#2a1034`, barra `#031624` con la linea rosa —, il rosa del logo
+SSAS `#ec166c` per barre, dischi e pillole, `#d6105f` per testi e pulsanti a pillola (leggibile), `#ff86b4` per le
+parole chiave sul fondo scuro; fondo `#f5f6fa` e superfici bianche per i contenuti. Un solo carattere, **Inter**
+(ExtraBold per i titoli), servito da `assets/inter-fonts/`. È fissata nei token di `:root` e nelle sezioni «Veste
+editoriale» e «Veste del video» in fondo a `style.css`; DM Serif e DM Sans restano solo nelle pagine di attività
+che li dichiarano da sé.
 
 Le parole della materia si definiscono in un posto solo, `glossario.html` (array `VOCI`): quando
 una pagina usa un termine nuovo o ne cambia la spiegazione, si aggiorna anche il glossario, con

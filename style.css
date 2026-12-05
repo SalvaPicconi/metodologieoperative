@@ -3917,3 +3917,204 @@ body > #saveProgressBtn {
 .hml-cta { background: #17385a; color: #fff; }
 .hml:hover, .hml:focus-visible { box-shadow: 0 28px 54px -26px rgba(214, 140, 40, .7), 0 0 0 4px rgba(255, 210, 94, .45); }
 .hml:focus-visible { outline: 3px solid #17385a; }
+
+/* ==========================================================
+   Veste del video · 2026-12-05
+   La grafica del video promozionale portata sul sito (decisione del titolare):
+   Inter ExtraBold per i titoli, testata e piede scuri a raggiera blu notte e prugna,
+   il rosa SSAS per barre, pillole e parole chiave, angoli più morbidi.
+   Sostituisce DM Serif e DM Sans; i colori di base (blu notte, rosa SSAS) restano.
+   ========================================================== */
+@font-face { font-family: 'Inter'; src: url('assets/inter-fonts/inter-regular.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/inter-fonts/inter-semibold.woff2') format('woff2'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/inter-fonts/inter-extrabold.woff2') format('woff2'); font-weight: 800 900; font-display: swap; }
+
+:root {
+    --font-heading: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --color-notte: #0c1a2e;
+    --color-prugna: #2a1034;
+    --color-barra: #031624;
+    --color-chiave: #ff86b4;
+    --color-rosa-ombra: #9c0540;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --fondo-video:
+        radial-gradient(circle at 88% 40%, rgba(236, 22, 108, .5) 0, rgba(236, 22, 108, 0) 34%),
+        repeating-conic-gradient(from 0deg at 88% 40%, rgba(255, 255, 255, .04) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 10deg),
+        linear-gradient(115deg, #1a0d22 0%, #2a1034 42%, #17385a 100%);
+}
+
+/* Titoli: un solo carattere, nero pieno, interlinea stretta */
+main h1, main h2, header h1,
+.testata-titolo, .home-livello-num, .home-voci-classi .home-voce-titolo,
+.mat-gruppo--titolato .mat-gruppo-head h3, .hml-titolo, #docente-auth-overlay h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+main h3 { font-weight: 800; letter-spacing: -0.01em; }
+
+/* Testata scura a raggiera, come le schermate del video */
+header.testata {
+    background: var(--fondo-video);
+    color: #ffffff;
+    border-bottom: 0;
+    padding: 1.15rem 0;
+}
+.testata-scuola { color: var(--color-chiave); }
+.testata-titolo { color: #ffffff; font-size: 1.85rem; }
+.testata-indirizzo { color: rgba(255, 255, 255, .82); }
+.testata-marchio img { filter: drop-shadow(0 0 10px rgba(255, 255, 255, .25)); }
+
+/* Menu: la barra scura con la linea rosa del video */
+nav {
+    background: var(--color-barra);
+    border-top: 3px solid var(--color-rosa);
+}
+nav a { font-weight: 600; }
+nav a.active { box-shadow: inset 0 -4px 0 var(--color-rosa); }
+nav li.nav-alunni > a { color: var(--color-chiave); }
+nav .nav-sub { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+
+/* Titolo di pagina con la barra rosa a sinistra */
+.page-title h2 {
+    position: relative;
+    padding-left: 1.15rem;
+}
+.page-title h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .12em;
+    bottom: .12em;
+    width: 7px;
+    border-radius: 4px;
+    background: var(--color-rosa);
+}
+
+/* Pulsanti a pillola rosa, con l'ombra piena del video */
+.btn-download,
+.btn.primary,
+.btn.btn-primary {
+    background: var(--color-accent);
+    color: #ffffff;
+    border: 0;
+    border-radius: 999px;
+    padding: .6rem 1.35rem;
+    font-weight: 800;
+    box-shadow: 0 4px 0 var(--color-rosa-ombra);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.btn-download:hover,
+.btn.primary:hover,
+.btn.btn-primary:hover {
+    background: var(--color-accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 var(--color-rosa-ombra);
+}
+.btn-download:active,
+.btn.primary:active,
+.btn.btn-primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--color-rosa-ombra);
+}
+
+/* Schede: angoli morbidi, filo rosa in testa */
+.card { border-radius: var(--radius-lg); border-top: 5px solid var(--color-rosa); }
+.card:hover { border-color: var(--color-rosa); }
+.materiale-item { border-radius: var(--radius-md); border-left-color: var(--color-rosa); }
+.intro { border-radius: var(--radius-md); }
+.mat-gruppo--titolato { border-radius: var(--radius-lg); }
+
+/* Home: l'apertura è una schermata del video */
+.home .home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: none;
+    padding: 2.6rem clamp(1.4rem, 4vw, 3rem) 2.4rem;
+    margin-bottom: 2.6rem;
+    border-radius: 28px;
+    background: var(--fondo-video);
+    color: #ffffff;
+}
+.home .home-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -7%;
+    top: 50%;
+    width: min(46vw, 460px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff4f97 0%, #ec166c 48%, #b80c52 100%);
+    box-shadow: 0 0 90px rgba(236, 22, 108, .55);
+    opacity: .9;
+}
+.home-eyebrow {
+    display: inline-block;
+    padding: .3rem .95rem;
+    border-radius: 999px;
+    background: var(--color-rosa);
+    color: #ffffff;
+    letter-spacing: .08em;
+    box-shadow: 0 4px 0 var(--color-rosa-ombra);
+}
+.home-hero h1 { color: #ffffff; max-width: 15ch; }
+.home-lead { color: rgba(255, 255, 255, .86); }
+
+/* Livelli della home: numero in un disco rosa, titoli neri pieni */
+.home-livello-num {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--color-rosa);
+    color: #ffffff;
+    font-size: 1.25rem;
+    align-self: center;
+    box-shadow: 0 0 18px rgba(236, 22, 108, .45);
+}
+.home-voce { border-radius: var(--radius-md); }
+.home-voce:hover { border-color: var(--color-rosa); }
+.home-voce-titolo { font-weight: 700; }
+
+/* Le quattro classi come le tessere del video */
+.home-voci-classi .home-voce {
+    background: var(--fondo-video);
+    border: 0;
+    border-top: 5px solid var(--color-rosa);
+    border-radius: var(--radius-lg);
+    color: #ffffff;
+}
+.home-voci-classi .home-voce-titolo { color: #ffffff; }
+.home-voci-classi .home-voce-nota { color: rgba(255, 255, 255, .8); }
+.home-voci-classi .home-voce-freccia { color: var(--color-chiave); }
+.home-voci-classi .home-voce:hover { box-shadow: 0 14px 30px -12px rgba(26, 13, 34, .7), 0 0 0 3px rgba(236, 22, 108, .35); }
+.home-voci-classi .home-voce:hover .home-voce-freccia { color: #ffffff; }
+
+/* Piede: la barra scura con la linea rosa */
+footer {
+    background: var(--color-barra);
+    color: rgba(255, 255, 255, .8);
+    border-top: 3px solid var(--color-rosa);
+}
+footer a { color: var(--color-chiave); }
+footer a:hover { color: #ffffff; }
+
+#docente-login-form button { border-radius: 999px; background: var(--color-accent); font-weight: 800; box-shadow: 0 4px 0 var(--color-rosa-ombra); }
+
+@media (max-width: 768px) {
+    .testata-titolo { font-size: 1.45rem; }
+    .home .home-hero::before { width: 60vw; right: -28%; opacity: .55; }
+}
+
+@media print {
+    header.testata, .home .home-hero, .home-voci-classi .home-voce { background: #ffffff; color: #000000; }
+    .home .home-hero::before { display: none; }
+}

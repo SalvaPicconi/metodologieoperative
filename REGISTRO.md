@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-05** · Claude · Nuova veste grafica, la stessa del video promozionale: testata e piede scuri con la raggiera blu e prugna, carattere Inter, pulsanti a pillola rosa, l'apertura della home e le quattro classi come le schermate del video. Commit `__COMMIT__`.
+
 - **2026-12-04** · Claude · Biennio e terzo non mostrano più il fine anno 2025-26, come già il quarto: torna a giugno con le classi nuove. Nel menu la programmazione del collega diventa «Programmazione condivisa»; le pagine dell'anno di prova non sono più online. Commit `64a9fad`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47431302676).
 
 - **2026-12-04** · Claude · Riordino della navigazione: «I miei lavori» è nel menu, gli strumenti del docente (correzione, valutazione artefatti) stanno tutti in Docente e ogni pagina anno mostra anche le attività delle sue UDA che prima si trovavano solo in Laboratorio, IA o Compresenza (IA in 2ª, 3ª e 4ª, collage e Stroop nel biennio, laboratorio autobiografico in 3ª, animazione ed équipe in 4ª). Sistemati i link rotti della lezione sui bisogni e il ritorno dalla guida al presepe; i vecchi testi delle verifiche non sono più online. Commit `bd8296c`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47431302676).
