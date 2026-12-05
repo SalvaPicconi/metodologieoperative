@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-05** · Claude · Nuova veste grafica, la stessa del video promozionale: testata e piede scuri con la raggiera blu e prugna, carattere Inter, pulsanti a pillola rosa, l'apertura della home e le quattro classi come le schermate del video. Commit `__COMMIT__`.
+- **2026-12-05** · Claude · Nuova veste grafica, la stessa del video promozionale: testata e piede scuri con la raggiera blu e prugna, carattere Inter, pulsanti a pillola rosa, l'apertura della home e le quattro classi come le schermate del video. Commit `76faec4`.
 
 - **2026-12-04** · Claude · Biennio e terzo non mostrano più il fine anno 2025-26, come già il quarto: torna a giugno con le classi nuove. Nel menu la programmazione del collega diventa «Programmazione condivisa»; le pagine dell'anno di prova non sono più online. Commit `64a9fad`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47431302676).
 
