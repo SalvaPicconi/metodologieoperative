@@ -121,3 +121,29 @@ window.addEventListener('mo:docente-montagna', event => {
     contesto = { classCode: event.detail?.classCode || '', schoolYear: String(event.detail?.schoolYear || '') };
     disegna();
 });
+
+// Riepilogo di una riga nella lista «Attività della classe» (assets/progress-dashboard.js).
+let turnoRiepilogo = 0;
+window.addEventListener('mo:docente-montagna-riepilogo', async event => {
+    const classe = sigla(event.detail?.classCode);
+    const anno = Number(event.detail?.schoolYear);
+    const mio = ++turnoRiepilogo;
+    const scrivi = testo => document.querySelectorAll('[data-montagna-riepilogo]').forEach(el => { el.textContent = testo; });
+    if (!/^5[A-Z]{1,4}$/.test(classe) || !Number.isInteger(anno)) {
+        scrivi('Scegli un anno scolastico preciso per vedere il cartellone.');
+        return;
+    }
+    try {
+        const d = await window.MODocente.chiama('laboratorio_ssas_docente', { p_school_year: anno, p_sigla: classe });
+        if (mio !== turnoRiepilogo) return;
+        const gruppiAperti = (d?.gruppi || []).length;
+        const montagna = (d?.gruppi || []).filter(g => g.montagna).length;
+        const rami = (d?.rami || []).filter(r => r.tappa).length;
+        const iscritti = (d?.alunni || []).length;
+        const ultimo = (d?.gruppi || []).map(g => g.aggiornato_il).sort().pop();
+        scrivi(`Gruppi: ${gruppiAperti}/6 schede aperte, ${montagna}/6 sulla montagna · Rami personali: ${rami}${iscritti ? ` su ${iscritti} alunni` : ''}${ultimo ? ` · ultima scheda ${data(ultimo)}` : ''}`);
+    } catch (e) {
+        if (mio !== turnoRiepilogo) return;
+        scrivi(e?.code === '42501' ? 'Sessione docente scaduta: accedi di nuovo.' : 'Riepilogo non disponibile.');
+    }
+});

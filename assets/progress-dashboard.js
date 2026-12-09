@@ -527,7 +527,7 @@ function renderDashboard() {
     ].map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
 
     if (dashboardState.view === 'montagna' && !/^5/.test(code)) dashboardState.view = 'activities';
-    for (const button of elements.dashboard.querySelectorAll('[data-class-view]')) {
+    for (const button of elements.dashboard.querySelectorAll('.docente-views [data-class-view]')) {
         const view = button.dataset.classView;
         // «Strada delle competenze» è il laboratorio conclusivo: la vista c'è solo per le quinte.
         if (view === 'montagna') button.hidden = !/^5/.test(code);
@@ -611,15 +611,31 @@ function formatShortDate(value) {
         : 'senza data';
 }
 
+// «La strada delle competenze» salva in tabelle proprie, non in progress: per le quinte compare comunque
+// fra le attività, con il riepilogo scritto da assets/percorso-quinquennale-docente.js.
+function voceStradaCompetenze() {
+    if (!/^5/.test(dashboardState.classCode || '')) return '';
+    window.setTimeout(() => window.dispatchEvent(new CustomEvent('mo:docente-montagna-riepilogo', {
+        detail: { classCode: dashboardState.classCode, schoolYear: selectedSchoolYear() }
+    })));
+    return `<div class="docente-disclosure docente-montagna-voce">
+        <div class="docente-montagna-riga"><span class="docente-item-label"><strong>Laboratorio · La strada delle competenze</strong>
+            <span data-montagna-riepilogo>Caricamento…</span></span>
+            <button type="button" class="docente-button" data-class-view="montagna">Entra nel dettaglio</button></div>
+    </div>`;
+}
+
 function renderActivities(activities) {
+    const montagna = voceStradaCompetenze();
     if (!activities.size) {
-        elements.activityGroupsContainer.innerHTML = emptyMessage('Nessuna attività con salvataggi nel periodo. Puoi scegliere un altro periodo.');
+        elements.activityGroupsContainer.innerHTML = montagna
+            + emptyMessage('Nessuna attività con salvataggi nel periodo. Puoi scegliere un altro periodo.');
         return;
     }
     const open = new Set([...elements.activityGroupsContainer.querySelectorAll('[data-activity][open]')].map(item => item.dataset.activity));
     const dettagliAperti = new Set([...elements.activityGroupsContainer.querySelectorAll('[data-dettaglio-attivita][open]')]
         .map(item => item.dataset.dettaglioAttivita));
-    elements.activityGroupsContainer.innerHTML = [...activities].map(([path, records]) => {
+    elements.activityGroupsContainer.innerHTML = montagna + [...activities].map(([path, records]) => {
         const { students, measured, average: percent } = activityStats(records);
         const average = measured ? ` · Avanzamento medio ${percent}% (${measured} con dato)` : '';
         const description = `${students} ${students === 1 ? 'alunno con lavoro' : 'alunni con lavori'}${average}`;
