@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-09** · Claude · Nelle quinte «La strada delle competenze» compare anche in «Attività della classe», con il riepilogo di gruppi e rami e il pulsante per il dettaglio. (commit di questa voce)
+- **2026-12-09** · Claude · Nelle quinte «La strada delle competenze» compare anche in «Attività della classe», con il riepilogo di gruppi e rami e il pulsante per il dettaglio. Commit `22a15b4`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/48263321433).
 
 - **2026-12-09** · Claude · In Area docente, per le quinte, la vista «Strada delle competenze» mostra le sei schede di gruppo (bozza e versione sulla montagna) e i rami personali con il codice di chi li ha scritti, più chi non ha ancora un ramo. Sulla pagina gli alunni leggono che il docente vede chi scrive. Commit `bef20e1`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/48259023298).
 
