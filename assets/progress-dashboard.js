@@ -526,8 +526,11 @@ function renderDashboard() {
         ['Ultimo salvataggio', lavoriClasse.length ? formatDateTime(lavoriClasse[0].updated_at) : '—']
     ].map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
 
+    if (dashboardState.view === 'montagna' && !/^5/.test(code)) dashboardState.view = 'activities';
     for (const button of elements.dashboard.querySelectorAll('[data-class-view]')) {
         const view = button.dataset.classView;
+        // «Strada delle competenze» è il laboratorio conclusivo: la vista c'è solo per le quinte.
+        if (view === 'montagna') button.hidden = !/^5/.test(code);
         const selected = view === dashboardState.view;
         button.setAttribute('aria-pressed', String(selected));
         byId(`dashboard-${view}`).hidden = !selected;
@@ -541,6 +544,12 @@ function renderDashboard() {
     // Il pannello «Accessi alunni» vive in assets/area-alunni-docente.js e si disegna da sé.
     if (dashboardState.view === 'accessi') {
         window.dispatchEvent(new CustomEvent('mo:docente-accessi', {
+            detail: { classCode: code, schoolYear: selectedSchoolYear() }
+        }));
+    }
+    // Il pannello «Strada delle competenze» vive in assets/percorso-quinquennale-docente.js.
+    if (dashboardState.view === 'montagna') {
+        window.dispatchEvent(new CustomEvent('mo:docente-montagna', {
             detail: { classCode: code, schoolYear: selectedSchoolYear() }
         }));
     }

@@ -838,3 +838,22 @@
 .docente-avvisi ul:empty { display: none; }
 .docente-avvisi li { padding: .9rem 1rem; border-inline-start: 3px solid #b67624; border-radius: .55rem; background: #fff6e5; }
 .docente-avvisi li p { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* «Strada delle competenze» delle quinte (assets/percorso-quinquennale-docente.js). */
+.docente-montagna h4 { margin: 1.4rem 0 .6rem; }
+.docente-montagna h5 { margin: 1rem 0 .4rem; font-size: 1rem; }
+.montagna-gruppi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .8rem; align-items: start; }
+.montagna-gruppo { padding: .9rem 1rem; border: 1px solid var(--doc-line); border-inline-start: 4px solid #1d6b3b; border-radius: .6rem; background: #fff; }
+.montagna-gruppo[data-stato="bozza"] { border-inline-start-color: #b67624; }
+.montagna-gruppo[data-stato="modificato"] { border-inline-start-color: #c9a227; }
+.montagna-gruppo[data-stato="vuoto"] { border-inline-start-color: #aebdce; background: var(--doc-wash); }
+.montagna-gruppo h5 { margin-top: 0; }
+.montagna-stato { display: inline-block; margin: 0 0 .6rem; font-size: .85rem; padding: .1rem .55rem; border-radius: 999px; background: #e3f5ea; color: #1d6b3b; }
+.montagna-stato[data-stato="bozza"] { background: #fff4d6; color: #7a5300; }
+.montagna-stato[data-stato="modificato"] { background: #fff4d6; color: #7a5300; }
+.montagna-stato[data-stato="vuoto"] { background: transparent; color: var(--doc-muted); padding: 0; }
+.montagna-dati { display: grid; gap: .45rem; margin: 0; }
+.montagna-dati dt { color: var(--doc-muted); font-size: .85rem; }
+.montagna-dati dd { margin: 0; overflow-wrap: anywhere; }
+.montagna-voci { margin: 0; padding-inline-start: 1.1rem; }
+.montagna-rami td:last-child { overflow-wrap: anywhere; }

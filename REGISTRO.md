@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-09** · Claude · In Area docente, per le quinte, la vista «Strada delle competenze» mostra le sei schede di gruppo (bozza e versione sulla montagna) e i rami personali con il codice di chi li ha scritti, più chi non ha ancora un ramo. Sulla pagina gli alunni leggono che il docente vede chi scrive. (commit di questa voce)
+
 - **2026-12-05** · Claude · Nuova veste grafica, la stessa del video promozionale: testata e piede scuri con la raggiera blu e prugna, carattere Inter, pulsanti a pillola rosa, l'apertura della home e le quattro classi come le schermate del video. Commit `76faec4`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47550271124).
 
 - **2026-12-04** · Claude · Biennio e terzo non mostrano più il fine anno 2025-26, come già il quarto: torna a giugno con le classi nuove. Nel menu la programmazione del collega diventa «Programmazione condivisa»; le pagine dell'anno di prova non sono più online. Commit `64a9fad`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/47431302676).
