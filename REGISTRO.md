@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-12** · Codex · Dal Programma dell’anno si aprono le UDA scelte dal Dipartimento per ogni classe. La quinta ha anche il collegamento alle simulazioni e Programmi SSAS rimanda al quadro completo. (commit di questa voce)
+
 - **2026-12-12** · Codex · In Programmi SSAS la quinta ritrova la FSL in struttura, l’UDA d’asse sulla salute mentale, le due simulazioni della seconda prova e «Dare voce alla cura». Dalla pagina di quinta si apre anche la programmazione condivisa dell’anno. Commit `f736904`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/48989249916).
 
 - **2026-12-09** · Claude · Nelle quinte «La strada delle competenze» compare anche in «Attività della classe», con il riepilogo di gruppi e rami e il pulsante per il dettaglio. Commit `22a15b4`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/48263321433).
