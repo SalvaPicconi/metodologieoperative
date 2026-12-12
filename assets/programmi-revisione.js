@@ -68,7 +68,7 @@ const stato = {
 
 const ui = {};
 
-document.addEventListener('DOMContentLoaded', inizializza);
+document.addEventListener(CATALOGO_CAROLA ? 'DOMContentLoaded' : 'mo:programmi-docente-sbloccati', inizializza);
 
 async function inizializza() {
     raccogliElementi();
@@ -168,13 +168,7 @@ async function caricaProgrammi() {
             stato.datiProgrammi = await window.MOProgrammiCarola.carica();
             window.MO_CAROLA_DOCUMENTO = stato.datiProgrammi;
         } else {
-        const url = new URL('../programmi.json', import.meta.url);
-        url.search = '';
-        const risposta = await fetch(url, { cache: 'no-cache' });
-        if (!risposta.ok) {
-            throw new Error(`HTTP ${risposta.status}`);
-        }
-        stato.datiProgrammi = await risposta.json();
+            stato.datiProgrammi = await window.MOProgrammiDocente.carica();
         }
         stato.moduli.clear();
         (stato.datiProgrammi.moduli || []).forEach((modulo) => {

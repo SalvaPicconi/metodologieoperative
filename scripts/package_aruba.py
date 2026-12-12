@@ -21,6 +21,7 @@ EXCLUDED = {".claude", ".github", "scripts", "supabase", "programmi-src", "PWA-M
 # File che restano nel repository ma non vanno online: non si esportano e l'.htaccess
 # risponde 410, perche la pubblicazione non cancella mai i file gia presenti sul server.
 NON_PUBBLICATI = {
+    "programmi.json",  # programma di materia: servito con una sessione dell'Area docente
     "materiali/quarto/verifica_sommativa_4SSAS.pdf",  # testo della verifica protetta da password
     # Testi cartacei delle verifiche 2025/26, senza link: restano nel repository per il docente.
     "materiali/biennio/Verifica_Sommativa_2SSAS_Servizi_v3.pdf",
@@ -64,7 +65,7 @@ def transform(name, raw):
     if name in {"manifest.json", "service-worker.js"}:
         text = raw.decode("utf-8").replace("/metodologieoperative/", "/")
         if name == "service-worker.js":
-            text = text.replace("metop-lab-v24", "metop-aruba-v1")
+            text = text.replace("metop-lab-v25", "metop-aruba-v2")
         return text.encode("utf-8")
     return raw
 
@@ -124,7 +125,8 @@ RewriteRule ^metodologieoperative(?:/(.*))?$ /$1 [R=302,L]
     for icon in manifest["icons"]:
         assert (site / icon["src"].lstrip("/")).is_file()
     # Nessuna trasformazione dei dataset o del protocollo di salvataggio.
-    for name in ["programmi.json", "materiali-curricolo.json", "materiali.json",
+    assert not (site / "programmi.json").exists()
+    for name in ["programmi-percorsi.json", "materiali-curricolo.json", "materiali.json",
                  "assets/progress.js", "assets/progress-global.js",
                  "assets/progress-dashboard.js", "assets/docente-accesso.js"]:
         assert (site / name).read_bytes() == (ROOT / name).read_bytes(), name

@@ -1,0 +1,94 @@
+.cronoprogramma-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+.cronoprogramma-legenda li {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.cronoprogramma-scroll {
+    overflow-x: auto;
+    margin-top: .75rem;
+    border: 1px solid var(--prog-line);
+    border-radius: .75rem;
+}
+
+.cronoprogramma-scroll:focus-visible {
+    outline: 3px solid var(--prog-accent-deep);
+    outline-offset: 3px;
+}
+
+.cronoprogramma-griglia {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: #fff;
+}
+
+.cronoprogramma-col-uda {
+    width: clamp(200px, 30vw, 320px);
+}
+
+.cronoprogramma-griglia th,
+.cronoprogramma-griglia td {
+    border-bottom: 1px solid var(--prog-line);
+    border-right: 1px solid var(--prog-line);
+}
+
+.cronoprogramma-griglia th {
+    padding: .6rem .75rem;
+}
+
+.cronoprogramma-griglia thead th {
+    text-align: center;
+    background: var(--prog-tint);
+}
+
+.cronoprogramma-griglia th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    text-align: left;
+    background: var(--prog-tint);
+}
+
+.cronoprogramma-griglia th[scope="row"] {
+    font-weight: 600;
+    background: #fff;
+}
+
+.cronoprogramma-meta {
+    display: block;
+    margin-top: .25rem;
+    font-size: .82rem;
+    color: #475569;
+}
+
+.cronoprogramma-barra {
+    display: block;
+    min-width: 1.5rem;
+    height: .85rem;
+    margin: 0 .25rem;
+    border-radius: .2rem;
+}
+
+.cronoprogramma-materia {
+    background: #284a87;
+}
+
+.cronoprogramma-dipartimento {
+    background: #a23170;
+}
+
+.cronoprogramma-da-collocare {
+    padding: .5rem .75rem;
+    font-size: .85rem;
+    color: #475569;
+}

@@ -23,6 +23,7 @@ SORGENTI = RADICE / "programmi-src"
 USCITA = RADICE / "programmi.json"
 # Indice ridotto file -> UDA, letto dalle pagine delle classi (materiali.js)
 USCITA_MATERIALI = RADICE / "materiali-curricolo.json"
+USCITA_PERCORSI = RADICE / "programmi-percorsi.json"
 
 ANNI = ["Primo anno", "Secondo anno", "Terzo anno", "Quarto anno", "Quinto anno"]
 
@@ -550,6 +551,15 @@ def indice_materiali(moduli):
             "materiali": dict(sorted(indice.items()))}
 
 
+def catalogo_percorsi(moduli):
+    """Soltanto le schede di presentazione dei percorsi pubblici e i materiali raggiungibili."""
+    campi = ("n", "titolo", "anno", "sezione", "sintesi", "materiali")
+    return {"meta": {"anni": ANNI}, "moduli": [
+        {campo: modulo[campo] for campo in campi if campo in modulo}
+        for modulo in moduli if modulo.get("sezione")
+    ]}
+
+
 def elabora(curricolo, livelli, trasversali, blocchi, errori):
     indice = indicizza_curricolo(curricolo)
     fonti = indicizza_trasversali(trasversali)
@@ -677,18 +687,14 @@ def costruisci(scrivi):
                 documento["meta"]["aggiornato"] = precedente["meta"]["aggiornato"]
 
     if scrivi:
-        nuovo = json.dumps(documento, ensure_ascii=False, indent=2) + "\n"
-        if USCITA.exists() and USCITA.read_text(encoding="utf-8") == nuovo:
-            print(f"\n  {USCITA.relative_to(RADICE)} è già allineato: nessuna modifica.")
-        else:
-            USCITA.write_text(nuovo, encoding="utf-8")
-            print(f"\n  Scritto {USCITA.relative_to(RADICE)}")
-        indice = json.dumps(indice_materiali(moduli), ensure_ascii=False, indent=2) + "\n"
-        if USCITA_MATERIALI.exists() and USCITA_MATERIALI.read_text(encoding="utf-8") == indice:
-            print(f"  {USCITA_MATERIALI.relative_to(RADICE)} è già allineato: nessuna modifica.")
-        else:
-            USCITA_MATERIALI.write_text(indice, encoding="utf-8")
-            print(f"  Scritto {USCITA_MATERIALI.relative_to(RADICE)}")
+        for percorso, dati in ((USCITA, documento), (USCITA_MATERIALI, indice_materiali(moduli)),
+                               (USCITA_PERCORSI, catalogo_percorsi(moduli))):
+            nuovo = json.dumps(dati, ensure_ascii=False, indent=2) + "\n"
+            if percorso.exists() and percorso.read_text(encoding="utf-8") == nuovo:
+                print(f"  {percorso.relative_to(RADICE)} è già allineato: nessuna modifica.")
+            else:
+                percorso.write_text(nuovo, encoding="utf-8")
+                print(f"  Scritto {percorso.relative_to(RADICE)}")
     else:
         print("\n  Controlli superati (nessun file scritto).")
     return documento

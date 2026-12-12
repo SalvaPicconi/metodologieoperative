@@ -21,6 +21,8 @@ dataset, campi delle attivita e protocollo Supabase rimangono identici.
 
 ## Preparazione
 
+Il programma di Metodologie Operative e il cronoprogramma si leggono con la sessione dell’Area docente. Quando cambiano le UDA, dopo `python3 scripts/programmi.py build` si aggiorna la riga `singleton = true` di `private.programmi_docente` in Supabase con il documento generato in `programmi.json`. La pubblicazione Aruba esclude quel file. I percorsi per gli studenti leggono l’indice pubblico `programmi-percorsi.json`, generato nello stesso build.
+
 ```sh
 python3 scripts/programmi.py check
 python3 scripts/package_aruba.py --output /percorso/nuova-release-aruba

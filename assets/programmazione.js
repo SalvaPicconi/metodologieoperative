@@ -1,6 +1,6 @@
 // Programmazione individuale: il docente sceglie classe e UDA, il sito compila il piano di lavoro
 // nel modello di istituto (assets/modello-programmazione-individuale.docx) e lo scarica in Word.
-// Le UDA si leggono da programmi.json: qui non si scrive nessun contenuto didattico.
+// Le UDA si leggono dal catalogo riservato corrispondente.
 (function () {
     const MODELLO_URL = 'assets/modello-programmazione-individuale.docx';
     const CAROLA = Boolean(window.MOProgrammiCarola?.privato);
@@ -103,16 +103,14 @@
 
     /* ---------- avvio ---------- */
 
-    (CAROLA ? window.MOProgrammiCarola.carica() : fetch('programmi.json', { cache: 'no-cache' }).then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-    }))
+    function avvia() {
+        (CAROLA ? window.MOProgrammiCarola.carica() : window.MOProgrammiDocente.carica())
         .then((json) => {
             dati = json;
             prepara();
         })
         .catch((errore) => {
-            console.error('Impossibile caricare programmi.json:', errore);
+            console.error('Impossibile caricare il catalogo dei programmi:', errore);
             if (CAROLA) {
                 $('pi-catalogo').innerHTML = '<p>Accedi alla <a href="programmi-carola.html">programmazione Carola</a> con la password dei Programmi.</p>';
                 return;
@@ -120,6 +118,15 @@
             $('pi-catalogo').innerHTML = '<div class="empty-state"><p>Non è stato possibile caricare le UDA.</p>'
                 + '<p>Ricarica la pagina.</p></div>';
         });
+    }
+
+    if (CAROLA) {
+        $('programmi-docente-accesso').hidden = true;
+        $('programmi-docente-contenuto').hidden = false;
+        avvia();
+    } else {
+        document.addEventListener('mo:programmi-docente-sbloccati', avvia, { once: true });
+    }
 
     function prepara() {
         if (CAROLA) {

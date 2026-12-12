@@ -1,22 +1,6 @@
 // Rendering della pagina Programmi: incrocia curricolo SSAS, livelli QNQ e moduli proposti.
 // Il file programmi.json e' generato da scripts/programmi.py e non va modificato a mano.
 
-const PROGRAMMI_JSON_URL = (() => {
-    try {
-        const currentScript = document.currentScript;
-        if (currentScript) {
-            const scriptUrl = new URL(currentScript.src, window.location.href);
-            scriptUrl.pathname = scriptUrl.pathname.replace(/[^\/]+$/, 'programmi.json');
-            scriptUrl.search = '';
-            scriptUrl.hash = '';
-            return scriptUrl.toString();
-        }
-    } catch (error) {
-        console.warn('Impossibile determinare il percorso di programmi.json:', error);
-    }
-    return 'programmi.json';
-})();
-
 const stato = {
     dati: null,
     vista: 'contenuti',
@@ -57,8 +41,7 @@ function avviaProgrammi() {
     caricaProgrammi();
 }
 
-// La consultazione pubblica non dipende dalla disponibilità dell'area di revisione.
-document.addEventListener('DOMContentLoaded', () => { if (!CATALOGO_CAROLA) avviaProgrammi(); });
+document.addEventListener('mo:programmi-docente-sbloccati', avviaProgrammi);
 document.addEventListener('mo:programmi-unlocked', avviaProgrammi);
 
 async function caricaProgrammi() {
@@ -72,11 +55,7 @@ async function caricaProgrammi() {
             stato.dati = window.MO_CAROLA_DOCUMENTO;
             if (!stato.dati) throw new Error('Accesso richiesto.');
         } else {
-        const risposta = await fetch(PROGRAMMI_JSON_URL, { cache: 'no-cache' });
-        if (!risposta.ok) {
-            throw new Error(`HTTP ${risposta.status}`);
-        }
-        stato.dati = await risposta.json();
+            stato.dati = await window.MOProgrammiDocente.carica();
         }
     } catch (errore) {
         console.error('Errore nel caricamento di programmi.json:', errore);
@@ -220,15 +199,20 @@ function preparaControlli() {
         disegnaLista();
     });
 
-    document.querySelectorAll('.prog-toggle .tab-btn').forEach((bottone) => {
+    const vistaRichiesta = new URLSearchParams(window.location.search).get('vista');
+    const bottoniVista = [...document.querySelectorAll('.prog-toggle .tab-btn')];
+    function selezionaVista(vista) {
+        stato.vista = vista;
+        bottoniVista.forEach((bottone) => {
+            const attivo = bottone.dataset.vista === vista;
+            bottone.classList.toggle('active', attivo);
+            bottone.setAttribute('aria-pressed', String(attivo));
+        });
+    }
+    if (bottoniVista.some((bottone) => bottone.dataset.vista === vistaRichiesta)) selezionaVista(vistaRichiesta);
+    bottoniVista.forEach((bottone) => {
         bottone.addEventListener('click', () => {
-            document.querySelectorAll('.prog-toggle .tab-btn').forEach((b) => {
-                b.classList.remove('active');
-                b.setAttribute('aria-pressed', 'false');
-            });
-            bottone.classList.add('active');
-            bottone.setAttribute('aria-pressed', 'true');
-            stato.vista = bottone.dataset.vista;
+            selezionaVista(bottone.dataset.vista);
             disegnaLista();
         });
     });
@@ -329,9 +313,12 @@ function disegnaLista() {
     const moduli = stato.dati.moduli.filter(corrispondeRicerca);
     aggiornaContatori(stato.dati.moduli);
 
-    const html = stato.vista === 'competenza'
-        ? disegnaPerCompetenza(moduli)
-        : disegnaPerContenuti(moduli);
+    const viste = {
+        competenza: disegnaPerCompetenza,
+        contenuti: disegnaPerContenuti,
+        cronoprogramma: window.MOCronoprogramma?.disegna
+    };
+    const html = viste[stato.vista](moduli, anniVisibili());
 
     contenitore.innerHTML = html
         || '<div class="empty-state"><p>Nessun modulo corrisponde alla ricerca.</p>'
