@@ -1,4 +1,4 @@
-import { Progress } from './progress.js?v=20261127';
+import { Progress } from './progress.js?v=20261212';
 import { AreaAlunni } from './alunni-sessione.js?v=20261122';
 
 console.log('✅ progress-global attivo');
@@ -714,6 +714,12 @@ function applicaStatoArea() {
   if (stato.stato === 'rete') {
     mostraAvviso('Non riesco a raggiungere il sito dei salvataggi. Il lavoro non è stato caricato: ricarica la pagina quando la rete torna.',
       [{ testo: 'Ricarica', click: () => location.reload() }]);
+    bloccaCampi();
+    return;
+  }
+  if (stato.stato === 'pagina') {
+    mostraAvviso('La scheda non è ancora attiva per il salvataggio. Torna a «I miei lavori».',
+      [{ testo: 'I miei lavori', href: areaUrl() }]);
     bloccaCampi();
     return;
   }

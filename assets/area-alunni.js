@@ -254,7 +254,7 @@ function svuotaArea() {
     $('aa-parole').textContent = '';
     $('aa-classe').textContent = '';
     $('aa-saluto').textContent = 'I miei lavori';
-    for (const id of ['aa-riprendi', 'aa-vuoto', 'aa-archivio', 'aa-competenze']) mostra(id, false);
+    for (const id of ['aa-lezione-anzianita', 'aa-riprendi', 'aa-vuoto', 'aa-archivio', 'aa-competenze']) mostra(id, false);
     $('aa-comp-griglia').replaceChildren();
     messaggio('');
 }
@@ -352,6 +352,7 @@ function disegna(profilo, lavori) {
         ? `Classe ${profilo.classe.toLowerCase()} · codice ${profilo.pseudonimo.toLowerCase()} · anno scolastico ${annoLabel(profilo.anno_corrente)}`
         : 'Per quest’anno non risulti ancora in una classe.';
     const lavoriAnno = lavori.filter(l => profilo && l.school_year === profilo.anno_corrente);
+    mostra('aa-lezione-anzianita', Number(profilo?.anno_corso) === 5);
     disegnaCompetenze(profilo);
 
     const riprendibile = lavori.find(l => l.modificabile && !prontoOCorretto(l) && hrefPagina(l.page_path));

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="page-id" content="/materiali/quinto/anzianita-societa-welfare-studente.html">
+  <title>Anzianità, società e welfare · Lezione studente</title>
+  <style id="student-styles">
+    body.student-mode { margin: 0; background: #102345; color: #fffaf0; font-family: DM, system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    .student-launch { max-width: 46rem; margin: 2rem auto; padding: 1.5rem; }
+    .student-launch a { color: inherit; }
+    .student-mode .slide { min-height: calc(100svh - 2 * var(--bar) - 62px); }
+    .explore .student-mode .slide { min-height: 0; }
+    .student-mode .deck-footer { position: sticky; }
+    .student-mode #mo-barra {
+      position: relative; inset: auto; margin: 0 auto .75rem; width: max-content;
+      max-width: calc(100% - 1.25rem); border: 1px solid #d7d9d8; border-radius: .75rem;
+    }
+    .student-mode #mo-barra-spazio, .student-mode .home-floating-link { display: none; }
+    .student-exercise { padding: 0; margin: .55rem 0 0; border: 0; min-inline-size: 0; }
+    .student-exercise label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: .2rem; }
+    .student-exercise :is(input, select, textarea) {
+      display: block; width: 100%; padding: .48rem .6rem; min-height: 2.65rem;
+      border: 1px solid #6c8499; border-radius: .35rem; background: #fffdf9; color: #1d3145;
+      font: 1rem/1.35 DM, system-ui, sans-serif; box-sizing: border-box;
+    }
+    .student-exercise textarea { resize: vertical; }
+    .student-exercise :is(input, select, textarea):focus-visible {
+      outline: 3px solid #d2924f; outline-offset: 2px;
+    }
+    .student-exercise-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .student-mode .lesson-disclosure[hidden] { display: none; }
+    @media (max-width: 470px) { .student-exercise-pair { grid-template-columns: 1fr; gap: .5rem; } }
+  </style>
+</head>
+<body class="student-mode">
+  <div id="student-launch" class="student-launch">
+    <h1>Anzianità, società e welfare</h1>
+    <p id="student-loading" role="status">Apro la lezione…</p>
+    <p><a href="../../area_alunni.html">I miei lavori</a></p>
+    <noscript><p>Attiva JavaScript per aprire la lezione e rispondere agli esercizi.</p></noscript>
+  </div>
+  <div id="student-exercises" hidden>
+    <fieldset class="student-exercise" data-exercise="dato">
+      <input id="pausa_1_leggere_il_dato" type="text" maxlength="160" placeholder="Completa la frase" autocomplete="off" aria-labelledby="domanda-dato">
+    </fieldset>
+    <fieldset class="student-exercise student-exercise-pair" data-exercise="attivita">
+      <div>
+        <label for="pausa_2_lavarsi">Lavarsi</label>
+        <select id="pausa_2_lavarsi" autocomplete="off">
+          <option value="">Scegli il tipo di attività</option>
+          <option>Attività di base (ADL)</option>
+          <option>Attività strumentale (IADL)</option>
+        </select>
+      </div>
+      <div>
+        <label for="pausa_2_fare_la_spesa">Fare la spesa</label>
+        <select id="pausa_2_fare_la_spesa" autocomplete="off">
+          <option value="">Scegli il tipo di attività</option>
+          <option>Attività di base (ADL)</option>
+          <option>Attività strumentale (IADL)</option>
+        </select>
+      </div>
+    </fieldset>
+    <fieldset class="student-exercise" data-exercise="servizio">
+      <select id="pausa_3_cure_infermieristiche_a_casa" autocomplete="off" aria-labelledby="domanda-servizio">
+        <option value="">Scegli un servizio</option>
+        <option>Servizio di assistenza domiciliare (SAD)</option>
+        <option>Assistenza domiciliare integrata (ADI)</option>
+        <option>Centro diurno</option>
+      </select>
+    </fieldset>
+    <fieldset class="student-exercise" data-exercise="osservare">
+      <textarea id="laboratorio_osservare" rows="2" maxlength="300" autocomplete="off" aria-labelledby="domanda-osservare"></textarea>
+    </fieldset>
+    <fieldset class="student-exercise" data-exercise="proporre">
+      <textarea id="laboratorio_proporre" rows="2" maxlength="300" autocomplete="off" aria-labelledby="domanda-proporre"></textarea>
+    </fieldset>
+    <fieldset class="student-exercise" data-exercise="verificare">
+      <textarea id="laboratorio_verificare" rows="2" maxlength="300" autocomplete="off" aria-labelledby="domanda-verificare"></textarea>
+    </fieldset>
+  </div>
+  <script>
+    window.MO_PROGRESS_CONFIG = {
+      requireAreaAlunni: true,
+      inputSelector: '.student-exercise :is(input, select, textarea)'
+    };
+  </script>
+  <script src="../../assets/correzione-in-pagina.js?v=20261212"></script>
+  <script type="module">
+    import { Progress } from '../../assets/progress.js?v=20261212';
+    import { startStudentLesson } from '../../assets/anzianita-studente.js?v=20261212e';
+    startStudentLesson(Progress);
+  </script>
+  <script type="module" src="../../assets/progress-global.js?v=20261212"></script>
+</body>
+</html>

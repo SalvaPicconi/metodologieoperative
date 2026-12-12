@@ -18,7 +18,7 @@
     if (window.MOCorrezioneAvviata) return;
     window.MOCorrezioneAvviata = true;
 
-    const VERSIONE = '20261127';
+    const VERSIONE = '20261212';
     const sorgente = document.currentScript && document.currentScript.src;
     if (!sorgente) return;
     const BASE = new URL('.', sorgente);

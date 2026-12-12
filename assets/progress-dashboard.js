@@ -971,7 +971,9 @@ function undoCodeLink(id) {
 function canOpenWork(record) {
     // L'indirizzo della pagina in modalità docente usa il codice, senza l'anno.
     // Nello storico si apre sempre il salvataggio con il suo identificativo.
-    return record.year === currentSchoolYear() && record.original_class && record.student_code && /\.html?$/i.test(record.page_path);
+    return record.year === currentSchoolYear() && record.original_class && record.student_code
+        && /\.html?$/i.test(record.page_path)
+        && !record.page_path.endsWith('/materiali/quinto/anzianita-societa-welfare-studente.html');
 }
 
 function renderWork(record, mode) {

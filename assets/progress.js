@@ -302,7 +302,9 @@ function clearLegacyIdentity() {
 clearLegacyIdentity();
 
 const querySuperIdentity = getSuperIdentityFromQuery();
-const initialSuperEntry = querySuperIdentity || (SUPER_PARAM_ACTIVE ? readSuperSessionEntry(CURRENT_PAGE_PATH) : null);
+const soloAreaAlunni = window.MO_PROGRESS_CONFIG?.requireAreaAlunni === true;
+const initialSuperEntry = soloAreaAlunni ? null
+  : querySuperIdentity || (SUPER_PARAM_ACTIVE ? readSuperSessionEntry(CURRENT_PAGE_PATH) : null);
 if (initialSuperEntry && initialSuperEntry.classCode && initialSuperEntry.studentCode) {
   superIdentity = {
     classCode: initialSuperEntry.classCode,
@@ -628,8 +630,13 @@ export const Progress = (() => {
       attesaProtetto = caricaProtetto(normalizedPath);
       const dati = await attesaProtetto;
       if (dati !== undefined) return dati;
-    } else if (!superIdentity && AreaAlunni.eraAttiva()) {
-      // Sessione personale scaduta in questa scheda: niente ripiego automatico sul vecchio accesso.
+      if (soloAreaAlunni) {
+        protetto = { stato: 'pagina', modificabile: false, versione: null, path: normalizedPath };
+        notificaProtetto();
+        return null;
+      }
+    } else if (soloAreaAlunni || (!superIdentity && AreaAlunni.eraAttiva())) {
+      // Le schede riservate e le sessioni scadute non usano il vecchio accesso.
       protetto = { stato: 'sessione', modificabile: false, versione: null, path: normalizedPath };
       notificaProtetto();
       return null;
@@ -721,7 +728,7 @@ export const Progress = (() => {
         throw errore;
       }
     }
-    if (!superIdentity && AreaAlunni.eraAttiva()) {
+    if (soloAreaAlunni || (!superIdentity && AreaAlunni.eraAttiva())) {
       throw erroreProtetto('sessione');
     }
     const id = await ensureIdentity();

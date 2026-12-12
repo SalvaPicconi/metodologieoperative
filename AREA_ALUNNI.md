@@ -123,11 +123,12 @@ accesso dalle attività resta identico: `progress_carica` e `progress_salva` non
 | nessun salvataggio | peer_tutoring | Giochi di peer tutoring | `materiali/peer_tutoring/peer_tutoring_games.html` | pagina di sola lettura o presentazione |
 | nessun salvataggio | quarto | Guida alla verifica sommativa · primo quadrimestre | `materiali/quarto/guida_verifica_sommativa_q1.html` | pagina di sola lettura o presentazione |
 | nessun salvataggio | quarto | Riconfigurare la disabilità · Teoria | `materiali/quarto/riconfigurare-la-disabilita/riconfigurare-la-disabilita.html` | pagina di sola lettura o presentazione |
-| nessun salvataggio | quinto | Anzianità, società e welfare | `materiali/quinto/anzianita-societa-welfare.html` | pagina di sola lettura o presentazione |
+| nessun salvataggio | quinto | Anzianità, società e welfare | `materiali/quinto/anzianita-societa-welfare.html` | presentazione LIM |
+| integrata | quinto | Anzianità, società e welfare · Scheda studente | `materiali/quinto/anzianita-societa-welfare-studente.html` | stesse slide della LIM, esercizi nelle slide e apertura da I miei lavori. Lettura delle risposte nell’Area docente dopo l’attivazione in `supabase/area-alunni-anzianita.sql` |
 | nessun salvataggio | terzo | Guida alla verifica sommativa · terzo anno | `materiali/terzo/guida_verifica_sommativa_terzo.html` | pagina di sola lettura o presentazione |
 | nessun salvataggio | terzo | Servizi e interventi per la comunità · teoria | `materiali/terzo/percorsi_autoapprendimento_teoria.html` | pagina di sola lettura o presentazione |
 
-Riepilogo: integrata 5, compatibile 30, storico consultabile 2, flusso separato 3, solo sul dispositivo 1, nessun salvataggio 14
+Riepilogo: integrata 6, compatibile 30, storico consultabile 2, flusso separato 3, solo sul dispositivo 1, nessun salvataggio 14
 
 ## Da sapere
 
