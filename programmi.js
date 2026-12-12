@@ -721,6 +721,7 @@ function riepilogoCompetenze(modulo, anno) {
 const ORIGINI = {
     'P': { etichetta: 'P', titolo: 'Dal programma del docente' },
     'C': { etichetta: 'C', titolo: 'Dal programma del collega' },
+    'D': { etichetta: 'Dipartimento', titolo: 'Dalla programmazione del Dipartimento' },
     'P+C': { etichetta: 'P+C', titolo: 'UDA del docente con innesti dal programma del collega' }
 };
 
@@ -756,7 +757,7 @@ function schedaProva(prova) {
     }
     return `
     <div class="prog-prova">
-      <p class="prog-prova-etichetta">Prova esperta di laboratorio</p>
+      <p class="prog-prova-etichetta">${escapeHtml(prova.etichetta || 'Prova esperta di laboratorio')}</p>
       <p class="prog-prova-titolo">${escapeHtml(prova.titolo)}</p>
       <dl class="prog-dl">
         <dt>Compito</dt><dd>${escapeHtml(prova.compito)}</dd>
@@ -766,7 +767,7 @@ function schedaProva(prova) {
         <dt>Risorse</dt><dd>${prova.risorse.map(escapeHtml).join(' · ')}</dd>
         ${prova.imprevisto
           ? `<dt>Imprevisto</dt><dd>${escapeHtml(prova.imprevisto)}</dd>`
-          : '<dt>Imprevisto</dt><dd class="muted">Nessuno: al livello 2 il compito resta quello annunciato.</dd>'}
+          : prova.etichetta ? '' : '<dt>Imprevisto</dt><dd class="muted">Nessuno: al livello 2 il compito resta quello annunciato.</dd>'}
         <dt>Che cosa si valuta</dt><dd>${prova.evidenze.map(escapeHtml).join(' · ')}</dd>
       </dl>
     </div>`;

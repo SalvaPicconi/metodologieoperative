@@ -36,6 +36,7 @@ ORIGINI = {
     "P": "programma del docente",
     "C": "programma del collega",
     "P+C": "UDA del docente con innesti del collega",
+    "D": "programmazione del Dipartimento",
 }
 
 # Alcune UDA vivono anche in una sezione del sito, oltre che nei Programmi:
@@ -184,6 +185,12 @@ def controlla_prova(prova, livello, dove, errori):
     for campo in CAMPI_PROVA:
         if not prova.get(campo):
             errori.aggiungi(f"{dove} → provaEsperta", f"campo obbligatorio vuoto o assente: {campo}")
+    # La taratura degli imprevisti e del coordinamento vale per le prove esperte di laboratorio.
+    etichetta = prova.get("etichetta")
+    if etichetta:
+        if etichetta not in {"Formazione scuola-lavoro", "Compito di realtà", "Simulazione della seconda prova", "Verifica individuale"}:
+            errori.aggiungi(f"{dove} → provaEsperta.etichetta", f"tipo di attività non riconosciuto: «{etichetta}»")
+        return
     if "imprevisto" not in prova:
         errori.aggiungi(f"{dove} → provaEsperta", "manca il campo imprevisto",
                         'al livello 2 va lasciato "", dal livello 3 in su va compilato')

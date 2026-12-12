@@ -455,7 +455,8 @@
         const contenuti = (modulo.contenuti || []).map((c) => `– ${c.attivita}`);
         const prova = modulo.provaEsperta || {};
         if (prova.titolo) {
-            contenuti.push(`Prova esperta di laboratorio: ${prova.titolo}. ${prova.prodotto || ''}`.trim());
+            const etichetta = prova.etichetta || 'Prova esperta di laboratorio';
+            contenuti.push(`${etichetta}: ${prova.titolo}. ${prova.prodotto || ''}`.trim());
         }
 
         return {
