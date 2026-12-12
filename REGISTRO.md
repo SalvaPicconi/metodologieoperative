@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-12** · Codex · L’Area docente apre il programma di Metodologie Operative e il cronoprogramma unico di tutte le classi, da settembre a giugno, con le UDA di materia e del Dipartimento. (commit di questa voce)
+- **2026-12-12** · Codex · L’Area docente apre il programma di Metodologie Operative e il cronoprogramma unico di tutte le classi, da settembre a giugno, con le UDA di materia e del Dipartimento. Commit `3be2fb7`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49000393396).
 
 - **2026-12-12** · Codex · Le dieci UDA del Dipartimento compaiono nel Programma SSAS accanto alle UDA della materia. Ogni scheda mostra il periodo, con il calendario dipartimentale per le unità interdisciplinari. Commit `167bca0`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/48992676054).
 
