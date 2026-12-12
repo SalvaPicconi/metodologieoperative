@@ -304,6 +304,8 @@ function corrispondeRicerca(modulo) {
     const testo = [
         modulo.titolo,
         modulo.sintesi || '',
+        modulo.periodo,
+        modulo.dipartimento?.categoria,
         (modulo.contenuti || []).map((c) => c.attivita).join(' '),
         prova.titolo || '',
         prova.compito || '',
@@ -551,9 +553,12 @@ function schedaModulo(modulo, anno, competenzaCarta) {
            </details>`
         : '';
 
+    const dipartimento = modulo.dipartimento;
     const meta = [
-        modulo.compresenza ? `<span class="prog-meta-voce"><span class="prog-meta-et">Compresenza</span>${escapeHtml(modulo.compresenza)}</span>` : ''
-    ].filter(Boolean).join('');
+        [dipartimento ? 'Periodo indicativo' : 'Periodo', modulo.periodo],
+        ['Compresenza', modulo.compresenza]
+    ].filter(([, valore]) => valore).map(([nome, valore]) => `<span class="prog-meta-voce">
+        <span class="prog-meta-et">${escapeHtml(nome)}</span>${escapeHtml(valore)}</span>`).join('');
 
     const fasi = (modulo.fasi || []).length
         ? `<div class="prog-fasi">
@@ -586,6 +591,8 @@ function schedaModulo(modulo, anno, competenzaCarta) {
           </button>
         </div>
         ${modulo.sintesi ? `<p class="prog-modulo-sintesi">${escapeHtml(modulo.sintesi)}</p>` : ''}
+        ${dipartimento ? `<p class="small-note"><strong>${escapeHtml(dipartimento.categoria)} · Calendario del Dipartimento.</strong> ${escapeHtml(dipartimento.dettaglioPeriodo)}</p>` : ''}
+        ${modulo.monteOre ? `<p class="small-note"><strong>Monte ore.</strong> ${escapeHtml(modulo.monteOre)}</p>` : ''}
         ${stato.mostraCompetenze && !competenzaCarta ? cappelloFocus(modulo) : ''}
         ${prodotto}
         <div class="prog-blocco">
