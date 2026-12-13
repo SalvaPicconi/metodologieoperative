@@ -115,9 +115,18 @@ export function creaTutor(richiesta: typeof fetch, ambiente: (nome: string) => s
         }),
         signal: AbortSignal.timeout(12000),
       });
-      if (!api.ok) return json({}, 502);
+      if (!api.ok) {
+        const errore = (await api.json().catch(() => null))?.error;
+        const codice = typeof errore?.code === "string" && /^[a-z0-9_]{1,60}$/.test(errore.code) ? errore.code : "sconosciuto";
+        const parametro = typeof errore?.param === "string" && /^[a-z_.]{1,60}$/.test(errore.param) ? errore.param : "nessuno";
+        console.warn("Tutor Ada: OpenAI HTTP", api.status, codice, parametro);
+        return json({}, 502);
+      }
       const risultato = await api.json();
-      if (risultato.status !== "completed" || !Array.isArray(risultato.output)) return json({}, 502);
+      if (risultato.status !== "completed" || !Array.isArray(risultato.output)) {
+        console.warn("Tutor Ada: risposta OpenAI incompleta", risultato.incomplete_details?.reason === "max_output_tokens" ? "limite_output" : "altro");
+        return json({}, 502);
+      }
       for (const voce of risultato.output) {
         if (voce?.type !== "message" || !Array.isArray(voce.content)) continue;
         const testo = voce.content.find((item: { type?: string }) => item?.type === "output_text")?.text;
