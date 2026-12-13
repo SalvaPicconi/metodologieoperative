@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-13** · Codex · Nella correzione del dossier di Ada, il docente può generare una proposta con OpenAI, modificarla e pubblicarla quando ha finito il controllo. (commit di questa voce)
+- **2026-12-13** · Codex · Nella correzione del dossier di Ada, il docente può generare una proposta con OpenAI, modificarla e pubblicarla quando ha finito il controllo. Commit `eec44f1`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49161179278).
 
 - **2026-12-13** · Codex · In Quinta si aprono direttamente le attività dell’UDA 9. Il dossier di Ada si compila e consegna sul sito, con correzione a rubrica da confermare nell’Area docente. Commit `da02127`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49159018710).
 
