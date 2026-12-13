@@ -27,6 +27,25 @@ function resolveConfig() {
 }
 
 const CONFIG = resolveConfig();
+let eseguiConsegna;
+
+export async function consegnaProgressi() {
+  return eseguiConsegna ? eseguiConsegna() : { ok: false };
+}
+
+function allAvvio(inizializza) {
+  const pannello = CONFIG.avviaAllApertura && document.querySelector(CONFIG.avviaAllApertura);
+  if (pannello && !pannello.open) {
+    const avvia = () => {
+      if (!pannello.open) return;
+      pannello.removeEventListener('toggle', avvia);
+      inizializza();
+    };
+    pannello.addEventListener('toggle', avvia);
+  } else {
+    document.addEventListener('DOMContentLoaded', inizializza, { once: true });
+  }
+}
 
 // Rileva ID della pagina (meta o path)
   const PAGE_ID = document.querySelector('meta[name="page-id"]')?.content || location.pathname;
@@ -70,6 +89,7 @@ const CONFIG = resolveConfig();
   let ultimoErrore = null;
   let inviatoInUscita = false;
   let uscendo = false;
+  let consegnaCompletata = false;
   const scelteStoriche = new WeakMap();
 
   const isSuperMode = () => document.body?.dataset?.moSuper === 'true' || Boolean(window.MOCorrezioneDati);
@@ -85,7 +105,7 @@ const CONFIG = resolveConfig();
   }
 
   // Barra del lavoro: uguale in tutte le pagine
-  document.addEventListener('DOMContentLoaded', () => {
+  allAvvio(() => {
     barraElement = document.createElement('div');
     barraElement.id = 'mo-barra';
     barraElement.setAttribute('role', 'region');
@@ -195,7 +215,7 @@ const CONFIG = resolveConfig();
   }
 
   function autoSalvataggioPossibile() {
-    if (!AUTO_SAVE_ENABLED || IS_DISABLED || isGuestMode || !restoreCompleted || uscendo) return false;
+    if (!AUTO_SAVE_ENABLED || IS_DISABLED || isGuestMode || !restoreCompleted || uscendo || consegnaCompletata) return false;
     // Il docente che consulta il lavoro di un alunno non deve modificarlo senza volerlo.
     if (isSuperMode()) return false;
     const statoArea = Progress.statoProtetto();
@@ -235,6 +255,7 @@ const CONFIG = resolveConfig();
 
   // Un solo salvataggio alla volta: nell'area protetta due scritture insieme andrebbero in conflitto di versione.
   function salvaOra(motivo, opzioni = {}) {
+    if (consegnaCompletata) return Promise.resolve({ ok: true, saltato: true });
     if (salvataggioInCorso) {
       salvaDiNuovo = true;
       return salvataggioInCorso;
@@ -257,7 +278,12 @@ const CONFIG = resolveConfig();
         if (!restoreCompleted && Progress.statoProtetto()) {
           throw Object.assign(new Error('lavoro non ancora caricato'), { hint: 'rete', protetto: true });
         }
-        await Progress.save(payload, PAGE_PATH, { keepalive });
+        const dati = opzioni.consegna ? { ...payload, [CONFIG.consegnaCampo]: true } : payload;
+        await Progress.save(dati, PAGE_PATH, { keepalive });
+        if (opzioni.consegna) {
+          consegnaCompletata = true;
+          if (saveBtnElement) saveBtnElement.hidden = true;
+        }
         if (Progress.statoProtetto()) AreaAlunni.scartaBozza(PAGE_PATH);
         lastAutoSave = Date.now();
         lastSavedSnapshot = snapshot;
@@ -266,7 +292,7 @@ const CONFIG = resolveConfig();
         let attuale = null;
         try { attuale = JSON.stringify(collectData()); } catch { attuale = null; }
         modificheNonSalvate = attuale !== snapshot;
-        mostraStato(['salvato', `Salvato alle ${ora()}`]);
+        mostraStato(['salvato', consegnaCompletata ? 'Lavoro consegnato' : `Salvato alle ${ora()}`]);
         if (avvisoElement && !avvisoElement.hidden && avvisoElement.dataset.tipo === 'rete') nascondiAvviso();
         return { ok: true };
       } catch (error) {
@@ -302,6 +328,15 @@ const CONFIG = resolveConfig();
     })();
     return salvataggioInCorso;
   }
+
+  eseguiConsegna = async () => {
+    if (!CONFIG.consegnaCampo || !restoreCompleted || isSuperMode() || !Progress.statoProtetto()?.modificabile) {
+      return { ok: false, messaggio: 'Il dossier non è modificabile in questa sessione.' };
+    }
+    if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+    while (salvataggioInCorso) await salvataggioInCorso;
+    return salvaOra('manuale', { consegna: true });
+  };
 
   function programmaRitentativo() {
     if (ritentaTimer || !autoSalvataggioPossibile()) return;
@@ -576,6 +611,7 @@ function restoreData(saved) {
 async function loadAndRestore() {
   try {
     const saved = await Progress.load(PAGE_PATH);
+    consegnaCompletata = Boolean(CONFIG.consegnaCampo && saved?.[CONFIG.consegnaCampo] === true);
     // Le bozze di questo browser non appartengono all'elaborato aperto per la correzione.
     const localFallback = Progress.statoProtetto() || window.MOCorrezioneDati ? null : loadLocalFallback();
     let dataToRestore = saved || localFallback;
@@ -604,7 +640,7 @@ async function loadAndRestore() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+allAvvio(async () => {
   initialRestorePending = true;
   try {
     await loadAndRestore();
@@ -705,6 +741,12 @@ function applicaStatoArea() {
       : 'I miei lavori';
   }
   if (saveBtnElement && stato.modificabile) saveBtnElement.hidden = false;
+  if (consegnaCompletata) {
+    if (saveBtnElement) saveBtnElement.hidden = true;
+    bloccaCampi();
+    mostraStato(['salvato', 'Lavoro consegnato']);
+    return;
+  }
   if (stato.stato === 'sessione') {
     mostraAvviso('La sessione di «I miei lavori» è scaduta: rientra con il tuo codice per riprendere e salvare.',
       [{ testo: 'Rientra', href: rientro() }]);

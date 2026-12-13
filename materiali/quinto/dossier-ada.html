@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="page-id" content="dossier-ada-quinta">
+  <title>Il dossier di Ada · Metodologie Operative</title>
+  <link rel="stylesheet" href="../../assets/materiale.css">
+  <style>
+    #ada-form[hidden] { display: none; }
+    #ada-form .sezione { padding-block: 1.4rem; }
+    #ada-form textarea { width: 100%; max-width: 100%; box-sizing: border-box; padding: .65rem; border: 1px solid #6b7787; border-radius: .4rem; resize: vertical; }
+    #ada-form label { display: block; font-weight: 700; }
+    #ada-form button { padding: .6rem 1rem; color: white; background: var(--color-primary); border: 0; border-radius: .35rem; }
+    #ada-form button:disabled { opacity: .65; }
+  </style>
+</head>
+<body data-tinta="verde">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<div class="barra shell">
+  <a href="../../quinto.html#arg-uda-5-9">← Materiali del quinto anno</a>
+  <a href="../../area_alunni.html">I miei lavori</a>
+  <span class="sito">Metodologie Operative</span>
+</div>
+<main id="contenuto" class="shell">
+  <header class="testata testata--riquadro">
+    <p class="occhiello">Quinto anno · UDA 9 · Simulazione in aula</p>
+    <h1>Il dossier di Ada</h1>
+    <p class="lead">Parti dai fatti del caso. Spiega quale aiuto serve ad Ada, come rispetti la sua scelta e che cosa controlleresti per capire se la proposta funziona.</p>
+    <p><a href="fsl-area-anziani-laboratorio.html#simulazione" target="_blank" rel="noopener">Leggi il caso e i documenti (nuova scheda)</a> · <a href="fsl-area-anziani-laboratorio.html#rubrica" target="_blank" rel="noopener">Consulta la rubrica (nuova scheda)</a></p>
+  </header>
+  <p id="ada-accesso" role="status">Apro il tuo dossier…</p>
+  <noscript><p>Attiva JavaScript per compilare o consultare il dossier.</p></noscript>
+  <form id="ada-form" hidden>
+    <p>Le bozze si salvano mentre scrivi. Completa tutte e cinque le parti e premi <strong>Consegna il dossier</strong>. Usa solo i dati del caso inventato.</p>
+    <div class="sezione">
+      <h2>1. Mappa della presa in carico</h2>
+      <label for="ada_mappa">Bisogno, preferenza, obiettivo e persone coinvolte</label>
+      <p id="aiuto-mappa">Indica il bisogno prioritario e la scelta di Ada. Proponi un obiettivo, spiega il contributo di équipe e famiglia e indica come verificare l’esito. Riprendi una regola della Carta dei servizi simulata.</p>
+      <textarea id="ada_mappa" name="ada_mappa" rows="5" maxlength="1800" aria-describedby="aiuto-mappa" required></textarea>
+    </div>
+    <div class="sezione">
+      <h2>2. Capacità residue</h2>
+      <label for="ada_autonomia">Che cosa sa fare Ada e dove le serve aiuto</label>
+      <p id="aiuto-autonomia">Per vestirsi e andare a colazione, scrivi un fatto, che cosa Ada riesce a fare e quale aiuto chiede o usa. Proponi un sostegno che le lasci fare una parte da sola.</p>
+      <textarea id="ada_autonomia" name="ada_autonomia" rows="5" maxlength="1800" aria-describedby="aiuto-autonomia" required></textarea>
+    </div>
+    <div class="sezione">
+      <h2>3. Ambiente e ausili</h2>
+      <label for="ada_ambiente">Tragitto, ostacolo e modifica proposta</label>
+      <p id="aiuto-ambiente">Descrivi il tragitto dalla camera alla sala, anche con una sequenza come «camera → corridoio → sala». Indica dove si trova l’ostacolo, come Ada usa il deambulatore e quale modifica proporresti al referente. Motiva la scelta.</p>
+      <textarea id="ada_ambiente" name="ada_ambiente" rows="5" maxlength="1800" aria-describedby="aiuto-ambiente" required></textarea>
+    </div>
+    <div class="sezione">
+      <h2>4. Procedura e imprevisto</h2>
+      <label for="ada_procedura">Passaggio di consegne e risposta alla scelta di Ada</label>
+      <p id="aiuto-procedura">Ricostruisci i passaggi del promemoria. Quando Ada preferisce aspettare, scrivi che cosa le diresti, quale fatto riferiresti e a chi. Indica che cosa puoi fare nel tuo ruolo.</p>
+      <textarea id="ada_procedura" name="ada_procedura" rows="5" maxlength="1800" aria-describedby="aiuto-procedura" required></textarea>
+    </div>
+    <div class="sezione">
+      <h2>5. Relazione finale</h2>
+      <label for="ada_relazione">Proposta rivista e verifica dell’esito</label>
+      <p id="aiuto-relazione">Riassumi il caso e motiva la proposta finale. Indica che cosa è cambiato dopo l’imprevisto o il confronto e chi controllerà il risultato, quando e con quale evidenza.</p>
+      <textarea id="ada_relazione" name="ada_relazione" rows="5" maxlength="1800" aria-describedby="aiuto-relazione" required></textarea>
+    </div>
+    <p id="ada-stato" role="status"></p>
+    <button id="ada-consegna" type="submit" disabled>Consegna il dossier</button>
+  </form>
+</main>
+<script>
+  window.MO_PROGRESS_CONFIG = {
+    requireAreaAlunni: true,
+    consegnaCampo: '_ada_consegnato',
+    pagePath: location.pathname,
+    inputSelector: '#ada-form textarea',
+    onBeforeSave(data) {
+      const compilati = Object.values(data).filter(valore => valore.trim()).length;
+      return { ...data, _meta: { campiCompilati: compilati, totale: 5, percentuale: compilati * 20 } };
+    }
+  };
+</script>
+<script src="../../assets/correzione-in-pagina.js?v=20261213ada"></script>
+<script type="module" src="../../assets/progress.js?v=20261212"></script>
+<script type="module" src="../../assets/dossier-ada.js?v=20261213ada"></script>
+<script type="module" src="../../assets/progress-global.js?v=20261213ada"></script>
+</body>
+</html>

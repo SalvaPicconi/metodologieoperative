@@ -9,6 +9,10 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-13** · Codex · In Quinta si aprono direttamente le attività dell’UDA 9. Il dossier di Ada si compila e consegna sul sito, con correzione a rubrica da confermare nell’Area docente. (commit di questa voce)
+
+- **2026-12-13** · Codex · La lezione «Anzianità, società e welfare» chiarisce gli esempi, i concetti e le istruzioni nella versione LIM e nella scheda studente. Commit `a396d53`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49157850889).
+
 - **2026-12-13** · Codex · Il laboratorio FSL dell’UDA 9 si può svolgere interamente a scuola con il caso simulato di Ada. Il dossier Word e la rubrica valgono per entrambe le modalità. Commit `2a147f5`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49104023138).
 
 - **2026-12-13** · Codex · L’UDA 9 di quinta collega la lezione sull’anzianità, la scheda studente con gli esercizi e il laboratorio FSL con dossier compilabile e criteri di valutazione. Commit `d3ce8b3`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49092590820).

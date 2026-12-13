@@ -163,7 +163,7 @@ function linkPagina(r) {
 }
 function apriElaborato(id) {
     const r = righe.find(x => String(x.id) === String(id));
-    if (!vistaElenco() && r) { location.href = linkPagina(r); return; }
+    if ((!vistaElenco() || verifica.rubrica) && r) { location.href = linkPagina(r); return; }
     apri(id);
 }
 
@@ -323,9 +323,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     let daAprire = new URLSearchParams(location.search).get('id');
     const cambia = async () => {
         verifica = config.find(v => v.chiave === $('vc-verifica').value);
-        $('vc-regola').textContent = compito()
-            ? 'Compito: un commento per risposta e un commento finale, senza punti né voto.'
-            : `Regola del voto: ${verifica.voto.spiegazione}${verifica.voto.da_confermare ? ' (da confermare)' : ''}`;
+        $('vc-regola').textContent = verifica.rubrica
+            ? 'Apri un dossier consegnato per valutare con la rubrica. La correzione è visibile all’alunno dopo la pubblicazione.'
+            : compito()
+                ? 'Compito: un commento per risposta e un commento finale, senza punti né voto.'
+                : `Regola del voto: ${verifica.voto.spiegazione}${verifica.voto.da_confermare ? ' (da confermare)' : ''}`;
         await elenco();
         if (daAprire) {
             const id = daAprire;
