@@ -208,6 +208,8 @@ function renderSezione(materiali, argomenti, opzioni = {}) {
 
 function renderGruppo(gruppo, mostraTitolo) {
     const ordinati = [...gruppo.materiali].sort((a, b) => {
+        const ordine = (a.ordine ?? Number.MAX_SAFE_INTEGER) - (b.ordine ?? Number.MAX_SAFE_INTEGER);
+        if (ordine) return ordine;
         const ta = ORDINE_TIPI.indexOf(determinaTipoMateriale(a));
         const tb = ORDINE_TIPI.indexOf(determinaTipoMateriale(b));
         if (ta !== tb) return ta - tb;
