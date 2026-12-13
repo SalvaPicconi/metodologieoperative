@@ -164,9 +164,8 @@ export const AreaAlunni = {
     },
 
     lavori: () => chiama('alunni_lavori'),
-    riscontroDossierAda: (campo, tentativo) => chiama('dossier-ada-tutor',
-        { p_campo: campo, p_tentativo: tentativo },
-        { funzioneEdge: true, signal: AbortSignal.timeout(20000) }),
+    messaggioTutorAda: () => chiama('dossier-ada-tutor', {},
+        { funzioneEdge: true, signal: AbortSignal.timeout(10000) }),
     laboratorioSsasApri: tappa => chiama('laboratorio_ssas_apri', { p_tappa: tappa }),
     laboratorioSsasSalva: (tappa, dati, versione) => chiama('laboratorio_ssas_salva', {
         p_tappa: tappa, p_dati: dati, p_versione: versione

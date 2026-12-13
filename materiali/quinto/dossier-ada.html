@@ -19,10 +19,13 @@
     .ada-tutor summary { color: #17385a; cursor: pointer; font-weight: 700; }
     .ada-tutor-azioni { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .7rem .45rem; }
     #ada-form .ada-tutor button { color: #17385a; background: #eaf0f6; border: 1px solid #aeb9ca; text-align: left; }
-    .ada-tutor-nota { font-size: .9em; margin: .35rem 0; }
-    .ada-tutor-risposta { margin-top: .7rem; }
-    .ada-tutor-risposta:empty { margin-top: 0; }
-    .ada-tutor-risposta p { margin: .25rem 0; }
+    .ada-tutor-messaggi { display: grid; gap: .45rem; max-height: 16rem; overflow: auto; margin: .65rem 0; }
+    .ada-tutor-messaggi p { max-width: 90%; margin: 0; padding: .5rem .65rem; border-radius: .45rem; overflow-wrap: anywhere; }
+    .ada-tutor-messaggi strong { display: block; font-size: .85rem; }
+    .ada-tutor-messaggio { justify-self: start; color: #17385a; background: #eaf0f6; }
+    .ada-tutor-messaggio-tuo { justify-self: end; color: #17385a; background: #e1efea; }
+    .ada-tutor-scrivi { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .ada-tutor-scrivi input { flex: 1 1 12rem; min-width: 0; padding: .55rem; border: 1px solid #6b7787; border-radius: .35rem; font: inherit; }
   </style>
 </head>
 <body data-tinta="verde">
@@ -42,6 +45,7 @@
   <p id="ada-accesso" role="status">Apro il tuo dossier…</p>
   <noscript><p>Attiva JavaScript per compilare o consultare il dossier.</p></noscript>
   <form id="ada-form" hidden>
+    <p>Puoi inviare fino a cinque messaggi nella <strong>Chat con il tutor</strong>, in tutto il dossier.</p>
     <p>Le bozze si salvano mentre scrivi. Completa tutte e cinque le parti e premi <strong>Consegna il dossier</strong>. Usa solo i dati del caso inventato.</p>
     <div class="sezione">
       <h2>1. Mappa della presa in carico</h2>
@@ -91,7 +95,7 @@
 </script>
 <script src="../../assets/correzione-in-pagina.js?v=20261213adaia"></script>
 <script type="module" src="../../assets/progress.js?v=20261212"></script>
-<script type="module" src="../../assets/dossier-ada.js?v=20261213tutor"></script>
+<script type="module" src="../../assets/dossier-ada.js?v=20261213chat2"></script>
 <script type="module" src="../../assets/progress-global.js?v=20261213ada"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { aggiungiTutor } from './dossier-ada-tutor.js?v=20261213';
+import { aggiungiTutor } from './dossier-ada-tutor.js?v=20261213chat2';
 import { Progress } from './progress.js?v=20261212';
 import { consegnaProgressi } from './progress-global.js?v=20261213ada';
 
@@ -9,6 +9,7 @@ const accesso = document.querySelector('#ada-accesso');
 const campi = Array.from(modulo.querySelectorAll('textarea'));
 
 const tutor = campi.map(aggiungiTutor);
+tutor[0].open = true;
 
 let consegnato = false;
 let inInvio = false;
@@ -25,7 +26,7 @@ window.addEventListener('mo:progress-restored', evento => {
     const leggibile = docente ? Boolean(dati) : ['nuovo', 'in_corso', 'archivio'].includes(lavoro?.stato) || Boolean(dati);
     modulo.hidden = !leggibile;
     accesso.hidden = docente || leggibile;
-    if (!leggibile && !docente) accesso.textContent = 'Accedi a «I miei lavori» per aprire il dossier.';
+    if (!leggibile && !docente) accesso.textContent = 'Accedi a «I miei lavori» per aprire il dossier e la chat con il tutor.';
     consegnato = dati?._ada_consegnato === true;
     invia.hidden = docente;
     invia.disabled = docente || !lavoro?.modificabile || consegnato || inInvio;

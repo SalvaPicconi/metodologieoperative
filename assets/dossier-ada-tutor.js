@@ -1,4 +1,4 @@
-import { AreaAlunni } from './alunni-sessione.js?v=20261213tutor';
+import { AreaAlunni } from './alunni-sessione.js?v=20261213chat2';
 
 const aiuti = {
     ada_mappa: {
@@ -9,7 +9,7 @@ const aiuti = {
             evidenza: 'Riesci a distinguere il bisogno che emerge dai fatti dalla preferenza espressa dalla persona? Cerca un elemento della scheda per ciascuno.',
             obiettivo: 'Rileggi l’obiettivo che hai scritto. Quale azione concreta vedresti fare se l’aiuto funzionasse? Prova a descriverla con un verbo.',
             ruoli: 'Accanto a ogni persona coinvolta, scrivi quale contributo può dare. Quale regola della Carta dei servizi orienta queste scelte?',
-            verifica: 'La mappa ha già diversi elementi. Controlla la verifica dell’esito impiegando tre domande: chi osserva, quando e che cosa cerca?'
+            verifica: 'Quando rileggi la mappa, controlla la verifica dell’esito: chi osserva, quando e che cosa cerca?'
         }
     },
     ada_autonomia: {
@@ -58,74 +58,146 @@ const aiuti = {
     }
 };
 
+const concetti = [
+    [/\b(obiettiv\w*|osservabil\w*|indicator\w*)\b/i, 'Un obiettivo descrive il risultato che vuoi ottenere. È osservabile se chi legge può dire quale azione vedrebbe o quale dato registrerebbe. Parti da un bisogno e prova a scrivere il risultato con un verbo concreto.'],
+    [/\b(capacit[àa] residu\w*|autonomia|autonom\w*)\b/i, 'Una capacità residua è qualcosa che la persona riesce ancora a fare. Descrivi un’azione precisa e indica in quale punto ha bisogno di aiuto.'],
+    [/\b(ausil\w*|ostacol\w*|tragitt\w*)\b/i, 'Un ausilio è uno strumento che facilita un’attività. Per analizzare un passaggio, collega il punto del tragitto, la manovra che la persona deve fare e l’elemento che la ostacola.'],
+    [/\b(consegn[ae]|segnala\w*|referente|supervisione)\b/i, 'Nel passaggio di consegne si riferisce un fatto a chi può occuparsene. Chiarisci chi osserva, chi riceve la segnalazione e chi concorda la decisione con la persona.'],
+    [/\b(fatt[oi]|propost\w*|revision\w*|imprevist\w*)\b/i, 'Un fatto è qualcosa che risulta dal caso o che hai osservato. Una proposta è un intervento che suggerisci. Nella revisione spiega quale fatto o contributo ti ha fatto cambiare la proposta.'],
+    [/\b(bisogn\w*|preferen\w*)\b/i, 'Il bisogno è la difficoltà a cui vuoi dare risposta. La preferenza è ciò che la persona dice di volere. Cerca nella scheda un elemento che ti aiuti a distinguere i due.']
+];
+
+const controlli = {
+    ada_mappa: [
+        [/\b(bisogn\w*|preferen\w*|fatto)\b/i, 'evidenza'],
+        [/\b(obiettiv\w*|risultat\w*)\b/i, 'obiettivo'],
+        [/\b(chi|ruol\w*|famigli\w*|regol\w*)\b/i, 'ruoli'],
+        [/\b(verific\w*|esito)\b/i, 'verifica']
+    ],
+    ada_autonomia: [
+        [/\b(vestir\w*|colazione|fatt\w*)\b/i, 'evidenza'],
+        [/\b(capacit\w*|autonom\w*)\b/i, 'distinzione'],
+        [/\b(aiut\w*|sostegn\w*)\b/i, 'sostegno'],
+        [/\b(verific\w*|confront\w*)\b/i, 'verifica']
+    ],
+    ada_ambiente: [
+        [/\b(tragitt\w*|ostacol\w*|percorso)\b/i, 'tragitto'],
+        [/\b(ausil\w*|deambulator\w*|manovr\w*)\b/i, 'ausilio'],
+        [/\b(modific\w*|sicurezz\w*)\b/i, 'modifica'],
+        [/\b(verific\w*|prov\w*)\b/i, 'verifica']
+    ],
+    ada_procedura: [
+        [/\b(scelt\w*|preferen\w*|diresti)\b/i, 'scelta'],
+        [/\b(segnal\w*|rifer\w*)\b/i, 'segnalazione'],
+        [/\b(ruol\w*|supervision\w*|referent\w*)\b/i, 'ruoli'],
+        [/\b(passagg\w*|procedur\w*|imprevist\w*)\b/i, 'procedura']
+    ],
+    ada_relazione: [
+        [/\b(fatt\w*|propost\w*)\b/i, 'fatti'],
+        [/\b(revision\w*|cambiat\w*|contribut\w*)\b/i, 'revisione'],
+        [/\b(evidenz\w*|indicator\w*|risultat\w*)\b/i, 'evidenza'],
+        [/\b(verific\w*|quando)\b/i, 'verifica']
+    ]
+};
+
+const chat = [];
+let inAttesa = false;
+let esauriti = false;
+
+function aggiornaChat() {
+    chat.forEach(({ campo, input, invia, scorciatoie }) => {
+        input.disabled = esauriti || campo.readOnly;
+        invia.disabled = inAttesa || input.disabled;
+        scorciatoie.forEach(pulsante => { pulsante.disabled = input.disabled; });
+    });
+}
+
+function guida(domanda, scheda) {
+    if (/\b(spiegami la consegna|come (inizio|comincio|parto)|da dove (inizio|comincio|parto))\b/i.test(domanda)) return scheda.consegna;
+    if (/\b(esempi[oa]|caso diverso)\b/i.test(domanda)) return scheda.esempio;
+    if (/\b(svolgilo|risolvi|fammi|scrivimi|soluzione|risposta pronta)\b/i.test(domanda)) {
+        return 'Partiamo dalla consegna. ' + scheda.consegna;
+    }
+    const concetto = concetti.find(([pattern]) => pattern.test(domanda));
+    return concetto ? concetto[1] : scheda.consegna;
+}
+
 export function aggiungiTutor(campo) {
     const scheda = aiuti[campo.name];
     const tutor = document.createElement('details');
     tutor.className = 'ada-tutor';
     tutor.hidden = true;
     tutor.innerHTML = `
-      <summary>Mi serve un aiuto</summary>
-      <div class="ada-tutor-azioni">
-        <button type="button" data-aiuto="consegna">Spiegami la consegna</button>
-        <button type="button" data-aiuto="esempio">Mostrami un esempio diverso</button>
-        <button type="button" data-aiuto="riscontro">Aiutami a rivedere il mio tentativo</button>
+      <summary>Chat con il tutor</summary>
+      <div class="ada-tutor-messaggi" role="log" aria-label="Messaggi della chat"></div>
+      <div class="ada-tutor-azioni" aria-label="Domande suggerite">
+        <button type="button" data-domanda="Spiegami la consegna">Spiegami la consegna</button>
+        <button type="button" data-domanda="Mostrami un esempio diverso">Mostrami un esempio</button>
+        <button type="button" data-domanda="Aiutami a rivedere il mio tentativo">Rivedi il mio tentativo</button>
       </div>
-      <p class="ada-tutor-nota">Puoi chiedere fino a cinque riscontri per tutto il dossier. Per ciascun riscontro, OpenAI legge solo il testo di questa risposta. Usa i dati del caso inventato.</p>
-      <div class="ada-tutor-risposta" role="status" aria-atomic="true"></div>`;
+      <div class="ada-tutor-scrivi">
+        <input type="text" aria-label="Scrivi un messaggio al tutor" placeholder="Scrivi un messaggio al tutor" maxlength="240" autocomplete="off">
+        <button type="button" data-invia>Invia</button>
+      </div>`;
     campo.after(tutor);
 
-    const risposta = tutor.querySelector('.ada-tutor-risposta');
-    const pulsanteRiscontro = tutor.querySelector('[data-aiuto="riscontro"]');
-    let versione = 0;
-    let modo;
-    let ultimoTentativo;
-    let ultimoRiscontro;
-    function mostra(titolo, testo) {
-        const intestazione = document.createElement('strong');
-        intestazione.textContent = titolo;
-        const paragrafo = document.createElement('p');
-        paragrafo.textContent = testo;
-        risposta.replaceChildren(intestazione, paragrafo);
+    const messaggi = tutor.querySelector('.ada-tutor-messaggi');
+    const input = tutor.querySelector('input');
+    const invia = tutor.querySelector('[data-invia]');
+    const scorciatoie = Array.from(tutor.querySelectorAll('[data-domanda]'));
+    chat.push({ campo, input, invia, scorciatoie });
+    function aggiungiMessaggio(autore, testo) {
+        const messaggio = document.createElement('p');
+        messaggio.className = autore === 'Tu' ? 'ada-tutor-messaggio-tuo' : 'ada-tutor-messaggio';
+        const nome = document.createElement('strong');
+        nome.textContent = autore;
+        messaggio.append(nome, document.createTextNode(testo));
+        messaggi.append(messaggio);
+        messaggi.scrollTop = messaggi.scrollHeight;
     }
-    campo.addEventListener('input', () => {
-        if (modo !== 'riscontro') return;
-        versione++;
-        risposta.replaceChildren();
-    });
-    tutor.addEventListener('click', async evento => {
-        const tipo = evento.target.closest('button[data-aiuto]')?.dataset.aiuto;
-        if (!tipo || campo.readOnly || tutor.hidden) return;
-        modo = tipo;
-        const richiesta = ++versione;
-        if (tipo === 'consegna' || tipo === 'esempio') {
-            mostra(tipo === 'consegna' ? 'Da dove partire' : 'Un esempio per capire il metodo', scheda[tipo]);
-            return;
-        }
-        const tentativo = campo.value.trim();
-        if (!tentativo) {
-            mostra('Prima fai un tentativo', 'Anche una o due frasi bastano per iniziare. Se sei in dubbio, apri «Spiegami la consegna».');
-            return;
-        }
-        if (tentativo === ultimoTentativo) {
-            mostra('Una domanda per rivedere la tua risposta', ultimoRiscontro);
-            return;
-        }
-        pulsanteRiscontro.disabled = true;
-        mostra('Leggo il tuo tentativo…', 'Intanto puoi rileggere la consegna.');
+    aggiungiMessaggio('Tutor', 'Chiedimi come iniziare, un esempio su un caso diverso o un aiuto per rivedere ciò che hai scritto.');
+    scorciatoie.forEach(pulsante => pulsante.addEventListener('click', () => {
+        input.value = pulsante.dataset.domanda;
+        input.focus();
+    }));
+    async function inviaMessaggio() {
+        const domanda = input.value.trim();
+        if (!domanda || inAttesa || esauriti || campo.readOnly || tutor.hidden) return;
+        inAttesa = true;
+        aggiornaChat();
         try {
-            const esito = await AreaAlunni.riscontroDossierAda(campo.name, tentativo);
-            if (richiesta !== versione || campo.readOnly) return;
-            const testo = Object.hasOwn(scheda.riscontri, esito?.suggerimento) && scheda.riscontri[esito.suggerimento];
-            if (!testo) throw new Error('Riscontro non disponibile');
-            ultimoTentativo = tentativo;
-            ultimoRiscontro = testo;
-            mostra('Una domanda per rivedere la tua risposta', testo);
+            await AreaAlunni.messaggioTutorAda();
+            aggiungiMessaggio('Tu', domanda);
+            if (input.value.trim() === domanda) input.value = '';
+            const chiedeRevisione = /\b(rived\w*|controll\w*|corregg\w*|tentativ\w*|va bene|riscontro)\b/i.test(domanda);
+            const controllo = chiedeRevisione && controlli[campo.name].find(([pattern]) => pattern.test(domanda))?.[1];
+            let risposta = guida(domanda, scheda);
+            if (chiedeRevisione) {
+                risposta = campo.value.trim()
+                    ? (scheda.riscontri[controllo] || scheda.verifica)
+                    : 'Scrivi una o due frasi nella casella della risposta. Poi chiedimi di rivederle.';
+            }
+            aggiungiMessaggio('Tutor', risposta);
         } catch (errore) {
-            if (richiesta !== versione || campo.readOnly) return;
-            const titolo = errore.hint === 'limite' ? 'Hai usato i cinque riscontri. Prova questo controllo guidato.' : 'Controllo guidato';
-            mostra(titolo, scheda.verifica);
+            if (errore.hint === 'limite') {
+                esauriti = true;
+                chat.forEach(({ input }) => {
+                    input.placeholder = 'Hai usato i cinque messaggi';
+                });
+                aggiungiMessaggio('Tutor', 'Hai usato i cinque messaggi del dossier. Puoi continuare con la consegna e la rubrica.');
+            } else {
+                aggiungiMessaggio('Tutor', 'La chat è momentaneamente indisponibile. Puoi proseguire con la consegna e riprovare.');
+            }
         } finally {
-            pulsanteRiscontro.disabled = false;
+            inAttesa = false;
+            aggiornaChat();
+        }
+    }
+    invia.addEventListener('click', inviaMessaggio);
+    input.addEventListener('keydown', evento => {
+        if (evento.key === 'Enter' && !evento.isComposing) {
+            evento.preventDefault();
+            inviaMessaggio();
         }
     });
     return tutor;

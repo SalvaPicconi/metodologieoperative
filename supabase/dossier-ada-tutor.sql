@@ -6,7 +6,7 @@ create table private.dossier_ada_tutor_quota (
 alter table private.dossier_ada_tutor_quota enable row level security;
 revoke all on private.dossier_ada_tutor_quota from public, anon, authenticated;
 
--- Solo la funzione Edge può prenotare una chiamata al modello.
+-- Solo la funzione Edge può registrare un messaggio del tutor.
 create function public.dossier_ada_tutor_autorizza(p_token text)
 returns text language plpgsql volatile security definer set search_path to '' as $$
 declare
