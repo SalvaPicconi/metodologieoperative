@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-13** · Codex · Nelle cinque sezioni del dossier di Ada, il tutor spiega la consegna, mostra un esempio diverso e offre fino a cinque riscontri guidati per studente. Commit `8ecd6fe`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49164358397).
+
 - **2026-12-13** · Codex · Nella correzione del dossier di Ada, il docente può generare una proposta con OpenAI, modificarla e pubblicarla quando ha finito il controllo. Commit `eec44f1`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49161179278).
 
 - **2026-12-13** · Codex · In Quinta si aprono direttamente le attività dell’UDA 9. Il dossier di Ada si compila e consegna sul sito, con correzione a rubrica da confermare nell’Area docente. Commit `da02127`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49159018710).
