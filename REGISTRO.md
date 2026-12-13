@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-13** · Codex · L’UDA 9 presenta il percorso, il passaggio di consegne e il caso su schemi leggibili. Ogni risposta del dossier ha una domanda di autocontrollo e un link al criterio della rubrica. Commit `d9d7f19`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49169844263).
+
 - **2026-12-13** · Codex · In Quinta e in «I miei lavori», l’UDA 9 collega in ordine la lezione sull’anzianità, il laboratorio e il dossier di Ada. Il laboratorio e il dossier spiegano quando simulare il caso, usare la rubrica e consegnare. Commit `da29ead`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49168507576).
 
 - **2026-12-13** · Codex · Nella chat del dossier di Ada, ogni alunno può inviare cinque messaggi complessivi, anche passando da una sezione all’altra. Il tutor risponde con spiegazioni, esempi e domande guida senza usare credito OpenAI. Commit `c55b215`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49166520179).
