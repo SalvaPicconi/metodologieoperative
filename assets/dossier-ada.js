@@ -1,3 +1,4 @@
+import { aggiungiTutor } from './dossier-ada-tutor.js?v=20261213';
 import { Progress } from './progress.js?v=20261212';
 import { consegnaProgressi } from './progress-global.js?v=20261213ada';
 
@@ -7,11 +8,14 @@ const stato = document.querySelector('#ada-stato');
 const accesso = document.querySelector('#ada-accesso');
 const campi = Array.from(modulo.querySelectorAll('textarea'));
 
+const tutor = campi.map(aggiungiTutor);
+
 let consegnato = false;
 let inInvio = false;
 
 function blocca() {
     campi.forEach(campo => { campo.readOnly = true; });
+    tutor.forEach(aiuto => { aiuto.hidden = true; });
 }
 
 window.addEventListener('mo:progress-restored', evento => {
@@ -24,9 +28,13 @@ window.addEventListener('mo:progress-restored', evento => {
     if (!leggibile && !docente) accesso.textContent = 'Accedi a «I miei lavori» per aprire il dossier.';
     consegnato = dati?._ada_consegnato === true;
     invia.hidden = docente;
-    invia.disabled = docente || !lavoro?.modificabile || consegnato;
+    invia.disabled = docente || !lavoro?.modificabile || consegnato || inInvio;
     if (consegnato) stato.textContent = docente ? 'Dossier consegnato.' : 'Dossier consegnato. Qui puoi rileggere il lavoro e l’eventuale correzione.';
-    if (consegnato || docente || !lavoro?.modificabile) blocca();
+    if (invia.disabled) blocca();
+    else {
+        campi.forEach(campo => { campo.readOnly = false; });
+        tutor.forEach(aiuto => { aiuto.hidden = false; });
+    }
 });
 
 modulo.addEventListener('submit', async evento => {
@@ -53,6 +61,7 @@ modulo.addEventListener('submit', async evento => {
     const modificabile = Progress.statoProtetto()?.modificabile && !esito.consegnato;
     campi.forEach(campo => { campo.readOnly = !modificabile; });
     invia.disabled = !modificabile;
+    tutor.forEach(aiuto => { aiuto.hidden = !modificabile; });
     stato.textContent = esito.messaggio || 'Consegna da verificare. Ricarica per controllare lo stato del dossier.';
 });
 

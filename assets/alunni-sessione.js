@@ -49,10 +49,12 @@ function annunciaScadenza() {
 async function rpc(nome, args, opzioni) {
     let res;
     try {
-        res = await fetch(`${apiBase()}/rest/v1/rpc/${nome}`, {
+        const endpoint = opzioni?.funzioneEdge ? 'functions/v1' : 'rest/v1/rpc';
+        res = await fetch(`${apiBase()}/${endpoint}/${nome}`, {
             method: 'POST',
             keepalive: Boolean(opzioni && opzioni.keepalive),
             cache: 'no-store',
+            signal: opzioni?.signal,
             credentials: 'omit',
             headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}`, 'Content-Type': 'application/json' },
             body: JSON.stringify(args || {})
@@ -162,6 +164,9 @@ export const AreaAlunni = {
     },
 
     lavori: () => chiama('alunni_lavori'),
+    riscontroDossierAda: (campo, tentativo) => chiama('dossier-ada-tutor',
+        { p_campo: campo, p_tentativo: tentativo },
+        { funzioneEdge: true, signal: AbortSignal.timeout(20000) }),
     laboratorioSsasApri: tappa => chiama('laboratorio_ssas_apri', { p_tappa: tappa }),
     laboratorioSsasSalva: (tappa, dati, versione) => chiama('laboratorio_ssas_salva', {
         p_tappa: tappa, p_dati: dati, p_versione: versione
