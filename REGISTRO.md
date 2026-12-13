@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-13** · Codex · In Quinta si aprono direttamente le attività dell’UDA 9. Il dossier di Ada si compila e consegna sul sito, con correzione a rubrica da confermare nell’Area docente. (commit di questa voce)
+- **2026-12-13** · Codex · In Quinta si aprono direttamente le attività dell’UDA 9. Il dossier di Ada si compila e consegna sul sito, con correzione a rubrica da confermare nell’Area docente. Commit `da02127`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49159018710).
 
 - **2026-12-13** · Codex · La lezione «Anzianità, società e welfare» chiarisce gli esempi, i concetti e le istruzioni nella versione LIM e nella scheda studente. Commit `a396d53`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49157850889).
 
