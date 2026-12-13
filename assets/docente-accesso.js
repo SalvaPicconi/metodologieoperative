@@ -23,8 +23,8 @@
     const TOKEN_KEY = 'mo:docente-token';
     const VECCHIA_SESSIONE = 'mo:docente-session';
 
-    async function rpc(nome, args) {
-        const res = await fetch(RPC_URL + nome, {
+    async function post(url, args) {
+        const res = await fetch(url, {
             method: 'POST',
             headers: {
                 apikey: ANON_KEY,
@@ -43,6 +43,10 @@
             throw errore;
         }
         return dati;
+    }
+
+    function rpc(nome, args) {
+        return post(RPC_URL + nome, args);
     }
 
     function token() {
@@ -74,7 +78,7 @@
         if (t) rpc('progress_docente_esci', { p_token: t }).catch(() => { });
     }
 
-    async function chiama(nome, args) {
+    async function conSessione(invia, args) {
         const t = token();
         if (!t) {
             const errore = new Error('sessione docente scaduta');
@@ -82,11 +86,18 @@
             throw errore;
         }
         try {
-            return await rpc(nome, Object.assign({ p_token: t }, args || {}));
+            return await invia({ ...args, p_token: t });
         } catch (errore) {
             if (errore.code === '42501') dimentica();
             throw errore;
         }
+    }
+
+    const chiama = (nome, args) => conSessione(dati => rpc(nome, dati), args);
+
+    function chiamaFunzione(nome, args) {
+        const url = new URL('/functions/v1/' + encodeURIComponent(nome), RPC_URL);
+        return conSessione(dati => post(url, dati), args);
     }
 
     function messaggioErrore(errore) {
@@ -118,6 +129,7 @@
         accedi,
         esci,
         chiama,
+        chiamaFunzione,
         assicura,
         cambiaPassword,
         messaggioErrore,
