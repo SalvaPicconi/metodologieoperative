@@ -6,10 +6,20 @@
   <meta name="description" content="Quinto anno, UDA 9 Area anziani. Laboratorio in struttura o simulazione a scuola con caso guidato, dossier Word e criteri di valutazione.">
   <title>Dal bisogno alla presa in carico · FSL Area anziani</title>
   <link rel="stylesheet" href="../../assets/materiale.css">
+  <link rel="stylesheet" href="../../assets/uda-9-anziani.css?v=20261213">
   <style>
     .criterio + .criterio { margin-top: 1.5rem; border-top: 1px solid var(--color-line); }
     .criterio dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem .85rem; margin-bottom: 0; line-height: 1.45; }
-    .criterio dt { font-weight: 700; }
+    .criterio dt {
+      align-self: start;
+      min-width: 1.8rem;
+      padding: .1rem .35rem;
+      border-radius: .3rem;
+      background: var(--color-primary-tint);
+      color: var(--color-primary);
+      font-weight: 700;
+      text-align: center;
+    }
     .criterio dd { margin: 0; }
     .azioni { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
     .azioni button { padding: .45rem .8rem; color: var(--color-primary); background: var(--tinta-tenue); border: 1px solid var(--tinta-testo); border-radius: .35rem; cursor: pointer; }
@@ -29,7 +39,15 @@
       <p class="occhiello">Quinto anno · UDA 9 · Formazione scuola-lavoro (FSL)</p>
       <h1>Dal bisogno alla presa in carico</h1>
       <p class="lead">Svolgi il laboratorio in struttura con il tutor oppure interamente a scuola con il caso simulato. In entrambi i percorsi ricostruisci un caso in un dossier e motivi le tue proposte per l’autonomia, le scelte e la sicurezza della persona anziana.</p>
-      <p>Prima ripassa la lezione e svolgi gli esercizi. Poi fai il laboratorio in aula oppure in struttura. Alla fine compila il dossier, rileggilo con la rubrica e consegnalo.</p>
+      <figure class="uda9-schema">
+        <figcaption>Il percorso di lavoro</figcaption>
+        <ol class="uda9-flusso" role="list">
+          <li><strong><a href="#preparazione">1. Preparati</a></strong> Rivedi la lezione e svolgi gli esercizi.</li>
+          <li><strong>2. Svolgi il laboratorio</strong> Lavora <a href="#simulazione">in aula con Ada</a> oppure <a href="#struttura">in struttura con il tutor</a>.</li>
+          <li><strong><a href="#dossier">3. Compila</a></strong> Scrivi le cinque parti del dossier.</li>
+          <li><strong><a href="#rubrica">4. Rileggi e consegna</a></strong> Usa la rubrica per controllare le risposte.</li>
+        </ol>
+      </figure>
     </div>
   </header>
 
@@ -58,18 +76,32 @@
       <p>Il caso, la struttura e i documenti sono di fantasia. Usa i fatti riportati qui come evidenze del caso. Segna «da verificare» accanto alle informazioni che ti mancano.</p>
 
       <h3>Scheda di osservazione</h3>
-      <dl>
-        <dt><strong>Vestirsi</strong></dt>
-        <dd>Ada sceglie il golfino e lo indossa da sola. Dopo due tentativi chiede aiuto con i bottoni piccoli. Dice che preferisce provare da sé prima di essere aiutata.</dd>
-        <dt><strong>Andare a colazione</strong></dt>
-        <dd>Ada usa il deambulatore sul tragitto dalla camera alla sala da pranzo. Si ferma davanti a una sedia che restringe il passaggio e chiama l’operatore. Dice che le piace fare colazione in sala con le altre persone.</dd>
-        <dt><strong>Spazi e famiglia</strong></dt>
-        <dd>Il tragitto va dalla camera al corridoio e poi alla sala. La sedia sporge all’ingresso della sala. La figlia può portare un golfino con bottoni più grandi e chiede ad Ada se vuole provarlo.</dd>
+      <dl class="uda9-osservazioni">
+        <div>
+          <dt><strong>Vestirsi</strong></dt>
+          <dd>Ada sceglie il golfino e <strong>lo indossa da sola</strong>. Dopo due tentativi chiede aiuto con i bottoni piccoli. Dice che preferisce provare da sé prima di essere aiutata.</dd>
+        </div>
+        <div>
+          <dt><strong>Andare a colazione</strong></dt>
+          <dd>Ada usa il deambulatore sul tragitto dalla camera alla sala da pranzo. <strong>Si ferma davanti a una sedia</strong> che restringe il passaggio e chiama l’operatore. Dice che le piace fare colazione in sala con le altre persone.</dd>
+        </div>
+        <div>
+          <dt><strong>Spazi e famiglia</strong></dt>
+          <dd>Il tragitto va dalla camera al corridoio e poi alla sala. La sedia sporge all’ingresso della sala. La figlia può portare <strong>un golfino con bottoni più grandi</strong> e chiede ad Ada se vuole provarlo.</dd>
+        </div>
       </dl>
 
       <h3>Documenti della struttura simulata</h3>
       <p><strong>Estratto della Carta dei servizi.</strong> Prima di concordare il sostegno nelle attività quotidiane, l’équipe raccoglie la preferenza della persona. L’operatore annota la scelta e riferisce al referente quando la persona cambia idea o incontra un ostacolo.</p>
-      <p><strong>Promemoria del passaggio di consegne.</strong> L’operatore ascolta la persona, descrive il fatto e lo segnala al referente. Il referente porta la proposta all’équipe. L’équipe concorda con la persona la modifica e chi controllerà l’esito. Lo studente può osservare, riportare e proporre sotto supervisione.</p>
+      <figure class="uda9-schema">
+        <figcaption>Promemoria del passaggio di consegne</figcaption>
+        <ol class="uda9-flusso" role="list">
+          <li><strong>Operatore</strong> Ascolta la persona, descrive il fatto e lo segnala al referente.</li>
+          <li><strong>Referente</strong> Porta la proposta all’équipe.</li>
+          <li><strong>Équipe e persona</strong> Concordano la modifica e chi controllerà l’esito.</li>
+        </ol>
+      </figure>
+      <p><strong>Il tuo ruolo di studente.</strong> Puoi osservare, riportare un fatto e proporre un aiuto sotto supervisione.</p>
 
       <aside class="attenzione">
         <p><strong>Imprevisto.</strong> Il giorno dopo Ada dice «Oggi preferisco aspettare. Nel corridoio c’è troppa gente». Come accogli la sua scelta? Che cosa riferisci al referente? Quale proposta aggiorni e come ne controlleresti l’esito?</p>
@@ -179,6 +211,15 @@
         <span id="stato-rubrica" role="status"></span>
       </div>
     </section>
+
+    <details class="approfondimento">
+      <summary>Riferimenti didattici</summary>
+      <ul>
+        <li><a href="https://ies.ed.gov/ncee/WWC/PracticeGuide/1">What Works Clearinghouse · Organizing Instruction and Study to Improve Student Learning</a>. La guida raccomanda di affiancare agli schemi brevi spiegazioni dei passaggi e di collegare i concetti a esempi concreti.</li>
+        <li><a href="https://educationendowmentfoundation.org.uk/16-19/developing-independent-learners/metacognition-and-self-regulation">Education Endowment Foundation · Metacognizione e autoregolazione dai 16 ai 19 anni</a>. Le domande accanto alle risposte aiutano a pianificare, controllare e rivedere il proprio lavoro.</li>
+        <li><a href="https://doi.org/10.1016/j.edurev.2017.11.001">Schneider e colleghi (2018) · Meta-analisi sui segnali visivi nei materiali didattici</a>. Lo studio esamina come evidenziare le informazioni pertinenti aiuti a orientare l’attenzione. Ricerca bibliografica tramite <a href="https://consensus.app/papers/details/w:2a7681f3-0cf3-46de-bce0-8ec3c6904b40/">Consensus</a>.</li>
+      </ul>
+    </details>
   </div>
 </main>
 
