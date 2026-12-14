@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-14** · Claude · In Quinta, in testa all’UDA 9 c’è un video introduttivo in 3D di circa tre minuti e mezzo, con voce e sottotitoli attivabili: spiega i contenuti, i tre passi (scheda studente, laboratorio sul caso di Ada, dossier) e come si valuta. (commit di questa voce)
+- **2026-12-14** · Claude · In Quinta, in testa all’UDA 9 c’è un video introduttivo in 3D di circa tre minuti e mezzo, con voce e sottotitoli attivabili: spiega i contenuti, i tre passi (scheda studente, laboratorio sul caso di Ada, dossier) e come si valuta. Commit `bb36037`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49217117953).
 
 - **2026-12-14** · Codex · Nell’Area docente il quadro UDA 9 mostra le risposte per slide, i quaderni e i soli totali per la LIM. Il quadro e il registro dell’operatore sociale controllano i salvataggi ogni 15 secondi. Commit `06808ed`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49214173894).
 
