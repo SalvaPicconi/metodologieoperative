@@ -55,7 +55,7 @@ async function apri(conPassword = false) {
   } catch (e) {
     if (aperta) return blocca();
     if (docente.attivo()) {
-      esito.textContent = 'Non riesco ad aprire la guida. Controlla la connessione e riprova.';
+      esito.textContent = 'Non riesco ad aprire la presentazione. Controlla la connessione e riprova.';
       riprova.hidden = false;
     } else {
       form.hidden = false;

@@ -42,7 +42,7 @@ Deno.serve(async (req: Request) => {
     if (!verifica.ok) return indisponibile();
     const profilo = await verifica.json();
     if (docente ? !Array.isArray(profilo?.pagine) : profilo?.iscritto !== true) return negato();
-    const html = lezione.replace('{{versione}}', docente ? 'Guida docente alla LIM' : 'Scheda studente')
+    const html = lezione.replace('{{versione}}', docente ? 'Presentazione docente' : 'Scheda studente')
       .replace('{{istruzioni}}', docente ? istruzioni.docente : istruzioni.studente);
     return json({vista, html});
   } catch {
