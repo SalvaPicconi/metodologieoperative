@@ -7,6 +7,7 @@
     <meta name="description" content="Pannello di controllo per monitorare i progressi degli studenti nelle attività di Metodologie Operative.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="assets/area-docente.css?v=20261209b">
+    <link rel="stylesheet" href="assets/quadro-uda9.css?v=20261214">
 </head>
 <body>
     <header class="testata">
@@ -108,6 +109,7 @@
                     <div class="docente-views docente-modes" role="group" aria-label="Percorso di monitoraggio">
                         <button type="button" data-dashboard-mode="classes" aria-pressed="true">Per classe</button>
                         <button type="button" data-dashboard-mode="compare" aria-pressed="false">Confronta attività</button>
+                        <button type="button" class="q9-open" data-quadro-uda9 aria-haspopup="dialog">Quadro UDA 9 · Area anziani</button>
                     </div>
 
                     <section id="dashboard-comparison" aria-labelledby="dashboard-comparison-title" hidden>
@@ -130,6 +132,7 @@
                         <dl id="dashboard-stats" class="docente-metrics"></dl>
                         <div class="docente-views" role="group" aria-label="Viste della classe">
                             <button type="button" data-class-view="activities" aria-pressed="true">Attività e riepilogo</button>
+                            <button type="button" data-quadro-uda9 id="q9-classe" aria-haspopup="dialog" hidden>Quadro UDA 9</button>
                             <button type="button" data-class-view="correggere" aria-pressed="false">Da correggere</button>
                             <button type="button" data-class-view="students" aria-pressed="false">Alunni e lavori</button>
                             <button type="button" data-class-view="codes" aria-pressed="false">Verifica codici</button>
@@ -269,8 +272,33 @@
         </div>
     </footer>
 
+    <dialog id="quadro-uda9" aria-labelledby="q9-title">
+        <div class="q9-top">
+            <div><small id="q9-year"></small><h2 id="q9-title">Anzianità, società e welfare</h2></div>
+            <form method="dialog"><button class="q9-close">Chiudi ×</button></form>
+        </div>
+        <div class="q9-controls">
+            <label>Classe <select id="q9-class"></select></label>
+            <button type="button" id="q9-auto" aria-pressed="true">Pausa aggiornamenti</button>
+            <button type="button" id="q9-refresh">Aggiorna ora</button>
+            <button type="button" id="q9-compact" aria-pressed="false">Griglia compatta</button>
+            <button type="button" id="q9-lim" aria-pressed="false">Solo totali per la LIM</button>
+            <span id="q9-time"></span>
+        </div>
+        <p id="q9-message" role="status"></p>
+        <div id="q9-content" hidden>
+            <div id="q9-stats"></div>
+            <div class="q9-views">
+                <button type="button" id="q9-grid">Quadro della classe</button>
+                <label>Attività <select id="q9-step"></select></label>
+                <label id="q9-pupil-label">Quaderno <select id="q9-pupil"></select></label>
+            </div>
+            <div id="q9-body"></div>
+            <p class="q9-foot">L’elenco usa i codici registrati nella classe in questo anno scolastico. Le caselle indicano le risposte salvate. La correttezza va valutata a parte.</p>
+        </div>
+    </dialog>
     <script src="assets/docente-accesso.js?v=20261121"></script>
-    <script type="module" src="assets/progress-dashboard.js?v=20261212"></script>
+    <script type="module" src="assets/progress-dashboard.js?v=20261214q"></script>
     <script type="module" src="assets/area-alunni-docente.js?v=20261121"></script>
     <script type="module" src="assets/docente-avvisi.js?v=20261130a"></script>
     <script type="module" src="assets/percorso-quinquennale-docente.js?v=20261209b"></script>

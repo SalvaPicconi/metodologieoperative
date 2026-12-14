@@ -562,6 +562,7 @@
                 <button class="btn btn-white" onclick="registroChiudi()">✕ Chiudi</button>
             </div>
             <div class="reg-classi" id="regClassi"></div>
+            <div id="regStato" role="status" style="padding:4px 16px;font-size:.88rem"></div>
             <div class="reg-tabs" id="regTabs">
                 <button data-vista="mappe" onclick="registroVista('mappe')">🕸️ Mappe di rete</button>
                 <button data-vista="griglia" onclick="registroVista('griglia')">📊 Riepilogo</button>
@@ -2632,7 +2633,7 @@
     /* Vista grafica dei lavori degli studenti: mappa studenti × tappe, bacheca di una tappa con le
        risposte di tutti, quaderno del singolo studente. Legge soltanto (progress_docente_classe) e non
        crea campi input/select/textarea: il salvataggio automatico della pagina non lo vede. */
-    const REG = { cls: '', rows: [], classi: null, vista: 'mappe', mappeVista: 'uno', mappeStud: 0, tappa: 1, stud: 0, ordine: 'nome', auto: null, struttura: null, anon: null };
+    const REG = { richiesta: 0, cls: '', rows: [], classi: null, vista: 'griglia', mappeVista: 'uno', mappeStud: 0, tappa: 1, stud: 0, ordine: 'nome', auto: null, struttura: null, anon: null };
 
     function regStruttura() {
         if (REG.struttura) return REG.struttura;
@@ -2726,11 +2727,20 @@
         document.body.classList.add('reg-aperto');
         REG.cls = (localStorage.getItem('mo:lim-class') || '').trim().toLowerCase();
         REG.tappa = tappaCorrente;
+        REG.vista = 'griglia';
+        if (!REG.auto) registroAuto();
         regBottoni();
         regClassi();
         if (REG.cls) registroCarica(); else $('#regCorpo').innerHTML = '<div class="reg-vuoto">Scegli la classe qui sopra.</div>';
     }
     function registroChiudi() {
+        REG.richiesta++;
+        REG.inLettura = false;
+        REG.rows = [];
+        REG.classi = null;
+        $('#regClassi').replaceChildren();
+        $('#regCorpo').replaceChildren();
+        $('#regStato').textContent = '';
         $('#registro').classList.remove('show');
         document.body.classList.remove('reg-aperto');
         if (REG.auto) { clearInterval(REG.auto); REG.auto = null; }
@@ -2738,10 +2748,17 @@
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#registro').classList.contains('show')) registroChiudi(); });
 
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && REG.auto && REG.cls) registroCarica({ silenzioso: true });
+    });
+    window.addEventListener('pagehide', () => { if ($('#registro').classList.contains('show')) registroChiudi(); });
+    window.addEventListener('storage', e => {
+        if ((!e.key || e.key === 'mo:docente-token') && $('#registro').classList.contains('show')) registroChiudi();
+    });
     function regBottoni() {
         $('#regBtnNomi').textContent = regAnon() ? '👀 Mostra i nomi' : '🙈 Nascondi i nomi';
         $('#regBtnNomi').classList.toggle('on', regAnon());
-        $('#regBtnAuto').textContent = REG.auto ? '⏱ Aggiornamento ogni 30 s: attivo' : '⏱ Aggiorna da solo';
+        $('#regBtnAuto').textContent = REG.auto ? '⏱ Auto · 15 s · Pausa' : '⏱ Aggiorna da solo';
         $('#regBtnAuto').classList.toggle('on', Boolean(REG.auto));
         $$('#regTabs button').forEach(b => b.classList.toggle('on', b.dataset.vista === REG.vista));
         $('#regTitoloClasse').textContent = REG.cls ? `· ${REG.cls.toUpperCase()}` : '';
@@ -2753,7 +2770,9 @@
     }
     function registroAuto() {
         if (REG.auto) { clearInterval(REG.auto); REG.auto = null; }
-        else REG.auto = setInterval(() => registroCarica({ silenzioso: true }), 30000);
+        else REG.auto = setInterval(() => {
+            if (!document.hidden && REG.cls) registroCarica({ silenzioso: true });
+        }, 15000);
         regBottoni();
     }
     function registroVista(v, opts = {}) {
@@ -2773,13 +2792,14 @@
                 const righe = (await window.MODocente.chiama('progress_docente_elenco', { p_limite: 5000 })) || [];
                 const path = pagePathNormalized(), mappa = {};
                 righe.filter(r => r.page_path === path && r.class_code).forEach(r => {
-                    const c = r.class_code.trim().toLowerCase(); if (c === 'ospite') return;
+                    const c = r.class_code.trim().toLowerCase(); if (!/^[1-5][a-z]{1,4}$/.test(c)) return;
                     const m = mappa[c] || (mappa[c] = { c, n: 0, ultimo: 0 });
                     m.n++; m.ultimo = Math.max(m.ultimo, Date.parse(r.updated_at) || 0);
                 });
                 REG.classi = Object.values(mappa).sort((a, b) => b.ultimo - a.ultimo);
             } catch (e) { REG.classi = []; }
         }
+        if (!$('#registro').classList.contains('show')) { REG.classi = null; return; }
         box.innerHTML = '<span class="lbl">Classe:</span>' + REG.classi.map(k => `<button class="reg-chip${k.c === REG.cls ? ' on' : ''}" onclick="registroClasse('${esc(k.c)}')">${esc(k.c.toUpperCase())} <small>${k.n} · ${esc(regQuando(new Date(k.ultimo)))}</small></button>`).join('') +
             `<button class="reg-chip" onclick="registroClasse()">✏️ Altra classe…</button>`;
     }
@@ -2790,32 +2810,56 @@
             c = v.trim().toLowerCase().replace(/\s+/g, '');
             if (!/^[1-5][a-z]{1,2}$/.test(c)) { alert('Classe non valida: una cifra da 1 a 5 seguita da 1-2 lettere (es. 2sa).'); return; }
         }
-        REG.cls = c; REG.stud = 0;
+        REG.cls = c; REG.stud = 0; REG.mappeStud = 0;
+        REG.rows = [];
+        $('#regStato').textContent = '';
         try { localStorage.setItem('mo:lim-class', c); } catch { }
         aggiornaClasseLimUI();
         regBottoni(); regClassi(); registroCarica();
     }
 
     async function registroCarica(opts = {}) {
-        if (!REG.cls) return;
+        if (!REG.cls || !$('#registro').classList.contains('show')) return;
+        if (opts.silenzioso && REG.inLettura) return;
+        const richiesta = ++REG.richiesta;
+        REG.inLettura = true;
         const corpo = $('#regCorpo');
+        const stato = $('#regStato');
         if (!opts.silenzioso) corpo.innerHTML = '<div class="reg-vuoto">Carico i lavori della classe…</div>';
         try {
             const rows = (await window.MODocente.chiama('progress_docente_classe', { p_class_code: REG.cls, p_page_path: pagePathNormalized() })) || [];
+            if (richiesta !== REG.richiesta) return;
+            stato.textContent = 'Controllato alle ' + new Date().toLocaleTimeString('it-IT');
             const codice = REG.rows[REG.stud]?.student_code;
+            const nomeMappa = REG.rows[REG.mappeStud]?.student_code;
             REG.rows = rows.map(r => { let d = r.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch { d = {}; } } return { student_code: r.student_code, updated_at: r.updated_at, data: d && typeof d === 'object' ? d : {} }; })
                 .sort((a, b) => String(a.student_code).localeCompare(String(b.student_code)));
             REG.rows.forEach(r => r.s = regStudente(r));
             const i = REG.rows.findIndex(r => r.student_code === codice); REG.stud = i >= 0 ? i : 0;
+            REG.mappeStud = Math.max(0, REG.rows.findIndex(r => r.student_code === nomeMappa));
         } catch (e) {
-            if (REG.auto && opts.silenzioso && e.code !== '42501') return; // un errore di rete durante l'aggiornamento automatico non cancella la vista
+            if (richiesta !== REG.richiesta) return;
+            if (e.code === '42501') { REG.rows = []; stato.textContent = ''; }
+            else if (REG.rows.length) {
+                stato.textContent = 'Connessione interrotta. Dati non aggiornati, riprova con «Aggiorna».';
+                regDisegna();
+                return;
+            }
             if (e.code === '42501') { if (REG.auto) { clearInterval(REG.auto); REG.auto = null; regBottoni(); } corpo.innerHTML = '<div class="reg-vuoto">Sessione docente scaduta. <button class="btn btn-sm" onclick="registroChiudi(); registroApri()">Accedi di nuovo</button></div>'; }
             else corpo.innerHTML = `<div class="reg-vuoto">Non riesco a leggere i dati: ${esc(e.message)}. Controlla la connessione e premi ↻ Aggiorna.</div>`;
             return;
+        } finally {
+            if (richiesta === REG.richiesta) REG.inLettura = false;
         }
         const sc = corpo.scrollTop;
+        const sx = corpo.querySelector('.reg-scroll')?.scrollLeft;
+        const aperti = [...corpo.querySelectorAll('details[id][open]')].map(d => d.id);
         regDisegna();
-        if (opts.silenzioso) corpo.scrollTop = sc;
+        if (opts.silenzioso) {
+            for (const d of corpo.querySelectorAll('details[id]')) d.open = aperti.includes(d.id);
+            corpo.scrollTop = sc;
+            if (sx && corpo.querySelector('.reg-scroll')) corpo.querySelector('.reg-scroll').scrollLeft = sx;
+        }
     }
 
     function regDisegna() {
@@ -2893,9 +2937,9 @@
         const tutte = [...Array(N_TAPPE).keys()].map(k => k + 1).filter(t => rows.every(r => r.s.tappe[t - 1].pct >= 100)).length;
         let h = `<div class="reg-tiles">
             <div class="reg-tile"><b>${n}</b><span>studenti con lavori salvati</span></div>
-            <div class="reg-tile"><b>${attivi}</b><span>al lavoro negli ultimi 10 minuti</span></div>
+            <div class="reg-tile"><b>${attivi}</b><span>con salvataggi negli ultimi 10 minuti</span></div>
             <div class="reg-tile"><b>${media}%</b><span>completamento medio del percorso</span></div>
-            <div class="reg-tile"><b>Tappa ${moda[0]}</b><span>dove si trova la maggior parte (${moda[1]})</span></div>
+            <div class="reg-tile"><b>Tappa ${moda[0]}</b><span>tappa salvata più spesso (${moda[1]})</span></div>
             <div class="reg-tile"><b>${tutte}/${N_TAPPE}</b><span>tappe completate da tutti</span></div></div>`;
         const idx = rows.map((_, i) => i);
         if (REG.ordine === 'pct') idx.sort((a, b) => rows[b].s.pct - rows[a].s.pct);
@@ -2906,14 +2950,14 @@
         h += `<th>${ord('pct', 'Totale')}</th><th>Punti</th><th>${ord('ultimo', 'Ultimo salvataggio')}</th></tr></thead><tbody>`;
         idx.forEach(i => {
             const s = rows[i].s;
-            h += `<tr><th class="nome"><button class="reg-link" onclick="registroVista('studente', { stud: ${i} })">${esc(regNome(i))}</button>${regAttivo(s.quando) ? '<span class="reg-pallino" title="al lavoro adesso"></span>' : ''}<small>è alla tappa ${s.arrivato}</small></th>`;
+            h += `<tr><th class="nome"><button class="reg-link" onclick="registroVista('studente', { stud: ${i} })">${esc(regNome(i))}</button>${regAttivo(s.quando) ? '<span class="reg-pallino" title="salvataggio negli ultimi 10 minuti"></span>' : ''}<small>ultima tappa salvata ${s.arrivato}</small></th>`;
             s.tappe.forEach((t, k) => h += `<td><button class="reg-cella ${regClasseCella(t.pct)}" title="${esc(regNome(i))} · tappa ${k + 1}: ${t.ok}/${t.tot}" onclick="registroVista('studente', { stud: ${i}, tappa: ${k + 1} })">${t.pct >= 100 ? '✓' : t.pct ? t.pct + '%' : '·'}</button></td>`);
             h += `<td class="reg-tot"><strong>${s.pct}%</strong><div class="bar"><span style="width:${s.pct}%"></span></div></td><td>${s.punti ?? '—'}${s.puntiMax ? `<small style="color:var(--ink-soft)">/${s.puntiMax}</small>` : ''}</td><td>${esc(regQuando(s.quando))}</td></tr>`;
         });
         h += `</tbody><tfoot><tr><th class="nome">Completata da</th>`;
         for (let t = 1; t <= N_TAPPE; t++) { const c = rows.filter(r => r.s.tappe[t - 1].pct >= 100).length; h += `<td><strong>${c}</strong><small style="color:var(--ink-soft)">/${n}</small></td>`; }
         h += `<td></td><td></td><td></td></tr></tfoot></table></div>
-            <div class="reg-legenda"><span><i class="rc0"></i>non iniziata</span><span><i class="rc1"></i>iniziata</span><span><i class="rc2"></i>oltre metà</span><span><i class="rc3"></i>completata ✓</span><span><span class="reg-pallino"></span> al lavoro adesso</span><span>Clic su un numero di tappa: le risposte di tutti. Clic su un nome o su una casella: il quaderno dello studente.</span></div>`;
+            <div class="reg-legenda"><span><i class="rc0"></i>non iniziata</span><span><i class="rc1"></i>iniziata</span><span><i class="rc2"></i>oltre metà</span><span><i class="rc3"></i>completata ✓</span><span><span class="reg-pallino"></span> salvataggio negli ultimi 10 minuti</span><span>Clic su un numero di tappa: le risposte di tutti. Clic su un nome o su una casella: il quaderno dello studente.</span></div>`;
         return h;
     }
 
@@ -2970,7 +3014,7 @@
     function regVistaStudente() {
         const rows = REG.rows, i = Math.min(REG.stud, rows.length - 1), r = rows[i], d = r.data, s = r.s;
         let h = `<div class="reg-nav"><button class="btn btn-sm btn-soft" ${i <= 0 ? 'disabled' : ''} onclick="registroVista('studente', { stud: ${i - 1} })">◀</button><h3>${esc(regNome(i))}</h3><button class="btn btn-sm btn-soft" ${i >= rows.length - 1 ? 'disabled' : ''} onclick="registroVista('studente', { stud: ${i + 1} })">▶</button>
-            <span class="meta">${i + 1} di ${rows.length} · percorso al ${s.pct}% · ${s.punti ?? '—'}${s.puntiMax ? '/' + s.puntiMax : ''} punti · è alla tappa ${s.arrivato} · ultimo salvataggio ${esc(regQuando(s.quando))}</span></div>`;
+            <span class="meta">${i + 1} di ${rows.length} · percorso al ${s.pct}% · ${s.punti ?? '—'}${s.puntiMax ? '/' + s.puntiMax : ''} punti · ultima tappa salvata ${s.arrivato} · ultimo salvataggio ${esc(regQuando(s.quando))}</span></div>`;
         h += `<div class="chipslist" style="margin-bottom:6px">${rows.map((_, k) => `<button class="reg-chip${k === i ? ' on' : ''}" onclick="registroVista('studente', { stud: ${k} })">${esc(regNome(k))}</button>`).join('')}</div><div class="reg-quaderno">`;
         const vuoto = '<div class="txt vuoto">— non ancora fatto —</div>';
         for (let n = 1; n <= N_TAPPE; n++) {
