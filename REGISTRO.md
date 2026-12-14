@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-14** · Codex · La versione LIM dell’UDA 9 si chiama «Presentazione docente» in Quinta, nell’Area docente, nel laboratorio, all’accesso e sulla prima slide. Commit `97531e9`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49227320323).
+
 - **2026-12-14** · Codex · La Guida alla LIM dell’UDA 9 si apre con la password dell’Area docente e ha il pulsante «Esci». Gli alunni continuano ad aprire la scheda da «I miei lavori». Commit `032e115`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49222766221).
 
 - **2026-12-14** · Claude · In Quinta, in testa all’UDA 9 c’è un video introduttivo in 3D di circa tre minuti e mezzo, con voce e sottotitoli attivabili: spiega i contenuti, i tre passi (scheda studente, laboratorio sul caso di Ada, dossier) e come si valuta. Commit `bb36037`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49217117953).
