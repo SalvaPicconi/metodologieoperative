@@ -2,6 +2,7 @@
 // Versione: 1.4.0
 
 const CACHE_NAME = 'metop-lab-v25';
+const guidaLim = url => new URL(url).pathname.endsWith('/materiali/quinto/anzianita-societa-welfare.html');
 const OFFLINE_URL = '/metodologieoperative/offline.html';
 
 // File da cachare immediatamente all'installazione
@@ -51,6 +52,13 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
+          if (cacheName === CACHE_NAME) {
+            // Le versioni precedenti includevano direttamente le slide della guida.
+            return caches.open(cacheName).then(async cache => {
+              const richieste = await cache.keys();
+              await Promise.all(richieste.filter(r => guidaLim(r.url)).map(r => cache.delete(r)));
+            });
+          }
           if (cacheName !== CACHE_NAME) {
             console.log('[Service Worker] Eliminazione cache obsoleta:', cacheName);
             return caches.delete(cacheName);
@@ -66,6 +74,11 @@ self.addEventListener('fetch', (event) => {
   // Ignora richieste non-GET
   if (event.request.method !== 'GET') return;
   
+  if (guidaLim(event.request.url)) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
+
   // Ignora richieste esterne
   if (!event.request.url.startsWith(self.location.origin)) return;
 

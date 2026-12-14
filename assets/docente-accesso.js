@@ -26,6 +26,8 @@
     async function post(url, args) {
         const res = await fetch(url, {
             method: 'POST',
+            // La LIM torna subito alla schermata di accesso dopo «Esci».
+            keepalive: url === RPC_URL + 'progress_docente_esci',
             headers: {
                 apikey: ANON_KEY,
                 Authorization: `Bearer ${ANON_KEY}`,

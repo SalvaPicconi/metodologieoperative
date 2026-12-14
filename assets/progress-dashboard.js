@@ -169,7 +169,7 @@ async function mostraQuadro() {
     const session = dashboardState.session;
     let apriQuadro;
     try {
-        ({ apriQuadro } = await import('./quadro-uda9.js?v=20261214'));
+        ({ apriQuadro } = await import('./quadro-uda9.js?v=20261214lim'));
     } catch {
         elements.lastRefresh.textContent = 'Quadro non disponibile. Ricarica la pagina per riprovare.';
         return;

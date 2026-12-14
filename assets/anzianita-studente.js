@@ -1,3 +1,4 @@
+import { AreaAlunni } from './alunni-sessione.js?v=20261214lim';
 import { startPresentation } from './anzianita-presentazione.js?v=20261214a';
 
 export function mountStudentExercises(deck, exercises, areaUrl) {
@@ -10,8 +11,6 @@ export function mountStudentExercises(deck, exercises, areaUrl) {
   courseLink.href = areaUrl;
   courseLink.textContent = 'I miei lavori';
 
-  deck.querySelector('.over').textContent = 'UDA 9 · Scheda studente';
-  deck.querySelector('.lesson-key').textContent = 'Segui il numero della slide sulla LIM. Prendi appunti nei riquadri azzurri e svolgi gli esercizi in quelli gialli. Per annotare altro, apri «I miei appunti». Il docente può leggere la scheda salvata.';
   const notes = document.querySelectorAll('#student-exercises [data-note]');
   for (const note of notes) {
     const target = deck.querySelector(`#${CSS.escape(note.dataset.note)} .copy`);
@@ -54,7 +53,10 @@ export function startStudentLesson(progress) {
     const state = progress.statoProtetto()?.stato;
     const teacherReview = Boolean(window.MOCorrezioneDati && event.detail?.data);
     authorized = state === 'nuovo' || state === 'in_corso' || teacherReview;
-    if (authorized) showLesson();
+    if (authorized) {
+      if (lesson) showLesson();
+      else caricaLezione(teacherReview);
+    }
     else status.textContent = 'Entra da «I miei lavori» per aprire la lezione.';
   });
 
@@ -70,23 +72,29 @@ export function startStudentLesson(progress) {
     if (event.persisted) location.reload();
   });
 
-  // Le due viste leggono le stesse slide. Solo questa pagina monta i campi e il salvataggio.
-  fetch(new URL('anzianita-societa-welfare.html', location.href), { cache: 'no-cache' })
-    .then(response => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.text();
-    })
-    .then(html => {
-      const source = new DOMParser().parseFromString(html, 'text/html');
+  // Durante la correzione la scheda è aperta dal docente con la propria sessione.
+  async function caricaLezione(teacherReview) {
+    try {
+      const dati = teacherReview
+        ? await window.MODocente.chiamaFunzione('uda9-lezione', {vista:'docente'})
+        : await AreaAlunni.lezioneAnzianita();
+      if (!authorized || started) return;
+      if (dati?.vista !== (teacherReview ? 'docente' : 'studente') || !dati.html) throw Error();
+      const source = new DOMParser().parseFromString(dati.html, 'text/html');
       const style = source.querySelector('#lesson-styles');
       const deck = source.querySelector('.deck');
       const index = source.querySelector('#index-dialog');
-      if (!style || !deck || !index) throw new Error('Presentazione incompleta');
+      if (!style || !deck || !index) throw Error('Presentazione incompleta');
+      if (teacherReview) {
+        deck.querySelector('.over').textContent = 'UDA 9 · Scheda studente';
+        deck.querySelector('.lesson-key').textContent = 'Usa l’indice per leggere gli appunti e le risposte salvate.';
+      }
       lesson = { style, deck, index };
       showLesson();
-    })
-    .catch(error => {
-      console.error('[Anzianità] Lezione non caricata:', error);
-      status.textContent = 'Non riesco ad aprire le slide. Ricarica la pagina per riprovare.';
-    });
+    } catch (error) {
+      if (authorized) status.textContent = error.code === '42501'
+        ? 'Sessione scaduta. Accedi di nuovo per aprire la scheda.'
+        : 'Non riesco ad aprire le slide. Ricarica la pagina per riprovare.';
+    }
+  }
 }

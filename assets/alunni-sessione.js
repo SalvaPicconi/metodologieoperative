@@ -164,6 +164,8 @@ export const AreaAlunni = {
     },
 
     lavori: () => chiama('alunni_lavori'),
+    lezioneAnzianita: () => chiama('uda9-lezione', { vista: 'studente' },
+        { funzioneEdge: true, signal: AbortSignal.timeout(15000) }),
     messaggioTutorAda: () => chiama('dossier-ada-tutor', {},
         { funzioneEdge: true, signal: AbortSignal.timeout(10000) }),
     laboratorioSsasApri: tappa => chiama('laboratorio_ssas_apri', { p_tappa: tappa }),

@@ -10,11 +10,13 @@ const chiave = 'compito-anzianita-societa-welfare';
 const intervallo = 15000;
 let schema, sessione;
 async function leggiSchema() {
-    const [lim, scheda] = await Promise.all(['', '-studente'].map(async suffix => {
-        const res = await fetch('materiali/quinto/anzianita-societa-welfare' + suffix + '.html', {cache:'no-cache'});
-        if (!res.ok) throw Error('Lezione non disponibile');
-        return new DOMParser().parseFromString(await res.text(), 'text/html');
-    }));
+    const [guida, risposta] = await Promise.all([
+        window.MODocente.chiamaFunzione('uda9-lezione', {vista:'docente'}),
+        fetch('materiali/quinto/anzianita-societa-welfare-studente.html', {cache:'no-cache'})
+    ]);
+    if (guida?.vista !== 'docente' || !guida.html || !risposta.ok) throw Error('Lezione non disponibile');
+    const lim = new DOMParser().parseFromString(guida.html, 'text/html');
+    const scheda = new DOMParser().parseFromString(await risposta.text(), 'text/html');
     const attivita = [], note = [];
     lim.querySelectorAll('.slide:not(.study-only)').forEach((slide, i) => {
         const numero = i + 1;
@@ -45,6 +47,7 @@ async function leggiSchema() {
 function pulisci() {
     if (sessione) clearInterval(sessione.timer);
     sessione = null;
+    schema = null;
     for (const id of ['body','stats','message','time','pupil','step','class']) $(id).replaceChildren();
     $('content').hidden = true;
     dialog.classList.remove('q9-compact','q9-aggregate');
