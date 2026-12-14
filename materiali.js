@@ -80,7 +80,24 @@ async function caricaMateriali(sezione, containerId = 'materiali-lista') {
         const materiali = (data[sezione] || []).filter(m => m && m.file);
         const argomenti = (data.argomenti && data.argomenti[sezione]) || [];
 
-        container.innerHTML = renderSezione(materiali, argomenti, container.dataset);
+        // Un percorso già presentato in pagina raccoglie qui anche i materiali aggiunti al suo argomento.
+        const percorso = document.querySelector('[data-argomento-percorso]');
+        const argomentoPercorso = percorso?.dataset.argomentoPercorso;
+        if (percorso) {
+            const fileGiaPresenti = new Set(
+                [...percorso.querySelectorAll('ol a[href]')]
+                    .map(link => link.getAttribute('href').split(/[?#]/)[0])
+            );
+            percorso.querySelector('[data-materiali-percorso]').innerHTML = materiali
+                .filter(m => m.argomento === argomentoPercorso && !fileGiaPresenti.has(m.file))
+                .map(renderCard).join('');
+            const curricolo = percorso.querySelector('[data-curricolo-percorso]');
+            curricolo.innerHTML = renderCurricolo(curricolo.dataset.curricoloPercorso);
+        }
+        const materialiCatalogo = argomentoPercorso
+            ? materiali.filter(m => m.argomento !== argomentoPercorso)
+            : materiali;
+        container.innerHTML = renderSezione(materialiCatalogo, argomenti, container.dataset);
         // I blocchi nascono adesso: un link come biennio.html#arg-welfare va portato lì a mano
         const ancora = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (ancora && container.contains(ancora)) ancora.scrollIntoView();
