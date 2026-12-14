@@ -1,4 +1,4 @@
-import { startPresentation } from './anzianita-presentazione.js?v=20261212e';
+import { startPresentation } from './anzianita-presentazione.js?v=20261214a';
 
 export function mountStudentExercises(deck, exercises, areaUrl) {
   const slots = exercises.map(exercise =>
@@ -10,9 +10,16 @@ export function mountStudentExercises(deck, exercises, areaUrl) {
   courseLink.href = areaUrl;
   courseLink.textContent = 'I miei lavori';
 
-  deck.querySelectorAll('.checkpoint-time').forEach(time => {
-    time.textContent = time.textContent.replace('Scheda studente · ', '');
-  });
+  deck.querySelector('.over').textContent = 'UDA 9 · Scheda studente';
+  deck.querySelector('.lesson-key').textContent = 'Segui il numero della slide sulla LIM. Prendi appunti nei riquadri azzurri e svolgi gli esercizi in quelli gialli. Per annotare altro, apri «I miei appunti». Il docente può leggere la scheda salvata.';
+  const notes = document.querySelectorAll('#student-exercises [data-note]');
+  for (const note of notes) {
+    const target = deck.querySelector(`#${CSS.escape(note.dataset.note)} .copy`);
+    if (!target) return false;
+    const field = note.querySelector('textarea');
+    note.open = Boolean(field.value.trim());
+    target.append(note);
+  }
 
   slots.forEach((slot, position) => slot.append(exercises[position]));
   return true;
@@ -38,6 +45,9 @@ export function startStudentLesson(progress) {
     launch.after(deck, index);
     startPresentation(deck, { exploreOnMobile: false });
     started = true;
+    if (progress.statoProtetto()?.modificabile && !window.MOCorrezioneDati) {
+      document.body.classList.add('lesson-ready');
+    }
   }
 
   window.addEventListener('mo:progress-restored', event => {
@@ -50,6 +60,7 @@ export function startStudentLesson(progress) {
 
   window.addEventListener('mo:alunno-sessione-scaduta', () => {
     authorized = false;
+    document.body.classList.remove('lesson-ready');
     if (lesson?.index.open) lesson.index.close();
     if (lesson) lesson.deck.hidden = true;
     launch.hidden = false;

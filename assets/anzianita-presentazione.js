@@ -45,6 +45,16 @@ export function startPresentation(deck, { exploreOnMobile = true } = {}) {
   let current = slideFromHash();
   let lastPresented = presentation.includes(current) ? current : 0;
 
+  const cue = deck.querySelector('#lesson-cue');
+  const nextCue = deck.querySelector('#next-cue');
+  const filter = indexDialog.querySelector('#activity-filter');
+  const moments = slides.map(slide => {
+    const panel = slide.querySelector('.pause, .task');
+    if (!panel) return null;
+    const label = panel.dataset.cue || panel.querySelector('b').textContent;
+    return { panel, label, guided: panel.classList.contains('guided') };
+  });
+
   const chapterNames = new Map([
     ['inizio', '01   Popolazione e società'],
     ['partecipazione', '02   Salute e autonomia'],
@@ -70,6 +80,13 @@ export function startPresentation(deck, { exploreOnMobile = true } = {}) {
     button.type = 'button';
     const number = presentation.indexOf(index) + 1;
     button.textContent = number ? number + '. ' + slideTitle(index) : slideTitle(index);
+    const moment = moments[index];
+    if (moment) {
+      const tag = document.createElement('span');
+      tag.className = moment.guided ? 'activity-tag guided' : 'activity-tag';
+      tag.textContent = moment.label;
+      button.append(tag);
+    }
     button.addEventListener('click', () => {
       indexDialog.close();
       if (!presentation.includes(index) && !exploring) setMode(true, { persist: true });
@@ -80,7 +97,37 @@ export function startPresentation(deck, { exploreOnMobile = true } = {}) {
     return button;
   });
 
+  function filterIndex(active) {
+    filter.setAttribute('aria-pressed', String(active));
+    indexButtons.forEach((button, index) => {
+      button.parentElement.hidden = active && !moments[index];
+    });
+    indexList.querySelectorAll('ul').forEach(list => {
+      list.hidden = !list.querySelector('li:not([hidden])');
+      list.previousElementSibling.hidden = list.hidden;
+    });
+  }
+  filter.addEventListener('click', () => filterIndex(filter.getAttribute('aria-pressed') !== 'true'));
+
+  cue.addEventListener('click', () => {
+    const panel = moments[current]?.panel;
+    if (!panel) return;
+    panel.scrollIntoView({ block: 'center' });
+    const field = slides[current].querySelector('.pause :is(input, select, textarea), .lab textarea');
+    if (field) field.focus();
+  });
+
   function updateControls() {
+    const moment = moments[current];
+    cue.hidden = !moment;
+    if (moment) {
+      cue.textContent = moment.label + ' ↓';
+      cue.classList.toggle('guided', moment.guided);
+      cue.setAttribute('aria-label', 'Vai alla consegna · ' + moment.label);
+    }
+    const upcoming = moments.findIndex((entry, index) => entry && index > current);
+    nextCue.hidden = Boolean(moment) || upcoming < 0;
+    if (!nextCue.hidden) nextCue.textContent = 'Alla slide ' + (upcoming + 1) + ' · ' + moments[upcoming].label;
     indexButtons.forEach((button, index) => {
       if (index === current) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
@@ -163,6 +210,11 @@ export function startPresentation(deck, { exploreOnMobile = true } = {}) {
   });
 
   deck.querySelector('#index-button').addEventListener('click', () => {
+    filterIndex(false);
+    indexButtons.forEach((button, index) => {
+      const note = slides[index].querySelector('.free-note textarea, .guided textarea');
+      button.classList.toggle('has-notes', Boolean(note?.value.trim()));
+    });
     indexDialog.showModal();
     indexButtons[current].focus();
   });

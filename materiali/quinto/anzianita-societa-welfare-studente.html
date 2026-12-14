@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="page-id" content="/materiali/quinto/anzianita-societa-welfare-studente.html">
-  <title>Anzianità, società e welfare · Lezione studente</title>
+  <title>Anzianità, società e welfare · Scheda studente</title>
   <style id="student-styles">
     body.student-mode { margin: 0; background: #102345; color: #fffaf0; font-family: DM, system-ui, sans-serif; }
     [hidden] { display: none !important; }
@@ -14,6 +14,7 @@
     .student-mode .slide { min-height: calc(100svh - 2 * var(--bar) - 62px); }
     .explore .student-mode .slide { min-height: 0; }
     .student-mode .deck-footer { position: sticky; }
+    .student-mode:not(.lesson-ready) #mo-salva { display: none; }
     .student-mode #mo-barra {
       position: relative; inset: auto; margin: 0 auto .75rem; width: max-content;
       max-width: calc(100% - 1.25rem); border: 1px solid #d7d9d8; border-radius: .75rem;
@@ -26,7 +27,15 @@
       border: 1px solid #6c8499; border-radius: .35rem; background: #fffdf9; color: #1d3145;
       font: 1rem/1.35 DM, system-ui, sans-serif; box-sizing: border-box;
     }
-    .student-exercise textarea { resize: vertical; }
+    .student-exercise textarea { resize: vertical; line-height: 1.6; }
+    .student-exercise select { white-space: normal; min-width: 0; }
+    .student-mode .student-exercise { scroll-margin-block: 5rem; }
+    .student-mode .free-note { background: #e5f3fa; border-radius: .6rem; color: #123559; padding: 0 .85rem; margin: 0; }
+    .free-note summary { color: #104c69; font-size: 1rem; padding: .75rem 0; }
+    .free-note textarea { margin-bottom: .85rem; }
+    .student-mode .free-note textarea,.student-mode .guided textarea {
+      background: repeating-linear-gradient(#fff 0 calc(1.6em - 1px), #d9e7f0 calc(1.6em - 1px) 1.6em) 0 .45rem;
+    }
     .student-exercise :is(input, select, textarea):focus-visible {
       outline: 3px solid #d2924f; outline-offset: 2px;
     }
@@ -72,6 +81,128 @@
         <option>Centro diurno</option>
       </select>
     </fieldset>
+    <details class="student-exercise free-note" data-note="due-livelli">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_due_livelli" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 2" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="generazioni">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_generazioni" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 3" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="cause">
+      <textarea id="appunti_cause" autocomplete="off" aria-labelledby="domanda-cause" rows="3" maxlength="600" placeholder="Scrivi i tuoi appunti…"></textarea>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="italia-oggi">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_italia_oggi" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 5" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="solitudine">
+      <select id="esercizio_solitudine" autocomplete="off" aria-labelledby="domanda-solitudine">
+        <option value="">Scegli una risposta</option>
+        <option>Sì, perché abita da solo.</option>
+        <option>No, bisogna chiedergli come si sente.</option>
+        <option>No, vedere amici esclude la solitudine.</option>
+      </select>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="famiglie">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_famiglie" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 6" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="partecipazione">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_partecipazione" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 7" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="relazioni">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_relazioni" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 8" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="recupero">
+      <textarea id="esercizio_recupero" autocomplete="off" aria-labelledby="domanda-recupero" rows="2" maxlength="300" placeholder="Scrivi una frase…"></textarea>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="fragilita">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_fragilita" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 9" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="scelta">
+      <textarea id="appunti_scelta" autocomplete="off" aria-labelledby="domanda-scelta" rows="3" maxlength="600" placeholder="Scrivi i tuoi appunti…"></textarea>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="welfare">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_welfare" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 11" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="attivita">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_attivita" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 12" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="sistema-welfare">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_sistema_welfare" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 13" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="rete">
+      <select id="esercizio_rete" autocomplete="off" aria-labelledby="domanda-rete">
+        <option value="">Scegli una risposta</option>
+        <option>La cooperativa e poi il Comune</option>
+        <option>Il Comune e poi la cooperativa</option>
+        <option>Il familiare e poi il Comune</option>
+      </select>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="welfare-mix">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_welfare_mix" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 14" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="lavoro-cura">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_lavoro_cura" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 15" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="prestazione">
+      <textarea id="appunti_prestazione" autocomplete="off" aria-labelledby="domanda-prestazione" rows="3" maxlength="600" placeholder="Scrivi i tuoi appunti…"></textarea>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="domiciliarita">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_domiciliarita" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 17" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="altre-risposte">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_altre_risposte" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 18" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="bisogno">
+      <textarea id="esercizio_bisogno" autocomplete="off" aria-labelledby="domanda-esercizio-bisogno" rows="2" maxlength="300" placeholder="Scrivi una frase…"></textarea>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="domanda-bisogno">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_domanda_bisogno" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 19" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="valutazione">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_valutazione" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 20" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="invecchiamento-attivo">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_invecchiamento_attivo" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 21" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="cohousing">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_cohousing" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 22" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="accesso">
+      <select id="esercizio_accesso" autocomplete="off" aria-labelledby="domanda-accesso">
+        <option value="">Scegli una risposta</option>
+        <option>La prenotazione della visita</option>
+        <option>L’ingresso nell’edificio</option>
+        <option>Il trasporto di ritorno</option>
+      </select>
+    </fieldset>
+    <details class="student-exercise free-note" data-note="mobilita-accesso">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_mobilita_accesso" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 23" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <details class="student-exercise free-note" data-note="politiche-futuro">
+      <summary>I miei appunti</summary>
+      <textarea id="appunti_politiche_futuro" rows="3" maxlength="600" autocomplete="off" aria-label="Appunti liberi, slide 24" placeholder="Un esempio, una parola nuova o una domanda…"></textarea>
+    </details>
+    <fieldset class="student-exercise" data-exercise="sintesi">
+      <textarea id="appunti_sintesi" autocomplete="off" aria-labelledby="domanda-sintesi" rows="3" maxlength="600" placeholder="Scrivi i tuoi appunti…"></textarea>
+    </fieldset>
     <fieldset class="student-exercise" data-exercise="osservare">
       <textarea id="laboratorio_osservare" rows="2" maxlength="300" autocomplete="off" aria-labelledby="domanda-osservare"></textarea>
     </fieldset>
@@ -85,13 +216,17 @@
   <script>
     window.MO_PROGRESS_CONFIG = {
       requireAreaAlunni: true,
-      inputSelector: '.student-exercise :is(input, select, textarea)'
+      inputSelector: '.student-exercise :is(input, select, textarea)',
+      // Prima del ripristino i campi sono vuoti anche per chi ha già lavorato.
+      onBeforeSave(data) {
+        return document.body.classList.contains('lesson-ready') ? data : { __skipSave: true };
+      }
     };
   </script>
   <script src="../../assets/correzione-in-pagina.js?v=20261212"></script>
   <script type="module">
     import { Progress } from '../../assets/progress.js?v=20261212';
-    import { startStudentLesson } from '../../assets/anzianita-studente.js?v=20261212e';
+    import { startStudentLesson } from '../../assets/anzianita-studente.js?v=20261214a';
     startStudentLesson(Progress);
   </script>
   <script type="module" src="../../assets/progress-global.js?v=20261212"></script>
