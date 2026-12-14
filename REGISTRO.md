@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-14** · Codex · Nella scheda studente dell’UDA 9 si possono salvare appunti liberi e guidati e svolgere otto esercizi brevi. La Guida docente alla LIM segnala le stesse attività con tempi e consegne. Commit `6dd3056`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49212615706).
+
 - **2026-12-14** · Codex · In Quinta, l’UDA 9 raccoglie in un’unica sezione tre box numerati per la lezione, il laboratorio e il dossier di Ada, con una versione leggibile su telefono. Commit `782f904`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49210607770).
 
 - **2026-12-13** · Codex · L’UDA 9 presenta il percorso, il passaggio di consegne e il caso su schemi leggibili. Ogni risposta del dossier ha una domanda di autocontrollo e un link al criterio della rubrica. Commit `d9d7f19`, [rilascio Aruba verificato](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49169844263).
