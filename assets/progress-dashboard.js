@@ -83,6 +83,9 @@ document.addEventListener('DOMContentLoaded', () => {
         progressModalBody: byId('progress-modal-body')
     });
 
+    elements.dashboard.addEventListener('click', event => {
+        if (event.target.closest('[data-quadro-uda9]')) mostraQuadro();
+    });
     elements.loginForm.addEventListener('submit', handleLogin);
     elements.refreshBtn.addEventListener('click', refreshDashboard);
     window.setInterval(aggiornaLavoriInVista, AGGIORNAMENTO_LAVORI_MS);
@@ -162,6 +165,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.MODocente?.attivo()) mostraDashboard();
 });
 
+async function mostraQuadro() {
+    const session = dashboardState.session;
+    let apriQuadro;
+    try {
+        ({ apriQuadro } = await import('./quadro-uda9.js?v=20261214'));
+    } catch {
+        elements.lastRefresh.textContent = 'Quadro non disponibile. Ricarica la pagina per riprovare.';
+        return;
+    }
+    if (session !== dashboardState.session || byId('quadro-uda9').open) return;
+    if (!window.MODocente.attivo()) return mostraAccesso('Sessione docente scaduta. Accedi di nuovo.');
+    if (!dashboardState.ready) return;
+    const anno = selectedSchoolYear();
+    const classi = dashboardState.records.filter(r => r.year === anno).map(r => r.class_code);
+    apriQuadro(anno, classi, dashboardState.classCode, () => mostraAccesso('Sessione docente scaduta. Accedi di nuovo.'));
+}
+
 function mostraDashboard() {
     elements.overlay.classList.add('hidden');
     elements.dashboard.classList.remove('hidden');
@@ -170,6 +190,7 @@ function mostraDashboard() {
 }
 
 function mostraAccesso(messaggio) {
+    byId('quadro-uda9').close();
     dashboardState.session++;
     dashboardState.ready = false;
     dashboardState.ultimoElenco = null;
@@ -297,6 +318,7 @@ async function refreshDashboard(_event, automatico = false) {
         if (session !== dashboardState.session) return;
         renderPeriods();
         renderDashboard();
+        if (initial && new URLSearchParams(location.search).get('vista') === 'uda9') mostraQuadro();
         elements.lastRefresh.textContent = `Aggiornato alle ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' })}`;
     } catch (error) {
         if (session !== dashboardState.session) return;
@@ -478,6 +500,10 @@ function renderDashboard() {
     ]);
     if (dashboardState.ready && !classes.has(dashboardState.classCode)) dashboardState.classCode = '';
     const code = dashboardState.classCode;
+    byId('q9-classe').hidden = !/^5/.test(code);
+    for (const button of document.querySelectorAll('[data-quadro-uda9]')) {
+        button.disabled = !dashboardState.ready || selectedSchoolYear() === 'undated';
+    }
     const scope = JSON.stringify([selectedSchoolYear(), code]);
     if (dashboardState.renderedClass !== scope) {
         elements.activityGroupsContainer.replaceChildren();
