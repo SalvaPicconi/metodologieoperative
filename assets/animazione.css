@@ -1,0 +1,78 @@
+/* Laboratorio e materiali dell'UDA 3 */
+.an-percorso { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; margin:1.6rem 0 2.4rem; }
+.an-percorso article { display:flex; flex-direction:column; padding:1.5rem; border:1px solid #dfe5ec; border-radius:14px; background:white; box-shadow:0 6px 21px #17385a08; }
+.an-percorso article:nth-child(1) { --sfondo:#e7f5f2; --accento:#1b6f5f; }
+.an-percorso article:nth-child(2) { --sfondo:#f1f8e7; --accento:#447010; }
+.an-percorso article:nth-child(3) { --sfondo:#fdebf2; --accento:#b40d4f; }
+.an-percorso .an-fase { display:flex; align-items:center; justify-content:space-between; color:var(--accento); font-size:.85rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+.an-fase svg { width:3.6rem; height:3.6rem; padding:.7rem; background:var(--sfondo); border-radius:50%; }
+.an-percorso h3 { margin:.85rem 0 .45rem; color:#17385a; font:400 clamp(1.55rem,2.1vw,2rem)/1.13 'DM Serif',Georgia,serif; }
+.an-percorso article p { margin:0 0 1.25rem; line-height:1.55; }
+.an-entra { display:flex; justify-content:space-between; gap:.3rem; padding:.8rem 1rem; background:#17385a; color:white!important; border-radius:7px; text-decoration:none; margin-top:auto; font-weight:600; }
+.an-entra:hover { background:#234f77; }
+.an-altro { display:block; font-size:.92rem; color:#17385a; margin-top:.85rem; text-underline-offset:.2em; }
+.an-intro { padding-top:1.8rem; }
+.an-intro h1 { margin:.6rem 0; font:400 clamp(2.1rem,4vw,3.55rem)/1.08 'DM Serif',Georgia,serif; color:#17385a; }
+.an-intro p { margin:0; }
+.an-intro a { color:#17385a; text-underline-offset:.23em; }
+.an-download { padding:1.4rem; margin-bottom:1.8rem; background:white; border:1px solid #dfe5ec; border-radius:14px; }
+.an-download h2 { margin:0 0 .8rem; font-size:1.55rem; }
+.an-download a { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-top:1px solid #dfe5ec; padding:.75rem 0; color:#17385a; text-decoration:none; }
+.an-download a:hover { text-decoration:underline; }
+.an-download b { color:#bb1057; font-size:.85rem; white-space:nowrap; }
+.animazione [hidden] { display:none!important; }
+.animazione :is(textarea,select,input,button) { font-family:inherit; font-size:1rem; }
+.animazione .button:disabled { opacity:.58; cursor:default; }
+.animazione details { background:white; border:1px solid var(--color-line); padding:.75rem 1rem; margin:1rem 0; }
+.animazione summary { cursor:pointer; font-weight:600; color:var(--color-primary); }
+.animazione summary::marker { color:var(--tinta-testo); }
+.animazione .sintesi { margin:1rem 0 2rem; background:white; display:grid; grid-template-columns:1fr 3fr; border:1px solid var(--color-line); }
+.sintesi dt,.sintesi dd { margin:0; padding:1rem 1.2rem; border-bottom:1px solid var(--color-line); }
+.sintesi dt { background:var(--tinta-tenue); font-weight:600; color:var(--color-primary); }
+.animazione .domanda:first-child label { margin-top:0; }
+.animazione label { color:#17385a; margin:1.6rem 0 0; font-size:1.12rem; }
+.animazione .nota { margin:.2rem 0 .55rem; font-size:.96rem; }
+.animazione textarea { min-height:4rem; }
+.animazione :focus-visible { outline:3px solid #d6105f; outline-offset:3px; }
+.animazione .prova { margin-top:1rem; }
+.riscontro,#riepilogo { padding:1.15rem; background:var(--tinta-tenue); margin:1rem 0; overflow-wrap:anywhere; }
+.riscontro p,.caso p:last-child { margin-bottom:0; }
+#ap_caso { max-width:7rem; }
+#lim { color:#17385a; width:min(94vw,1100px); border:0; border-top:8px solid var(--lime); padding:2rem; font-size:clamp(1.2rem,2.6vw,2rem); overflow-wrap:anywhere; }
+#lim::backdrop { background:#102b48; }
+#lim p,#riepilogo p { white-space:pre-wrap; }
+#lim h3 { color:#447010; }
+.carte { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.caso { padding:1.3rem; border:1px solid #cad6dd; background:white; border-top:4px solid var(--tinta); }
+.mazzo:nth-of-type(2) .caso { --tinta:var(--rosa); --tinta-testo:var(--rosa-testo); }
+.mazzo:nth-of-type(3) .caso { --tinta:var(--lime); --tinta-testo:var(--lime-testo); }
+#scheda .caso { background:var(--tinta-tenue); }
+.animazione .piede { align-items:center; }
+@media(max-width:760px) {
+  .animazione .testata--archi::after { display:none; }
+  .animazione .testata--archi h1 { padding-right:0; overflow-wrap:anywhere; }
+  .animazione select { white-space:normal; }
+}
+.animazione.primo-ingresso :is(#mo-barra,#mo-area-avviso,#mo-barra-spazio) { display:none!important; }
+@media(max-width:850px) {
+  .an-percorso,.carte,.animazione .sintesi { grid-template-columns:1fr; }
+  .sintesi dt { padding:.55rem 1rem; }
+  .an-percorso article { padding:1.15rem; }
+  .an-download { padding:1rem; }
+  .animazione .sezione > h2 { align-items:flex-start; }
+}
+@media print {
+  .animazione .piede,.animazione #mo-barra,.animazione #mo-barra-spazio,.casi .testata,.casi .mazzo h2 {display:none!important}
+  .casi .mazzo + .mazzo { break-before:page; }
+  .casi .carte { grid-template-columns:1fr 1fr; gap:3mm; }
+  .casi .caso { font-size:10pt; line-height:1.25; padding:3mm; min-height:80mm; break-inside:avoid; }
+  .casi .caso p,.casi .caso h3 { margin:0 0 2mm; }
+  .casi .caso h3 { font-size:12pt; }
+  .stampa-progetto .testata,.stampa-progetto main > :not(form),.stampa-progetto form > :not(#progetto),.stampa-progetto #progetto > :not(#riepilogo) { display:none!important; }
+  .stampa-progetto #riepilogo { padding:0; margin:0; background:white; }
+  .stampa-progetto #riepilogo h3 { margin:.65em 0 0; font-size:12pt; }
+  .stampa-progetto #riepilogo p { margin:0 0 .4em; }
+  .animazione .sintesi { display:block; }
+  .sintesi dt { break-after:avoid; }
+  .sintesi dd { break-inside:avoid; }
+}

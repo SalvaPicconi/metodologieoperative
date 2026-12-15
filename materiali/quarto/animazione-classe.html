@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il gioco in classe · Metodologie Operative</title>
+<link rel="stylesheet" href="../../assets/materiale.css">
+<link rel="stylesheet" href="../../assets/animazione.css">
+</head>
+<body data-tinta="lime" class="animazione classe">
+<div class="shell">
+<nav class="barra" aria-label="Percorso">
+<a href="../../lab_animazione.html">← Animazione</a>
+<a href="../../quarto.html#arg-uda-4-3">Materiali di quarta · UDA 3</a>
+<a class="sito" href="animazione-laboratorio.html">Progettazione →</a>
+</nav>
+<header class="testata testata--archi">
+<p class="occhiello">Metodologie Operative · 2 · Applicazione in classe</p>
+<h1>Il gioco in classe</h1>
+<p class="lead">Scegli liberamente un gioco da proporre alla classe oppure racconta quello che avete già fatto. Per spiegare la scelta usa solo la scheda di sintesi.</p>
+</header>
+<main>
+<p><a class="button" href="#scrivi">Scrivi il gioco svolto o da svolgere</a></p>
+<h2 id="sintesi">Scheda di sintesi</h2><dl class="sintesi">
+<dt>Animazione</dt><dd>«Anima» e «azione» richiamano l’idea di dare anima all’azione. Nell’animazione fai emergere le risorse personali, liberi l’espressività e alleni la creatività.</dd>
+<dt>Le tre dimensioni</dt><dd><strong>Personale</strong> · Rifletti sull’esperienza vissuta.<br><strong>Interpersonale</strong> · Conosci gli altri e sviluppi empatia.<br><strong>Collaborativa</strong> · Partecipi, cresci in autonomia e ti senti parte del gruppo.</dd>
+<dt>Le aree di interesse</dt><dd>Creatività, espressività multilinguistica (esprimersi attraverso linguaggi diversi), socialità, fisicità e area ludica.</dd>
+<dt>Il senso del gioco</dt><dd>Divertirsi, inventare, fantasticare, sperimentare e stare insieme sono occasioni di crescita personale.</dd>
+<dt>I tre livelli di esperienza</dt><dd><strong>Emotivo-affettivo</strong> · Come vivi le relazioni e quali comportamenti ti aiutano a stare con gli altri.<br><strong>Cognitivo</strong> · Come pensi, interpreti e agisci.<br><strong>Esistenziale</strong> · Quale significato attribuisci all’esperienza.</dd>
+<dt>Le funzioni della comunicazione</dt><dd><strong>Espressiva</strong> · Comunichi pensieri e stati d’animo.<br><strong>Contatto sociale</strong> · Crei legami e occasioni di incontro.<br><strong>Stimolazione</strong> · Favorisci l’attenzione a ciò che accade intorno.</dd>
+</dl>
+<h2 id="scrivi">Il gioco svolto o da svolgere in classe</h2>
+<p>Se pensi di aggiornare la scheda dopo la prova, salvala come bozza. Premi «Consegna» quando hai finito.</p><div id="accesso" class="riquadro"><p role="status">Apro il tuo lavoro…</p><a class="button" href="../../area_alunni.html" hidden>Entra con classe e codice</a></div>
+<form id="lavoro" hidden autocomplete="off">
+<div class="riquadro">
+<div class="domanda"><label for="ag_stato">Avete già fatto il gioco in classe?</label>
+<select id="ag_stato" name="ag_stato" required><option value="">Seleziona…</option><option>Da svolgere</option><option>Già svolto</option></select></div>
+<div class="domanda"><label for="ag_titolo">Titolo del gioco</label><p class="nota" id="aiuto-ag_titolo">Dagli un titolo.</p><input type="text" id="ag_titolo" name="ag_titolo" required aria-describedby="aiuto-ag_titolo" maxlength="100"></div>
+<div class="domanda"><label for="ag_regole">Come si svolge o si è svolto il gioco?</label><p class="nota" id="aiuto-ag_regole">Spiega le regole e che cosa fa ciascuno. Se avete già giocato, racconta anche un momento della prova, senza scrivere nomi.</p><textarea id="ag_regole" name="ag_regole" required aria-describedby="aiuto-ag_regole" rows="4" maxlength="550"></textarea></div>
+<div class="domanda"><label for="ag_motivo">Quale aspetto della scheda di sintesi riconosci nel gioco?</label><p class="nota" id="aiuto-ag_motivo">Collega una voce della scheda a quello che vuoi far sperimentare o che hai osservato in classe.</p><textarea id="ag_motivo" name="ag_motivo" required aria-describedby="aiuto-ag_motivo" rows="3" maxlength="400"></textarea></div>
+</div><p class="definizione"><strong>Dopo la prova, parlatene insieme.</strong> In quale momento vi siete sentiti parte del gruppo? Che cosa avete scoperto degli altri o di voi stessi?</p><div class="strumenti"><button class="button secondario" type="button" id="presenta">Mostra il gioco alla classe</button></div><dialog id="lim"><button type="button" class="button secondario" id="chiudi">Chiudi</button><div></div></dialog>
+<p id="esito" role="status"></p>
+<div class="strumenti">
+<button class="button secondario" type="button" data-save-progress disabled>Salva bozza</button>
+<button class="button" id="consegna" type="submit" disabled>Consegna</button>
+</div></form>
+</main>
+<footer class="piede"><a href="../../lab_animazione.html">Tutte le tappe e i materiali</a><div class="strumenti"><a class="button" href="animazione-laboratorio.html">Progettazione</a></div></footer>
+</div>
+<script src="../../assets/materiale.js"></script>
+<script>
+window.MO_PROGRESS_CONFIG = {
+    requireAreaAlunni: true, autoSave: true, pagePath: location.pathname,
+    inputSelector: '#lavoro [name]', consegnaCampo: '_anim_consegnato',
+    onRestore(dati) { this.precedenti = dati || {}; },
+    onBeforeSave(dati) {
+        const valori = Object.values(dati);
+        const compilati = valori.filter(v => v.trim()).length;
+        return { ...this.precedenti, ...dati, _meta: { ...this.precedenti?._meta, campiCompilati: compilati,
+            totale: valori.length, percentuale: Math.round(100 * compilati / valori.length) } };
+    }
+};
+</script>
+<script src="../../assets/correzione-in-pagina.js?v=20261213adaia"></script>
+<script type="module" src="../../assets/progress.js?v=20261212"></script>
+<script type="module" src="../../assets/animazione.js?v=20261215"></script>
+<script type="module" src="../../assets/progress-global.js?v=20261213ada"></script>
+</body>
+</html>
