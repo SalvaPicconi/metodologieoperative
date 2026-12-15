@@ -105,6 +105,10 @@ function pulisciBozze() {
     } catch { }
 }
 
+function annunciaAggiornamento() {
+    window.dispatchEvent(new CustomEvent('mo:alunno-sessione-aggiornata'));
+}
+
 export const AreaAlunni = {
     attiva: () => Boolean(leggi()),
 
@@ -125,6 +129,7 @@ export const AreaAlunni = {
                 if (!precedente || precedente.pseudonimo !== p.pseudonimo || precedente.classe !== p.classe) pulisciBozze();
                 window.sessionStorage.setItem('mo:alunno-profilo', JSON.stringify({ pseudonimo: p.pseudonimo, classe: p.classe }));
             } catch { pulisciBozze(); }
+            annunciaAggiornamento();
         }
         return riga ? riga.esito : 'non_riconosciuto';
     },
@@ -133,6 +138,11 @@ export const AreaAlunni = {
         const s = leggi();
         scrivi(null);
         pulisciBozze();
+        annunciaAggiornamento();
+        if (document.querySelector('script[src^="/assets/tutor-del-prof.js"]')) {
+            this.messaggioTutorSito({ operazione: 'esci' }, AbortSignal.timeout(3000))
+                .catch(() => {}).finally(annunciaAggiornamento);
+        }
         try { window.sessionStorage.removeItem(ERA_ATTIVO); } catch { }
         // Anche classe e codice inseriti nelle attività: sul computer condiviso chi arriva dopo non entra al posto suo.
         try {
@@ -161,6 +171,18 @@ export const AreaAlunni = {
 
     profiloSalvato() {
         try { return JSON.parse(window.sessionStorage.getItem('mo:alunno-profilo') || 'null'); } catch { return null; }
+    },
+
+    async messaggioTutorSito(dati, signal) {
+        const sessione = leggi();
+        const risposta = await fetch('/api/tutor.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(sessione ? { ...dati, p_token: sessione.token } : dati),
+            signal,
+            cache: 'no-store',
+        });
+        return { stato: risposta.status, dati: await risposta.json() };
     },
 
     lavori: () => chiama('alunni_lavori'),

@@ -1,0 +1,260 @@
+import { AreaAlunni } from './alunni-sessione.js?v=20261215tutor';
+const widget = document.createElement('aside');
+widget.className = 'tutor-prof';
+widget.hidden = true;
+widget.setAttribute('aria-label', 'Tutor del Prof.');
+widget.innerHTML = `
+  <section class="tp-panel" id="tp-panel" aria-labelledby="tp-titolo" hidden>
+    <header class="tp-header">
+      <span class="tp-icona" aria-hidden="true">✦</span>
+      <h2 id="tp-titolo">Tutor del Prof.</h2>
+      <button class="tp-comando" type="button" data-sposta aria-label="Sposta il tutor a sinistra" title="Sposta il tutor">⇆</button>
+      <button class="tp-comando" type="button" data-chiudi aria-label="Chiudi il tutor">×</button>
+    </header>
+    <div class="tp-messaggi" role="log" aria-label="Conversazione" aria-live="polite">
+
+    </div>
+    <div class="tp-scelte" aria-label="Domande suggerite">
+      <button type="button" data-domanda="Come trovo e riprendo un’attività?">Come uso il sito?</button>
+      <button type="button" data-domanda="Mi spieghi l’argomento di questa pagina?">Spiegami la pagina</button>
+    </div>
+    <p class="tp-stato" role="status" hidden></p>
+    <p class="tp-riservatezza" id="tp-riservatezza">Evita nomi, codici e altri dati personali.
+      <button class="tp-esci" type="button" data-esci hidden>Esci dal tutor</button>
+    </p>
+    <form class="tp-form">
+      <input type="text" aria-label="Scrivi al Tutor del Prof." aria-describedby="tp-riservatezza" placeholder="Scrivi una domanda" maxlength="400" autocomplete="off" required>
+      <button type="submit" class="tp-invia">Invia</button>
+    </form>
+  </section>
+  <button class="tp-apri" type="button" aria-expanded="false" aria-controls="tp-panel">
+    <span class="tp-icona" aria-hidden="true">✦</span><span>Tutor del Prof.</span>
+  </button>`;
+document.body.append(widget);
+
+const panel = widget.querySelector('.tp-panel');
+const toggle = widget.querySelector('.tp-apri');
+const messaggi = widget.querySelector('.tp-messaggi');
+const sposta = widget.querySelector('[data-sposta]');
+const stato = widget.querySelector('.tp-stato');
+const form = widget.querySelector('.tp-form');
+const input = form.elements[0];
+const invia = form.querySelector('button');
+const scelte = widget.querySelector('.tp-scelte');
+const esci = widget.querySelector('[data-esci]');
+const cronologia = [];
+
+try {
+    if (localStorage.getItem('mo:tutor-lato') === 'sinistra') widget.dataset.lato = 'sinistra';
+} catch { }
+
+let controlloSessione = 0;
+let attivita = null;
+
+async function verificaSessione() {
+    const controllo = ++controlloSessione;
+    try {
+        const esito = await AreaAlunni.messaggioTutorSito({ operazione: 'stato' }, AbortSignal.timeout(8000));
+        if (controllo !== controlloSessione) return false;
+        if (!esito.dati.attivo) {
+            nascondiPerSessione();
+            return false;
+        }
+        esci.hidden = !esito.dati.solo_tutor;
+        if (widget.hidden) {
+            widget.hidden = false;
+            messaggio('tutor', 'Ti aiuto a muoverti nel sito e a capire i materiali.');
+        }
+        document.documentElement.classList.add('tutor-prof-attivo');
+        return true;
+    } catch {
+        if (controllo === controlloSessione) nascondiPerSessione();
+        return false;
+    }
+}
+
+function nascondiPerSessione() {
+    controlloSessione++;
+    attivita?.abort();
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    widget.hidden = true;
+    messaggi.replaceChildren();
+    cronologia.length = 0;
+    input.value = '';
+    document.documentElement.classList.remove('tutor-prof-attivo');
+}
+
+window.addEventListener('mo:alunno-sessione-aggiornata', () => {
+    nascondiPerSessione();
+    verificaSessione();
+});
+window.addEventListener('mo:alunno-sessione-scaduta', nascondiPerSessione);
+window.addEventListener('pageshow', verificaSessione);
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) verificaSessione();
+});
+verificaSessione();
+
+esci.addEventListener('click', async () => {
+    try {
+        await AreaAlunni.messaggioTutorSito({ operazione: 'esci' }, AbortSignal.timeout(8000));
+        nascondiPerSessione();
+    } catch {
+        messaggio('tutor', 'Non sono riuscito a chiudere l’accesso. Riprova.');
+    }
+});
+
+const accesso = document.querySelector('#aa-form');
+if (accesso) {
+    const accessoria = document.createElement('div');
+    accessoria.className = 'tp-accesso';
+    accessoria.innerHTML = `
+      <button class="aa-esci" type="button" data-entra>Accedi solo al tutor</button>
+      <input type="text" name="sito_web" autocomplete="off" tabindex="-1" hidden>
+      <p class="aa-nota" role="status">Se non hai ancora lavori salvati, puoi usare classe e codice per entrare nel tutor.</p>`;
+    accesso.append(accessoria);
+    const entra = accessoria.querySelector('[data-entra]');
+    const avviso = accessoria.querySelector('p');
+    entra.addEventListener('click', async () => {
+        entra.disabled = true;
+        try {
+            const esito = await AreaAlunni.messaggioTutorSito({
+                operazione: 'accesso_tutor',
+                classe: accesso.querySelector('#aa-classe-input').value,
+                codice: accesso.querySelector('#aa-codice').value,
+                sito_web: accessoria.querySelector('input').value,
+            }, AbortSignal.timeout(8500));
+            if (esito.dati.motivo === 'formato') {
+                avviso.textContent = 'Usa una classe come 5SA e il tuo codice di almeno due caratteri.';
+            } else if (esito.stato === 200 && await verificaSessione()) {
+                avviso.textContent = 'Accesso al tutor attivo.';
+                apri(true);
+            } else {
+                avviso.textContent = 'Accesso al tutor momentaneamente indisponibile. Riprova tra poco.';
+            }
+        } catch {
+            avviso.textContent = 'Accesso al tutor momentaneamente indisponibile. Riprova tra poco.';
+        } finally {
+            entra.disabled = false;
+        }
+    });
+}
+
+function spostaSul(lato) {
+    widget.dataset.lato = lato;
+    try { localStorage.setItem('mo:tutor-lato', lato); } catch { }
+    const prossimo = lato === 'sinistra' ? 'destra' : 'sinistra';
+    sposta.setAttribute('aria-label', 'Sposta il tutor a ' + prossimo);
+}
+spostaSul(widget.dataset.lato || 'destra');
+
+function apri(mostra) {
+    panel.hidden = !mostra;
+    toggle.setAttribute('aria-expanded', String(mostra));
+    if (mostra) input.focus({ preventScroll: true });
+    else toggle.focus({ preventScroll: true });
+}
+
+let inizioX = null;
+let trascinato = false;
+toggle.addEventListener('pointerdown', evento => {
+    inizioX = evento.isPrimary && evento.button === 0 ? evento.clientX : null;
+    trascinato = false;
+    if (inizioX !== null) toggle.setPointerCapture(evento.pointerId);
+});
+toggle.addEventListener('pointerup', evento => {
+    if (inizioX !== null && Math.abs(evento.clientX - inizioX) > 24) {
+        trascinato = true;
+        spostaSul(evento.clientX < innerWidth / 2 ? 'sinistra' : 'destra');
+    }
+    inizioX = null;
+});
+toggle.addEventListener('pointercancel', () => { inizioX = null; });
+toggle.addEventListener('click', evento => {
+    if (trascinato && evento.detail > 0) { trascinato = false; return; }
+    apri(panel.hidden);
+});
+widget.querySelector('[data-chiudi]').addEventListener('click', () => apri(false));
+sposta.addEventListener('click', () => spostaSul(widget.dataset.lato === 'sinistra' ? 'destra' : 'sinistra'));
+widget.addEventListener('keydown', evento => {
+    if (evento.key === 'Escape' && !panel.hidden) {
+        evento.preventDefault();
+        apri(false);
+    }
+});
+scelte.addEventListener('click', evento => {
+    const domanda = evento.target.closest('button')?.dataset.domanda;
+    if (domanda) { input.value = domanda; input.focus(); }
+});
+
+function messaggio(tipo, testo, fonti = []) {
+    const blocco = document.createElement('div');
+    blocco.className = 'tp-' + tipo;
+    const paragrafo = document.createElement('p');
+    paragrafo.textContent = testo;
+    blocco.append(paragrafo);
+    for (const fonte of fonti) {
+        const url = new URL(fonte.url, location.origin);
+        if (url.origin !== location.origin) continue;
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.textContent = fonte.titolo;
+        blocco.append(link);
+    }
+    messaggi.append(blocco);
+    messaggi.scrollTop = messaggi.scrollHeight;
+}
+
+async function inviaDomanda(dati) {
+    const segnale = AbortSignal.any([attivita.signal, AbortSignal.timeout(175000)]);
+    const inizio = Date.now();
+    async function invia(corpo) {
+        const esito = await AreaAlunni.messaggioTutorSito(corpo, segnale);
+        if (esito.stato === 401) throw new Error('sessione');
+        if (esito.stato === 422) throw new Error('riformula');
+        if (esito.stato !== 200 && esito.stato !== 202) throw new Error('indisponibile');
+        return esito;
+    }
+    let esito = await invia(dati);
+    while (esito.stato === 202 && esito.dati.ticket && !segnale.aborted) {
+        if (Date.now() - inizio > 9000) stato.textContent = 'La domanda è in coda. Puoi lasciare aperto il tutor.';
+        await new Promise(resolve => setTimeout(resolve, 1250));
+        esito = await invia({ ticket: esito.dati.ticket });
+    }
+    return esito.dati;
+}
+
+form.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    const domanda = input.value.trim();
+    if (!domanda || invia.disabled) return;
+    attivita = new AbortController();
+    invia.disabled = true;
+    stato.hidden = false;
+    stato.textContent = 'Sto cercando nei materiali…';
+    messaggio('utente', domanda);
+    input.value = '';
+    try {
+        const { risposta, fonti } = await inviaDomanda({ domanda, pagina: location.pathname, cronologia: cronologia.slice(-2) });
+        if (!risposta) throw new Error('indisponibile');
+        messaggio('tutor', risposta, fonti);
+        cronologia.push(domanda);
+        if (cronologia.length > 2) cronologia.shift();
+    } catch (errore) {
+        if (errore.message === 'sessione' || attivita.signal.aborted) {
+            nascondiPerSessione();
+            return;
+        }
+        const avvisi = {
+            riformula: 'Prova a riscrivere la domanda in una frase, con un solo collegamento se serve.',
+            indisponibile: 'Il tutor è momentaneamente indisponibile. Riprova tra poco.',
+        };
+        messaggio('tutor', avvisi[errore.message] || avvisi.indisponibile);
+    } finally {
+        attivita = null;
+        stato.hidden = true;
+        stato.textContent = '';
+        invia.disabled = false;
+    }
+});
