@@ -38,7 +38,7 @@ except ImportError:  # la ricerca semantica funziona anche senza, più lentament
 FERME = set("alla dalle degli della dello delle dove quale quali posso loro come cosa aiuta questo questa "
             "quello nella nelle nello con gli del dei nel per una uno più sono che non devo fare qui mi "
             "spieghi spiegami spiega parlami dimmi raccontami vorrei sapere cos chi sai puoi pagina sito".split())
-SOGLIA_SEMANTICA = 0.45
+SOGLIA_SEMANTICA = 0.50
 ID_SICURO = re.compile(r"[A-Za-z][A-Za-z0-9_:-]{0,63}")
 RIPRESA = re.compile(r"i miei lavori|riprend\w*.*(?:attivit|lavor)|chiud\w*.*session|codic\w*.*(?:access|alunn)|"
                      r"(?:dimentic|ricord|pers|smarr)\w*.*codic|codic\w*.*(?:dimentic|ricord|pers[oa]\b|smarr)", re.I)
