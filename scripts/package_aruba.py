@@ -100,7 +100,7 @@ def transform(name, raw, tutor=False):
             if name == "materiali/quinto/dossier-ada.html":
                 text = text.replace(
                     'apri la <strong>Chat con il tutor</strong> sotto la risposta. Hai cinque messaggi in tutto il dossier.',
-                    'apri il <strong>Assistente del Prof.</strong> dal pulsante in basso.',
+                    'apri l’<strong>Assistente del Prof.</strong> dal pulsante in basso.',
                 )
             risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=8">\n'
                        '<script type="module" src="/assets/tutor-del-prof.js?v=8"></script>\n')

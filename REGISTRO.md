@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-16** · Claude · Assistente del Prof. collaudato con 25 domande: ora riconosce l’UDA dalla pagina della classe, usa il glossario, risponde «chi sei», rifiuta le soluzioni delle verifiche e a chi dice di stare male indica un adulto, il 112 e il 19696. Nel Dossier di Ada corretto «apri l’Assistente del Prof.». Le regole nuove valgono quando il servizio sul Mac viene aggiornato.
 - **2026-12-16** · Claude · Il codice di prova del docente (`picconis`) entra in «I miei lavori» di ogni classe dell’anno, anche dove non ha ancora salvato nulla, e apre i lavori come gli alunni.
 
 - **2026-12-16** · Claude · Il Tutor del Prof. si chiama ora «Assistente del Prof.»: pulsante, pannello, accesso («Accedi solo all’assistente») e presentazione del modello. Commit `46199d0`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49781594724).

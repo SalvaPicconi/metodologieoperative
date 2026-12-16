@@ -116,6 +116,17 @@ con tutte le sue collocazioni (anno, sezione trasversale, UDA, tipo, livello).
   inclusa. La sola presenza nell'esportazione non basta.
 - **Pagine anno**: gli argomenti nascono in JavaScript; ancore `#arg-…` e contenuti vengono dal catalogo.
 - `copertura.json` elenca risorse incluse, escluse (con motivo) e fallite.
+- **Glossario**: le parole dell'array `VOCI` di `glossario.html` entrano una per una («Glossario · Presa in
+  carico»), con definizione, anno ed esempio.
+
+### Domande con fonti o risposte fisse (`tutor_locale.py`)
+
+- «Chi sei», «cosa puoi fare»: la scheda `TESTO_ASSISTENTE`, senza materiali.
+- Richieste di risposte o svolgimento di verifiche e compiti: la scheda `TESTO_SOLUZIONI` in testa alle fonti.
+- Malessere in prima persona («mi sento giù», «non ce la faccio più», bullismo, farsi del male):
+  `RISPOSTA_MALESSERE`, scritta e fissa, senza modello. Rimanda a un adulto di fiducia, al 112 e al 19696.
+- Nelle pagine di una classe o sezione (`quinto.html`, `laboratorio.html`) una domanda su «UDA 9», sull'ordine
+  o su un tema resta in quella classe; con un tema (équipe, disabilità) vince la UDA che lo ha nel titolo.
 
 ## Contratto widget → PHP → worker
 

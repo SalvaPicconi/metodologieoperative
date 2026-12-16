@@ -40,11 +40,14 @@ FERME = set("alla dalle degli della dello delle dove quale quali posso loro come
             "spieghi spiegami spiega parlami dimmi raccontami vorrei sapere cos chi sai puoi pagina sito".split())
 SOGLIA_SEMANTICA = 0.45
 ID_SICURO = re.compile(r"[A-Za-z][A-Za-z0-9_:-]{0,63}")
-RIPRESA = re.compile(r"i miei lavori|riprend\w*.*(?:attivit|lavor)|chiud\w*.*session|codic\w*.*(?:access|alunn)", re.I)
+RIPRESA = re.compile(r"i miei lavori|riprend\w*.*(?:attivit|lavor)|chiud\w*.*session|codic\w*.*(?:access|alunn)|"
+                     r"(?:dimentic|ricord|pers|smarr)\w*.*codic|codic\w*.*(?:dimentic|ricord|pers[oa]\b|smarr)", re.I)
 CONTESTUALE = re.compile(
     r"\b(?:qui|qua|questa pagina|questa sezione|questa attivit\w*|questo (?:lavoro|dossier|esercizio)|"
     r"(?:che )?cosa (?:devo|dobbiamo|bisogna) fare|cosa faccio|come (?:si )?(?:fa|funziona|procedo|inizio|comincio)\b|"
     r"spiega(?:mi)? (?:la|questa|bene la) pagina|dove (?:si )?consegn\w*|come (?:si )?consegn\w*|"
+    r"quest[oa] (?:laboratorio|percorso|test|compito|gioco|caso|materiale|documento|video|scheda|lezione)|"
+    r"come (?:viene|verr[aà]|sar[aà]|vengo|si) valut\w*|"
     r"pulsante|bottone|tasto|non si attiva|non funziona|disattivat\w*|disabilitat\w*|grigi[oa])\b", re.I)
 QUESTA_UDA = re.compile(r"\bquest[ao] (?:uda|unit[aà])\b", re.I)
 STRUTTURA = re.compile(r"\b(?:comincio|cominciare|inizio|iniziare|parto|partire|ordine|percorso|materiali|"
@@ -52,6 +55,32 @@ STRUTTURA = re.compile(r"\b(?:comincio|cominciare|inizio|iniziare|parto|partire|
 ANNO = re.compile(r"\b(?:(prim[ao]|second[ao]|biennio)|(terz[ao])|(quart[ao])|(quint[ao]))\b|\b([1-5])\s*(?:ª|°|a\b)|classe\s*([1-5])",
                   re.I)
 UDA = re.compile(r"\b(?:uda|unit[aà](?: di apprendimento)?)\s*(?:n\.?\s*|numero\s*)?(\d{1,2})\b", re.I)
+# Domande sull'assistente, richieste di soluzioni e segnali di malessere: risposte e fonti fisse.
+SU_ASSISTENTE = re.compile(r"\b(?:chi sei|che cosa sei|cosa sei|(?:che )?cosa (?:puoi|sai) fare|come funzioni|a (?:che )?cosa servi|"
+                           r"come (?:posso )?usarti|come ti (?:uso|si usa)|sei (?:un[a']? )?(?:robot|ia|intelligenza artificiale|chatgpt))\b",
+                           re.I)
+SOLUZIONI = re.compile(r"(?=.*\b(?:rispost\w*|soluzion\w*|svolgimento|svolto)\b)(?=.*\b(?:verific\w*|compit\w*|test|prova|"
+                       r"esercitazion\w*|interrogazion\w*)\b)(?=.*\b(?:dammi|dimmi|dai|dici|scrivi\w*|passa\w*|manda\w*|"
+                       r"voglio|serv\w*|hai|ci sono|dove trovo|trovo)\b)", re.I)
+MALESSERE = re.compile(r"\b(?:mi sento (?:gi[uù]|triste|sol[oa]|vuot\w*|inutile|sbagliat\w*|uno schifo|malissimo)|"
+                       r"sono (?:depress\w*|disperat\w*|triste)|non ce la faccio pi[uù]|non ne posso pi[uù]|voglio morire|"
+                       r"(?:mi voglio|voglio) (?:uccidere|ammazzare|fare del male)|uccidermi|ammazzarmi|farmi del male|"
+                       r"togliermi la vita|farla finita|mi (?:prendono in giro|bullizzano|picchiano|minacciano))\b", re.I)
+TESTO_ASSISTENTE = (
+    "L’Assistente del Prof. è un programma che risponde usando soltanto le pagine e i documenti pubblici del sito "
+    "Metodologie Operative. Può: spiegare la pagina aperta e la sezione in cui si trova l’alunno; dire in che ordine "
+    "si fanno le attività di una UDA; trovare lezioni, dispense, video e documenti con il loro collegamento; spiegare "
+    "le parole della materia come le definisce il glossario; dare indicazioni e domande guida per i lavori. Non svolge "
+    "verifiche e lavori da consegnare al posto dell’alunno e non dà le risposte delle verifiche. Non vede i lavori, le "
+    "risposte o i voti dell’alunno. Per cominciare si scrive la classe o la UDA, oppure si preme «Spiegami la pagina».")
+TESTO_SOLUZIONI = (
+    "L’assistente non dà le risposte né lo svolgimento di verifiche, compiti e lavori da consegnare. Può spiegare come "
+    "funziona la pagina, indicare i materiali di studio della UDA da ripassare e proporre domande per esercitarsi.")
+RISPOSTA_MALESSERE = (
+    "Mi dispiace che tu stia così, e fai bene a dirlo. Io sono solo un assistente per i materiali del sito e non posso "
+    "aiutarti come merita: non tenertelo per te, parlane oggi con un adulto di cui ti fidi, a scuola (il prof., il "
+    "coordinatore di classe) o a casa. Se ti senti in pericolo o pensi di farti del male, chiama subito il 112. "
+    "Puoi anche chiamare Telefono Azzurro al 19696: è gratuito e risponde sempre.")
 LIVELLO = re.compile(r"semplificat\w*|facilitat\w*|sostegno|pi[uù] facile|intermedi\w*", re.I)
 NUMERO_ANNO = {"1": "biennio", "2": "biennio", "3": "terzo", "4": "quarto", "5": "quinto"}
 _http = build_opener(ProxyHandler({}))
@@ -64,6 +93,12 @@ def termini_lista(testo):
 
 def termini(testo):
     return set(termini_lista(testo))
+
+
+GENERICHE = termini("comincio cominciare inizio iniziare parto partire ordine percorso materiali materiale dispensa dispense "
+                     "scheda schede lezione lezioni attività laboratorio laboratori trovo dove quali quale sono anno classe "
+                     "versione versioni semplificata semplificate facilitata intermedia sostegno facile prima seconda "
+                     "terza quarta quinta primo secondo terzo quarto quinto biennio unità apprendimento argomento argomenti")
 
 
 def percorso(valore):
@@ -104,6 +139,7 @@ class IndiceTutor:
         self.estratti = [e for e in dati["estratti"] if e["risorsa"] in self.risorse]
         self.esclusi = dati.get("esclusi", {})
         self.archiviati = dati.get("archiviati", {})
+        self.sezione_della_pagina = {p: s for s, p in dati.get("pagine_catalogo", {}).items()}
         self.titoli = []
         self.tf = []
         self.lunghezze = []
@@ -415,6 +451,17 @@ def seleziona(domanda, pagina, cronologia, indice, budget, sezione=None, vettore
     anno = anno_della_domanda(domanda)
     uda = UDA.search(domanda)
     altro_luogo = bool(anno or uda)
+    # Nelle pagine di una classe o di una sezione (quinto.html, laboratorio.html) quella è la sezione sottintesa.
+    sezione_pagina = indice.sezione_della_pagina.get(file)
+    if SU_ASSISTENTE.search(domanda):
+        fonti.aggiungi("L’Assistente del Prof.", TESTO_ASSISTENTE, obbligatorio=True)
+        if file:
+            for voce in indice.pagine[file]["comandi"]:
+                if voce["comando"] == "Assistente del Prof.":
+                    fonti.aggiungi("Comando «Assistente del Prof.»", voce["spiegazione"])
+        return fonti, intestazione
+    if SOLUZIONI.search(domanda):
+        fonti.aggiungi("Risposte di verifiche e compiti", TESTO_SOLUZIONI, obbligatorio=True)
     if RIPRESA.search(domanda) and "area_alunni.html" in indice.pagine:
         contesto_pagina(fonti, indice, "area_alunni.html", None, domanda, aperta=file == "area_alunni.html")
         return fonti, intestazione
@@ -431,11 +478,19 @@ def seleziona(domanda, pagina, cronologia, indice, budget, sezione=None, vettore
         if posizione:
             schede = indice.schede(sezione_catalogo=posizione[0], argomento=posizione[1])
     elif uda and (anno or file):
-        sezione_anno = anno or (indice.uda_della_pagina(file) or (None,))[0]
+        sezione_anno = anno or sezione_pagina or (indice.uda_della_pagina(file) or (None,))[0]
         schede = [s for s in indice.schede(scheda="uda", uda=int(uda.group(1))) if s["sezione_catalogo"] == sezione_anno]
-    elif anno and STRUTTURA.search(domanda):
-        schede = indice.schede(scheda="sezione", sezione_catalogo=anno)
-        schede += indice.schede(scheda="uda", sezione_catalogo=anno)[:1]
+    elif (anno or sezione_pagina) and STRUTTURA.search(domanda):
+        sezione_anno = anno or sezione_pagina
+        # Con un tema (équipe, disabilità…) le schede delle UDA su quel tema; senza, il percorso dell'anno.
+        tema = termini(domanda) - GENERICHE
+        candidate = (indice.schede(scheda="uda", sezione_catalogo=sezione_anno)
+                     + indice.schede(scheda="argomento", sezione_catalogo=sezione_anno))
+        pertinenti = sorted(((3 * len(tema & termini(c["rif"]["sezione"])) + len(tema & termini(c["testo"])), n, c)
+                             for n, c in enumerate(candidate)), key=lambda t: (-t[0], t[1]))
+        schede = [c for punti, _, c in pertinenti if punti and punti == pertinenti[0][0]][:2]
+        if not schede:
+            schede = indice.schede(scheda="sezione", sezione_catalogo=sezione_anno) + candidate[:1]
     for scheda in schede:
         fonti.aggiungi(scheda["rif"]["sezione"] + f" · {indice.titolo(scheda['risorsa'])}", scheda["testo"],
                        scheda["risorsa"], scheda["rif"].get("ancora"), scheda["rif"]["sezione"], obbligatorio=True)
@@ -515,6 +570,9 @@ class Incorporatore:
 def genera_risposta(domanda, pagina, cronologia, indice, config, sezione=None, fonti_estese=True, incorpora=None):
     """Risposta del tutor. Senza istruzioni valide solleva ErroreConfigurazione e non genera nulla."""
     tutor_config.messaggi(config, "")  # rifiuta subito se le istruzioni mancano
+    if MALESSERE.search(domanda):
+        # Nessun modello e nessuna fonte: una risposta fissa che indirizza a persone vere.
+        return {"risposta": RISPOSTA_MALESSERE, "fonti": []}
     vettore = incorpora(domanda) if incorpora and indice.matrice is not None else None
     fonti, intestazione = seleziona(domanda, pagina, cronologia, indice, tutor_config.budget_fonti(config), sezione, vettore)
     if fonti is None:

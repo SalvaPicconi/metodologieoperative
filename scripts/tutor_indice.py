@@ -65,6 +65,10 @@ TITOLI = {"h1": 1, "h2": 2, "h3": 3, "h4": 4}
 CONTENITORI_ANCORA = {"section", "article", "fieldset", "figure", "div", "details", "aside", "header", "form"}
 LIMITE_RISORSA = 60000
 LUNGHEZZA_ESTRATTO = 900
+# Le parole del glossario stanno nell'array VOCI di glossario.html, non nel testo della pagina.
+_STRINGA_JS = r'"((?:[^"\\]|\\.)*)"'
+VOCE_GLOSSARIO = re.compile(r"\{\s*t:\s*" + _STRINGA_JS + r",\s*a:\s*" + _STRINGA_JS + r",\s*y:\s*" + _STRINGA_JS
+                            + r",\s*d:\s*" + _STRINGA_JS + r",\s*e:\s*" + _STRINGA_JS + r"\s*\}")
 _http = build_opener(ProxyHandler({}))
 
 
@@ -292,6 +296,18 @@ def ocr_pagina(file, numero, ocr):
     richiesta = Request(ocr["ollama"] + "/api/generate", json.dumps(corpo).encode(), {"Content-Type": "application/json"})
     with _http.open(richiesta, timeout=ocr.get("timeout", 180)) as risposta:
         return spazi(json.load(risposta).get("response", ""))
+
+
+def voci_glossario(html):
+    """Una voce del glossario per blocco: parola, definizione, anno in cui si incontra ed esempio."""
+    def js(valore):
+        return json.loads('"' + valore.replace("\\'", "'") + '"')
+    blocchi = []
+    for t, _, y, d, e in VOCE_GLOSSARIO.findall(html):
+        t, y, d, e = js(t), js(y), js(d), js(e)
+        blocchi.append({"testo": f"{t}: {d} Si incontra dalla {y} classe. Esempio: {e}",
+                        "rif": {"ancora": "gl-lista", "sezione": f"Glossario · {t}"}})
+    return blocchi
 
 
 def blocchi_pdf(file, ocr, avvisi=None):
@@ -606,6 +622,8 @@ class Indicizzatore:
                     self.sezioni_catalogo(record, ancore_catalogo[nome], catalogo, collocazioni)
                 risultato_pagine[nome] = record
                 blocchi = self.blocchi_pagina(record)
+                if nome == "glossario.html":
+                    blocchi += voci_glossario((self.sito / nome).read_text(encoding="utf-8", errors="replace"))
                 risorsa["metodo"] = "struttura"
             else:
                 titolo = titolo or PurePosixPath(nome).stem.replace("_", " ")

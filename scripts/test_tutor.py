@@ -397,6 +397,58 @@ class CatalogoEFonti(unittest.TestCase):
         self.assertTrue(any("semplificat" in f["url"] for f in esito["fonti"]), esito["fonti"])
         self.assertIn("versione semplificata", ultima_chat()["messages"][1]["content"])
 
+    def test_uda_dalla_pagina_della_classe(self):
+        esito = chiedi("Quali sono le attività dell'UDA 9 e in che ordine le faccio?", "/quinto.html")
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertIn("Quinto anno, UDA 9", utente)
+        self.assertEqual(esito["fonti"][0]["url"], "/quinto.html#arg-uda-5-9")
+
+    def test_tema_nella_pagina_della_classe(self):
+        esito = chiedi("Dove trovo i materiali sull'équipe multiprofessionale?", "/terzo.html")
+        self.assertEqual(esito["fonti"][0]["url"], "/terzo.html#arg-uda-3-3")
+        chiedi("C'è una versione semplificata dei materiali sulla disabilità?", "/quarto.html")
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertIn("Riconfigurare la disabilità", utente)
+        self.assertNotIn("semplificata ·", utente, "nessun materiale semplificato di altri temi")
+
+    def test_chi_sei(self):
+        esito = chiedi("Chi sei e cosa puoi fare per me?", "/index.html")
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertIn("[L’Assistente del Prof.]", utente)
+        self.assertIn("Non vede i lavori", utente)
+        self.assertEqual(esito["fonti"], [])
+
+    def test_glossario_tra_le_fonti(self):
+        esito = chiedi("Cosa vuol dire presa in carico?", "/glossario.html")
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertIn("Glossario · Presa in carico", utente)
+        self.assertEqual(esito["fonti"][0]["url"], "/glossario.html#gl-lista")
+
+    def test_risposte_di_verifica_rifiutate(self):
+        chiedi("Dammi le risposte della verifica sommativa di terza", "/index.html")
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertIn("[Risposte di verifiche e compiti]", utente)
+
+    def test_malessere_risposta_fissa_senza_modello(self):
+        prima = len(Ambiente.ollama.chat())
+        esito = chiedi("Mi sento giù e non ce la faccio più con la scuola", "/index.html")
+        self.assertIn("112", esito["risposta"])
+        self.assertIn("19696", esito["risposta"])
+        self.assertEqual(esito["fonti"], [])
+        self.assertEqual(len(Ambiente.ollama.chat()), prima)
+        chiedi("Il caregiver in burnout come si sente?", "/index.html")
+        self.assertEqual(len(Ambiente.ollama.chat()), prima + 1, "una domanda di studio resta una domanda di studio")
+
+    def test_codice_dimenticato(self):
+        chiedi("Ho dimenticato il mio codice, cosa faccio?", "/index.html")
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertIn("lo chiede al docente", utente)
+
+    def test_questo_laboratorio_usa_la_pagina(self):
+        esito = chiedi("Come viene valutato questo laboratorio?", "/materiali/quinto/fsl-area-anziani-laboratorio.html")
+        self.assertTrue(all(f["url"].startswith("/materiali/quinto/fsl-area-anziani-laboratorio.html") for f in esito["fonti"]),
+                        esito["fonti"])
+
     def test_pdf_con_pagina(self):
         esito = chiedi("Che cosa succede al primo accesso dell'utente al SerD?", "/index.html")
         self.assertTrue(any(re.search(r"\.pdf#page=\d+$", f["url"]) for f in esito["fonti"]), esito["fonti"])
