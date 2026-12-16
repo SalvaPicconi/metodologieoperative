@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://www.metodologieoperativessas.it"
 OLD = "https://salvapicconi.github.io/metodologieoperative"
 CHIAVE_TUTOR = "scripts/tutor-aruba-public.pem"
-EXCLUDED = {".claude", ".github", "scripts", "supabase", "programmi-src", "PWA-Metodologie-Operative"}
+EXCLUDED = {".claude", ".github", "scripts", "supabase", "programmi-src", "PWA-Metodologie-Operative", "tutor"}
 # File che restano nel repository ma non vanno online: non si esportano e l'.htaccess
 # risponde 410, perche la pubblicazione non cancella mai i file gia presenti sul server.
 NON_PUBBLICATI = {
@@ -45,6 +45,25 @@ def pubblico_per_tutor(name):
         and not riservato.search(name)
         and name not in {"offline.html", "programmi.html", "programmazione.html",
                          "valutazione-artefatti.html", "verifiche_correzione.html"}
+    )
+
+
+# Allegati che il tutor puo leggere. Il nome e solo il primo filtro: tutor_indice.py li include
+# soltanto se compaiono nel catalogo pubblico o sono collegati da una pagina pubblica inclusa.
+ESTENSIONI_ALLEGATI_TUTOR = {".pdf", ".docx", ".pptx", ".vtt", ".srt"}
+ALLEGATO_ESCLUSO = re.compile(
+    r"(?:^|[\W_])(?:verific\w*|sommativ\w*|soluzion\w*|correttor\w*|correzion\w*|chiav[ei]|"
+    r"docente|docenti|riservat[oaie]|carola)(?:$|[\W_])", re.I)
+
+
+def allegato_pubblico_per_tutor(name):
+    """Primo filtro per PDF, Word, slide e trascrizioni: niente verifiche, chiavi, archivi o fonti docente."""
+    path = Path(name)
+    return (
+        path.suffix.lower() in ESTENSIONI_ALLEGATI_TUTOR and name not in NON_PUBBLICATI
+        and path.parts[0] not in EXCLUDED and path.parts[0] in {"materiali", "assets", "output"}
+        and not any(parte.casefold() in {"archivio", "riservato", "riservata"} for parte in path.parts[:-1])
+        and not ALLEGATO_ESCLUSO.search(name)
     )
 
 
@@ -83,8 +102,8 @@ def transform(name, raw, tutor=False):
                     'apri la <strong>Chat con il tutor</strong> sotto la risposta. Hai cinque messaggi in tutto il dossier.',
                     'apri il <strong>Tutor del Prof.</strong> dal pulsante in basso.',
                 )
-            risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=5">\n'
-                       '<script type="module" src="/assets/tutor-del-prof.js?v=5"></script>\n')
+            risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=6">\n'
+                       '<script type="module" src="/assets/tutor-del-prof.js?v=6"></script>\n')
             text, inserito = re.subn(r"(?i)</body>", risorse + "</body>", text, count=1)
             if not inserito:
                 text += risorse
@@ -94,7 +113,7 @@ def transform(name, raw, tutor=False):
         if name == "service-worker.js":
             text = text.replace("metop-lab-v25", "metop-aruba-v2")
             if tutor:
-                text = re.sub(r"(const CACHE_NAME = '[^']+)'", r"\1-tutor5'", text, count=1)
+                text = re.sub(r"(const CACHE_NAME = '[^']+)'", r"\1-tutor6'", text, count=1)
         return text.encode("utf-8")
     return raw
 
@@ -137,6 +156,11 @@ def main():
         api.mkdir(exist_ok=True)
         for origine, nome in (("scripts/tutor_aruba.php", "tutor.php"), (CHIAVE_TUTOR, "tutor-worker.pub")):
             dati = (ROOT / origine).read_bytes()
+            if nome == "tutor.php":
+                segnaposto = b"const NON_PUBBLICATI_TUTOR = [];"
+                assert dati.count(segnaposto) == 1, "Segnaposto NON_PUBBLICATI_TUTOR assente"
+                elenco = json.dumps(sorted(NON_PUBBLICATI), ensure_ascii=False).encode()
+                dati = dati.replace(segnaposto, b"const NON_PUBBLICATI_TUTOR = " + elenco + b";")
             (api / nome).write_bytes(dati)
             hashes["api/" + nome] = hashlib.sha256(dati).hexdigest()
 

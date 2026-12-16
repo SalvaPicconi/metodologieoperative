@@ -16,6 +16,7 @@ widget.innerHTML = `
     </div>
     <div class="tp-scelte" aria-label="Domande suggerite">
       <button type="button" data-domanda="Come trovo e riprendo un’attività?">Come uso il sito?</button>
+      <button type="button" data-domanda="Cosa devo fare qui?">Cosa devo fare qui?</button>
       <button type="button" data-domanda="Mi spieghi l’argomento di questa pagina?">Spiegami la pagina</button>
     </div>
     <p class="tp-stato" role="status" hidden></p>
@@ -188,6 +189,28 @@ scelte.addEventListener('click', evento => {
     if (domanda) { input.value = domanda; input.focus(); }
 });
 
+// Solo l'id della parte di pagina che l'alunno sta guardando: nessun testo, campo o salvataggio.
+const ID_SEZIONE = /^[A-Za-z][A-Za-z0-9_:-]{0,63}$/;
+const STRUTTURALI = 'h1[id], h2[id], h3[id], h4[id], section[id], article[id], fieldset[id], figure[id], '
+    + 'details[id], p[id], li[id], .mat-gruppo[id]';
+function sezioneCorrente() {
+    const visibile = el => !widget.contains(el) && el.getClientRects().length > 0;
+    const ancora = (() => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } })();
+    if (ID_SEZIONE.test(ancora)) {
+        const el = document.getElementById(ancora);
+        const r = el && visibile(el) ? el.getBoundingClientRect() : null;
+        if (r && r.top < innerHeight && r.bottom > 0) return ancora;
+    }
+    let scelto = null;
+    for (const el of document.querySelectorAll(STRUTTURALI)) {
+        if (ID_SEZIONE.test(el.id) && visibile(el) && el.getBoundingClientRect().top <= innerHeight * 0.4) scelto = el.id;
+    }
+    return scelto;
+}
+
+const DOCUMENTI = { pdf: 'PDF', docx: 'Word', pptx: 'slide' };
+const FONTE = /^\/(?!\/)[^?#]+\.(html|pdf|docx|pptx)(#[A-Za-z][A-Za-z0-9_:=-]{0,63})?$/;
+
 function messaggio(tipo, testo, fonti = []) {
     const blocco = document.createElement('div');
     blocco.className = 'tp-' + tipo;
@@ -195,11 +218,13 @@ function messaggio(tipo, testo, fonti = []) {
     paragrafo.textContent = testo;
     blocco.append(paragrafo);
     for (const fonte of fonti) {
+        const formato = typeof fonte.url === 'string' && fonte.url.match(FONTE);
+        if (!formato) continue;
         const url = new URL(fonte.url, location.origin);
         if (url.origin !== location.origin) continue;
         const link = document.createElement('a');
         link.href = url.href;
-        link.textContent = fonte.titolo;
+        link.textContent = fonte.titolo + (DOCUMENTI[formato[1]] ? ` (${DOCUMENTI[formato[1]]})` : '');
         blocco.append(link);
     }
     messaggi.append(blocco);
@@ -236,7 +261,10 @@ form.addEventListener('submit', async evento => {
     messaggio('utente', domanda);
     input.value = '';
     try {
-        const { risposta, fonti } = await inviaDomanda({ domanda, pagina: location.pathname, cronologia: cronologia.slice(-2) });
+        const richiesta = { domanda, pagina: location.pathname, cronologia: cronologia.slice(-2) };
+        const sezione = sezioneCorrente();
+        if (sezione) richiesta.sezione = sezione;
+        const { risposta, fonti } = await inviaDomanda(richiesta);
         if (!risposta) throw new Error('indisponibile');
         messaggio('tutor', risposta, fonti);
         cronologia.push(domanda);

@@ -1,0 +1,133 @@
+# Tutor del Prof. — istruzioni, indice e servizio sul Mac
+
+Il Tutor orienta gli alunni nel sito, spiega i materiali pubblici e guida nell'uso della pagina aperta.
+Il sito (Aruba) raccoglie le domande in coda; il Mac le ritira con HTTPS firmato, cerca nelle fonti
+pubbliche e risponde con Ollama su loopback. Questo file non va online: i `.md` della radice e la cartella
+`tutor/` sono esclusi dall'esportazione Aruba.
+
+## Che cosa sta dove
+
+| File | Ruolo |
+|---|---|
+| `tutor/istruzioni.md` | **Fonte canonica** di identità, comportamento e regole. Versionata (`versione:` in testa). |
+| `tutor/modello.json` | Nome del modello, porta Ollama, opzioni, BGE-M3 e GLM-OCR. Separato dalle istruzioni. |
+| `tutor/comandi.json` | Comportamenti pubblici dei pulsanti definiti in JavaScript (per «Perché il pulsante non si attiva?»). |
+| `scripts/tutor_config.py` | Carica e valida configurazione e istruzioni; cambio e ripristino del modello. |
+| `scripts/tutor_indice.py` | Indice pubblico da un'esportazione Aruba; attivazione e ripristino. |
+| `scripts/tutor_locale.py` | Ricerca (pagina aperta, catalogo, parole chiave + BGE-M3) e generazione; anteprima locale. |
+| `scripts/tutor_worker.py` | Ritira la coda Aruba, risponde, ricarica a caldo configurazione e indice. |
+| `scripts/tutor_aruba.php` | Coda pubblicata come `/api/tutor.php` (contratto 2). |
+| `assets/tutor-del-prof.js` | Widget: invia domanda, percorso, due domande precedenti e l'id della sezione visibile. |
+| `scripts/test_tutor.py` | Collaudo con dati fittizi: Ollama finto, PHP reale (`php -S`), worker reale. |
+
+### Istruzioni sempre presenti
+
+Ogni richiesta a Ollama è costruita da `tutor_config.messaggi()`: il primo messaggio è **sempre** il
+testo di `tutor/istruzioni.md` come `system`, al primo messaggio come dopo una riapertura o un cambio di
+modello. Non dipende da Open WebUI, dal Modelfile né dalla memoria della chat (ogni richiesta è autonoma).
+Il servizio si rifiuta di generare se istruzioni o configurazione mancano o sono incomplete:
+all'avvio esce con codice **78** e il messaggio `Errore di configurazione: …`; se un file si rompe dopo
+l'avvio, resta in uso l'ultima versione valida e il registro lo dice.
+Per cambiare il comportamento si modifica `tutor/istruzioni.md` (aggiornando `versione:`) con un commit:
+le frasi obbligatorie elencate in `REGOLE_OBBLIGATORIE` non si possono togliere.
+
+## Comandi sul Mac
+
+Si lavora nella copia del repository usata dal servizio (di seguito `$REPO`). I dati del tutor (indici)
+stanno in `~/.tutor-del-prof/` (`--dati` o `TUTOR_DATI` per cambiarla).
+
+### Cambiare solo il modello
+
+```sh
+cd "$REPO"
+python3 scripts/tutor_config.py mostra                       # modello, istruzioni (versione e impronta), porte
+python3 scripts/tutor_config.py verifica --modello NUOVO     # installato? rispetta il comportamento?
+python3 scripts/tutor_config.py cambia-modello NUOVO         # solo se le prove passano; salva il precedente
+python3 scripts/tutor_config.py ripristina                   # torna al modello precedente
+```
+
+`cambia-modello` controlla che il modello sia installato nell'Ollama del tutor e lo prova con le
+**stesse istruzioni di sistema** (identità, consegna non svolta, stato del lavoro non noto, nessun
+indirizzo inventato). Se una prova fallisce la configurazione non cambia. Il worker usa il nuovo modello
+entro 30 secondi, senza riavvio. La copia precedente resta in `tutor/modello.json.precedente`.
+Se il nuovo modello richiede più contesto, si alza `opzioni.num_ctx` nello stesso file: lo spazio per le
+fonti si ricalcola da solo.
+
+### Aggiornare l'indice dopo un rilascio Aruba riuscito
+
+```sh
+python3 scripts/tutor_indice.py aggiorna --repo "$REPO"      # cima remota del ramo Aruba → esporta → prepara → attiva
+```
+
+Equivale a:
+
+```sh
+python3 scripts/package_aruba.py --output /tmp/release-NUOVA          # cartella nuova
+python3 scripts/tutor_indice.py prepara --release /tmp/release-NUOVA  # non tocca il servizio
+python3 scripts/tutor_indice.py attiva                                # solo se il sito servito coincide
+python3 scripts/tutor_indice.py stato
+```
+
+`prepara` controlla che `site/` coincida con gli hash di `release.json`, estrae i testi (OCR con GLM-OCR
+sulle pagine PDF senza testo), calcola i vettori BGE-M3 e scrive `indice.json`, `vettori.f32`,
+`copertura.json` e il sigillo `PRONTO` in `~/.tutor-del-prof/indici/<commit>-<data>/`.
+`attiva` confronta gli hash dei file serviti da www.metodologieoperativessas.it (home, catalogo, widget,
+area alunni e un campione di pagine) con quelli della release: se il sito non è ancora quella revisione,
+l'indice **non** si attiva. Il worker lo carica entro 30 secondi; restano l'indice precedente e i tre più
+recenti. Opzioni: `--senza-vettori` (solo parole chiave), `--senza-ocr`.
+
+### Tornare indietro
+
+```sh
+python3 scripts/tutor_indice.py ripristina                   # indice precedente
+python3 scripts/tutor_config.py ripristina                   # modello precedente
+```
+
+Per il codice: si riporta la copia `$REPO` del Mac alla revisione precedente (`git checkout <commit>`)
+e si riavvia il LaunchAgent; il sito si ripristina come da `ARUBA.md` («Ripristino»). Il worker nuovo
+funziona anche con il PHP precedente (contratto 1: cita solo pagine HTML senza ancore) e il PHP nuovo
+accetta il worker precedente.
+
+### LaunchAgent `it.picconi.ai.tutor.aruba`
+
+Argomenti del worker dopo questo rilascio:
+
+```
+python3 $REPO/scripts/tutor_worker.py --chiave <chiave privata> \
+  --indice ~/.tutor-del-prof/indici/attivo --config $REPO/tutor/modello.json
+```
+
+`--ollama` non serve più (la porta sta in `modello.json`); se resta, deve coincidere con la configurazione.
+`--sito <esportazione>` resta disponibile: costruisce l'indice in memoria, senza vettori.
+Ollama resta su loopback: `tutor_config` rifiuta indirizzi diversi da `127.0.0.1`/`localhost`.
+
+## Che cosa entra nell'indice
+
+Semi: menu e alias di `scripts/nav.py` (senza il livello Docente), catalogo `materiali.json`, percorsi di
+`programmi-percorsi.json`. Poi i link statici delle sole pagine incluse. Una risorsa compare una volta,
+con tutte le sue collocazioni (anno, sezione trasversale, UDA, tipo, livello).
+
+- **HTML**: `pubblico_per_tutor()`; esclusi verifiche, pagine riservate, versioni archiviate, materiali
+  con «docente» nel titolo a catalogo. Il testo dei campi (`textarea`, valori) non si legge mai: restano
+  etichette, consegne, passi, criteri, testo dei pulsanti e link.
+- **Allegati** (PDF, Word, slide, trascrizioni `.vtt/.srt`): primo filtro `allegato_pubblico_per_tutor()`
+  in `package_aruba.py` (niente verifiche, soluzioni, correzioni, chiavi, archivi, fonti docente,
+  `NON_PUBBLICATI`); poi entrano solo se stanno nel catalogo pubblico o sono collegati da una pagina
+  inclusa. La sola presenza nell'esportazione non basta.
+- **Pagine anno**: gli argomenti nascono in JavaScript; ancore `#arg-…` e contenuti vengono dal catalogo.
+- `copertura.json` elenca risorse incluse, escluse (con motivo) e fallite.
+
+## Contratto widget → PHP → worker
+
+- Widget → PHP: `domanda`, `pagina` (solo percorso), `cronologia` (max 2), `sezione` facoltativa
+  (`^[A-Za-z][A-Za-z0-9_:-]{0,63}$`, id dell'elemento strutturale visibile). Niente DOM, campi, cookie o codici.
+- Il worker accetta la sezione solo se è un id reale della pagina nell'indice.
+- Worker → PHP: fonti `/percorso.html`, `/percorso.html#ancora`, `/doc.pdf#page=N`, `.docx`, `.pptx`;
+  il PHP accetta solo file esistenti nel sito, fuori da `api/`, cartelle nascoste, pagine riservate e
+  `NON_PUBBLICATI`. `prendi` e `verifica` rispondono `contratto: 2`.
+
+## Collaudo
+
+```sh
+python3 scripts/test_tutor.py       # ~40 s: istruzioni, pagina aperta, catalogo, OCR, PHP, worker, 10 domande
+```

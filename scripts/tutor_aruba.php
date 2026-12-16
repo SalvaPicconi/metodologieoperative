@@ -7,6 +7,10 @@ const PREFISSO_STATO = "<?php http_response_code(404); exit; ?>\n";
 const DURATA = 180;
 const COOKIE_TUTOR = '__Host-metop-tutor';
 const DURATA_ACCESSO = 28800;
+// 2: domande con sezione facoltativa, fonti anche con ancora (#id, #page=N) e documenti PDF, Word e slide.
+const CONTRATTO = 2;
+// Riempito da package_aruba.py con NON_PUBBLICATI: file che restano sul server ma rispondono 410.
+const NON_PUBBLICATI_TUTOR = [];
 
 function risposta(int $stato, array $dati = []): array
 {
@@ -131,6 +135,10 @@ function domanda_valida(array $input): ?array
     $domanda = $input['domanda'] ?? null;
     $pagina = $input['pagina'] ?? null;
     $storia = $input['cronologia'] ?? [];
+    $sezione = $input['sezione'] ?? null;
+    if ($sezione !== null && (!is_string($sezione) || !preg_match('/^[A-Za-z][A-Za-z0-9_:-]{0,63}$/D', $sezione))) {
+        return null;
+    }
     if (!is_string($domanda) || trim($domanda) === '' || strlen($domanda) > 1600
         || !is_string($pagina) || strlen($pagina) > 320 || !preg_match('#^/(?!/)[^?\#]*$#uD', $pagina)
         || !is_array($storia) || !array_is_list($storia) || count($storia) > 2) {
@@ -141,8 +149,12 @@ function domanda_valida(array $input): ?array
             return null;
         }
     }
-    // Si conserva solo una domanda con percorso statico ed eventualmente due domande precedenti.
-    return ['domanda' => trim($domanda), 'pagina' => $pagina, 'cronologia' => $storia];
+    // Si conserva solo una domanda con percorso statico, l'id della sezione ed eventualmente due domande precedenti.
+    $richiesta = ['domanda' => trim($domanda), 'pagina' => $pagina, 'cronologia' => $storia];
+    if ($sezione !== null) {
+        $richiesta['sezione'] = $sezione;
+    }
+    return $richiesta;
 }
 
 function per_alunno(array &$stato, array $input, string $token, bool $solo_tutor, int $adesso): array
@@ -208,11 +220,37 @@ function esito_valido(mixed $esito): bool
     }
     foreach ($esito['fonti'] as $fonte) {
         if (!is_array($fonte) || !is_string($fonte['titolo'] ?? null) || strlen($fonte['titolo']) > 480
-            || !is_string($fonte['url'] ?? null) || !preg_match('#^/(?!/)[a-zA-Z0-9%_./ ()À-ž\x27-]+\.html$#uD', $fonte['url'])) {
+            || !is_string($fonte['url'] ?? null) || !fonte_pubblica($fonte['url'])) {
             return false;
         }
     }
     return true;
+}
+
+// Una fonte è un file pubblico del sito: pagina HTML (anche con #ancora) o documento (PDF con #page=N).
+function fonte_pubblica(string $url): bool
+{
+    if (strlen($url) > 400 || !preg_match(
+        '#^(/(?!/)[a-zA-Z0-9%_./ ()À-ž\x27-]+\.(html|pdf|docx|pptx))(?:\#([A-Za-z][A-Za-z0-9_:-]{0,63}|page=[1-9][0-9]{0,3}))?$#uD',
+        $url, $parti)) {
+        return false;
+    }
+    [, $percorso, $estensione] = $parti;
+    $frammento = $parti[3] ?? '';
+    if (str_starts_with($frammento, 'page=') && $estensione !== 'pdf') {
+        return false;
+    }
+    $relativo = rawurldecode(ltrim($percorso, '/'));
+    if ($relativo === '' || str_contains($relativo, "\0") || preg_match('#(?:^|/)(?:\.|api/|riservat)#i', $relativo)
+        || preg_match('/(?:^|[\W_])(?:docente|docenti|carola|soluzioni)(?:$|[\W_])/i', $relativo)) {
+        return false;
+    }
+    if (in_array($relativo, NON_PUBBLICATI_TUTOR, true)) {
+        return false;
+    }
+    $radice = realpath(dirname(__DIR__));
+    $file = realpath($radice . '/' . $relativo);
+    return $radice !== false && $file !== false && is_file($file) && str_starts_with($file, $radice . '/');
 }
 
 function per_worker(array &$stato, array $input, int $adesso): array
@@ -225,7 +263,8 @@ function per_worker(array &$stato, array $input, int $adesso): array
     $stato['ultimo_worker'] = $adesso;
 
     if ($input['azione'] === 'verifica') {
-        return risposta(200, ['riepilogo' => $stato['verifiche'], 'in_coda' => count($stato['lavori'])]);
+        return risposta(200, ['riepilogo' => $stato['verifiche'], 'in_coda' => count($stato['lavori']),
+            'contratto' => CONTRATTO]);
     }
 
     if ($input['azione'] === 'prendi') {
@@ -246,7 +285,7 @@ function per_worker(array &$stato, array $input, int $adesso): array
             }
         }
         unset($job);
-        return risposta(200, ['lavori' => $risultato]);
+        return risposta(200, ['lavori' => $risultato, 'contratto' => CONTRATTO]);
     }
 
     $id = $input['ticket'] ?? null;

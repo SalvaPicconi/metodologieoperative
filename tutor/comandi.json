@@ -1,0 +1,41 @@
+{
+  "avvertenza": "Comportamenti pubblici dei comandi definiti in JavaScript. Ogni voce cita il file che li definisce e alcune frasi di controllo: se il file cambia e una frase sparisce, tutor_indice.py scarta la voce e la segnala nella copertura.",
+  "pagine": {
+    "*": [
+      {
+        "comando": "Tutor del Prof.",
+        "fonte": "assets/tutor-del-prof.js",
+        "controlli": ["Spiegami la pagina", "Esci dal tutor"],
+        "spiegazione": "Il pulsante «Tutor del Prof.» in basso apre la chat. Si può spostare a sinistra o a destra con il pulsante ⇆. Chi è entrato con «Accedi solo al tutor» chiude l'accesso con «Esci dal tutor». Il tutor non vede i lavori, le risposte o i voti dell'alunno."
+      }
+    ],
+    "area_alunni.html": [
+      {
+        "comando": "Entra",
+        "fonte": "assets/area-alunni.js",
+        "controlli": ["Scrivi la classe con numero e lettere", "Scrivi il codice che usi nelle attività", "Non trovo lavori con questa classe e questo codice"],
+        "spiegazione": "In «I miei lavori» si scrivono la classe, per esempio 3sb, e il codice usato nelle attività, poi si preme «Entra». Se compare «Non trovo lavori con questa classe e questo codice quest’anno», vanno controllati classe e codice: sono gli stessi scritti nelle attività."
+      },
+      {
+        "comando": "Riprendi, Apri, Rileggi",
+        "fonte": "assets/area-alunni.js",
+        "controlli": ["'Riprendi'", "'Rileggi'", "I lavori degli anni precedenti si rileggono senza modificarli"],
+        "spiegazione": "Dopo l'accesso si riprende l'ultimo lavoro con «Riprendi» oppure si sceglie un'attività in «Tutti i miei lavori». I lavori dell'anno in corso si aprono con «Riprendi» o «Apri»; quelli degli anni precedenti si rileggono con «Rileggi», senza modificarli. «Esci» chiude la sessione."
+      },
+      {
+        "comando": "Accedi solo al tutor",
+        "fonte": "assets/tutor-del-prof.js",
+        "controlli": ["Accedi solo al tutor", "Usa una classe come 5SA"],
+        "spiegazione": "Chi non ha ancora lavori salvati può scrivere classe e codice e premere «Accedi solo al tutor»: si apre soltanto il tutor, senza lavori salvati."
+      }
+    ],
+    "materiali/quinto/dossier-ada.html": [
+      {
+        "comando": "Consegna il dossier",
+        "fonte": "assets/dossier-ada.js",
+        "controlli": ["invia.disabled = docente || !lavoro?.modificabile || consegnato || inInvio", "Completa le cinque parti prima di consegnare.", "Vuoi consegnare il dossier?", "Accedi a «I miei lavori» per aprire il dossier"],
+        "spiegazione": "Il dossier si apre dopo l'accesso a «I miei lavori». Il pulsante «Consegna il dossier» resta disattivato se il dossier è già stato consegnato, se il lavoro non è più modificabile (per esempio un lavoro di un anno precedente) o mentre la consegna è in corso. Se una delle cinque parti è vuota compare «Completa le cinque parti prima di consegnare.». Dopo la conferma il dossier risulta consegnato e si rilegge in «I miei lavori», dove compare anche la correzione quando il docente la pubblica."
+      }
+    ]
+  }
+}
