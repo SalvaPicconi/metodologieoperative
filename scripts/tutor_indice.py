@@ -292,7 +292,9 @@ def ocr_pagina(file, numero, ocr):
         immagine = next(Path(cartella).glob("p*.png"))
         dati = base64.b64encode(immagine.read_bytes()).decode()
     corpo = {"model": ocr["modello"], "prompt": ocr.get("prompt", "Text Recognition:"), "images": [dati],
-             "stream": False, "keep_alive": "1m", "options": {"temperature": 0}}
+             "stream": False, "keep_alive": "1m",
+             # Un'immagine di pagina supera i 2048 token di contesto predefiniti dell'Ollama del tutor.
+             "options": {"temperature": 0, "num_ctx": 8192}}
     richiesta = Request(ocr["ollama"] + "/api/generate", json.dumps(corpo).encode(), {"Content-Type": "application/json"})
     with _http.open(richiesta, timeout=ocr.get("timeout", 180)) as risposta:
         return spazi(json.load(risposta).get("response", ""))
