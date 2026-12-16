@@ -1,7 +1,7 @@
 import { AreaAlunni } from './alunni-sessione.js?v=20261215tutor';
 const widget = document.createElement('aside');
 widget.className = 'tutor-prof';
-widget.hidden = true;
+widget.dataset.modo = 'ospite';
 widget.setAttribute('aria-label', 'Tutor del Prof.');
 widget.innerHTML = `
   <section class="tp-panel" id="tp-panel" aria-labelledby="tp-titolo" hidden>
@@ -11,6 +11,11 @@ widget.innerHTML = `
       <button class="tp-comando" type="button" data-sposta aria-label="Sposta il tutor a sinistra" title="Sposta il tutor">⇆</button>
       <button class="tp-comando" type="button" data-chiudi aria-label="Chiudi il tutor">×</button>
     </header>
+    <div class="tp-ospite">
+      <p>Ciao! Sono il tutor del sito: ti aiuto a trovare i materiali, a capire le pagine e a sapere che cosa fare.</p>
+      <p>Per scrivermi entra con la tua classe e il tuo codice. Se è la prima volta, scegli «Accedi solo al tutor».</p>
+      <a class="tp-entra" href="#">Entra per usare il tutor</a>
+    </div>
     <div class="tp-messaggi" role="log" aria-label="Conversazione" aria-live="polite">
 
     </div>
@@ -44,6 +49,27 @@ const invia = form.querySelector('button');
 const scelte = widget.querySelector('.tp-scelte');
 const esci = widget.querySelector('[data-esci]');
 const cronologia = [];
+const entraOspite = widget.querySelector('.tp-entra');
+const pannelloOspite = widget.querySelector('.tp-ospite');
+const soloAlunni = [messaggi, scelte, widget.querySelector('.tp-riservatezza'), form];
+const accessoInPagina = document.querySelector('#aa-form');
+entraOspite.href = accessoInPagina ? '#aa-form' : new URL('../area_alunni.html', import.meta.url).pathname;
+entraOspite.addEventListener('click', evento => {
+    if (!accessoInPagina) return;
+    evento.preventDefault();
+    apri(false);
+    accessoInPagina.scrollIntoView({ block: 'center' });
+    accessoInPagina.querySelector('#aa-classe-input')?.focus({ preventScroll: true });
+});
+
+// Senza accesso il pulsante resta visibile e il pannello invita a entrare; le domande partono solo con la sessione.
+function impostaModo(alunno) {
+    widget.dataset.modo = alunno ? 'alunno' : 'ospite';
+    pannelloOspite.hidden = alunno;
+    for (const parte of soloAlunni) parte.hidden = !alunno;
+    if (!alunno) { esci.hidden = true; stato.hidden = true; }
+}
+impostaModo(false);
 
 try {
     if (localStorage.getItem('mo:tutor-lato') === 'sinistra') widget.dataset.lato = 'sinistra';
@@ -61,11 +87,11 @@ async function verificaSessione() {
             nascondiPerSessione();
             return false;
         }
-        esci.hidden = !esito.dati.solo_tutor;
-        if (widget.hidden) {
-            widget.hidden = false;
+        if (widget.dataset.modo !== 'alunno') {
+            impostaModo(true);
             messaggio('tutor', 'Ti aiuto a muoverti nel sito e a capire i materiali.');
         }
+        esci.hidden = !esito.dati.solo_tutor;
         document.documentElement.classList.add('tutor-prof-attivo');
         return true;
     } catch {
@@ -77,9 +103,11 @@ async function verificaSessione() {
 function nascondiPerSessione() {
     controlloSessione++;
     attivita?.abort();
-    panel.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-    widget.hidden = true;
+    if (widget.dataset.modo === 'alunno') {
+        panel.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+    }
+    impostaModo(false);
     messaggi.replaceChildren();
     cronologia.length = 0;
     input.value = '';
@@ -153,7 +181,7 @@ spostaSul(widget.dataset.lato || 'destra');
 function apri(mostra) {
     panel.hidden = !mostra;
     toggle.setAttribute('aria-expanded', String(mostra));
-    if (mostra) input.focus({ preventScroll: true });
+    if (mostra) (widget.dataset.modo === 'alunno' ? input : entraOspite).focus({ preventScroll: true });
     else toggle.focus({ preventScroll: true });
 }
 

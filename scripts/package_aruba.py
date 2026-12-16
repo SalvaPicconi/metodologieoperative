@@ -101,8 +101,8 @@ def transform(name, raw, tutor=False):
                     'apri la <strong>Chat con il tutor</strong> sotto la risposta. Hai cinque messaggi in tutto il dossier.',
                     'apri il <strong>Tutor del Prof.</strong> dal pulsante in basso.',
                 )
-            risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=6">\n'
-                       '<script type="module" src="/assets/tutor-del-prof.js?v=6"></script>\n')
+            risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=7">\n'
+                       '<script type="module" src="/assets/tutor-del-prof.js?v=7"></script>\n')
             text, inserito = re.subn(r"(?i)</body>", risorse + "</body>", text, count=1)
             if not inserito:
                 text += risorse
@@ -112,7 +112,7 @@ def transform(name, raw, tutor=False):
         if name == "service-worker.js":
             text = text.replace("metop-lab-v25", "metop-aruba-v2")
             if tutor:
-                text = re.sub(r"(const CACHE_NAME = '[^']+)'", r"\1-tutor6'", text, count=1)
+                text = re.sub(r"(const CACHE_NAME = '[^']+)'", r"\1-tutor7'", text, count=1)
         return text.encode("utf-8")
     return raw
 

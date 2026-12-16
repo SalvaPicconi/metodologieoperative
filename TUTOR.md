@@ -17,7 +17,7 @@ pubbliche e risponde con Ollama su loopback. Questo file non va online: i `.md` 
 | `scripts/tutor_locale.py` | Ricerca (pagina aperta, catalogo, parole chiave + BGE-M3) e generazione; anteprima locale. |
 | `scripts/tutor_worker.py` | Ritira la coda Aruba, risponde, ricarica a caldo configurazione e indice. |
 | `scripts/tutor_aruba.php` | Coda pubblicata come `/api/tutor.php` (contratto 2). |
-| `assets/tutor-del-prof.js` | Widget: invia domanda, percorso, due domande precedenti e l'id della sezione visibile. |
+| `assets/tutor-del-prof.js` | Widget, visibile in ogni pagina: senza accesso invita a entrare con classe e codice; con l'accesso invia domanda, percorso, due domande precedenti e l'id della sezione visibile. |
 | `scripts/test_tutor.py` | Collaudo con dati fittizi: Ollama finto, PHP reale (`php -S`), worker reale. |
 
 ### Istruzioni sempre presenti
