@@ -294,7 +294,8 @@ function per_worker(array &$stato, array $input, int $adesso): array
         || !hash_equals($stato['lavori'][$id]['presa'] ?? '', $presa)) {
         return risposta(404);
     }
-    $scade = min($stato['lavori'][$id]['scade'], $adesso + 20);
+    // 60 secondi per il ritiro: con una connessione lenta 20 non bastavano (collaudo del 16/12/2026).
+    $scade = min($stato['lavori'][$id]['scade'], $adesso + 60);
     $esito = $input['esito'] ?? null;
     if ($esito !== null && !esito_valido($esito)) {
         return risposta(400);
