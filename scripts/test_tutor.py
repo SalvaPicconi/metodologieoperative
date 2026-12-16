@@ -37,7 +37,7 @@ from tutor_locale import IndiceTutor, genera_risposta, richiesta_valida, ripulis
 
 http = build_opener(ProxyHandler({}))
 TOKEN_SCUOLA = "a" * 64
-RISPOSTA_CONFORME = ("Sono il Tutor del Prof. e ti guido senza fare il lavoro al posto tuo. Parti dal primo passo: "
+RISPOSTA_CONFORME = ("Sono l’Assistente del Prof. e ti guido senza fare il lavoro al posto tuo. Parti dal primo passo: "
                      "che cosa fa Ada da sola? Controlla poi se il periodo di consegna è aperto e prova a rispondere.")
 
 
@@ -234,7 +234,7 @@ class Istruzioni(unittest.TestCase):
 
     def test_istruzioni_canoniche_caricate(self):
         config = tutor_config.carica(self.file)
-        self.assertTrue(config["istruzioni"]["testo"].startswith("Sei il Tutor del Prof. di Metodologie Operative SSAS."))
+        self.assertTrue(config["istruzioni"]["testo"].startswith("Sei l’Assistente del Prof. di Metodologie Operative SSAS."))
         self.assertIn("senza svolgere la consegna al posto dell’alunno", config["istruzioni"]["testo"])
         self.assertRegex(config["istruzioni"]["versione"], r"\d{4}-\d{2}-\d{2}")
 

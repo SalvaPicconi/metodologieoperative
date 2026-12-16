@@ -398,8 +398,8 @@ def seleziona(domanda, pagina, cronologia, indice, budget, sezione=None, vettore
     elif nome_pagina:
         motivo = indice.esclusi.get(nome_pagina)
         if motivo == "verifica" or re.search(r"verific|sommativ", nome_pagina, re.I):
-            intestazione.append("Pagina aperta: una verifica, il cui contenuto non è tra le fonti del tutor")
-            fonti.aggiungi("Pagina di verifica", "Questa pagina è una verifica. Il tutor aiuta solo a muoversi nel sito "
+            intestazione.append("Pagina aperta: una verifica, il cui contenuto non è tra le fonti dell’assistente")
+            fonti.aggiungi("Pagina di verifica", "Questa pagina è una verifica. L’assistente aiuta solo a muoversi nel sito "
                            "e non usa né commenta le domande o le risposte della verifica.", obbligatorio=True)
             fonti.aggiungi("Menu", next((s["testo"] for s in indice.schede(scheda="menu")), ""), "index.html", None, "Home")
             return fonti, intestazione
@@ -644,7 +644,7 @@ def main():
         server.incorpora = Incorporatore(config.get("embedding"))
         server.posti = BoundedSemaphore(config["concorrenti"])
         server.origini = {f"http://{host}:{args.porta}" for host in ("127.0.0.1", "localhost")}
-        print(f"Tutor del Prof. su http://127.0.0.1:{args.porta}/ · modello {config['modello']} · istruzioni "
+        print(f"Assistente del Prof. su http://127.0.0.1:{args.porta}/ · modello {config['modello']} · istruzioni "
               f"{config['istruzioni']['versione']} · {len(server.indice.estratti)} estratti", flush=True)
         server.serve_forever()
 

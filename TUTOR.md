@@ -1,4 +1,4 @@
-# Tutor del Prof. — istruzioni, indice e servizio sul Mac
+# Assistente del Prof. (già Tutor del Prof.) — istruzioni, indice e servizio sul Mac
 
 Il Tutor orienta gli alunni nel sito, spiega i materiali pubblici e guida nell'uso della pagina aperta.
 Il sito (Aruba) raccoglie le domande in coda; il Mac le ritira con HTTPS firmato, cerca nelle fonti

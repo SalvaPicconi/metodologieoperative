@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-16** · Claude · Il Tutor del Prof. si chiama ora «Assistente del Prof.»: pulsante, pannello, accesso («Accedi solo all’assistente») e presentazione del modello.
+
 - **2026-12-16** · Claude · Il Tutor del Prof. si vede in tutte le pagine, anche sopra la richiesta di classe e codice; tornano a funzionare cinque pagine (percorsi sull’IA, iter legislativo della disabilità, équipe multiprofessionale completa, attività sul welfare) che avevano lo script bloccato. Commit `c6c2150` (pubblicato con `a4343be`), [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49779597307).
 
 - **2026-12-16** · Claude · Il pulsante del Tutor del Prof. compare su tutte le pagine, home compresa: chi non è ancora entrato trova l’invito ad accedere con classe e codice, gli alunni dentro scrivono come prima. Commit `fb5330c`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49737487634).

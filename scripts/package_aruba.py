@@ -100,10 +100,10 @@ def transform(name, raw, tutor=False):
             if name == "materiali/quinto/dossier-ada.html":
                 text = text.replace(
                     'apri la <strong>Chat con il tutor</strong> sotto la risposta. Hai cinque messaggi in tutto il dossier.',
-                    'apri il <strong>Tutor del Prof.</strong> dal pulsante in basso.',
+                    'apri il <strong>Assistente del Prof.</strong> dal pulsante in basso.',
                 )
-            risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=7">\n'
-                       '<script type="module" src="/assets/tutor-del-prof.js?v=7"></script>\n')
+            risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=8">\n'
+                       '<script type="module" src="/assets/tutor-del-prof.js?v=8"></script>\n')
             # Prima dell'ultimo </body>: alcune pagine contengono «</body>» dentro i loro script (stampa, esportazione).
             fine = text.lower().rfind("</body>")
             text = text[:fine] + risorse + text[fine:] if fine >= 0 else text + risorse
@@ -113,7 +113,7 @@ def transform(name, raw, tutor=False):
         if name == "service-worker.js":
             text = text.replace("metop-lab-v25", "metop-aruba-v2")
             if tutor:
-                text = re.sub(r"(const CACHE_NAME = '[^']+)'", r"\1-tutor7'", text, count=1)
+                text = re.sub(r"(const CACHE_NAME = '[^']+)'", r"\1-tutor8'", text, count=1)
         return text.encode("utf-8")
     return raw
 

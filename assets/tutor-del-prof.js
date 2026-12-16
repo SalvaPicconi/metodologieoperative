@@ -2,19 +2,19 @@ import { AreaAlunni } from './alunni-sessione.js?v=20261215tutor';
 const widget = document.createElement('aside');
 widget.className = 'tutor-prof';
 widget.dataset.modo = 'ospite';
-widget.setAttribute('aria-label', 'Tutor del Prof.');
+widget.setAttribute('aria-label', 'Assistente del Prof.');
 widget.innerHTML = `
   <section class="tp-panel" id="tp-panel" aria-labelledby="tp-titolo" hidden>
     <header class="tp-header">
       <span class="tp-icona" aria-hidden="true">✦</span>
-      <h2 id="tp-titolo">Tutor del Prof.</h2>
-      <button class="tp-comando" type="button" data-sposta aria-label="Sposta il tutor a sinistra" title="Sposta il tutor">⇆</button>
-      <button class="tp-comando" type="button" data-chiudi aria-label="Chiudi il tutor">×</button>
+      <h2 id="tp-titolo">Assistente del Prof.</h2>
+      <button class="tp-comando" type="button" data-sposta aria-label="Sposta l’assistente a sinistra" title="Sposta l’assistente">⇆</button>
+      <button class="tp-comando" type="button" data-chiudi aria-label="Chiudi l’assistente">×</button>
     </header>
     <div class="tp-ospite">
-      <p>Ciao! Sono il tutor del sito: ti aiuto a trovare i materiali, a capire le pagine e a sapere che cosa fare.</p>
-      <p>Per scrivermi entra con la tua classe e il tuo codice. Se è la prima volta, scegli «Accedi solo al tutor».</p>
-      <a class="tp-entra" href="#">Entra per usare il tutor</a>
+      <p>Ciao! Sono l’assistente del sito: ti aiuto a trovare i materiali, a capire le pagine e a sapere che cosa fare.</p>
+      <p>Per scrivermi entra con la tua classe e il tuo codice. Se è la prima volta, scegli «Accedi solo all’assistente».</p>
+      <a class="tp-entra" href="#">Entra per usare l’assistente</a>
     </div>
     <div class="tp-messaggi" role="log" aria-label="Conversazione" aria-live="polite">
 
@@ -26,15 +26,15 @@ widget.innerHTML = `
     </div>
     <p class="tp-stato" role="status" hidden></p>
     <p class="tp-riservatezza" id="tp-riservatezza">Evita nomi, codici e altri dati personali.
-      <button class="tp-esci" type="button" data-esci hidden>Esci dal tutor</button>
+      <button class="tp-esci" type="button" data-esci hidden>Esci dall’assistente</button>
     </p>
     <form class="tp-form">
-      <input type="text" aria-label="Scrivi al Tutor del Prof." aria-describedby="tp-riservatezza" placeholder="Scrivi una domanda" maxlength="400" autocomplete="off" required>
+      <input type="text" aria-label="Scrivi all’Assistente del Prof." aria-describedby="tp-riservatezza" placeholder="Scrivi una domanda" maxlength="400" autocomplete="off" required>
       <button type="submit" class="tp-invia">Invia</button>
     </form>
   </section>
   <button class="tp-apri" type="button" aria-expanded="false" aria-controls="tp-panel">
-    <span class="tp-icona" aria-hidden="true">✦</span><span>Tutor del Prof.</span>
+    <span class="tp-icona" aria-hidden="true">✦</span><span>Assistente del Prof.</span>
   </button>`;
 document.body.append(widget);
 
@@ -139,9 +139,9 @@ if (accesso) {
     const accessoria = document.createElement('div');
     accessoria.className = 'tp-accesso';
     accessoria.innerHTML = `
-      <button class="aa-esci" type="button" data-entra>Accedi solo al tutor</button>
+      <button class="aa-esci" type="button" data-entra>Accedi solo all’assistente</button>
       <input type="text" name="sito_web" autocomplete="off" tabindex="-1" hidden>
-      <p class="aa-nota" role="status">Se non hai ancora lavori salvati, puoi usare classe e codice per entrare nel tutor.</p>`;
+      <p class="aa-nota" role="status">Se non hai ancora lavori salvati, puoi usare classe e codice per entrare nell’assistente.</p>`;
     accesso.append(accessoria);
     const entra = accessoria.querySelector('[data-entra]');
     const avviso = accessoria.querySelector('p');
@@ -157,13 +157,13 @@ if (accesso) {
             if (esito.dati.motivo === 'formato') {
                 avviso.textContent = 'Usa una classe come 5SA e il tuo codice di almeno due caratteri.';
             } else if (esito.stato === 200 && await verificaSessione()) {
-                avviso.textContent = 'Accesso al tutor attivo.';
+                avviso.textContent = 'Accesso all’assistente attivo.';
                 apri(true);
             } else {
-                avviso.textContent = 'Accesso al tutor momentaneamente indisponibile. Riprova tra poco.';
+                avviso.textContent = 'Accesso all’assistente momentaneamente indisponibile. Riprova tra poco.';
             }
         } catch {
-            avviso.textContent = 'Accesso al tutor momentaneamente indisponibile. Riprova tra poco.';
+            avviso.textContent = 'Accesso all’assistente momentaneamente indisponibile. Riprova tra poco.';
         } finally {
             entra.disabled = false;
         }
@@ -174,7 +174,7 @@ function spostaSul(lato) {
     widget.dataset.lato = lato;
     try { localStorage.setItem('mo:tutor-lato', lato); } catch { }
     const prossimo = lato === 'sinistra' ? 'destra' : 'sinistra';
-    sposta.setAttribute('aria-label', 'Sposta il tutor a ' + prossimo);
+    sposta.setAttribute('aria-label', 'Sposta l’assistente a ' + prossimo);
 }
 spostaSul(widget.dataset.lato || 'destra');
 
@@ -271,7 +271,7 @@ async function inviaDomanda(dati) {
     }
     let esito = await invia(dati);
     while (esito.stato === 202 && esito.dati.ticket && !segnale.aborted) {
-        if (Date.now() - inizio > 9000) stato.textContent = 'La domanda è in coda. Puoi lasciare aperto il tutor.';
+        if (Date.now() - inizio > 9000) stato.textContent = 'La domanda è in coda. Puoi lasciare aperto l’assistente.';
         await new Promise(resolve => setTimeout(resolve, 1250));
         esito = await invia({ ticket: esito.dati.ticket });
     }
@@ -304,7 +304,7 @@ form.addEventListener('submit', async evento => {
         }
         const avvisi = {
             riformula: 'Prova a riscrivere la domanda in una frase, con un solo collegamento se serve.',
-            indisponibile: 'Il tutor è momentaneamente indisponibile. Riprova tra poco.',
+            indisponibile: 'L’assistente è momentaneamente indisponibile. Riprova tra poco.',
         };
         messaggio('tutor', avvisi[errore.message] || avvisi.indisponibile);
     } finally {
