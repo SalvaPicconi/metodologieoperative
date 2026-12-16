@@ -94,9 +94,8 @@ def transform(name, raw, tutor=False):
         assert before.fields == after.fields, f"Campi cambiati: {name}"
         if tutor and pubblico_per_tutor(name):
             if name == "index.html":
-                riga_installa = "document.body.appendChild(installButton);"
-                assert riga_installa in text, "Pulsante di installazione spostato"
-                text = text.replace(riga_installa, "", 1)
+                # Niente pulsante «Installa App» né istruzioni di installazione in home.
+                assert "pwa-install" not in text and "Come installare" not in text, "Invito a installare l'app in home"
             if name == "materiali/quinto/dossier-ada.html":
                 text = text.replace(
                     'apri la <strong>Chat con il tutor</strong> sotto la risposta. Hai cinque messaggi in tutto il dossier.',
