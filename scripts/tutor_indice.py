@@ -294,7 +294,9 @@ def ocr_pagina(file, numero, ocr):
         return spazi(json.load(risposta).get("response", ""))
 
 
-def blocchi_pdf(file, ocr):
+def blocchi_pdf(file, ocr, avvisi=None):
+    """Testo per pagina; OCR solo dove manca. Se l'OCR di qualche pagina non riesce, il resto del
+    PDF resta indicizzato e l'esito finisce negli avvisi; fallisce solo un PDF rimasto senza testo."""
     pagine = testo_pdf(file)
     if pagine is None:
         raise RuntimeError("nessun estrattore PDF (pdftotext o pypdf)")
@@ -305,9 +307,23 @@ def blocchi_pdf(file, ocr):
             if len(vuote) == len(pagine):
                 raise RuntimeError("PDF senza testo estraibile e OCR non configurato")
         else:
+            riuscite, errore = 0, None
             for i in vuote:
-                pagine[i] = ocr_pagina(file, i + 1, ocr)
-            metodo = "ocr" if len(vuote) == len(pagine) else "testo+ocr"
+                try:
+                    letto = ocr_pagina(file, i + 1, ocr)
+                except Exception as e:  # noqa: BLE001 - una pagina non blocca le altre
+                    errore = f"{type(e).__name__}: {e}"
+                    continue
+                if len(letto) > len(pagine[i]):
+                    pagine[i] = letto
+                riuscite += 1
+            if errore and not riuscite and len(vuote) == len(pagine):
+                raise RuntimeError(f"OCR non riuscito: {errore}")
+            if errore and avvisi is not None:
+                avvisi.append(f"{Path(file).name}: OCR non riuscito su {len(vuote) - riuscite} pagine "
+                              f"({errore}); indicizzato il testo delle altre")
+            if riuscite:
+                metodo = "ocr" if riuscite == len(pagine) else "testo+ocr"
     blocchi = [{"testo": p, "rif": {"pagina_pdf": i + 1}} for i, p in enumerate(pagine) if p]
     if not blocchi:
         raise RuntimeError("nessun testo dopo l'estrazione")
@@ -673,7 +689,7 @@ class Indicizzatore:
         file = self.sito / nome
         formato = risorsa["formato"]
         if formato == "pdf":
-            return blocchi_pdf(file, self.config.get("ocr"))
+            return blocchi_pdf(file, self.config.get("ocr"), self.avvisi)
         if formato == "docx":
             return blocchi_docx(file)
         if formato == "pptx":

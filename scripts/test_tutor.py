@@ -545,6 +545,23 @@ class OcrEIndice(unittest.TestCase):
         uscita = self.prepara(self.release, "--senza-ocr", "--senza-vettori")
         self.assertIn("materiali/quinto/scheda.pdf", uscita["fallite"])
 
+    def test_ocr_non_raggiungibile_tiene_le_pagine_con_testo(self):
+        import tutor_indice
+        originale = tutor_indice.testo_pdf
+        tutor_indice.testo_pdf = lambda file: ["Prima pagina con testo sufficiente per essere indicizzata bene.", ""]
+        try:
+            avvisi = []
+            ocr = {"modello": "glm-ocr", "ollama": "http://127.0.0.1:9", "timeout": 1}
+            blocchi, metodo = tutor_indice.blocchi_pdf(self.release / "site/materiali/quinto/scheda.pdf", ocr, avvisi)
+            self.assertEqual(metodo, "testo")
+            self.assertEqual([b["rif"]["pagina_pdf"] for b in blocchi], [1])
+            self.assertTrue(avvisi and "OCR non riuscito su 1 pagine" in avvisi[0])
+            tutor_indice.testo_pdf = lambda file: ["", ""]
+            with self.assertRaises(RuntimeError):
+                tutor_indice.blocchi_pdf(self.release / "site/materiali/quinto/scheda.pdf", ocr, [])
+        finally:
+            tutor_indice.testo_pdf = originale
+
     def test_attivazione_verifica_online_e_ripristino(self):
         dati = self.temp / "dati-attiva"
         primo = self.crea_release(self.temp / "rel-a", "a" * 40)
