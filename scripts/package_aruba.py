@@ -22,6 +22,7 @@ EXCLUDED = {".claude", ".github", "scripts", "supabase", "programmi-src", "PWA-M
 # File che restano nel repository ma non vanno online: non si esportano e l'.htaccess
 # risponde 410, perche la pubblicazione non cancella mai i file gia presenti sul server.
 NON_PUBBLICATI = {
+    "materiali/quarto/animazione-casi.pdf",  # Scelta individuale dei casi solo nella scheda online.
     "programmi.json",  # programma di materia: servito con una sessione dell'Area docente
     "materiali/quarto/verifica_sommativa_4SSAS.pdf",  # testo della verifica protetta da password
     # Testi cartacei delle verifiche 2025/26, senza link: restano nel repository per il docente.

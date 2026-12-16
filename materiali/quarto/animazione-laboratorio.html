@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Il mio progetto di animazione · Metodologie Operative</title>
 <link rel="stylesheet" href="../../assets/materiale.css">
-<link rel="stylesheet" href="../../assets/animazione.css">
+<link rel="stylesheet" href="../../assets/animazione.css?v=20261215b">
 </head>
 <body data-tinta="verde" class="animazione laboratorio">
 <div class="shell">
@@ -17,13 +17,27 @@
 <header class="testata testata--archi">
 <p class="occhiello">Metodologie Operative · 3 · Progettazione</p>
 <h1>Il mio progetto di animazione</h1>
-<p class="lead">Lavora individualmente sul caso assegnato. Sei l’operatore sociale e prepari un solo incontro. Puoi inventare un’attività diversa dal gioco proposto in classe.</p>
+<p class="lead">Scegli uno dei 18 casi disponibili per la tua classe. Prepara online un incontro di animazione nel ruolo di operatore sociale.</p>
 </header>
 <main>
-<p>Leggi il caso, scrivi sei risposte brevi e rileggi il progetto. Il riepilogo si compila da solo.</p><div id="accesso" class="riquadro"><p role="status">Apro il tuo lavoro…</p><a class="button" href="../../area_alunni.html" hidden>Entra con classe e codice</a></div>
+<div id="accesso" class="riquadro"><p role="status">Apro il tuo lavoro…</p><a class="button" href="../../area_alunni.html" hidden>Entra con classe e codice</a></div>
+<section id="scelta" hidden aria-labelledby="titolo-scelta">
+<h2 id="titolo-scelta">Scegli il tuo caso</h2>
+<p>Apri le situazioni che ti interessano. Quando confermi, il caso diventa tuo per tutto l’anno scolastico e i compagni non possono più sceglierlo. La scelta è definitiva.</p>
+<div class="an-stato"><strong id="disponibili" role="status">Controllo le disponibilità…</strong>
+<button id="aggiorna" class="button secondario" type="button">Aggiorna</button></div>
+<p id="avviso-caso" role="alert"></p>
+<div id="elenco"></div>
+</section>
 <form id="lavoro" hidden autocomplete="off">
-<div class="riquadro"><div class="domanda"><label for="ap_caso">Numero assegnato dal docente</label><p class="nota" id="aiuto-ap_caso">Inserisci il numero della tua scheda, da 1 a 18. È diverso dal tuo codice personale.</p><input type="text" inputmode="numeric" pattern="0?[1-9]|1[0-8]" id="ap_caso" name="ap_caso" required aria-describedby="aiuto-ap_caso" maxlength="2"></div>
-<p role="status" id="avviso-caso"></p><div id="scheda" aria-live="polite"></div></div><div id="progetto" hidden>
+<div class="riquadro">
+<div class="domanda"><label for="ap_caso">Il tuo caso</label>
+<input type="text" id="ap_caso" name="ap_caso" readonly required>
+</div>
+<div id="scheda"></div>
+</div>
+<p>Scrivi sei risposte brevi. Il sito salva la bozza in «I miei lavori». Puoi riaprirla con lo stesso codice e consegnarla quando hai finito.</p>
+<div id="progetto" hidden>
 <details class="non-stampare"><summary>Come descrivere le persone con rispetto</summary>
 <p>Parti dalla persona e dalle sue preferenze. Descrivi l’ostacolo concreto e il sostegno che può essere utile. Lascia a ciascuno la possibilità di scegliere come partecipare.</p>
 <ul><li><b>Persone con disabilità</b> · «Chi usa una sedia a rotelle raggiunge solo una parte del tavolo». Verifica come è disposto lo spazio.</li>
@@ -41,7 +55,7 @@
 <div class="strumenti">
 <button class="button secondario" type="button" data-save-progress disabled>Salva bozza</button>
 <button class="button" id="consegna" type="submit" disabled>Consegna</button>
-</div></form><p class="nota"><a href="animazione-strumento.docx" download>Scarica la scheda essenziale in Word</a> · <a href="animazione-casi.html">Schede per il docente</a></p>
+</div></form>
 </main>
 <footer class="piede"><a href="../../lab_animazione.html">Tutte le tappe e i materiali</a><div class="strumenti"><a class="button" href="animazione-spiegazione.html">Rivedi la teoria</a></div></footer>
 </div>
@@ -52,6 +66,7 @@ window.MO_PROGRESS_CONFIG = {
     inputSelector: '#lavoro [name]', consegnaCampo: '_anim_consegnato',
     onRestore(dati) { this.precedenti = dati || {}; },
     onBeforeSave(dati) {
+        if (!dati.ap_caso || document.getElementById('lavoro').hidden) return { __skipSave: true };
         const valori = Object.values(dati);
         const compilati = valori.filter(v => v.trim()).length;
         return { ...this.precedenti, ...dati, _meta: { ...this.precedenti?._meta, campiCompilati: compilati,
@@ -61,7 +76,7 @@ window.MO_PROGRESS_CONFIG = {
 </script>
 <script src="../../assets/correzione-in-pagina.js?v=20261213adaia"></script>
 <script type="module" src="../../assets/progress.js?v=20261212"></script>
-<script type="module" src="../../assets/animazione.js?v=20261215"></script>
+<script type="module" src="../../assets/animazione.js?v=20261215b"></script>
 <script type="module" src="../../assets/progress-global.js?v=20261213ada"></script>
 </body>
 </html>
