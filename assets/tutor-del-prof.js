@@ -1,4 +1,4 @@
-import { AreaAlunni } from './alunni-sessione.js?v=20261215tutor';
+import { AreaAlunni } from './alunni-sessione.js?v=20261216schede';
 const widget = document.createElement('aside');
 widget.className = 'tutor-prof';
 widget.dataset.modo = 'ospite';
@@ -77,26 +77,66 @@ try {
 
 let controlloSessione = 0;
 let attivita = null;
+let tentativi = 0;
+
+// La conversazione e il pannello aperto seguono l'alunno da una pagina all'altra della stessa scheda.
+// Restano solo in sessionStorage e spariscono all'uscita (AreaAlunni.esci li cancella con le bozze).
+const CONVERSAZIONE = 'mo:tutor-conversazione';
+const MAX_MESSAGGI = 30;
+function leggiConversazione() {
+    try {
+        const c = JSON.parse(sessionStorage.getItem(CONVERSAZIONE) || 'null');
+        if (c && Array.isArray(c.messaggi) && Array.isArray(c.cronologia)) return c;
+    } catch { }
+    return null;
+}
+function salvaConversazione(cambia) {
+    try {
+        const c = leggiConversazione() || { messaggi: [], cronologia: [], aperto: false };
+        cambia(c);
+        c.messaggi = c.messaggi.slice(-MAX_MESSAGGI);
+        c.cronologia = c.cronologia.slice(-2);
+        sessionStorage.setItem(CONVERSAZIONE, JSON.stringify(c));
+    } catch { }
+}
+function mostraConversazione() {
+    const c = leggiConversazione();
+    messaggi.replaceChildren();
+    cronologia.length = 0;
+    if (!c || !c.messaggi.length) {
+        messaggio('tutor', 'Ti aiuto a muoverti nel sito e a capire i materiali.');
+        return;
+    }
+    for (const m of c.messaggi) messaggio(m.tipo, m.testo, m.fonti || [], false);
+    cronologia.push(...c.cronologia);
+    if (c.aperto) apri(true, false);
+}
 
 async function verificaSessione() {
     const controllo = ++controlloSessione;
     try {
         const esito = await AreaAlunni.messaggioTutorSito({ operazione: 'stato' }, AbortSignal.timeout(8000));
         if (controllo !== controlloSessione) return false;
-        if (!esito.dati.attivo) {
+        if (esito.stato === 401 || (esito.stato === 200 && !esito.dati.attivo)) {
             nascondiPerSessione();
             return false;
         }
+        if (esito.stato !== 200) throw new Error('indisponibile');
+        tentativi = 0;
         if (widget.dataset.modo !== 'alunno') {
             impostaModo(true);
-            messaggio('tutor', 'Ti aiuto a muoverti nel sito e a capire i materiali.');
+            mostraConversazione();
         }
         esci.hidden = !esito.dati.solo_tutor;
         document.documentElement.classList.add('tutor-prof-attivo');
         return true;
     } catch {
-        if (controllo === controlloSessione) nascondiPerSessione();
-        return false;
+        // Rete o servizio momentaneamente assenti: l'alunno resta dentro e si riprova fra poco.
+        if (controllo === controlloSessione && tentativi < 3) {
+            tentativi++;
+            setTimeout(verificaSessione, 4000 * tentativi);
+        }
+        return widget.dataset.modo === 'alunno';
     }
 }
 
@@ -111,12 +151,12 @@ function nascondiPerSessione() {
     messaggi.replaceChildren();
     cronologia.length = 0;
     input.value = '';
+    try { sessionStorage.removeItem(CONVERSAZIONE); } catch { }
     document.documentElement.classList.remove('tutor-prof-attivo');
 }
 
-window.addEventListener('mo:alunno-sessione-aggiornata', () => {
-    nascondiPerSessione();
-    verificaSessione();
+window.addEventListener('mo:alunno-sessione-aggiornata', async () => {
+    if (await verificaSessione()) mostraConversazione();
 });
 window.addEventListener('mo:alunno-sessione-scaduta', nascondiPerSessione);
 window.addEventListener('pageshow', verificaSessione);
@@ -178,9 +218,11 @@ function spostaSul(lato) {
 }
 spostaSul(widget.dataset.lato || 'destra');
 
-function apri(mostra) {
+function apri(mostra, fuoco = true) {
     panel.hidden = !mostra;
     toggle.setAttribute('aria-expanded', String(mostra));
+    if (widget.dataset.modo === 'alunno') salvaConversazione(c => { c.aperto = mostra; });
+    if (!fuoco) return;
     if (mostra) (widget.dataset.modo === 'alunno' ? input : entraOspite).focus({ preventScroll: true });
     else toggle.focus({ preventScroll: true });
 }
@@ -239,7 +281,7 @@ function sezioneCorrente() {
 const DOCUMENTI = { pdf: 'PDF', docx: 'Word', pptx: 'slide' };
 const FONTE = /^\/(?!\/)[^?#]+\.(html|pdf|docx|pptx)(#[A-Za-z][A-Za-z0-9_:=-]{0,63})?$/;
 
-function messaggio(tipo, testo, fonti = []) {
+function messaggio(tipo, testo, fonti = [], salva = true) {
     const blocco = document.createElement('div');
     blocco.className = 'tp-' + tipo;
     const paragrafo = document.createElement('p');
@@ -257,6 +299,11 @@ function messaggio(tipo, testo, fonti = []) {
     }
     messaggi.append(blocco);
     messaggi.scrollTop = messaggi.scrollHeight;
+    if (salva && widget.dataset.modo === 'alunno') {
+        const sicure = fonti.filter(f => typeof f.url === 'string' && FONTE.test(f.url))
+            .map(f => ({ titolo: String(f.titolo || '').slice(0, 470), url: f.url }));
+        salvaConversazione(c => { c.messaggi.push({ tipo, testo, fonti: sicure }); });
+    }
 }
 
 async function inviaDomanda(dati) {
@@ -297,6 +344,7 @@ form.addEventListener('submit', async evento => {
         messaggio('tutor', risposta, fonti);
         cronologia.push(domanda);
         if (cronologia.length > 2) cronologia.shift();
+        salvaConversazione(c => { c.cronologia = [...cronologia]; });
     } catch (errore) {
         if (errore.message === 'sessione' || attivita.signal.aborted) {
             nascondiPerSessione();

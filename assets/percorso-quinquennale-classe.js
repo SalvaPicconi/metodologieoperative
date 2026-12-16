@@ -1,4 +1,4 @@
-import { AreaAlunni } from './alunni-sessione.js?v=20261202-montagna';
+import { AreaAlunni } from './alunni-sessione.js?v=20261216schede-montagna';
 import { competenze, gruppi } from './percorso-quinquennale-dati.js';
 
 const simboli = { foglia: '❧', stella: '★', ponte: '⌒', scintilla: '✦', passo: '●' };

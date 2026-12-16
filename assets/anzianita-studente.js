@@ -1,4 +1,4 @@
-import { AreaAlunni } from './alunni-sessione.js?v=20261214lim';
+import { AreaAlunni } from './alunni-sessione.js?v=20261216schede';
 import { startPresentation } from './anzianita-presentazione.js?v=20261214a';
 
 export function mountStudentExercises(deck, exercises, areaUrl) {

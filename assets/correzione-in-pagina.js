@@ -657,7 +657,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
             if (!v) return;
             let correzione = null;
             try {
-                const modulo = await import(new URL('alunni-sessione.js?v=20261122', BASE).href);
+                const modulo = await import(new URL('alunni-sessione.js?v=20261216schede', BASE).href);
                 correzione = await modulo.AreaAlunni.correzione(d.id);
             } catch { correzione = null; }
             if (!correzione || typeof correzione !== 'object') return;

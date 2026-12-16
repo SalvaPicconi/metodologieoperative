@@ -2,7 +2,8 @@
  * Sessione dell'alunno («I miei lavori»).
  *
  * Classe e codice di sempre (quelli delle attività) si scambiano con un token di sessione, verificato
- * dal database a ogni chiamata. Il token sta in sessionStorage: vale per la scheda in cui si è entrati (e per le
+ * dal database a ogni chiamata. Il token sta in sessionStorage; una copia con battito (vedi COPIA) lo porta alle
+ * schede nuove dello stesso browser finché una scheda con la sessione è aperta. Vale per la scheda in cui si è entrati (e per le
  * attività aperte nella stessa scheda) e sparisce chiudendola. Nessun identificativo nell'URL.
  * Usato da area_alunni.html e da assets/progress.js.
  */
@@ -27,12 +28,61 @@ export function apiBase() {
     return RPC_PROD;
 }
 
-function leggi() {
+// Le attività del sito si aprono anche in schede nuove (elenco dei materiali, rubrica del dossier):
+// una copia della sessione in localStorage le fa entrare subito, ma vale solo finché almeno una
+// scheda con la sessione resta aperta. Ogni scheda la rinnova (battito); chiuso il browser, la copia
+// smette di valere entro VALIDITA_COPIA. L'uscita da una scheda chiude tutte le altre.
+const COPIA = 'mo:alunno-sessione-copia';
+const USCITA = 'mo:alunno-uscita';
+const BATTITO = 20000;
+// Le schede in secondo piano rallentano i timer fino a un minuto: margine ampio.
+const VALIDITA_COPIA = 180000;
+
+function valida(s) {
+    return Boolean(s && typeof s.token === 'string' && /^[0-9a-f]{64}$/.test(s.token) && Date.parse(s.scade) > Date.now());
+}
+
+function leggiPropria() {
     try {
         const s = JSON.parse(window.sessionStorage.getItem(CHIAVE) || 'null');
-        if (s && /^[0-9a-f]{64}$/.test(s.token) && Date.parse(s.scade) > Date.now()) return s;
+        if (valida(s)) return s;
     } catch { }
     return null;
+}
+
+function leggiCopia() {
+    try {
+        const c = JSON.parse(window.localStorage.getItem(COPIA) || 'null');
+        if (c && valida(c.sessione) && Date.now() - Number(c.battito) < VALIDITA_COPIA) return c;
+    } catch { }
+    return null;
+}
+
+function scriviCopia(valore) {
+    try {
+        if (!valore) { window.localStorage.removeItem(COPIA); return; }
+        window.localStorage.setItem(COPIA, JSON.stringify({
+            sessione: valore,
+            profilo: window.sessionStorage.getItem('mo:alunno-profilo'),
+            battito: Date.now(),
+        }));
+    } catch { }
+}
+
+// Una scheda senza sessione propria adotta quella della copia, insieme al profilo per le bozze.
+function adotta() {
+    const c = leggiCopia();
+    if (!c) return null;
+    try {
+        window.sessionStorage.setItem(CHIAVE, JSON.stringify(c.sessione));
+        window.sessionStorage.setItem(ERA_ATTIVO, '1');
+        if (c.profilo) window.sessionStorage.setItem('mo:alunno-profilo', c.profilo);
+    } catch { }
+    return c.sessione;
+}
+
+function leggi() {
+    return leggiPropria() || adotta();
 }
 
 function scrivi(valore) {
@@ -40,6 +90,7 @@ function scrivi(valore) {
         if (valore) window.sessionStorage.setItem(CHIAVE, JSON.stringify(valore));
         else window.sessionStorage.removeItem(CHIAVE);
     } catch { }
+    scriviCopia(valore);
 }
 
 function annunciaScadenza() {
@@ -100,7 +151,8 @@ function pulisciBozze() {
         const s = window.sessionStorage;
         for (let i = s.length - 1; i >= 0; i--) {
             const k = s.key(i);
-            if (k && (k.startsWith(PREFISSO_BOZZA) || k === CHIAVE_APRI || k === 'mo:alunno-profilo')) s.removeItem(k);
+            if (k && (k.startsWith(PREFISSO_BOZZA) || k.startsWith('mo:tutor-conversazione') || k === CHIAVE_APRI
+                || k === 'mo:alunno-profilo')) s.removeItem(k);
         }
     } catch { }
 }
@@ -113,6 +165,7 @@ export const AreaAlunni = {
     attiva: () => Boolean(leggi()),
 
     eraAttiva() {
+        leggi();
         try { return window.sessionStorage.getItem(ERA_ATTIVO) === '1'; } catch { return false; }
     },
 
@@ -129,6 +182,7 @@ export const AreaAlunni = {
                 if (!precedente || precedente.pseudonimo !== p.pseudonimo || precedente.classe !== p.classe) pulisciBozze();
                 window.sessionStorage.setItem('mo:alunno-profilo', JSON.stringify({ pseudonimo: p.pseudonimo, classe: p.classe }));
             } catch { pulisciBozze(); }
+            scriviCopia(leggiPropria());
             annunciaAggiornamento();
         }
         return riga ? riga.esito : 'non_riconosciuto';
@@ -137,6 +191,8 @@ export const AreaAlunni = {
     async esci() {
         const s = leggi();
         scrivi(null);
+        // Le altre schede aperte escono insieme a questa.
+        try { window.localStorage.setItem(USCITA, String(Date.now())); } catch { }
         pulisciBozze();
         annunciaAggiornamento();
         if (document.querySelector('script[src^="/assets/tutor-del-prof.js"]')) {
@@ -254,4 +310,27 @@ export const AreaAlunni = {
     }
 };
 
-if (typeof window !== 'undefined') window.MOAreaAlunni = AreaAlunni;
+if (typeof window !== 'undefined') {
+    window.MOAreaAlunni = AreaAlunni;
+    // Battito: finché questa scheda ha la sessione, la copia per le schede nuove resta valida.
+    const battito = () => { const s = leggiPropria(); if (s) scriviCopia(s); };
+    battito();
+    setInterval(battito, BATTITO);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) battito(); });
+    window.addEventListener('storage', evento => {
+        if (evento.key === USCITA && leggiPropria()) {
+            try {
+                window.sessionStorage.removeItem(CHIAVE);
+                window.sessionStorage.removeItem(ERA_ATTIVO);
+            } catch { }
+            // Anche la copia: un battito partito prima dell'uscita non deve tenerla in vita.
+            scriviCopia(null);
+            pulisciBozze();
+            annunciaAggiornamento();
+            annunciaScadenza();
+        } else if (evento.key === COPIA && evento.newValue && !leggiPropria() && adotta()) {
+            // Accesso fatto in un'altra scheda: vale anche qui.
+            annunciaAggiornamento();
+        }
+    });
+}

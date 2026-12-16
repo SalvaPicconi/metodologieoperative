@@ -1,5 +1,5 @@
 import { Progress } from './progress.js?v=20261212';
-import { AreaAlunni } from './alunni-sessione.js?v=20261122';
+import { AreaAlunni } from './alunni-sessione.js?v=20261216schede';
 
 console.log('✅ progress-global attivo');
 

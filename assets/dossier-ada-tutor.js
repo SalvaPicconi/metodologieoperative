@@ -1,4 +1,4 @@
-import { AreaAlunni } from './alunni-sessione.js?v=20261213chat2';
+import { AreaAlunni } from './alunni-sessione.js?v=20261216schede';
 
 const aiuti = {
     ada_mappa: {
