@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-16** · Claude · Dalla home sparisce anche il riquadro «Come installare l'app» che compariva dopo pochi secondi sui telefoni.
+- **2026-12-16** · Claude · Dalla home sparisce anche il riquadro «Come installare l'app» che compariva dopo pochi secondi sui telefoni. Commit `a23db04`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49736860868).
 
 - **2026-12-16** · Claude · Il Tutor del Prof. spiega la pagina aperta partendo dalla sezione che l’alunno sta guardando, indica i passi e dove consegnare, orienta fra classi, UDA e materiali e cita anche dispense PDF, Word e video con il punto preciso. Regole e identità del Tutor valgono con qualsiasi modello; le funzioni nuove partono quando si aggiorna il servizio sul Mac. Commit `d46e839`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49733360047).
 
