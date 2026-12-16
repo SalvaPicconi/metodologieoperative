@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-16** · Claude · Il pulsante del Tutor del Prof. compare su tutte le pagine, home compresa: chi non è ancora entrato trova l’invito ad accedere con classe e codice, gli alunni dentro scrivono come prima.
+- **2026-12-16** · Claude · Il pulsante del Tutor del Prof. compare su tutte le pagine, home compresa: chi non è ancora entrato trova l’invito ad accedere con classe e codice, gli alunni dentro scrivono come prima. Commit `fb5330c`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49737487634).
 
 - **2026-12-16** · Claude · Dalla home sparisce anche il riquadro «Come installare l'app» che compariva dopo pochi secondi sui telefoni. Commit `a23db04`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49736860868).
 
