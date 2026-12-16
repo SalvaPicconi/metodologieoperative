@@ -9,7 +9,8 @@
     position: fixed;
     right: max(1rem, env(safe-area-inset-right));
     bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--tp-ostacolo));
-    z-index: 9998;
+    /* Sopra la richiesta di classe e codice delle attività (9999): serve proprio a chi non sa che cosa inserire. */
+    z-index: 10000;
     display: grid;
     justify-items: end;
     gap: .55rem;

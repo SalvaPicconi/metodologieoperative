@@ -103,9 +103,9 @@ def transform(name, raw, tutor=False):
                 )
             risorse = ('<link rel="stylesheet" href="/assets/tutor-del-prof.css?v=7">\n'
                        '<script type="module" src="/assets/tutor-del-prof.js?v=7"></script>\n')
-            text, inserito = re.subn(r"(?i)</body>", risorse + "</body>", text, count=1)
-            if not inserito:
-                text += risorse
+            # Prima dell'ultimo </body>: alcune pagine contengono «</body>» dentro i loro script (stampa, esportazione).
+            fine = text.lower().rfind("</body>")
+            text = text[:fine] + risorse + text[fine:] if fine >= 0 else text + risorse
         return text.encode("utf-8")
     if name in {"manifest.json", "service-worker.js"}:
         text = raw.decode("utf-8").replace("/metodologieoperative/", "/")

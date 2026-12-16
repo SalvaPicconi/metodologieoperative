@@ -2102,9 +2102,7 @@
         })();
     <\/script>`;
             
-            htmlContent = htmlContent.replace('
-
-</body>', preloadScript + '\n</body>');
+            htmlContent = htmlContent.replace('</body>', preloadScript + '\n</body>');
             
             if (!htmlContent.startsWith('<!DOCTYPE')) {
                 htmlContent = '<!DOCTYPE html>\n' + htmlContent;
