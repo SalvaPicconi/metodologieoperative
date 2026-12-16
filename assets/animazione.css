@@ -37,7 +37,21 @@
 .animazione .prova { margin-top:1rem; }
 .riscontro,#riepilogo { padding:1.15rem; background:var(--tinta-tenue); margin:1rem 0; overflow-wrap:anywhere; }
 .riscontro p,.caso p:last-child { margin-bottom:0; }
-#ap_caso { max-width:7rem; }
+#ap_caso { max-width:7rem; background:var(--verde-tenue); font-weight:700; border:0; }
+.an-stato,.an-voce { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+.an-stato { padding:1rem; background:var(--verde-tenue); color:var(--verde-testo); }
+#avviso-caso:not(:empty) { padding:1rem; background:var(--rosa-tenue); border-left:4px solid var(--rosa); }
+#elenco h3 { margin:1.75rem 0 .75rem; }
+#elenco details { margin:.5rem 0; border-radius:8px; }
+#elenco summary { display:flex; align-items:center; gap:.65rem; min-height:42px; }
+#elenco summary::before { content:'+'; color:var(--verde-testo); font-size:1.45rem; }
+#elenco details[open] summary::before { content:'−'; }
+#elenco .an-etichetta { margin-left:auto; padding:.22rem .58rem; background:var(--verde-tenue); color:var(--verde-testo); border-radius:4px; font-size:.84rem; }
+#elenco .occupato .an-etichetta { background:#eeeef3; color:#545866; }
+#elenco .occupato { background:#f0f2f6; }
+#elenco .caso { border:0; padding:.5rem 0 1rem; background:transparent; }
+#elenco .caso :is(.occhiello,h3) { display:none; }
+#elenco button { margin-bottom:.5rem; }
 #lim { color:#17385a; width:min(94vw,1100px); border:0; border-top:8px solid var(--lime); padding:2rem; font-size:clamp(1.2rem,2.6vw,2rem); overflow-wrap:anywhere; }
 #lim::backdrop { background:#102b48; }
 #lim p,#riepilogo p { white-space:pre-wrap; }

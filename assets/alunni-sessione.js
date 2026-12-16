@@ -186,6 +186,8 @@ export const AreaAlunni = {
     },
 
     lavori: () => chiama('alunni_lavori'),
+    casiAnimazione: (caso = null) => chiama('alunni_animazione_casi',
+        { p_caso: caso }, { signal: AbortSignal.timeout(15000) }),
     lezioneAnzianita: () => chiama('uda9-lezione', { vista: 'studente' },
         { funzioneEdge: true, signal: AbortSignal.timeout(15000) }),
     messaggioTutorAda: () => chiama('dossier-ada-tutor', {},
