@@ -172,6 +172,11 @@ mai una password né la sua impronta. Schema e ragioni in `supabase/progress-pro
 Gli abbinamenti dei codici alunni dell'Area docente («Verifica codici») stanno nella tabella privata
 `docente_abbinamenti`, raggiungibile solo con le funzioni `docente_abbinament*` e la sessione docente:
 valgono da ogni dispositivo (`supabase/docente-abbinamenti.sql`).
+Il docente entra in «I miei lavori» di **qualsiasi classe dell'anno** con il codice di prova `picconis` e vede i
+lavori come gli alunni (decisione del titolare, 16/12/2026): i codici di prova stanno in `private.alunni_codici_prova`,
+non diventano profili automatici e non assorbono le grafie degli alunni
+(`supabase/migrations/20261216090000_alunni_codice_prova_docente.sql`). Nel laboratorio di animazione il caso
+scelto con il codice di prova occupa quel caso nella classe.
 
 ### Correzione nella pagina dell'attività
 

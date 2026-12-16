@@ -9,6 +9,8 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-16** · Claude · Il codice di prova del docente (`picconis`) entra in «I miei lavori» di ogni classe dell’anno, anche dove non ha ancora salvato nulla, e apre i lavori come gli alunni.
+
 - **2026-12-16** · Claude · Il Tutor del Prof. si chiama ora «Assistente del Prof.»: pulsante, pannello, accesso («Accedi solo all’assistente») e presentazione del modello. Commit `46199d0`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49781594724).
 
 - **2026-12-16** · Claude · Il Tutor del Prof. si vede in tutte le pagine, anche sopra la richiesta di classe e codice; tornano a funzionare cinque pagine (percorsi sull’IA, iter legislativo della disabilità, équipe multiprofessionale completa, attività sul welfare) che avevano lo script bloccato. Commit `c6c2150` (pubblicato con `a4343be`), [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49779597307).
