@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-16** · Claude · Il Tutor del Prof. spiega la pagina aperta partendo dalla sezione che l’alunno sta guardando, indica i passi e dove consegnare, orienta fra classi, UDA e materiali e cita anche dispense PDF, Word e video con il punto preciso. Regole e identità del Tutor valgono con qualsiasi modello. Revisione in attesa di pubblicazione.
+- **2026-12-16** · Claude · Il Tutor del Prof. spiega la pagina aperta partendo dalla sezione che l’alunno sta guardando, indica i passi e dove consegnare, orienta fra classi, UDA e materiali e cita anche dispense PDF, Word e video con il punto preciso. Regole e identità del Tutor valgono con qualsiasi modello; le funzioni nuove partono quando si aggiorna il servizio sul Mac. Commit `d46e839`, [rilascio Aruba](https://github.com/SalvaPicconi/metodologieoperative/actions/runs/49733360047).
 
 - **2026-12-15** · Codex · Nelle pagine degli alunni il Tutor del Prof. aiuta a trovare e capire i materiali. Anche gli alunni al primo accesso possono entrare nel solo tutor. Dalla home è stato tolto il pulsante «Installa App».
 
