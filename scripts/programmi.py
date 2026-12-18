@@ -804,6 +804,10 @@ def main():
         import obiettivi
         if obiettivi.main(controlla=argomenti.comando == "check"):
             sys.exit(1)
+        # Pesi delle attività valutate e avviso «Questa attività viene valutata» (18/12/2026).
+        import valutazione
+        if valutazione.main(controlla=argomenti.comando == "check"):
+            sys.exit(1)
     elif argomenti.comando == "list":
         elenca()
     elif argomenti.comando == "nuovo-modulo":
