@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-18** · Claude · «Il gruppo e l’auto mutuo aiuto»: nella correzione del docente le risposte delle micro-tappe si leggono per esteso (domanda e testo della risposta scelta, non più a/b/c) e ogni tappa mostra il punteggio. (6434b91, run 50243803001)
 - **2026-12-18** · Claude · «Il gruppo e l’auto mutuo aiuto» (biennio) più interattiva: dieci micro-tappe di verifica dopo i concetti (scelta multipla, classificazioni, abbinamenti, vero/falso), simulazione «Sei il facilitatore», missione sul campo, carte di ripasso, sfida finale in decimi e pagella delle tappe. Campi e salvataggi di prima invariati; i nuovi hanno prefisso `gls_`. (a29275b, run 50243221650)
 - **2026-12-18** · Claude · Nuova UDA 11 del terzo anno, «Il laboratorio manipolativo: modellare in DAS» (competenza 8, con prova esperta): le statuette del presepe ora compaiono anche in Terzo anno, con gli obiettivi.
 - **2026-12-18** · Claude · In 50 pagine di attività c’è il riquadro «Obiettivi di apprendimento» con competenza, abilità e conoscenze della UDA, preso dai programmi. Collegati alla loro UDA i materiali che mancavano: peer tutoring e schede sui pregiudizi ora compaiono anche nella pagina del biennio; teoria e open day del collage (2ª, UDA 6) e dossier di Ada (5ª, UDA 9) hanno la riga «Nel programma». (754756f, run 50224021153)
