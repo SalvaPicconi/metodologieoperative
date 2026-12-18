@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-18** · Claude · «Il gruppo e l’auto mutuo aiuto» (biennio) più interattiva: dieci micro-tappe di verifica dopo i concetti (scelta multipla, classificazioni, abbinamenti, vero/falso), simulazione «Sei il facilitatore», missione sul campo, carte di ripasso, sfida finale in decimi e pagella delle tappe. Campi e salvataggi di prima invariati; i nuovi hanno prefisso `gls_`. (a29275b, run 50243221650)
 - **2026-12-18** · Claude · Nuova UDA 11 del terzo anno, «Il laboratorio manipolativo: modellare in DAS» (competenza 8, con prova esperta): le statuette del presepe ora compaiono anche in Terzo anno, con gli obiettivi.
 - **2026-12-18** · Claude · In 50 pagine di attività c’è il riquadro «Obiettivi di apprendimento» con competenza, abilità e conoscenze della UDA, preso dai programmi. Collegati alla loro UDA i materiali che mancavano: peer tutoring e schede sui pregiudizi ora compaiono anche nella pagina del biennio; teoria e open day del collage (2ª, UDA 6) e dossier di Ada (5ª, UDA 9) hanno la riga «Nel programma». (754756f, run 50224021153)
 - **2026-12-18** · Claude · Più leggibili le pagine di teoria e le esercitazioni (biennio, terzo, quarto, quinto, laboratori, peer tutoring): parole chiave, concetti da ricordare, dati dei casi e titoli delle domande sono in grassetto. Testi, domande e salvataggi restano gli stessi; verifiche escluse. (94ed8ff, run 50222169815)
