@@ -63,6 +63,9 @@
 .mo-corr-box textarea{display:block;width:100%;box-sizing:border-box;min-height:3.2rem;padding:.45rem;border:1px solid #e6a3bf;border-radius:.3rem;font:inherit;background:#fff;color:#2a0a17;resize:vertical}
 .mo-corr-pannello{display:block;margin:1rem auto;max-width:60rem;padding:1rem 1.2rem;border:2px solid #17385a;border-radius:.6rem;background:#fff;color:#17385a;text-align:left;font:inherit}
 .mo-corr-pannello h2{margin:.1rem 0 .5rem;font-size:1.3rem;color:#17385a}
+.mo-corr-autore{margin:.1rem 0 .6rem;padding:.35rem .6rem;border-radius:.4rem;font-size:.95rem;background:#eaf0f4}
+.mo-corr-autore[data-autore=qwen]{background:#fff1e6;color:#8a3b00;font-weight:700}
+.mo-corr-autore[data-autore=claude],.mo-corr-autore[data-autore=gpt]{background:#f1edff;color:#4b3a8f}
 .mo-corr-pannello h3{margin:1rem 0 .4rem;font-size:1.05rem;color:#17385a}
 .mo-corr-pannello label{display:block;font-weight:700;margin:.5rem 0 .2rem}
 .mo-corr-pannello input,.mo-corr-pannello textarea{font:inherit;box-sizing:border-box;padding:.4rem;border:1px solid #9eb2cb;border-radius:.3rem;background:#fff;color:#17385a}
@@ -297,6 +300,15 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         // --- pannello in testa ---
         const anno = Number(c.school_year);
         pannello.append(el('h2', null, `Correzione · ${String(c.class_code).toLowerCase()} · ${String(c.student_code).toLowerCase()} · ${anno}/${String((anno + 1) % 100).padStart(2, '0')}`));
+        let etichettaAutore = null;
+        {   // [CLAUDE 2026-12-18] chi ha scritto l'ultima versione della correzione
+            const firma = String(bozza.rivista_da || '').toLowerCase();
+            const chi = ['docente', 'claude', 'gpt'].includes(firma) ? firma : bozza.autore === 'qwen-locale' ? 'qwen' : '';
+            const testi = { qwen: 'Scritta da Qwen (correttore automatico): non ancora rivista da te. Se la modifichi, diventa tua.',
+                            claude: 'Ultima versione scritta da Claude.', gpt: 'Ultima versione scritta da GPT.',
+                            docente: 'Ultima versione salvata da te.' };
+            if (chi) { etichettaAutore = el('p', 'mo-corr-autore', testi[chi]); etichettaAutore.dataset.autore = chi; pannello.append(etichettaAutore); }
+        }
         if (rubrica && c.data?.[v.consegna] !== true) {
             pannello.append(el('p', null, 'Il dossier è ancora in bozza. Potrai correggerlo dopo la consegna.'));
             return;
@@ -448,9 +460,11 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
                 segna('Salvataggio…');
                 try {
                     const esito = await window.MODocente.chiama('verifiche_docente_salva',
-                        { p_id: c.id, p_bozza: b, p_mostra: Boolean(pubblica), p_revisione: revisione });
+                        { p_id: c.id, p_bozza: { ...b, rivista_da: 'docente', rivista_il: new Date().toISOString() },   // [CLAUDE 2026-12-18] firma del docente
+                          p_mostra: Boolean(pubblica), p_revisione: revisione });
                     revisione = esito.revisione;
                     visibile = Boolean(esito.visibile);
+                    if (etichettaAutore) { etichettaAutore.dataset.autore = 'docente'; etichettaAutore.textContent = 'Ultima versione salvata da te.'; }
                     aggiornaStato();
                     segna(`Salvato alle ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })} · visibile all’alunno`);
                     return true;

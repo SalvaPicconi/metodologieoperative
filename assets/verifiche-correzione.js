@@ -18,6 +18,8 @@ let config = [];
 let verifica = null;
 let corrente = null;           // elaborato aperto
 let righe = [];                // elaborati della verifica scelta (tutti gli anni e le classi)
+let autori = new Map();        // id → docente | qwen | claude | gpt (verifiche_docente_autori)  [CLAUDE 2026-12-18]
+const AUTORI = { qwen: 'Qwen · da rivedere', claude: 'Claude', gpt: 'GPT', docente: 'Docente' };
 const compito = () => verifica?.tipo === 'compito';
 const siglaClasse = c => String(c || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
 const NASCOSTI = ['openQuestionLabels', 'completed', 'current', 'caseIndex'];
@@ -123,6 +125,9 @@ async function elenco() {
     $('vc-elenco').innerHTML = '<p class="docente-muted">Caricamento…</p>';
     try { righe = await chiama('verifiche_docente_elaborati', { p_chiave: verifica.chiave }); }
     catch (e) { righe = []; $('vc-elenco').innerHTML = `<p class="docente-notice">${esc(e.message)}</p>`; return; }
+    autori = new Map();
+    try { (await chiama('verifiche_docente_autori', { p_chiave: verifica.chiave }) || []).forEach(a => a.autore && autori.set(String(a.id), a.autore)); }
+    catch { }                  // senza la funzione l'elenco resta com'era
     filtri();
     disegnaElenco();
 }
@@ -151,7 +156,8 @@ function disegnaElenco() {
         scelte.filter(r => r.school_year === a).map(r => `<li><button type="button" data-apri="${esc(r.id)}">
             <span><strong>${esc(String(r.class_code).toLowerCase())} · ${esc(String(r.student_code).toLowerCase())}</strong>
             <span class="docente-muted"> · salvato il ${esc(new Date(r.updated_at).toLocaleDateString('it-IT', { timeZone: 'Europe/Rome' }))}</span></span>
-            <span class="vc-etichetta" data-stato="${esc(r.stato)}">${esc(STATI[r.stato] || r.stato)}</span></button></li>`).join('')
+            <span class="vc-etichette">${autori.has(String(r.id)) ? `<span class="vc-autore" data-autore="${esc(autori.get(String(r.id)))}">${esc(AUTORI[autori.get(String(r.id))] || autori.get(String(r.id)))}</span>` : ''}
+            <span class="vc-etichetta" data-stato="${esc(r.stato)}">${esc(STATI[r.stato] || r.stato)}</span></span></button></li>`).join('')
     }</ul>`).join('');
 }
 
@@ -297,7 +303,8 @@ async function salva(mostra) {
         return;
     }
     try {
-        const esito = await chiama('verifiche_docente_salva', { p_id: corrente.id, p_bozza: b, p_mostra: mostra, p_revisione: corrente.revisione });
+        const esito = await chiama('verifiche_docente_salva', { p_id: corrente.id, p_bozza: { ...b, rivista_da: 'docente', rivista_il: new Date().toISOString() },
+                                                                p_mostra: mostra, p_revisione: corrente.revisione });   // [CLAUDE 2026-12-18] firma del docente
         corrente.revisione = esito.revisione;
         corrente.bozza = b;
         corrente.pubblicata = b;
