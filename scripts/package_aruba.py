@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://www.metodologieoperativessas.it"
 OLD = "https://salvapicconi.github.io/metodologieoperative"
 CHIAVE_TUTOR = "scripts/tutor-aruba-public.pem"
-EXCLUDED = {".claude", ".github", "scripts", "supabase", "programmi-src", "PWA-Metodologie-Operative", "tutor"}
+EXCLUDED = {".claude", ".github", "scripts", "supabase", "programmi-src", "PWA-Metodologie-Operative", "tutor", "monitoraggio"}
 # File che restano nel repository ma non vanno online: non si esportano e l'.htaccess
 # risponde 410, perche la pubblicazione non cancella mai i file gia presenti sul server.
 NON_PUBBLICATI = {

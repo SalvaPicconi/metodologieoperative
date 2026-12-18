@@ -195,11 +195,22 @@ restano scrivibili**, e le risposte non date non si correggono. Nella vista alun
 con commento e risposta; chi entra con classe e codice legge la correzione con `progress_correzione`
 (`supabase/correzione-in-pagina.sql`). Come si correggono i compiti: `.claude/skills/correzione-compiti/SKILL.md`.
 La vecchia vista a elenco resta con `verifiche_correzione.html?…&vista=elenco`.
+
 Ogni pagina nuova con risposte nasce agganciata (regola del 23/11/2026, passo 4b della skill
 `nuovo-materiale`): voce nel JSON, script nella pagina, riga in `private.verifiche_elenco`
 (`supabase/verifiche-elenco-aggiungi.sql`). `scripts/controlla_correzioni.py`, dentro `programmi.py check`,
 blocca le pagine con risposte non agganciate. Dal 23/11/2026 sono agganciate tutte (33 pagine) e `da_agganciare`
 è vuoto: resta solo come appoggio temporaneo, da svuotare.
+
+### Valutazione ponderata e monitoraggio
+
+Pesi (1–3) e competenze delle attività valutate stanno in `programmi-src/valutazione-pesi.json` (griglia a sei
+criteri approvata dal titolare il 18/12/2026); `scripts/valutazione.py`, dentro `programmi.py build|check`, genera
+`valutazione-pesi.json` e l'avviso «Questa attività viene valutata» nelle pagine. I voti di laboratorio e le conferme
+del Registro valutazioni stanno nelle tabelle private `valutazioni_laboratorio` e `valutazioni_registro`
+(`supabase/migrations/20261218150000_valutazione_ponderata.sql`). Ogni giro di correzioni si controlla con il
+**monitoraggio** (`monitoraggio/LEGGIMI.md`): registro dei controlli, proposte quando una criticità si ripete,
+lezioni da leggere prima di correggere. La cartella `monitoraggio/` non va online.
 
 ---
 
