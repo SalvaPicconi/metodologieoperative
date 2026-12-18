@@ -3,8 +3,9 @@
  * verifica «L'operatore sociale»: commento per risposta, punti per sezione, voto; ogni salvataggio è
  * subito visibile all'alunno. Le risposte si leggono da public.progress con la sessione dell'Area docente.
  * Le domande si ricavano dalla pagina della verifica stessa, così non si copiano i testi.
- * I compiti («tipo": "compito" in verifiche-correzione.json) usano lo stesso flusso senza punti né voto:
- * un commento per risposta, commenti per blocco (es. domande a scelta) e un commento finale.
+ * I compiti («tipo": "compito" in verifiche-correzione.json) usano lo stesso flusso senza punti:
+ * un commento per risposta, commenti per blocco (es. domande a scelta), un commento finale e, dal
+ * 18/12/2026, il voto in decimi (proposto dal campo «votoAutomatico» della pagina, se c'è).
  * Le risposte annidate (es. openAnswers del ripasso) si leggono come percorsi «chiave.sottochiave».
  */
 const $ = id => document.getElementById(id);
@@ -186,7 +187,10 @@ function commentiDalModulo() {
 
 function bozzaDalModulo() {
     if (compito()) {
+        // Voto in decimi anche per i compiti (18/12/2026): proposta dal voto automatico della pagina, se c'è.
+        const auto = votoAutomaticoDi(corrente);
         return { tipo: 'compito', verifica: verifica.chiave, titolo: verifica.titolo,
+                 voto: $('vc-voto-finale').value.trim(), voto_proposto: auto ? window.MOValutazione.testoVoto(auto.voto) : '',
                  nota: $('vc-nota').value.trim(), commenti: commentiDalModulo() };
     }
     const sezioni = verifica.sezioni.map(s => {
@@ -202,6 +206,10 @@ function bozzaDalModulo() {
         voto_proposto: regolaVoto(verifica, totale), voto: $('vc-voto-finale').value.trim(),
         nota: $('vc-nota').value.trim(), commenti
     };
+}
+
+function votoAutomaticoDi(c) {
+    return verifica?.votoAutomatico && window.MOValutazione ? window.MOValutazione.votoAutomatico(c?.data, verifica.votoAutomatico) : null;
 }
 
 function aggiornaTotale() {
@@ -248,8 +256,16 @@ async function apri(id) {
             <label class="visually-hidden" for="vc-c-${esc(x.campo)}">Commento</label>
             <textarea id="vc-c-${esc(x.campo)}" rows="3" data-commento="${esc(x.campo)}" data-etichetta="${esc(x.etichetta || x.campo)}">${esc(x.commento)}</textarea>
         </div>`).join('')}` : '';
-    $('vc-valutazione').hidden = compito();
+    $('vc-valutazione').hidden = false;
+    $('vc-valutazione').querySelector('h3').hidden = compito();
+    $('vc-sezioni').hidden = compito();
+    $('vc-voto-finale').previousElementSibling.textContent = compito() ? 'Voto (da 1 a 10)' : 'Voto finale';
     if (compito()) {
+        const auto = votoAutomaticoDi(c);
+        $('vc-totale').textContent = auto
+            ? `Voto automatico della pagina: ${window.MOValutazione.testoVoto(auto.voto)}${auto.provvisorio ? ' (provvisorio)' : ''}. La casella parte da qui: puoi cambiarlo.`
+            : 'Scrivi il voto in decimi: entra nella media ponderata della competenza.';
+        $('vc-voto-finale').value = bozza.voto || (auto ? window.MOValutazione.testoVoto(auto.voto) : '');
         $('vc-nota').value = bozza.nota || '';
         mostraStato(c);
         $('vc-elenco').hidden = true;
@@ -279,7 +295,7 @@ async function apri(id) {
 // Anteprima: la correzione com'è in questo momento, impaginata come in «I miei lavori» dell'alunno.
 function anteprima() {
     const b = bozzaDalModulo();
-    const voto = compito() ? '' : `<p class="vc-ant-voto">Voto: ${esc(b.voto || '—')} · Punti: ${esc(String(b.totale).replace('.', ','))} su ${esc(b.max)}</p>`;
+    const voto = compito() ? (b.voto ? `<p class="vc-ant-voto">Voto: ${esc(b.voto)}</p>` : '') : `<p class="vc-ant-voto">Voto: ${esc(b.voto || '—')} · Punti: ${esc(String(b.totale).replace('.', ','))} su ${esc(b.max)}</p>`;
     $('vc-anteprima-corpo').innerHTML = `<p class="docente-muted">Anteprima: così la vede l’alunno dopo il salvataggio.</p>
         <h2 id="vc-anteprima-titolo">${esc(b.titolo)}</h2>${voto}
         ${b.nota ? `<p class="vc-ant-nota">${esc(b.nota)}</p>` : ''}
@@ -294,7 +310,8 @@ function anteprima() {
 async function salva(mostra) {
     const b = bozzaDalModulo();
     if (compito()) {
-        if (mostra && !b.commenti.length && !b.nota) { alert('Per mostrarla all’alunno scrivi almeno un commento.'); return; }
+        if (mostra && !b.commenti.length && !b.nota && !b.voto) { alert('Per mostrarla all’alunno scrivi almeno un commento o il voto.'); return; }
+        if (b.voto && window.MOValutazione && window.MOValutazione.votoNumero(b.voto) === null) { alert('Il voto va da 1 a 10, per esempio 7 o 7,5.'); return; }
     } else for (const s of b.sezioni) {
         if (s.punti !== null && (s.punti < 0 || s.punti > s.max)) { alert(`${s.titolo}: i punti vanno da 0 a ${s.max}.`); return; }
     }
@@ -316,7 +333,7 @@ async function salva(mostra) {
 
 document.addEventListener('DOMContentLoaded', async () => {
     if (!window.MODocente?.token?.() && !localStorage.getItem('mo:docente-token')) { $('vc-accesso').hidden = false; return; }
-    try { config = (await (await fetch('assets/verifiche-correzione.json?v=20261123d', { cache: 'no-cache' })).json()).verifiche; }
+    try { config = (await (await fetch('assets/verifiche-correzione.json?v=20261218', { cache: 'no-cache' })).json()).verifiche; }
     catch { $('vc-accesso').hidden = false; $('vc-accesso').textContent = 'Configurazione delle verifiche non disponibile.'; return; }
     $('vc-contenuto').hidden = false;
     const gruppo = (tipo, nome) => {
@@ -333,7 +350,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         $('vc-regola').textContent = verifica.rubrica
             ? 'Apri un dossier consegnato per valutare con la rubrica. La correzione è visibile all’alunno dopo la pubblicazione.'
             : compito()
-                ? 'Compito: un commento per risposta e un commento finale, senza punti né voto.'
+                ? 'Compito: un commento per risposta, un commento finale e il voto in decimi.'
                 : `Regola del voto: ${verifica.voto.spiegazione}${verifica.voto.da_confermare ? ' (da confermare)' : ''}`;
         await elenco();
         if (daAprire) {

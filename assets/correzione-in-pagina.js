@@ -18,7 +18,7 @@
     if (window.MOCorrezioneAvviata) return;
     window.MOCorrezioneAvviata = true;
 
-    const VERSIONE = '20261213adaia';
+    const VERSIONE = '20261218voto';
     const sorgente = document.currentScript && document.currentScript.src;
     if (!sorgente) return;
     const BASE = new URL('.', sorgente);
@@ -47,6 +47,18 @@
         if (typeof v === 'object') return JSON.stringify(v);
         return String(v);
     }
+    // Pesi e conti della media ponderata (assets/valutazione-ponderata.js), caricati solo per la correzione.
+    let valutazione = null;
+    function caricaValutazione() {
+        if (window.MOValutazione) return Promise.resolve(window.MOValutazione);
+        return valutazione ||= new Promise(risolvi => {
+            const s = document.createElement('script');
+            s.src = new URL(`valutazione-ponderata.js?v=${VERSIONE}`, BASE).href;
+            s.onload = () => risolvi(window.MOValutazione || null);
+            s.onerror = () => risolvi(null);
+            document.head.append(s);
+        });
+    }
     function percorsoPagina() {
         let p = location.pathname;
         try { p = decodeURIComponent(p); } catch { }
@@ -73,6 +85,7 @@
 .mo-corr-pannello input{width:6.5rem}
 .mo-corr-voto{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.6rem .9rem;border-radius:.45rem;background:#17385a;color:#fff;font-weight:700;margin:.5rem 0}
 .mo-corr-voto strong{font-size:1.7rem}
+.mo-corr-peso{margin:.2rem 0;font-size:.92rem;color:#334155}
 .mo-corr-sezioni{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}
 .mo-corr-sezione{border:1px solid #b3c6de;border-radius:.4rem;padding:.4rem .7rem .6rem;background:#f5f8fc}
 .mo-corr-sezione p{margin:.2rem 0;white-space:pre-wrap}
@@ -354,6 +367,31 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
             votoInput.addEventListener('input', () => { votoInput.dataset.toccato = '1'; });
             pannello.append(totaleP, lv, votoInput);
         }
+        // Compiti: voto in decimi (decisione del docente, 18/12/2026). Se la pagina calcola un voto
+        // automatico (campo «votoAutomatico» in verifiche-correzione.json), la casella parte da quello.
+        let VP = null, votoAuto = null;
+        if (compito) {
+            VP = await caricaValutazione();
+            const pesi = VP && await VP.carica(new URL('..', BASE));
+            const voce = pesi && pesi.attivita[VP.chiavePagina((v && v.pagina) || percorsoPagina())];
+            votoAuto = VP && v && v.votoAutomatico ? VP.votoAutomatico(c.data, v.votoAutomatico) : null;
+            pannello.append(el('h3', null, 'Voto in decimi'));
+            if (voce) {
+                const comp = voce.competenze.length ? `competenza ${voce.competenze.join(' e ')}` : 'solo media complessiva';
+                pannello.append(el('p', 'mo-corr-peso', `Entra nella media ponderata con peso ${voce.peso} su 3 (${voce.livello}) · ${comp}.`));
+            }
+            if (votoAuto) pannello.append(el('p', 'mo-corr-peso',
+                `Voto automatico della pagina: ${VP.testoVoto(votoAuto.voto)}${votoAuto.provvisorio ? ' (provvisorio: non tutte le tappe sono state svolte)' : ''}. La casella parte da qui: puoi cambiarlo.`));
+            const lv = el('label', null, 'Voto (da 1 a 10)');
+            votoInput = el('input');
+            votoInput.type = 'text'; votoInput.inputMode = 'decimal'; votoInput.maxLength = 6;
+            votoInput.setAttribute('aria-label', 'Voto del compito in decimi');
+            votoInput.placeholder = 'es. 7,5';
+            votoInput.value = bozza.voto || (votoAuto ? VP.testoVoto(votoAuto.voto) : '');
+            votoInput.dataset.toccato = bozza.voto ? '1' : '';
+            votoInput.addEventListener('input', () => { votoInput.dataset.toccato = '1'; });
+            pannello.append(lv, votoInput);
+        }
         const ln = el('label', null, 'Commento finale per l’alunno');
         const nota = el('textarea');
         nota.rows = 3;
@@ -411,7 +449,9 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
                              commento: x.commento.trim(), ...(risposta ? { risposta } : {}) };
                 });
             const titolo = bozza.titolo || (v && v.titolo) || '';
-            if (compito) return { ...bozza, tipo: 'compito', verifica: c.chiave, titolo, nota: nota.value.trim(), commenti: lista };
+            if (compito) return { ...bozza, tipo: 'compito', verifica: c.chiave, titolo, nota: nota.value.trim(), commenti: lista,
+                                  voto: votoInput ? votoInput.value.trim() : (bozza.voto || ''),
+                                  voto_proposto: votoAuto ? VP.testoVoto(votoAuto.voto) : (bozza.voto_proposto || '') };
             const sezioni = sezioniInput.map(({ s, punti, comm }) => {
                 const valore = punti.value.trim();
                 const n = rubrica ? (/^\d+$/.test(valore) ? Number(valore) : NaN) : parseFloat(valore.replace(',', '.'));
@@ -448,6 +488,10 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
                 const b = costruisciBozza();
                 if (rubrica && (b.sezioni.some(s => s.punti === null) || !b.voto)) {
                     segna('Prima di pubblicare, controlla il voto e inserisci un punteggio intero per ciascun criterio.');
+                    return false;
+                }
+                if (compito && b.voto && VP && VP.votoNumero(b.voto) === null) {
+                    segna('Controlla il voto: un numero da 1 a 10, per esempio 7 o 7,5.');
                     return false;
                 }
                 for (const s of b.sezioni || []) {
@@ -702,6 +746,11 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         const pannello = el('section', `mo-corr-pannello ${ZONA}`);
         pannello.setAttribute('aria-label', 'Correzione del docente');
         pannello.append(el('h2', null, compito ? 'Il tuo lavoro corretto' : 'La tua verifica corretta'));
+        if (compito && c.voto) {
+            const voto = el('div', 'mo-corr-voto');
+            voto.append(el('span', null, 'Voto'), el('strong', null, c.voto));
+            pannello.append(voto);
+        }
         if (!compito) {
             const voto = el('div', 'mo-corr-voto');
             voto.append(el('span', null, 'Voto'), el('strong', null, c.voto || '—'));
