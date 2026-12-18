@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-18** · Claude · In 50 pagine di attività c’è il riquadro «Obiettivi di apprendimento» con competenza, abilità e conoscenze della UDA, preso dai programmi. Collegati alla loro UDA i materiali che mancavano: peer tutoring e schede sui pregiudizi ora compaiono anche nella pagina del biennio; teoria e open day del collage (2ª, UDA 6) e dossier di Ada (5ª, UDA 9) hanno la riga «Nel programma».
 - **2026-12-18** · Claude · Più leggibili le pagine di teoria e le esercitazioni (biennio, terzo, quarto, quinto, laboratori, peer tutoring): parole chiave, concetti da ricordare, dati dei casi e titoli delle domande sono in grassetto. Testi, domande e salvataggi restano gli stessi; verifiche escluse. (94ed8ff, run 50222169815)
 - **2026-12-18** · Claude · In «Correzione verifiche e compiti» e nel pannello di correzione un’etichetta dice chi ha scritto la correzione (Qwen da rivedere, Claude, GPT o docente); i salvataggi del docente si firmano da soli. In «I miei lavori» gli alunni leggono un avviso sull’uso dell’IA nei riscontri. (1afd9cd)
 - **2026-12-16** · Claude · Assistente del Prof. collaudato con 25 domande: ora riconosce l’UDA dalla pagina della classe, usa il glossario, risponde «chi sei», rifiuta le soluzioni delle verifiche e a chi dice di stare male indica un adulto, il 112 e il 19696. Nel Dossier di Ada corretto «apri l’Assistente del Prof.». Le regole nuove valgono quando il servizio sul Mac viene aggiornato. (1120674, run 49786754946)

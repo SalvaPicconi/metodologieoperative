@@ -800,6 +800,10 @@ def main():
         import controlla_correzioni
         if controlla_correzioni.main():
             sys.exit(1)
+        # Riquadro «Obiettivi di apprendimento» nelle pagine di attività (18/12/2026).
+        import obiettivi
+        if obiettivi.main(controlla=argomenti.comando == "check"):
+            sys.exit(1)
     elif argomenti.comando == "list":
         elenca()
     elif argomenti.comando == "nuovo-modulo":

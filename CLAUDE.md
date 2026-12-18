@@ -276,6 +276,13 @@ che `materiali.js` usa per mostrare sotto ogni scheda delle pagine anno la riga 
 con competenza intermedia, abilità e conoscenze della UDA. Un materiale nuovo si collega qui,
 non si scrive il curricolo in `materiali.json`.
 
+Dallo stesso file nasce, in testa a ogni pagina di attività, il riquadro chiuso **«Obiettivi di
+apprendimento»** (competenza, abilità e conoscenze delle UDA che usano la pagina; decisione del titolare,
+18 dicembre 2026). Non si scrive a mano: `python3 scripts/programmi.py build` lo aggiorna fra i segni
+`<!-- obiettivi:inizio … -->` e `<!-- obiettivi:fine -->`, e `check` segnala le pagine non allineate.
+Restano fuori verifiche e pagine riservate al docente (`ESCLUSE` in `scripts/obiettivi.py`). Per metterlo in
+un punto preciso della pagina si scrive `<!-- obiettivi:qui -->`.
+
 Il campo `competenze` del modulo **non si scrive**: lo calcola il build come unione
 delle competenze delle sue attività. Il `focus` invece si scrive, ma solo nelle sue voci
 essenziali: vedi *Il cappello monografico* più sotto.
