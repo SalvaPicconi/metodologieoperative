@@ -110,6 +110,146 @@
             .fase:first-of-type { break-before: auto; }
             .content-section, .card, .quote, .info-panel { break-inside: avoid; }
         }
+
+        /* ===== Micro-tappe di verifica ===== */
+        .barra-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin-top: 8px; }
+        .barra-riga #progress-text { margin: 0; }
+        .contatore-tappe { margin: 0; font-size: .85rem; font-weight: 600; color: var(--color-primary); display: flex; align-items: center; gap: 8px; }
+        .contatore-stelle { display: inline-flex; gap: 3px; }
+        .contatore-stelle i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--verde); background: #fff; transition: background .3s; }
+        .contatore-stelle i.piena { background: var(--verde); }
+        .progress-step[role="button"] { cursor: pointer; }
+        .progress-step[role="button"]:hover { background: var(--color-primary-tint); }
+        .progress-step[role="button"]:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+        .tappa { --t: var(--lime); --t-testo: var(--lime-testo); --t-tenue: var(--lime-tenue);
+                 margin: 28px 0; padding: 20px 22px 18px; background: #fff; border: 2px solid var(--t); border-radius: 8px;
+                 box-shadow: 0 6px 0 var(--t-tenue); }
+        .tappa[data-fase="2"] { --t: var(--rosa); --t-testo: var(--rosa-testo); --t-tenue: var(--rosa-tenue); }
+        .tappa[data-fase="3"] { --t: var(--verde); --t-testo: var(--verde-testo); --t-tenue: var(--verde-tenue); }
+        .tappa[data-fase="4"] { --t: var(--acqua); --t-testo: var(--acqua-testo); --t-tenue: var(--acqua-tenue); }
+        .tappa--inline { margin: 14px 0; padding: 14px 16px; box-shadow: none; border-width: 2px; border-style: dashed; }
+        .tappa-testa { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; margin-bottom: 6px; }
+        .tappa-bollo { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--t); color: #fff; font-weight: 700; font-size: 1.05rem; }
+        .tappa[data-fase="1"] .tappa-bollo, .tappa[data-fase="4"] .tappa-bollo { color: var(--color-primary); }
+        .tappa-occhiello { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--t-testo); }
+        .tappa-titoli h3 { margin: 2px 0 0; font-family: var(--font-titoli); font-weight: 400; font-size: clamp(1.25rem, 2.6vw, 1.55rem); color: var(--color-primary); }
+        .tappa-stato { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--color-bg); color: var(--color-ink-soft); border: 1px solid var(--color-line); white-space: nowrap; }
+        .tappa--inline .tappa-stato { margin-left: 8px; text-transform: none; letter-spacing: 0; }
+        .tappa[data-esito="superata"] .tappa-stato { background: var(--verde-tenue); color: var(--verde-testo); border-color: var(--verde); }
+        .tappa[data-esito="perfetta"] .tappa-stato { background: var(--verde); color: #fff; border-color: var(--verde); }
+        .tappa[data-esito="ripassare"] .tappa-stato { background: var(--rosa-tenue); color: var(--rosa-testo); border-color: var(--rosa); }
+        .tappa-consegna { color: var(--color-ink-soft); margin: 6px 0 12px; }
+        .tappa-sottotitolo { margin: 22px 0 8px; font-weight: 700; color: var(--color-primary); }
+
+        .dq-lista { list-style: none; counter-reset: dq; padding: 0; margin: 0; display: grid; gap: 14px; }
+        .dq-lista > .dq { counter-increment: dq; }
+        .dq { padding: 12px 14px; border: 1px solid var(--color-line); border-radius: 6px; background: var(--color-bg); transition: border-color .2s, background .2s; }
+        .dq-testo { margin: 0 0 10px; font-weight: 600; color: var(--color-ink); }
+        .dq-lista > .dq > .dq-testo::before { content: counter(dq) ". "; color: var(--t-testo); font-weight: 700; }
+        .dq.ok { border-color: var(--verde); background: var(--verde-tenue); }
+        .dq.ko { border-color: var(--rosa); background: var(--rosa-tenue); }
+        .dq.mancante { border-color: #b8860b; background: #fff8e1; }
+
+        .scelte { display: grid; gap: 8px; }
+        .scelta { position: relative; display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 12px; background: #fff; border: 2px solid var(--color-line); border-radius: 6px; font-weight: 400; cursor: pointer; transition: border-color .15s, transform .1s; }
+        .scelta:hover { border-color: var(--t); }
+        .scelta input { width: 18px; height: 18px; margin: 3px 0 0; flex: 0 0 auto; accent-color: var(--color-primary); }
+        .scelta:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-tint); }
+        .scelta.giusta { border-color: var(--verde) !important; background: #fff !important; }
+        .scelta.giusta::after { content: "✓"; margin-left: auto; color: var(--verde); font-weight: 700; }
+        .scelta.sbagliata { border-color: var(--rosa) !important; background: #fff !important; }
+        .scelta.sbagliata::after { content: "✗"; margin-left: auto; color: var(--rosa-testo); font-weight: 700; }
+        .scelta.corretta { outline: 2px dashed var(--verde); outline-offset: 2px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { position: relative; margin: 0; cursor: pointer; }
+        .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .chip span { display: inline-block; padding: 8px 16px; border: 2px solid var(--color-line); border-radius: 999px; background: #fff; font-weight: 600; font-size: .92rem; color: var(--color-primary); transition: all .15s; }
+        .chip:hover span { border-color: var(--t); }
+        .chip input:checked + span { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+        .chip input:focus-visible + span { outline: 3px solid var(--t); outline-offset: 2px; }
+        .chip.giusta input:checked + span { background: var(--verde); border-color: var(--verde); }
+        .chip.sbagliata input:checked + span { background: var(--rosa-testo); border-color: var(--rosa-testo); }
+        .chip.corretta span { outline: 2px dashed var(--verde); outline-offset: 2px; }
+
+        .dq select, .cloze select { font: inherit; padding: 9px 10px; border: 2px solid #788796; border-radius: 6px; background: #fff; color: var(--color-ink); max-width: 100%; }
+        .dq--abbina select { width: 100%; }
+        .dq--abbina .dq-testo label { display: inline; margin: 0; font-weight: 600; }
+        .dq--abbina.ok select, select.ok { border-color: var(--verde); }
+        .dq--abbina.ko select, select.ko { border-color: var(--rosa); }
+        .cloze { line-height: 2.6; margin: 0; }
+        .cloze select { display: inline-block; width: auto; padding: 4px 8px; margin: 0 2px; }
+        select.ok { background: var(--verde-tenue); }
+        select.ko { background: var(--rosa-tenue); }
+
+        .scenario-scena { margin: 0 0 10px; font-weight: 600; }
+        .scenario-num { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 4px; background: var(--t); color: #fff; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+
+        .dq-esito { margin: 10px 0 0; padding: 8px 12px; border-radius: 4px; background: #fff; font-size: .93rem; }
+        .dq.ok .dq-esito { border-left: 4px solid var(--verde); }
+        .dq.ko .dq-esito { border-left: 4px solid var(--rosa); }
+        .dq.mancante .dq-esito { border-left: 4px solid #b8860b; }
+        .dq-esito .fb { display: block; margin-top: 4px; color: var(--color-ink-soft); }
+
+        .tappa-azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .btn-tappa { min-height: 44px; padding: 10px 18px; font: inherit; font-weight: 700; border-radius: 6px; border: 2px solid var(--color-primary); background: var(--color-primary); color: #fff; cursor: pointer; }
+        .btn-tappa:hover { background: #254f75; }
+        .btn-tappa--chiaro { background: #fff; color: var(--color-primary); }
+        .btn-tappa--chiaro:hover { background: var(--color-primary-tint); }
+        .tappa-esito { margin-top: 14px; padding: 12px 16px; border-radius: 6px; background: var(--t-tenue); border: 1px solid var(--t); font-weight: 600; color: var(--color-primary); }
+        .tappa-esito.ripassa { background: #fff8e1; border-color: #b8860b; }
+        .tappa-esito .punteggio { display: block; font-family: var(--font-titoli); font-weight: 400; font-size: 1.6rem; }
+        .tappa-esito.festa { animation: festa .6s ease; }
+        @keyframes festa { 0% { transform: scale(.96); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+
+        .modello { margin-top: 12px; padding: 10px 14px; border: 1px dashed var(--tinta-testo); border-radius: 6px; background: #fff; }
+        .modello summary { cursor: pointer; font-weight: 700; color: var(--color-primary); }
+        .modello table { margin-top: 10px; }
+
+        .missione { border-top: 5px solid var(--rosa); }
+        .scheda-missione { margin-top: 14px; padding: 14px 16px; background: var(--rosa-tenue); border-radius: 6px; }
+        .istruzione-text > strong:first-child + * { margin-top: 2px; }
+
+        .carte { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 14px 0 8px; }
+        .carta { position: relative; min-height: 130px; padding: 14px; border: 2px solid var(--acqua); border-radius: 10px; background: #fff; font: inherit; color: var(--color-primary); cursor: pointer; text-align: center; display: grid; place-items: center; box-shadow: 0 4px 0 var(--acqua-tenue); transition: transform .15s, background .2s; }
+        .carta:hover { transform: translateY(-2px); }
+        .carta:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+        .carta-fronte { font-family: var(--font-titoli); font-size: 1.25rem; }
+        .carta-retro { display: none; font-size: .9rem; line-height: 1.4; color: var(--color-ink); }
+        .carta.girata { background: var(--acqua-tenue); }
+        .carta.girata .carta-fronte { display: none; }
+        .carta.girata .carta-retro { display: block; animation: festa .35s ease; }
+
+        .pagella { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+        .pagella button { width: 100%; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; background: #fff; border: 1px solid var(--color-line); border-radius: 6px; font: inherit; text-align: left; cursor: pointer; color: var(--color-ink); }
+        .pagella button:hover { border-color: var(--color-primary); }
+        .pagella .p-num { font-weight: 700; color: var(--color-primary); }
+        .pagella .p-stato { font-size: .85rem; font-weight: 700; }
+        .pagella .p-stato.ok { color: var(--verde-testo); }
+        .pagella .p-stato.ko { color: var(--rosa-testo); }
+        .pagella .p-stato.no { color: var(--color-ink-soft); }
+        .pagella-sintesi { margin-top: 12px; font-weight: 600; }
+
+        .avviso-fase { flex: 1 1 100%; padding: 12px 16px; border-radius: 6px; background: #fff8e1; border: 1px solid #b8860b; }
+        .avviso-fase p { margin: 0 0 8px; }
+        .avviso-fase .tappa-azioni { margin-top: 6px; }
+
+        @media (max-width: 760px) {
+            .tappa { padding: 16px 14px; }
+            .tappa-testa { grid-template-columns: auto 1fr; }
+            .tappa-testa .tappa-stato { grid-column: 1 / -1; justify-self: start; }
+            .tappa-bollo { width: 42px; height: 42px; font-size: .9rem; }
+            .contatore-stelle { display: none; }
+            .chip span { padding: 8px 12px; }
+        }
+        @media print {
+            .tappa-azioni, .avviso-fase, .contatore-tappe { display: none !important; }
+            .tappa, .dq { break-inside: avoid; box-shadow: none; }
+            .carta-retro { display: block !important; }
+            .carta { min-height: 0; }
+        }
+
     </style>
 </head>
 <body data-tinta="verde">
@@ -118,28 +258,6 @@
         <a href="../../programmi.html?anno=Secondo%20anno">Programma della seconda</a>
         <span class="sito">Metodologie Operative</span>
     </div>
-<!-- obiettivi:inizio · generato da scripts/obiettivi.py dai programmi: non modificare a mano -->
-<details class="mo-obiettivi" id="mo-obiettivi"><summary class="mo-ob-tit">Obiettivi di apprendimento <span class="mo-ob-sub">competenza, abilità e conoscenze</span></summary><div class="mo-ob-corpo"><div class="mo-ob-uda"><p class="mo-ob-uda-tit">Secondo anno, UDA 9: Il sé, i gruppi e l'auto mutuo aiuto</p><p class="mo-ob-et">Competenza</p><p class="mo-ob-testo"><span class="mo-ob-cod">C2</span>Partecipare e cooperare nei gruppi di lavoro e nelle équipe multi-professionali in diversi contesti organizzativi /lavorativi.</p><p class="mo-ob-nota">Traguardo dell'anno: Partecipare e cooperare nei gruppi di lavoro in ambito scolastico</p><p class="mo-ob-et">Abilità</p><ul class="mo-ob-lista"><li>Individuare le dinamiche alla base del funzionamento dei gruppi</li><li>Ascoltare attivamente e comunicare in modo non conflittuale</li></ul><p class="mo-ob-et">Conoscenze</p><p class="mo-ob-nota">Per questa competenza il curricolo non assegna conoscenze a Metodologie Operative: riferimento alla competenza chiave europea «Competenza personale, sociale e capacità di imparare a imparare».</p></div></div></details>
-<style>
-details.mo-obiettivi{box-sizing:border-box;max-width:min(900px,calc(100% - 1.5rem));margin:1rem auto;padding:0;background:#fff;border:1px solid #e3e6ee;border-left:6px solid #ec166c;border-radius:12px;color:#1e293b;font-size:1rem;line-height:1.5;text-align:left}
-details.mo-obiettivi>summary.mo-ob-tit{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;padding:.75rem 1rem;margin:0;font-weight:700;font-size:1.05rem;color:#17385a;background:none;border:0}
-details.mo-obiettivi>summary.mo-ob-tit::-webkit-details-marker{display:none}
-details.mo-obiettivi>summary.mo-ob-tit::before{content:"▸";color:#d6105f;font-size:.9em}
-details.mo-obiettivi[open]>summary.mo-ob-tit::before{content:"▾"}
-details.mo-obiettivi .mo-ob-sub{font-weight:400;font-size:.9rem;color:#475569}
-details.mo-obiettivi .mo-ob-corpo{padding:0 1rem .8rem}
-details.mo-obiettivi .mo-ob-uda{border-top:1px solid #e3e6ee;padding:.6rem 0 .2rem}
-details.mo-obiettivi .mo-ob-uda-tit{margin:.2rem 0 .5rem;font-weight:700;color:#d6105f;font-size:.95rem}
-details.mo-obiettivi .mo-ob-et{margin:.6rem 0 .2rem;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#17385a}
-details.mo-obiettivi .mo-ob-testo{margin:.1rem 0}
-details.mo-obiettivi .mo-ob-nota{margin:.2rem 0;color:#475569;font-size:.92rem}
-details.mo-obiettivi ul.mo-ob-lista{margin:.2rem 0 .3rem;padding-left:1.3rem}
-details.mo-obiettivi ul.mo-ob-lista li{margin:.15rem 0}
-details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-right:.3rem;padding:0 .35rem;border-radius:999px;background:#ec166c;color:#fff;font-weight:700;font-size:.85rem;text-align:center}
-@media print{details.mo-obiettivi{break-inside:avoid}details.mo-obiettivi .mo-ob-corpo{display:block}}
-</style>
-<!-- obiettivi:fine -->
-
     <div class="container">
         <!-- HEADER -->
         <div class="header testata--riquadro">
@@ -154,26 +272,27 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
 
             <div class="progress-bar-container">
             <div class="progress-bar">
-                <div class="progress-step active" data-fase="1">
+                <div class="progress-step active" data-fase="1" role="button" tabindex="0" aria-label="Vai alla fase 1">
                     <div class="progress-circle">1</div>
                     <div class="progress-label">Scopro</div>
                 </div>
-                <div class="progress-step" data-fase="2">
+                <div class="progress-step" data-fase="2" role="button" tabindex="0" aria-label="Vai alla fase 2">
                     <div class="progress-circle">2</div>
                     <div class="progress-label">Esploro</div>
                 </div>
-                <div class="progress-step" data-fase="3">
+                <div class="progress-step" data-fase="3" role="button" tabindex="0" aria-label="Vai alla fase 3">
                     <div class="progress-circle">3</div>
                     <div class="progress-label">Applico</div>
                 </div>
-                <div class="progress-step" data-fase="4">
+                <div class="progress-step" data-fase="4" role="button" tabindex="0" aria-label="Vai alla fase 4">
                     <div class="progress-circle">4</div>
                     <div class="progress-label">Rifletto</div>
                 </div>
             </div>
-            <p id="progress-text" style="font-size: 1.2em; font-weight: 600; color: #667eea;">
-                📍 Sei nella Fase 1 di 4
-            </p>
+            <div class="barra-riga">
+                <p id="progress-text">📍 Sei nella Fase 1 di 4</p>
+                <p class="contatore-tappe" aria-live="polite"><span class="contatore-stelle" data-stelle></span> <span data-contatore>Micro-tappe superate: 0 di 10</span></p>
+            </div>
         </div>
 
         <!-- FASE 1: SCOPRI -->
@@ -188,6 +307,7 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                 <ul>
                     <li>Scrivi cosa pensi sia un "gruppo"</li>
                     <li>Leggi i concetti fondamentali</li>
+                    <li>Supera <strong>3 micro-tappe</strong> di verifica, una dopo ogni concetto</li>
                     <li>Crea la tua prima mappa concettuale</li>
                 </ul>
             </div>
@@ -263,6 +383,76 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                     </div>
                 </div>
 
+
+            <section class="tappa" data-tappa="t11" data-fase="1" data-num="1.1" id="tappa-t11" aria-labelledby="tappa-t11-tit">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">1.1</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 1.1 · Verifico</p>
+                        <h3 id="tappa-t11-tit">Il Sé secondo Mead</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+<!-- obiettivi:inizio · generato da scripts/obiettivi.py dai programmi: non modificare a mano -->
+<details class="mo-obiettivi" id="mo-obiettivi"><summary class="mo-ob-tit">Obiettivi di apprendimento <span class="mo-ob-sub">competenza, abilità e conoscenze</span></summary><div class="mo-ob-corpo"><div class="mo-ob-uda"><p class="mo-ob-uda-tit">Secondo anno, UDA 9: Il sé, i gruppi e l'auto mutuo aiuto</p><p class="mo-ob-et">Competenza</p><p class="mo-ob-testo"><span class="mo-ob-cod">C2</span>Partecipare e cooperare nei gruppi di lavoro e nelle équipe multi-professionali in diversi contesti organizzativi /lavorativi.</p><p class="mo-ob-nota">Traguardo dell'anno: Partecipare e cooperare nei gruppi di lavoro in ambito scolastico</p><p class="mo-ob-et">Abilità</p><ul class="mo-ob-lista"><li>Individuare le dinamiche alla base del funzionamento dei gruppi</li><li>Ascoltare attivamente e comunicare in modo non conflittuale</li></ul><p class="mo-ob-et">Conoscenze</p><p class="mo-ob-nota">Per questa competenza il curricolo non assegna conoscenze a Metodologie Operative: riferimento alla competenza chiave europea «Competenza personale, sociale e capacità di imparare a imparare».</p></div></div></details>
+<style>
+details.mo-obiettivi{box-sizing:border-box;max-width:min(900px,calc(100% - 1.5rem));margin:1rem auto;padding:0;background:#fff;border:1px solid #e3e6ee;border-left:6px solid #ec166c;border-radius:12px;color:#1e293b;font-size:1rem;line-height:1.5;text-align:left}
+details.mo-obiettivi>summary.mo-ob-tit{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;padding:.75rem 1rem;margin:0;font-weight:700;font-size:1.05rem;color:#17385a;background:none;border:0}
+details.mo-obiettivi>summary.mo-ob-tit::-webkit-details-marker{display:none}
+details.mo-obiettivi>summary.mo-ob-tit::before{content:"▸";color:#d6105f;font-size:.9em}
+details.mo-obiettivi[open]>summary.mo-ob-tit::before{content:"▾"}
+details.mo-obiettivi .mo-ob-sub{font-weight:400;font-size:.9rem;color:#475569}
+details.mo-obiettivi .mo-ob-corpo{padding:0 1rem .8rem}
+details.mo-obiettivi .mo-ob-uda{border-top:1px solid #e3e6ee;padding:.6rem 0 .2rem}
+details.mo-obiettivi .mo-ob-uda-tit{margin:.2rem 0 .5rem;font-weight:700;color:#d6105f;font-size:.95rem}
+details.mo-obiettivi .mo-ob-et{margin:.6rem 0 .2rem;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#17385a}
+details.mo-obiettivi .mo-ob-testo{margin:.1rem 0}
+details.mo-obiettivi .mo-ob-nota{margin:.2rem 0;color:#475569;font-size:.92rem}
+details.mo-obiettivi ul.mo-ob-lista{margin:.2rem 0 .3rem;padding-left:1.3rem}
+details.mo-obiettivi ul.mo-ob-lista li{margin:.15rem 0}
+details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-right:.3rem;padding:0 .35rem;border-radius:999px;background:#ec166c;color:#fff;font-weight:700;font-size:.85rem;text-align:center}
+@media print{details.mo-obiettivi{break-inside:avoid}details.mo-obiettivi .mo-ob-corpo{display:block}}
+</style>
+<!-- obiettivi:fine -->
+
+                <p class="tappa-consegna">Tre domande veloci. Scegli una risposta per ognuna, poi premi <strong>Controlla</strong>.</p>
+                <ol class="dq-lista">
+                    <li class="dq" data-giusta="b" data-spiega="Per Mead il Sé non è innato: nasce e cambia nelle relazioni, perché impariamo a guardarci con gli occhi degli altri.">
+                        <p class="dq-testo">Secondo Mead, il <strong>Sé</strong> è…</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 1">
+                            <label class="scelta"><input type="radio" name="gls_t11_q1" value="a"><span>qualcosa con cui nasciamo, già formato e uguale per tutta la vita</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t11_q1" value="b"><span>la capacità di guardare se stessi come si guardano gli altri, che si forma nelle relazioni</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t11_q1" value="c"><span>il carattere che ereditiamo dai genitori</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="a" data-spiega="Luca parla con se stesso e decide come comportarsi: è l&#x27;auto-interazione descritta da Mead.">
+                        <p class="dq-testo">Prima di parlare in pubblico Luca pensa: «Calma, respira, parla piano». Che cosa sta facendo?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 2">
+                            <label class="scelta"><input type="radio" name="gls_t11_q2" value="a"><span>Auto-interazione: si parla e programma il proprio comportamento</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t11_q2" value="b"><span>Interazione non simbolica: reagisce d'istinto</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t11_q2" value="c"><span>Comunicazione di gruppo</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="c" data-spiega="La comunicazione è circolare: ciò che faccio dipende da ciò che fai tu, e viceversa.">
+                        <p class="dq-testo">Quale frase descrive meglio la <strong>comunicazione</strong> secondo la teoria?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 3">
+                            <label class="scelta"><input type="radio" name="gls_t11_q3" value="a"><span>Ognuno parla per conto suo, senza influenzare gli altri</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t11_q3" value="b"><span>Solo chi parla influenza chi ascolta</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t11_q3" value="c"><span>La risposta dell'uno torna all'altro e lo cambia: è un circolo</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t11" name="gls_t11">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
+
                 <h4>🎭 L'interazione simbolica (Herbert Blumer)</h4>
                 <p>
                     <strong>Herbert Blumer</strong>, allievo di Mead, ha sviluppato <strong>tre principi fondamentali</strong> dell'<dfn>interazionismo simbolico</dfn>, il modo di studiare la società partendo dai <strong>significati che le persone si scambiano</strong>:
@@ -291,6 +481,85 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                         <p><em>Esempio: capire dal contesto se un amico che ride sta scherzando con noi o ci sta prendendo in giro</em></p>
                     </div>
                 </div>
+
+
+            <section class="tappa" data-tappa="t12" data-fase="1" data-num="1.2" id="tappa-t12" aria-labelledby="tappa-t12-tit">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">1.2</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 1.2 · Verifico</p>
+                        <h3 id="tappa-t12-tit">Simbolica o non simbolica?</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Leggi ogni situazione e tocca il tipo di interazione giusto. Poi collega ogni frase al principio di Blumer.</p>
+                <ol class="dq-lista dq-lista--chip">
+                    <li class="dq dq--chip" data-giusta="ns" data-spiega="È una risposta immediata, senza interpretazione: interazione non simbolica.">
+                        <p class="dq-testo">Tocchi una pentola bollente e ritrai la mano di scatto.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 1">
+                            <label class="chip"><input type="radio" name="gls_t12_c1" value="s"><span>🎯 Simbolica</span></label>
+                            <label class="chip"><input type="radio" name="gls_t12_c1" value="ns"><span>⚡ Non simbolica</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="s" data-spiega="L&#x27;operatrice interpreta il significato dei gesti prima di agire: interazione simbolica.">
+                        <p class="dq-testo">Un'utente sorride ma ha gli occhi lucidi: l'operatrice capisce che è triste e le chiede come sta.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 2">
+                            <label class="chip"><input type="radio" name="gls_t12_c2" value="s"><span>🎯 Simbolica</span></label>
+                            <label class="chip"><input type="radio" name="gls_t12_c2" value="ns"><span>⚡ Non simbolica</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="ns" data-spiega="Il sobbalzo è un riflesso, non una scelta: interazione non simbolica.">
+                        <p class="dq-testo">Senti un rumore fortissimo nel corridoio e sobbalzi.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 3">
+                            <label class="chip"><input type="radio" name="gls_t12_c3" value="s"><span>🎯 Simbolica</span></label>
+                            <label class="chip"><input type="radio" name="gls_t12_c3" value="ns"><span>⚡ Non simbolica</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="s" data-spiega="L&#x27;occhiolino è un simbolo: lo interpreti grazie al contesto e alla relazione.">
+                        <p class="dq-testo">Durante l'interrogazione un compagno ti fa l'occhiolino e capisci che ti sta incoraggiando.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 4">
+                            <label class="chip"><input type="radio" name="gls_t12_c4" value="s"><span>🎯 Simbolica</span></label>
+                            <label class="chip"><input type="radio" name="gls_t12_c4" value="ns"><span>⚡ Non simbolica</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="s" data-spiega="Il facilitatore dà un significato al silenzio e cambia il proprio comportamento: interazione simbolica.">
+                        <p class="dq-testo">In un gruppo, dopo una domanda, cala il silenzio: il facilitatore lo legge come imbarazzo e riformula la domanda.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 5">
+                            <label class="chip"><input type="radio" name="gls_t12_c5" value="s"><span>🎯 Simbolica</span></label>
+                            <label class="chip"><input type="radio" name="gls_t12_c5" value="ns"><span>⚡ Non simbolica</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <p class="tappa-sottotitolo">Collega ogni frase al principio giusto</p>
+                <ol class="dq-lista dq-lista--abbina">
+                    <li class="dq dq--abbina" data-giusta="sig" data-spiega="Le persone agiscono in base al significato che le cose hanno per loro: è il principio del significato.">
+                        <p class="dq-testo"><label for="gls_t12_a1">«Per Anna la carrozzina significa libertà, per Marco limitazione: ognuno si comporta di conseguenza.»</label></p>
+                        <select id="gls_t12_a1" name="gls_t12_a1"><option value="">Scegli il principio…</option><option value="sig">1 · Il significato</option><option value="int">2 · L&#x27;interazione</option><option value="interp">3 · L&#x27;interpretazione</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="int" data-spiega="Il significato di “fare squadra” è nato stando con gli altri: è il principio dell&#x27;interazione.">
+                        <p class="dq-testo"><label for="gls_t12_a2">«Ho capito che cosa vuol dire “fare squadra” giocando ogni settimana con la mia squadra di pallavolo.»</label></p>
+                        <select id="gls_t12_a2" name="gls_t12_a2"><option value="">Scegli il principio…</option><option value="sig">1 · Il significato</option><option value="int">2 · L&#x27;interazione</option><option value="interp">3 · L&#x27;interpretazione</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="interp" data-spiega="Il significato cambia grazie a una nuova interpretazione: è il principio dell&#x27;interpretazione.">
+                        <p class="dq-testo"><label for="gls_t12_a3">«Pensavo che chiedere aiuto fosse da deboli; ascoltando gli altri nel gruppo ho cambiato idea.»</label></p>
+                        <select id="gls_t12_a3" name="gls_t12_a3"><option value="">Scegli il principio…</option><option value="sig">1 · Il significato</option><option value="int">2 · L&#x27;interazione</option><option value="interp">3 · L&#x27;interpretazione</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t12" name="gls_t12">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
 
                 <h4>👥 Che cos'è un gruppo sociale</h4>
                 
@@ -327,6 +596,70 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                     </div>
                 </div>
             </div>
+
+
+            <section class="tappa" data-tappa="t13" data-fase="1" data-num="1.3" id="tappa-t13" aria-labelledby="tappa-t13-tit">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">1.3</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 1.3 · Verifico</p>
+                        <h3 id="tappa-t13-tit">Che cos&#x27;è un gruppo?</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Vero o falso? Poi completa la definizione scegliendo le parole giuste.</p>
+                <ol class="dq-lista dq-lista--chip">
+                    <li class="dq dq--chip" data-giusta="f" data-spiega="Falso: non interagiscono in modo ricorrente e non hanno aspettative condivise. Sono solo vicine.">
+                        <p class="dq-testo">Dieci persone in fila alla posta formano un gruppo sociale.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 1">
+                            <label class="chip"><input type="radio" name="gls_t13_c1" value="v"><span>Vero</span></label>
+                            <label class="chip"><input type="radio" name="gls_t13_c1" value="f"><span>Falso</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="v" data-spiega="Vero: è uno degli elementi della definizione di gruppo.">
+                        <p class="dq-testo">In un gruppo i membri hanno aspettative condivise sul comportamento reciproco.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 2">
+                            <label class="chip"><input type="radio" name="gls_t13_c2" value="v"><span>Vero</span></label>
+                            <label class="chip"><input type="radio" name="gls_t13_c2" value="f"><span>Falso</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="f" data-spiega="Falso: un gruppo funziona quando c&#x27;è integrazione, cioè tutti sono inclusi e partecipano.">
+                        <p class="dq-testo">Un gruppo funziona meglio quando decide uno solo e gli altri eseguono.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 3">
+                            <label class="chip"><input type="radio" name="gls_t13_c3" value="v"><span>Vero</span></label>
+                            <label class="chip"><input type="radio" name="gls_t13_c3" value="f"><span>Falso</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="v" data-spiega="Vero: è una delle tre condizioni del gruppo che funziona.">
+                        <p class="dq-testo">Gli obiettivi condivisi permettono di fare insieme ciò che da soli non si riuscirebbe.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 4">
+                            <label class="chip"><input type="radio" name="gls_t13_c4" value="v"><span>Vero</span></label>
+                            <label class="chip"><input type="radio" name="gls_t13_c4" value="f"><span>Falso</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <p class="tappa-sottotitolo">Completa la definizione</p>
+                <div class="dq dq--cloze" data-cloze data-spiega="Un gruppo è un insieme di individui che interagiscono reciprocamente, in modo ricorrente, sulla base delle aspettative condivise riguardo al rispettivo comportamento.">
+                    <p class="cloze">Un gruppo è un insieme di individui che
+                        <select name="gls_t13_z1" id="gls_t13_z1" aria-label="Parola 1" data-giusta="interagiscono"><option value="">…</option><option value="si-ignorano">si ignorano</option><option value="interagiscono">interagiscono</option><option value="competono">competono</option></select>
+                        reciprocamente, in modo
+                        <select name="gls_t13_z2" id="gls_t13_z2" aria-label="Parola 2" data-giusta="ricorrente"><option value="">…</option><option value="casuale">casuale</option><option value="ricorrente">ricorrente</option><option value="unico">unico</option></select>,
+                        sulla base delle
+                        <select name="gls_t13_z3" id="gls_t13_z3" aria-label="Parola 3" data-giusta="aspettative"><option value="">…</option><option value="regole-scritte">regole scritte</option><option value="aspettative">aspettative</option><option value="paure">paure</option></select>
+                        condivise riguardo al rispettivo comportamento.</p>
+                    <p class="dq-esito" hidden></p>
+                </div>
+                <input type="hidden" id="gls_t13" name="gls_t13">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
 
             <!-- MAPPA CONCETTUALE INIZIALE -->
             <div class="content-section">
@@ -373,7 +706,8 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
             </div>
 
             <div class="btn-container">
-                <button class="btn btn-primary" onclick="cambiaFase(2)">
+                <div class="avviso-fase" data-avviso="2" hidden></div>
+                <button class="btn btn-primary" onclick="vaiAvanti(2)">
                     Hai finito? Vai alla fase 2 · Esploro →
                 </button>
             </div>
@@ -392,6 +726,7 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                     <li>Scopri i diversi tipi di gruppi</li>
                     <li>Approfondisci i gruppi di auto-mutuo aiuto</li>
                     <li>Guarda esempi concreti (C.A.T. e <strong>Alcolisti Anonimi</strong>)</li>
+                    <li>Supera <strong>3 micro-tappe</strong> e la <strong>missione sul campo</strong></li>
                 </ul>
             </div>
 
@@ -423,6 +758,52 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                     </table>
                 </div>
             </div>
+
+
+            <section class="tappa" data-tappa="t21" data-fase="2" data-num="2.1" id="tappa-t21" aria-labelledby="tappa-t21-tit">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">2.1</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 2.1 · Verifico</p>
+                        <h3 id="tappa-t21-tit">Riconosci il tipo di gruppo</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Per ogni situazione scegli il tipo di gruppo. Se hai dubbi, guarda la tabella qui sopra: chi guida il gruppo è un buon indizio!</p>
+                <ol class="dq-lista dq-lista--abbina">
+                    <li class="dq dq--abbina" data-giusta="ama" data-spiega="Persone con lo stesso problema, alla pari, che si sostengono a vicenda: auto mutuo aiuto.">
+                        <p class="dq-testo"><label for="gls_t21_a1">Genitori che hanno perso un figlio si incontrano ogni settimana per raccontarsi come stanno. Non c'è un esperto che li dirige.</label></p>
+                        <select id="gls_t21_a1" name="gls_t21_a1"><option value="">Scegli il tipo…</option><option value="ama">🤝 Auto mutuo aiuto</option><option value="edu">📖 Educativo</option><option value="ter">💊 Terapeutico</option><option value="lav">🎯 Di lavoro</option><option value="soc">🎭 Sociale</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="edu" data-spiega="Lo scopo è imparare e sviluppare competenze, con un educatore come guida: gruppo educativo.">
+                        <p class="dq-testo"><label for="gls_t21_a2">Un'educatrice insegna a un gruppo di ragazzi come gestire i soldi e fare la spesa.</label></p>
+                        <select id="gls_t21_a2" name="gls_t21_a2"><option value="">Scegli il tipo…</option><option value="ama">🤝 Auto mutuo aiuto</option><option value="edu">📖 Educativo</option><option value="ter">💊 Terapeutico</option><option value="lav">🎯 Di lavoro</option><option value="soc">🎭 Sociale</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="ter" data-spiega="C&#x27;è un terapeuta specializzato che aiuta a elaborare i vissuti: gruppo terapeutico.">
+                        <p class="dq-testo"><label for="gls_t21_a3">Persone con depressione partecipano a sedute di gruppo condotte da uno psicoterapeuta.</label></p>
+                        <select id="gls_t21_a3" name="gls_t21_a3"><option value="">Scegli il tipo…</option><option value="ama">🤝 Auto mutuo aiuto</option><option value="edu">📖 Educativo</option><option value="ter">💊 Terapeutico</option><option value="lav">🎯 Di lavoro</option><option value="soc">🎭 Sociale</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="lav" data-spiega="Un compito definito e un risultato da raggiungere: gruppo di lavoro.">
+                        <p class="dq-testo"><label for="gls_t21_a4">L'équipe del centro diurno si riunisce per organizzare la festa di fine anno.</label></p>
+                        <select id="gls_t21_a4" name="gls_t21_a4"><option value="">Scegli il tipo…</option><option value="ama">🤝 Auto mutuo aiuto</option><option value="edu">📖 Educativo</option><option value="ter">💊 Terapeutico</option><option value="lav">🎯 Di lavoro</option><option value="soc">🎭 Sociale</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="soc" data-spiega="Lo scopo è socializzare e creare legami, con un animatore come supporto: gruppo sociale.">
+                        <p class="dq-testo"><label for="gls_t21_a5">Alcuni anziani del quartiere si trovano al centro sociale per giocare a carte e stare in compagnia, con un animatore.</label></p>
+                        <select id="gls_t21_a5" name="gls_t21_a5"><option value="">Scegli il tipo…</option><option value="ama">🤝 Auto mutuo aiuto</option><option value="edu">📖 Educativo</option><option value="ter">💊 Terapeutico</option><option value="lav">🎯 Di lavoro</option><option value="soc">🎭 Sociale</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t21" name="gls_t21">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
 
             <!-- FOCUS AUTO-MUTUO AIUTO -->
             <div class="content-section">
@@ -557,6 +938,72 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                 </div>
             </div>
 
+
+            <section class="tappa" data-tappa="t22" data-fase="2" data-num="2.2" id="tappa-t22" aria-labelledby="tappa-t22-tit">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">2.2</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 2.2 · Verifico</p>
+                        <h3 id="tappa-t22-tit">Auto mutuo aiuto e helper therapy</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Rispondi alle domande, poi fai il detective: quale regola d'oro viene violata?</p>
+                <ol class="dq-lista">
+                    <li class="dq" data-giusta="b" data-spiega="Nei gruppi AMA i membri sono protagonisti: decidono il metodo e condividono la conduzione. Il facilitatore non dirige.">
+                        <p class="dq-testo">Chi guida un gruppo di auto mutuo aiuto?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 1">
+                            <label class="scelta"><input type="radio" name="gls_t22_q1" value="a"><span>Un terapeuta che decide che cosa fare in ogni incontro</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t22_q1" value="b"><span>I membri stessi, con un facilitatore che non dirige</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t22_q1" value="c"><span>Il membro più anziano del gruppo</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="b" data-spiega="È l&#x27;helper therapy, «aiutarsi aiutando»: chi aiuta ne ricava un beneficio, spesso più grande di quello che dà.">
+                        <p class="dq-testo">Sara ha smesso di bere da due anni e ora aiuta Marco, appena arrivato nel gruppo. Secondo il principio di Riessman…</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 2">
+                            <label class="scelta"><input type="radio" name="gls_t22_q2" value="a"><span>solo Marco ne ricava un beneficio</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t22_q2" value="b"><span>anche Sara ne ricava un beneficio: rafforza la sua autostima e il suo percorso</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t22_q2" value="c"><span>Sara rischia di ricadere, quindi è meglio che non aiuti nessuno</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="c" data-spiega="Il gruppo AMA non è una terapia in senso clinico, ma ha effetti analoghi attraverso la condivisione e il sostegno.">
+                        <p class="dq-testo">La funzione di un gruppo AMA è…</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 3">
+                            <label class="scelta"><input type="radio" name="gls_t22_q3" value="a"><span>terapeutica in senso clinico, come una cura medica</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t22_q3" value="b"><span>solo ricreativa, per passare il tempo</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t22_q3" value="c"><span>non clinica, ma con effetti simili grazie al sostegno reciproco</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <p class="tappa-sottotitolo">🕵️ Quale regola d'oro viene violata?</p>
+                <ol class="dq-lista dq-lista--abbina">
+                    <li class="dq dq--abbina" data-giusta="ris" data-spiega="Ciò che si dice nel gruppo resta nel gruppo: Paolo ha violato la riservatezza.">
+                        <p class="dq-testo"><label for="gls_t22_a1">Al bar, Paolo racconta agli amici la storia che Lucia ha condiviso nel gruppo.</label></p>
+                        <select id="gls_t22_a1" name="gls_t22_a1"><option value="">Scegli la regola…</option><option value="comune">1 · Messa in comune</option><option value="ascolto">2 · Ascolto attivo</option><option value="espr">3 · Espressione libera</option><option value="sost">4 · Sostegno reciproco</option><option value="camb">5 · Disponibilità al cambiamento</option><option value="ris">6 · Riservatezza</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="ascolto" data-spiega="Non stanno ascoltando con rispetto e senza giudicare: è violato l&#x27;ascolto attivo.">
+                        <p class="dq-testo"><label for="gls_t22_a2">Mentre Ahmed parla, due membri commentano sottovoce e ridono tra loro.</label></p>
+                        <select id="gls_t22_a2" name="gls_t22_a2"><option value="">Scegli la regola…</option><option value="comune">1 · Messa in comune</option><option value="ascolto">2 · Ascolto attivo</option><option value="espr">3 · Espressione libera</option><option value="sost">4 · Sostegno reciproco</option><option value="camb">5 · Disponibilità al cambiamento</option><option value="ris">6 · Riservatezza</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="camb" data-spiega="Elena si chiude a nuove prospettive: manca la disponibilità al cambiamento.">
+                        <p class="dq-testo"><label for="gls_t22_a3">Elena dice: «Io sono fatta così. Inutile che mi diate consigli, tanto non cambierò mai.»</label></p>
+                        <select id="gls_t22_a3" name="gls_t22_a3"><option value="">Scegli la regola…</option><option value="comune">1 · Messa in comune</option><option value="ascolto">2 · Ascolto attivo</option><option value="espr">3 · Espressione libera</option><option value="sost">4 · Sostegno reciproco</option><option value="camb">5 · Disponibilità al cambiamento</option><option value="ris">6 · Riservatezza</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t22" name="gls_t22">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
+
             <!-- ESEMPI CONCRETI -->
             <div class="content-section">
                 <h3>📍 Esempi concreti di gruppi AMA</h3>
@@ -611,6 +1058,115 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                 </div>
             </div>
 
+
+            <section class="tappa" data-tappa="t23" data-fase="2" data-num="2.3" id="tappa-t23" aria-labelledby="tappa-t23-tit">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">2.3</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 2.3 · Verifico</p>
+                        <h3 id="tappa-t23-tit">C.A.T. o Alcolisti Anonimi?</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Ordina le informazioni: appartengono al C.A.T., agli Alcolisti Anonimi o a entrambi?</p>
+                <ol class="dq-lista dq-lista--chip">
+                    <li class="dq dq--chip" data-giusta="cat" data-spiega="È la scheda del C.A.T.">
+                        <p class="dq-testo">Fondato a Trieste nel 1979 dallo psichiatra Vladimir Hudolin.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 1">
+                            <label class="chip"><input type="radio" name="gls_t23_c1" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c1" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c1" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="aa" data-spiega="Gli Alcolisti Anonimi nascono negli USA nel 1935.">
+                        <p class="dq-testo">Nato negli Stati Uniti nel 1935.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 2">
+                            <label class="chip"><input type="radio" name="gls_t23_c2" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c2" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c2" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="aa" data-spiega="I 12 Passi sono il metodo degli Alcolisti Anonimi.">
+                        <p class="dq-testo">Il metodo si basa sui 12 Passi.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 3">
+                            <label class="chip"><input type="radio" name="gls_t23_c3" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c3" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c3" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="cat" data-spiega="Nel C.A.T. la famiglia partecipa attivamente: si incontrano più famiglie insieme.">
+                        <p class="dq-testo">Agli incontri partecipa tutta la famiglia.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 4">
+                            <label class="chip"><input type="radio" name="gls_t23_c4" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c4" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c4" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="aa" data-spiega="L&#x27;anonimato è nel nome stesso degli Alcolisti Anonimi.">
+                        <p class="dq-testo">Anonimato e riservatezza sono un principio centrale.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 5">
+                            <label class="chip"><input type="radio" name="gls_t23_c5" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c5" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c5" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="cat" data-spiega="È l&#x27;approccio ecologico-sociale del C.A.T.">
+                        <p class="dq-testo">L'obiettivo è cambiare lo stile di vita della famiglia e della comunità, non solo smettere di bere.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 6">
+                            <label class="chip"><input type="radio" name="gls_t23_c6" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c6" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c6" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="ent" data-spiega="Vale per entrambi: sono due modelli diversi di auto mutuo aiuto.">
+                        <p class="dq-testo">Sono gruppi di auto mutuo aiuto per chi ha problemi legati all'alcol.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 7">
+                            <label class="chip"><input type="radio" name="gls_t23_c7" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c7" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c7" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--chip" data-giusta="ent" data-spiega="Il sostegno tra pari è comune a tutti i gruppi AMA.">
+                        <p class="dq-testo">Si fondano sul sostegno tra persone che vivono lo stesso problema.</p>
+                        <div class="chips" role="radiogroup" aria-label="Classifica la situazione 8">
+                            <label class="chip"><input type="radio" name="gls_t23_c8" value="cat"><span>🍷 C.A.T.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c8" value="aa"><span>🔵 A.A.</span></label>
+                            <label class="chip"><input type="radio" name="gls_t23_c8" value="ent"><span>🤝 Entrambi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t23" name="gls_t23">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
+
+            <!-- MISSIONE SUL CAMPO -->
+            <div class="content-section missione">
+                <h3>🧭 Missione sul campo: trova un gruppo AMA vicino a te</h3>
+                <p>Adesso tocca a te fare l'operatore sociale: cerca un gruppo di auto mutuo aiuto che si incontra nel tuo territorio.</p>
+                <div class="istruzione"><span class="numero-istruzione">1</span><div class="istruzione-text"><strong>Cerca</strong>Usa il sito del tuo Comune o dell'azienda sanitaria, le associazioni di volontariato, la bacheca della parrocchia o della biblioteca, oppure chiedi in famiglia.</div></div>
+                <div class="istruzione"><span class="numero-istruzione">2</span><div class="istruzione-text"><strong>Annota</strong>Compila la scheda qui sotto. Non servono nomi di persone: solo informazioni pubbliche sul gruppo.</div></div>
+                <div class="istruzione"><span class="numero-istruzione">3</span><div class="istruzione-text"><strong>Collega</strong>Riconosci nel gruppo che hai trovato le caratteristiche studiate.</div></div>
+                <div class="scheda-missione">
+                    <div class="input-group"><label for="gls_missione_nome">Nome del gruppo o dell'associazione</label><input type="text" id="gls_missione_nome" name="gls_missione_nome" placeholder="Es. Gruppo AMA «Ripartire insieme»"></div>
+                    <div class="input-group"><label for="gls_missione_tema">Su quale problema comune si incontrano?</label><input type="text" id="gls_missione_tema" name="gls_missione_tema" placeholder="Es. lutto, dipendenze, genitorialità…"></div>
+                    <div class="input-group"><label for="gls_missione_quando">Dove e quando si incontrano?</label><input type="text" id="gls_missione_quando" name="gls_missione_quando" placeholder="Es. ogni martedì alle 18, sala del centro civico"></div>
+                    <div class="input-group"><label for="gls_missione_fonte">Dove hai trovato le informazioni?</label><input type="text" id="gls_missione_fonte" name="gls_missione_fonte"></div>
+                    <div class="input-group"><label for="gls_missione_ama">Quali caratteristiche dei gruppi AMA riconosci? (protagonismo, facilitatore, regole, gratuità…)</label><textarea id="gls_missione_ama" name="gls_missione_ama"></textarea></div>
+                </div>
+            </div>
+
             <!-- LABORATORIO RAGIONAMENTO -->
             <div class="content-section">
                 <h3>🧪 Laboratorio di ragionamento operativo</h3>
@@ -639,7 +1195,8 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
             </div>
 
             <div class="btn-container">
-                <button class="btn btn-primary" onclick="cambiaFase(3)">
+                <div class="avviso-fase" data-avviso="3" hidden></div>
+                <button class="btn btn-primary" onclick="vaiAvanti(3)">
                     Hai finito? Vai alla fase 3 · Applico →
                 </button>
             </div>
@@ -655,7 +1212,8 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
             <div class="box box-yellow">
                 <h3>🎯 Che cosa fai ora</h3>
                 <ul>
-                    <li>Completa 6 esercizi pratici sui gruppi</li>
+                    <li>Prova a fare il facilitatore in una <strong>simulazione</strong></li>
+                    <li>Completa 6 esercizi pratici sui gruppi, con <strong>3 micro-tappe</strong></li>
                     <li>Crea collegamenti tra teoria e pratica</li>
                     <li>Progetta un intervento di gruppo</li>
                 </ul>
@@ -664,6 +1222,67 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
             <div class="box box-green">
                 <h3>💡 Perché lo fai</h3>
                 <p>Applicare la teoria a situazioni reali ti prepara al lavoro vero nei servizi sociali!</p>
+            </div>
+
+            <div class="content-section sim-intro">
+                <h3>🎬 Prima prova a fare: il facilitatore in azione</h3>
+                <p>Prima di progettare, mettiti nei panni dell'operatore sociale. Non ci sono trabocchetti: per ogni scelta scoprirai che cosa succede nel gruppo.</p>
+
+            <section class="tappa" data-tappa="t32" data-fase="3" data-num="3.2" id="tappa-t32" aria-labelledby="tappa-t32-tit" data-suggerimento="Ricorda: il facilitatore non dirige e non forza nessuno, ma aiuta il gruppo a parlare e a sostenersi. Riprova.">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">3.2</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 3.2 · Verifico</p>
+                        <h3 id="tappa-t32-tit">Simulazione: sei il facilitatore</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Sei l'operatore sociale che facilita un gruppo di auto mutuo aiuto per genitori. In ogni momento scegli che cosa fare: dopo il controllo leggerai che cosa succede nel gruppo con la tua scelta.</p>
+                <ol class="dq-lista dq-lista--scenari">
+                    <li class="dq dq--scenario" data-giusta="b" data-spiega="Il facilitatore crea le condizioni perché tutti possano parlare, senza dirigere e senza forzare.">
+                        <p class="scenario-scena"><span class="scenario-num">Scena 1</span>Primo incontro. Le persone sono sedute in cerchio, nessuno parla e tutti guardano te.</p>
+                        <div class="scelte" role="radiogroup" aria-label="Che cosa fai nella scena 1">
+                            <label class="scelta"><input type="radio" name="gls_t32_s1" value="a" data-fb="Il gruppo si rilassa, ma si abitua a dipendere da te: rischi di diventare il capo, non il facilitatore."><span>«Bene, allora parlo io e vi spiego che cosa dovete fare.»</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s1" value="b" data-fb="Le persone iniziano a parlare senza sentirsi obbligate: hai facilitato la messa in comune rispettando i tempi di ognuno."><span>Proponi un giro di presentazioni: il nome e, se si vuole, il motivo per cui si è qui. Ricordi che si può anche solo ascoltare.</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s1" value="c" data-fb="La mamma si blocca e si sente esposta: forzare qualcuno a parlare rompe la fiducia."><span>Chiami per nome la mamma più timida e le chiedi di raccontare la sua storia.</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--scenario" data-giusta="c" data-spiega="Il facilitatore protegge il clima del gruppo richiamando le regole condivise, senza giudicare le persone.">
+                        <p class="scenario-scena"><span class="scenario-num">Scena 2</span>Due papà iniziano a discutere su chi dei due ha la situazione più difficile. Il tono si alza.</p>
+                        <div class="scelte" role="radiogroup" aria-label="Che cosa fai nella scena 2">
+                            <label class="scelta"><input type="radio" name="gls_t32_s2" value="a" data-fb="La discussione degenera e qualcuno pensa di non tornare. Non dirigere non vuol dire sparire."><span>Li lasci fare: il gruppo deve imparare a cavarsela da solo.</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s2" value="b" data-fb="La lite si ferma, ma i due papà si sentono giudicati e il tema resta in sospeso."><span>Dici: «Basta, così non si può andare avanti!» e passi a un altro argomento.</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s2" value="c" data-fb="La tensione scende e la conversazione riparte: hai richiamato l&#x27;ascolto senza giudizio e il rispetto reciproco."><span>Intervieni con calma: ricordi che nel gruppo non si fanno classifiche del dolore e inviti ognuno a parlare della propria esperienza.</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--scenario" data-giusta="b" data-spiega="Nei gruppi AMA le risposte nascono dall&#x27;esperienza dei membri: il facilitatore valorizza le loro risorse.">
+                        <p class="scenario-scena"><span class="scenario-num">Scena 3</span>Una mamma ti chiede: «Tu che sei l'esperto, dimmi che cosa devo fare con mio figlio.»</p>
+                        <div class="scelte" role="radiogroup" aria-label="Che cosa fai nella scena 3">
+                            <label class="scelta"><input type="radio" name="gls_t32_s3" value="a" data-fb="La mamma è contenta, ma il gruppo smette di cercare risposte insieme: tutti guarderanno a te."><span>Le dai subito la soluzione che ti sembra migliore.</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s3" value="b" data-fb="Due genitori raccontano che cosa ha funzionato per loro e si sentono utili: è l&#x27;helper therapy in azione!"><span>Rimandi la domanda al gruppo: «Qualcuno ha vissuto una situazione simile? Che cosa vi ha aiutato?»</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s3" value="c" data-fb="La mamma si sente respinta. Il punto non è rifiutare, ma valorizzare le risorse del gruppo."><span>Rispondi che non è compito tuo dare consigli.</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--scenario" data-giusta="b" data-spiega="Accogliere le emozioni senza minimizzarle è sostegno reciproco ed espressione libera.">
+                        <p class="scenario-scena"><span class="scenario-num">Scena 4</span>Mentre racconta, un papà si commuove e scoppia a piangere.</p>
+                        <div class="scelte" role="radiogroup" aria-label="Che cosa fai nella scena 4">
+                            <label class="scelta"><input type="radio" name="gls_t32_s4" value="a" data-fb="Il papà capisce che le emozioni forti nel gruppo non sono benvenute."><span>Cambi argomento per non metterlo in imbarazzo.</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s4" value="b" data-fb="Il papà si sente accolto e, dopo un po&#x27;, riprende a parlare. Anche gli altri si sentono più liberi."><span>Lasci spazio al silenzio, mostri vicinanza e gli chiedi se se la sente di continuare.</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t32_s4" value="c" data-fb="Anche se detto con affetto, il messaggio è «non mostrare quello che provi»."><span>Gli dici: «Dai, non piangere, vedrai che passa.»</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t32" name="gls_t32">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
             </div>
 
             <!-- ESERCIZI PRATICI -->
@@ -692,15 +1311,27 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                         <p style="margin-top: 10px;">
                             Durante un incontro di gruppo, Maria piange e Roberto le porge un fazzoletto senza dire nulla.
                         </p>
+                        <div class="tappa tappa--inline" data-tappa="t31" data-fase="3" data-num="3.1" id="tappa-t31" data-suggerimento="Roberto ha reagito d'istinto, come quando si ritrae la mano dal fuoco, oppure ha capito che cosa significava quel pianto? Riprova.">
+                        <p class="tappa-occhiello">Micro-tappa 3.1 · Verifico <span class="tappa-stato" data-stato>Da fare</span></p>
+                        <div class="dq" data-giusta="simbolica" data-spiega="Roberto non reagisce d'istinto: interpreta il pianto di Maria come bisogno di conforto e sceglie un gesto che ha un significato (ti sono vicino). È un'interazione simbolica.">
                         <div class="checkbox-group" style="margin-top: 15px;">
                             <div class="checkbox-item">
                                 <input type="radio" name="tipo-interazione" id="int1" value="simbolica">
-                                <label for="int1">Interazione simbolica (Roberto interpreta il pianto e offre aiuto)</label>
+                                <label for="int1"><strong>Interazione simbolica</strong></label>
                             </div>
                             <div class="checkbox-item">
                                 <input type="radio" name="tipo-interazione" id="int2" value="non-simbolica">
-                                <label for="int2">Interazione non simbolica (Roberto reagisce automaticamente)</label>
+                                <label for="int2"><strong>Interazione non simbolica</strong></label>
                             </div>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                        </div>
+                        <input type="hidden" id="gls_t31" name="gls_t31">
+                        <div class="tappa-azioni">
+                            <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla</button>
+                            <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova</button>
+                        </div>
+                        <div class="tappa-esito" aria-live="polite" hidden></div>
                         </div>
                         <div class="input-group" style="margin-top: 15px;">
                             <label>Spiega la tua scelta:</label>
@@ -786,6 +1417,19 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                                 </tbody>
                             </table>
                         </div>
+
+                        <details class="modello">
+                            <summary>👀 Hai compilato la tabella? Confrontala con una risposta modello</summary>
+                            <table class="tabella-confronto">
+                                <thead><tr><th>Aspetto</th><th>C.A.T.</th><th>A.A.</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Ruolo famiglia</strong></td><td>Partecipa agli incontri insieme alla persona: cambia tutta la famiglia.</td><td>Agli incontri va la persona con il problema; per i familiari esistono gruppi a parte.</td></tr>
+                                    <tr><td><strong>Visione problema</strong></td><td>Comportamento legato allo stile di vita della famiglia e della comunità (approccio ecologico-sociale).</td><td>Problema da riconoscere con consapevolezza e responsabilità personale.</td></tr>
+                                    <tr><td><strong>Metodo principale</strong></td><td>Incontri settimanali di più famiglie insieme.</td><td>I 12 Passi, l'anonimato, il sostegno tra pari.</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="nota">Le tue parole possono essere diverse: conta che il significato sia simile.</p>
+                        </details>
                     </div>
                 </div>
 
@@ -796,6 +1440,46 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
                         <p style="margin-top: 10px;">
                             Trova 3 collegamenti tra i concetti di Mead/Blumer e il funzionamento dei gruppi AMA:
                         </p>
+                        <section class="tappa" data-tappa="t33" data-fase="3" data-num="3.3" id="tappa-t33" aria-labelledby="tappa-t33-tit">
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">3.3</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 3.3 · Verifico</p>
+                        <h3 id="tappa-t33-tit">Dalla teoria alla pratica</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Prima di scrivere i tuoi collegamenti, allenati: collega ogni idea di Mead e Blumer a ciò che succede in un gruppo AMA.</p>
+                <ol class="dq-lista dq-lista--abbina">
+                    <li class="dq dq--abbina" data-giusta="a" data-spiega="Nel gruppo la persona si guarda con gli occhi degli altri e il suo Sé cambia.">
+                        <p class="dq-testo"><label for="gls_t33_a1"><strong>Il Sé si forma nelle relazioni</strong> (Mead)</label></p>
+                        <select id="gls_t33_a1" name="gls_t33_a1"><option value="">Scegli che cosa succede nel gruppo…</option><option value="a">Chi si sentiva «un fallito» si scopre utile e capace grazie allo sguardo degli altri membri</option><option value="b">Il gruppo inventa parole sue per parlare del problema («giornata no», «piccola vittoria»)</option><option value="c">Ascoltando gli altri, chi pensava «è tutta colpa mia» cambia idea sul proprio problema</option><option value="d">Un membro racconta un progresso, gli altri lo incoraggiano e raccontano i loro</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="b" data-spiega="Parlando insieme, il gruppo costruisce un linguaggio comune sul problema.">
+                        <p class="dq-testo"><label for="gls_t33_a2"><strong>I significati nascono dall'interazione</strong> (Blumer)</label></p>
+                        <select id="gls_t33_a2" name="gls_t33_a2"><option value="">Scegli che cosa succede nel gruppo…</option><option value="a">Chi si sentiva «un fallito» si scopre utile e capace grazie allo sguardo degli altri membri</option><option value="b">Il gruppo inventa parole sue per parlare del problema («giornata no», «piccola vittoria»)</option><option value="c">Ascoltando gli altri, chi pensava «è tutta colpa mia» cambia idea sul proprio problema</option><option value="d">Un membro racconta un progresso, gli altri lo incoraggiano e raccontano i loro</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="c" data-spiega="Le storie degli altri offrono nuovi modi di leggere la propria situazione.">
+                        <p class="dq-testo"><label for="gls_t33_a3"><strong>I significati cambiano con l'interpretazione</strong> (Blumer)</label></p>
+                        <select id="gls_t33_a3" name="gls_t33_a3"><option value="">Scegli che cosa succede nel gruppo…</option><option value="a">Chi si sentiva «un fallito» si scopre utile e capace grazie allo sguardo degli altri membri</option><option value="b">Il gruppo inventa parole sue per parlare del problema («giornata no», «piccola vittoria»)</option><option value="c">Ascoltando gli altri, chi pensava «è tutta colpa mia» cambia idea sul proprio problema</option><option value="d">Un membro racconta un progresso, gli altri lo incoraggiano e raccontano i loro</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq dq--abbina" data-giusta="d" data-spiega="La risposta dell&#x27;uno torna all&#x27;altro e lo cambia: il racconto di un successo incoraggia gli altri.">
+                        <p class="dq-testo"><label for="gls_t33_a4"><strong>La comunicazione è circolare</strong></label></p>
+                        <select id="gls_t33_a4" name="gls_t33_a4"><option value="">Scegli che cosa succede nel gruppo…</option><option value="a">Chi si sentiva «un fallito» si scopre utile e capace grazie allo sguardo degli altri membri</option><option value="b">Il gruppo inventa parole sue per parlare del problema («giornata no», «piccola vittoria»)</option><option value="c">Ascoltando gli altri, chi pensava «è tutta colpa mia» cambia idea sul proprio problema</option><option value="d">Un membro racconta un progresso, gli altri lo incoraggiano e raccontano i loro</option></select>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t33" name="gls_t33">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
+                        <p class="tappa-sottotitolo">Ora scrivi i tuoi collegamenti, con parole tue</p>
                         <div class="input-group" style="margin-top: 15px;">
                             <label>Collegamento 1 - Il Sé e l'identità nel gruppo:</label>
                             <textarea id="collegamento1" name="collegamento1"></textarea>
@@ -886,7 +1570,8 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
             </div>
 
             <div class="btn-container">
-                <button class="btn btn-primary" onclick="cambiaFase(4)">
+                <div class="avviso-fase" data-avviso="4" hidden></div>
+                <button class="btn btn-primary" onclick="vaiAvanti(4)">
                     Hai finito? Vai alla fase 4 · Rifletto →
                 </button>
             </div>
@@ -902,6 +1587,8 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
             <div class="box box-yellow">
                 <h3>🎯 Che cosa fai ora</h3>
                 <ul>
+                    <li>Ripassa con le carte e affronta la <strong>sfida finale</strong></li>
+                    <li>Guarda la pagella delle micro-tappe</li>
                     <li>Rispondi a 7 domande di autovalutazione</li>
                     <li>Crea la tua mappa concettuale finale</li>
                     <li>Confronta con quella iniziale</li>
@@ -911,6 +1598,143 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
             <div class="box box-green">
                 <h3>💡 Perché lo fai</h3>
                 <p>Riflettere su ciò che hai imparato rende l'apprendimento permanente e utilizzabile!</p>
+            </div>
+
+
+            <!-- RIPASSO A CARTE -->
+            <div class="content-section">
+                <h3>🃏 Ripasso lampo: gira le carte</h3>
+                <p>Leggi la parola, prova a spiegarla a voce alta, poi tocca la carta per controllare. Quante ne sai senza girarle?</p>
+                <div class="carte">
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Sé</span><span class="carta-retro">La capacità di guardare se stessi come si guardano gli altri. Si forma nelle relazioni (Mead).</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Auto-interazione</span><span class="carta-retro">Parlarsi, giudicarsi, programmare e modificare i propri comportamenti.</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Interazionismo simbolico</span><span class="carta-retro">Studiare la società partendo dai significati che le persone si scambiano (Blumer).</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Interazione non simbolica</span><span class="carta-retro">Risposta diretta e immediata a un gesto, senza interpretarlo.</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Gruppo</span><span class="carta-retro">Individui che interagiscono in modo ricorrente, con aspettative condivise sul comportamento reciproco.</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Auto mutuo aiuto</span><span class="carta-retro">Persone con un problema comune che si sostengono a vicenda, alla pari (Borkman).</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Helper therapy</span><span class="carta-retro">«Aiutarsi aiutando»: chi aiuta ne ricava un beneficio (Riessman, 1965).</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Facilitatore</span><span class="carta-retro">L&#x27;operatore che non dirige: facilita la comunicazione e rispetta l&#x27;autonomia del gruppo.</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">C.A.T.</span><span class="carta-retro">Club Alcologici Territoriali: più famiglie insieme per cambiare lo stile di vita (Hudolin, 1979).</span></button>
+                    <button type="button" class="carta" aria-pressed="false"><span class="carta-fronte">Empowerment</span><span class="carta-retro">Rafforzare le capacità e la fiducia delle persone in se stesse.</span></button>
+                </div>
+                <p class="nota carte-conta" aria-live="polite">Carte girate: 0 di 10</p>
+            </div>
+
+            <section class="tappa" data-tappa="t41" data-fase="4" data-num="4.1" id="tappa-t41" aria-labelledby="tappa-t41-tit" data-rivela>
+                <header class="tappa-testa">
+                    <span class="tappa-bollo" aria-hidden="true">4.1</span>
+                    <div class="tappa-titoli">
+                        <p class="tappa-occhiello">Micro-tappa 4.1 · Verifico</p>
+                        <h3 id="tappa-t41-tit">Sfida finale</h3>
+                    </div>
+                    <span class="tappa-stato" data-stato>Da fare</span>
+                </header>
+                <p class="tappa-consegna">Dieci domande su tutto il percorso. Alla fine vedrai il punteggio e che cosa ripassare.</p>
+                <ol class="dq-lista">
+                    <li class="dq" data-giusta="b" data-spiega="Blumer, allievo di Mead, ha formulato i tre principi: significato, interazione, interpretazione. (Ripassa la fase 1)">
+                        <p class="dq-testo">Chi ha formulato i tre principi dell'interazionismo simbolico?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 1">
+                            <label class="scelta"><input type="radio" name="gls_t41_q1" value="a"><span>George Herbert Mead</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q1" value="b"><span>Herbert Blumer</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q1" value="c"><span>Frank Riessman</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="c" data-spiega="È una risposta immediata, senza interpretazione. (Ripassa la fase 1)">
+                        <p class="dq-testo">Ritrarre la mano da una superficie che scotta è…</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 2">
+                            <label class="scelta"><input type="radio" name="gls_t41_q2" value="a"><span>interazione simbolica</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q2" value="b"><span>auto-interazione</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q2" value="c"><span>interazione non simbolica</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="a" data-spiega="Appartenenza, integrazione e obiettivi condivisi. (Ripassa la fase 1)">
+                        <p class="dq-testo">Quale di questi è un segno che un gruppo funziona?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 3">
+                            <label class="scelta"><input type="radio" name="gls_t41_q3" value="a"><span>Il senso di appartenenza</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q3" value="b"><span>Un capo che decide per tutti</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q3" value="c"><span>La competizione tra i membri</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="b" data-spiega="Il gruppo educativo trasmette conoscenze e sviluppa competenze. (Ripassa la fase 2)">
+                        <p class="dq-testo">Quale tipo di gruppo ha come obiettivo l'apprendimento, con un educatore come guida?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 4">
+                            <label class="scelta"><input type="radio" name="gls_t41_q4" value="a"><span>Terapeutico</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q4" value="b"><span>Educativo</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q4" value="c"><span>Sociale</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="b" data-spiega="Il facilitatore non dirige: sostiene il processo del gruppo. (Ripassa la fase 2)">
+                        <p class="dq-testo">Nel gruppo AMA il facilitatore…</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 5">
+                            <label class="scelta"><input type="radio" name="gls_t41_q5" value="a"><span>dirige e decide il metodo</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q5" value="b"><span>facilita la comunicazione e rispetta l'autonomia</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q5" value="c"><span>dà un voto ai partecipanti</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="b" data-spiega="È l&#x27;helper therapy descritta da Riessman nel 1965. (Ripassa la fase 2)">
+                        <p class="dq-testo">«Aiutarsi aiutando» è il principio…</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 6">
+                            <label class="scelta"><input type="radio" name="gls_t41_q6" value="a"><span>della riservatezza</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q6" value="b"><span>dell'helper therapy</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q6" value="c"><span>dell'interazione non simbolica</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="a" data-spiega="La definizione è della sociologa Thomasina Borkman (1999). (Ripassa la fase 2)">
+                        <p class="dq-testo">Chi ha definito i gruppi AMA come persone con un problema comune che si sostengono in un clima di reciprocità?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 7">
+                            <label class="scelta"><input type="radio" name="gls_t41_q7" value="a"><span>Thomasina Borkman</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q7" value="b"><span>Vladimir Hudolin</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q7" value="c"><span>George Herbert Mead</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="b" data-spiega="Il C.A.T. ha un approccio ecologico-sociale: cambia la famiglia, non solo la persona. (Ripassa la fase 2)">
+                        <p class="dq-testo">Qual è l'obiettivo del C.A.T.?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 8">
+                            <label class="scelta"><input type="radio" name="gls_t41_q8" value="a"><span>Solo smettere di bere</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q8" value="b"><span>Cambiare lo stile di vita di tutta la famiglia</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q8" value="c"><span>Curare con i farmaci</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="c" data-spiega="Ciò che si dice nel gruppo resta nel gruppo. (Ripassa la fase 2)">
+                        <p class="dq-testo">Quale regola protegge ciò che si racconta nel gruppo?</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 9">
+                            <label class="scelta"><input type="radio" name="gls_t41_q9" value="a"><span>La messa in comune</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q9" value="b"><span>L'espressione libera</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q9" value="c"><span>La riservatezza</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                    <li class="dq" data-giusta="a" data-spiega="Sono una risorsa gratuita e accessibile, complementare ai servizi. (Ripassa la fase 2)">
+                        <p class="dq-testo">Rispetto ai servizi sociosanitari, i gruppi AMA sono…</p>
+                        <div class="scelte" role="radiogroup" aria-label="Risposte alla domanda 10">
+                            <label class="scelta"><input type="radio" name="gls_t41_q10" value="a"><span>complementari: si affiancano ai servizi</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q10" value="b"><span>sostitutivi: li rendono inutili</span></label>
+                            <label class="scelta"><input type="radio" name="gls_t41_q10" value="c"><span>in concorrenza con i servizi</span></label>
+                        </div>
+                        <p class="dq-esito" hidden></p>
+                    </li>
+                </ol>
+                <input type="hidden" id="gls_t41" name="gls_t41">
+                <div class="tappa-azioni">
+                    <button type="button" class="btn-tappa" data-azione="controlla">✔ Controlla le risposte</button>
+                    <button type="button" class="btn-tappa btn-tappa--chiaro" data-azione="riprova" hidden>↺ Riprova quelle sbagliate</button>
+                </div>
+                <div class="tappa-esito" aria-live="polite" hidden></div>
+            </section>
+
+            <!-- PAGELLA DELLE MICRO-TAPPE -->
+            <div class="content-section pagella-sez">
+                <h3>🏅 Il tuo percorso: le micro-tappe</h3>
+                <p>Qui vedi come sono andate le verifiche rapide. Se una tappa è da ripassare, toccala: torni subito lì.</p>
+                <ol class="pagella" data-pagella></ol>
             </div>
 
             <!-- AUTOVALUTAZIONE -->
@@ -1256,9 +2080,285 @@ details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-righ
         });
     </script>
     <script>
+        // ===== MICRO-TAPPE DI VERIFICA =====
+        // Ogni tappa ([data-tappa]) contiene domande .dq con la risposta in data-giusta.
+        // Il punteggio va nel campo nascosto gls_<tappa> e si salva con il resto della pagina.
+        (function () {
+            'use strict';
+            const SOGLIA = 0.6;
+            const tappe = () => Array.from(document.querySelectorAll('[data-tappa]'));
+            const tentativi = new WeakMap();
+
+            function unita(t) {
+                const u = [];
+                t.querySelectorAll('.dq').forEach(dq => {
+                    if (dq.hasAttribute('data-cloze')) {
+                        dq.querySelectorAll('select[data-giusta]').forEach(s => u.push({ el: s, dq, tipo: 'cloze' }));
+                    } else {
+                        u.push({ el: dq, dq, tipo: dq.querySelector('select') ? 'select' : 'radio' });
+                    }
+                });
+                return u;
+            }
+            function valore(u) {
+                if (u.tipo === 'cloze') return u.el.value;
+                if (u.tipo === 'select') return u.dq.querySelector('select').value;
+                const c = u.dq.querySelector('input[type="radio"]:checked');
+                return c ? c.value : '';
+            }
+            function pulisciDomanda(dq) {
+                dq.classList.remove('ok', 'ko', 'mancante');
+                dq.querySelectorAll('.giusta, .sbagliata, .corretta').forEach(n => n.classList.remove('giusta', 'sbagliata', 'corretta'));
+                dq.querySelectorAll('select.ok, select.ko').forEach(s => s.classList.remove('ok', 'ko'));
+                const es = dq.querySelector('.dq-esito');
+                if (es) { es.hidden = true; es.textContent = ''; }
+            }
+            function scrivi(es, testo, fb) {
+                if (!es) return;
+                es.textContent = testo;
+                if (fb) { const s = document.createElement('span'); s.className = 'fb'; s.textContent = fb; es.append(s); }
+                es.hidden = false;
+            }
+            function salva(campo) {
+                campo.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            function stato(t) {
+                const campo = t.querySelector('input[type="hidden"][name^="gls_t"]');
+                const v = campo && campo.value;
+                if (!v) return { esito: '', punti: 0, tot: 0 };
+                const [p, tot] = v.split('/').map(Number);
+                const r = tot ? p / tot : 0;
+                return { esito: r === 1 ? 'perfetta' : (r >= SOGLIA ? 'superata' : 'ripassare'), punti: p, tot };
+            }
+            function titolo(t) {
+                const h = t.querySelector('h3');
+                return h ? h.textContent.trim() : 'Riconosci il tipo di interazione';
+            }
+
+            function controlla(t, opz = {}) {
+                const u = unita(t);
+                const esitoBox = t.querySelector('.tappa-esito');
+                const mancanti = u.filter(x => !valore(x));
+                if (mancanti.length && !opz.silenzioso) {
+                    const dqs = new Set(mancanti.map(x => x.dq));
+                    dqs.forEach(dq => { pulisciDomanda(dq); dq.classList.add('mancante'); scrivi(dq.querySelector('.dq-esito'), '✋ Manca la risposta.'); });
+                    esitoBox.className = 'tappa-esito';
+                    esitoBox.textContent = `Rispondi a tutte le domande prima di controllare (ne ${mancanti.length === 1 ? 'manca 1' : 'mancano ' + mancanti.length}).`;
+                    esitoBox.hidden = false;
+                    dqs.values().next().value.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                const n = (tentativi.get(t) || 0) + 1;
+                tentativi.set(t, n);
+                const rivela = opz.silenzioso || n >= 2 || t.hasAttribute('data-rivela');
+                const suggerimento = t.dataset.suggerimento || 'Rileggi il paragrafo qui sopra e riprova.';
+                let giuste = 0;
+
+                const perDomanda = new Map();
+                u.forEach(x => {
+                    const ok = valore(x) === x.el.dataset.giusta;
+                    if (ok) giuste++;
+                    if (!perDomanda.has(x.dq)) perDomanda.set(x.dq, []);
+                    perDomanda.get(x.dq).push({ ...x, ok });
+                });
+
+                perDomanda.forEach((righe, dq) => {
+                    pulisciDomanda(dq);
+                    if (opz.silenzioso && righe.every(r => !valore(r))) return;
+                    const es = dq.querySelector('.dq-esito');
+                    const spiega = dq.dataset.spiega || '';
+                    if (dq.hasAttribute('data-cloze')) {
+                        righe.forEach(r => r.el.classList.add(r.ok ? 'ok' : 'ko'));
+                        const k = righe.filter(r => r.ok).length;
+                        if (k === righe.length) { dq.classList.add('ok'); scrivi(es, '✅ Perfetto!', spiega); }
+                        else { dq.classList.add('ko'); scrivi(es, `Parole giuste: ${k} di ${righe.length}.`, rivela ? 'Definizione completa: ' + spiega : 'Rileggi la definizione nel riquadro e riprova.'); }
+                        return;
+                    }
+                    const r = righe[0];
+                    dq.classList.add(r.ok ? 'ok' : 'ko');
+                    const scelto = dq.querySelector('input[type="radio"]:checked');
+                    const lab = scelto && scelto.closest('label');
+                    if (lab) lab.classList.add(r.ok ? 'giusta' : 'sbagliata');
+                    const fbScelta = scelto && scelto.dataset.fb ? scelto.dataset.fb : '';
+                    if (r.ok) {
+                        scrivi(es, fbScelta ? '✅ Ottima scelta! ' + fbScelta : '✅ Giusto!', spiega);
+                    } else {
+                        if (rivela) {
+                            const giusta = dq.querySelector(`input[type="radio"][value="${dq.dataset.giusta}"]`);
+                            if (giusta) giusta.closest('label').classList.add('corretta');
+                        }
+                        const testo = fbScelta ? '🤔 ' + fbScelta : '❌ Non ancora.';
+                        scrivi(es, testo, rivela ? 'Ecco perché: ' + spiega : suggerimento);
+                    }
+                });
+
+                const tot = u.length;
+                const campo = t.querySelector('input[type="hidden"][name^="gls_t"]');
+                if (campo && !opz.silenzioso) { campo.value = `${giuste}/${tot}`; salva(campo); }
+                aggiornaStato(t);
+
+                const s = stato(t);
+                const finale = t.dataset.tappa === 't41';
+                let msg;
+                if (s.esito === 'perfetta') msg = finale ? '🏆 Campione! Hai dominato tutto il percorso.' : '🌟 Tutto giusto! Tappa superata a pieni voti.';
+                else if (s.esito === 'superata') msg = finale ? '👍 Bel lavoro! Leggi le spiegazioni delle risposte sbagliate per ripassare.' : '⭐ Tappa superata! Correggi le risposte sbagliate per arrivare a tre stelle.';
+                else msg = rivela ? '📚 Da ripassare: leggi le spiegazioni, rileggi il paragrafo e riprova.' : '📚 Ci sei quasi: rileggi il paragrafo qui sopra e premi «Riprova».';
+                esitoBox.innerHTML = '';
+                const p = document.createElement('span'); p.className = 'punteggio';
+                const pp = opz.silenzioso ? s.punti : giuste, tt = opz.silenzioso ? s.tot : tot;
+                p.textContent = `${pp} su ${tt}` + (finale ? ` · voto ${Math.round(pp / tt * 10)}/10` : '');
+                esitoBox.append(p, document.createTextNode(msg));
+                esitoBox.className = 'tappa-esito' + (s.esito === 'ripassare' ? ' ripassa' : (opz.silenzioso ? '' : ' festa'));
+                esitoBox.hidden = false;
+                const rip = t.querySelector('[data-azione="riprova"]');
+                if (rip) rip.hidden = (opz.silenzioso ? s.punti === s.tot : giuste === tot);
+            }
+
+            function riprova(t) {
+                unita(t).forEach(x => {
+                    if (valore(x) === x.el.dataset.giusta) return;
+                    if (x.tipo === 'radio') x.dq.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+                    else if (x.tipo === 'select') x.dq.querySelector('select').value = '';
+                    else x.el.value = '';
+                });
+                t.querySelectorAll('.dq.ko').forEach(pulisciDomanda);
+                t.querySelector('.tappa-esito').hidden = true;
+                t.querySelector('[data-azione="riprova"]').hidden = true;
+                const primo = t.querySelector('.dq:not(.ok)');
+                if (primo) primo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const qualunque = t.querySelector('input[type="radio"], select');
+                if (qualunque) salva(qualunque);
+            }
+
+            function aggiornaStato(t) {
+                const s = stato(t);
+                t.dataset.esito = s.esito;
+                const el = t.querySelector('[data-stato]');
+                if (el) el.textContent = { perfetta: '★★★ Perfetta', superata: '★★ Superata', ripassare: 'Da ripassare' }[s.esito] || 'Da fare';
+                aggiornaContatore();
+                aggiornaPagella();
+            }
+
+            function aggiornaContatore() {
+                const tutte = tappe();
+                const ok = tutte.filter(t => ['superata', 'perfetta'].includes(t.dataset.esito)).length;
+                const c = document.querySelector('[data-contatore]');
+                if (c) c.textContent = `Micro-tappe superate: ${ok} di ${tutte.length}`;
+                const st = document.querySelector('[data-stelle]');
+                if (st) st.innerHTML = tutte.map(t => `<i class="${['superata', 'perfetta'].includes(t.dataset.esito) ? 'piena' : ''}"></i>`).join('');
+            }
+
+            function aggiornaPagella() {
+                const lista = document.querySelector('[data-pagella]');
+                if (!lista) return;
+                lista.innerHTML = '';
+                let ok = 0;
+                tappe().forEach(t => {
+                    const s = stato(t);
+                    if (s.esito === 'superata' || s.esito === 'perfetta') ok++;
+                    const li = document.createElement('li');
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    const etichetta = s.esito === 'perfetta' ? ['★★★ Perfetta', 'ok'] : s.esito === 'superata' ? ['★★ Superata', 'ok'] : s.esito === 'ripassare' ? [`Da ripassare (${s.punti}/${s.tot})`, 'ko'] : ['Da fare', 'no'];
+                    b.innerHTML = '<span class="p-num"></span><span class="p-tit"></span><span class="p-stato"></span>';
+                    b.querySelector('.p-num').textContent = t.dataset.num;
+                    b.querySelector('.p-tit').textContent = titolo(t);
+                    const ps = b.querySelector('.p-stato'); ps.textContent = etichetta[0]; ps.classList.add(etichetta[1]);
+                    b.addEventListener('click', () => vaiAllaTappa(t));
+                    li.append(b);
+                    lista.append(li);
+                });
+                let sintesi = lista.parentElement.querySelector('.pagella-sintesi');
+                if (!sintesi) { sintesi = document.createElement('p'); sintesi.className = 'pagella-sintesi'; lista.after(sintesi); }
+                const tot = tappe().length;
+                sintesi.textContent = ok === tot ? `🎉 Hai superato tutte le ${tot} micro-tappe!` : `Hai superato ${ok} micro-tappe su ${tot}.`;
+            }
+
+            function vaiAllaTappa(t) {
+                const f = parseInt(t.dataset.fase, 10);
+                if (typeof cambiaFase === 'function' && typeof faseCorrente !== 'undefined' && f !== faseCorrente) cambiaFase(f);
+                setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
+
+            // avanzamento con avviso gentile se restano tappe da fare
+            window.vaiAvanti = function (n) {
+                const box = document.querySelector(`[data-avviso="${n}"]`);
+                const mancano = tappe().filter(t => String(t.dataset.fase) === String(faseCorrente) && !['superata', 'perfetta'].includes(t.dataset.esito));
+                if (!mancano.length || !box || !box.hidden) { if (box) box.hidden = true; cambiaFase(n); return; }
+                box.innerHTML = '';
+                const p = document.createElement('p');
+                p.textContent = `Ti ${mancano.length === 1 ? 'manca ancora 1 micro-tappa' : 'mancano ancora ' + mancano.length + ' micro-tappe'} in questa fase (${mancano.map(t => t.dataset.num).join(', ')}). Ti aiutano a capire se hai imparato: vuoi farle prima?`;
+                const az = document.createElement('div'); az.className = 'tappa-azioni';
+                const torna = document.createElement('button'); torna.type = 'button'; torna.className = 'btn-tappa'; torna.textContent = '↑ Vai alla prima tappa da fare';
+                torna.addEventListener('click', () => { box.hidden = true; vaiAllaTappa(mancano[0]); });
+                const avanti = document.createElement('button'); avanti.type = 'button'; avanti.className = 'btn-tappa btn-tappa--chiaro'; avanti.textContent = 'Vai avanti lo stesso →';
+                avanti.addEventListener('click', () => { box.hidden = true; cambiaFase(n); });
+                az.append(torna, avanti);
+                box.append(p, az);
+                box.hidden = false;
+            };
+
+            // eventi
+            document.addEventListener('click', ev => {
+                const b = ev.target.closest('[data-azione]');
+                if (!b) return;
+                const t = b.closest('[data-tappa]');
+                if (!t) return;
+                if (b.dataset.azione === 'controlla') controlla(t);
+                if (b.dataset.azione === 'riprova') riprova(t);
+            });
+            document.addEventListener('change', ev => {
+                const campo = ev.target;
+                if (!(campo instanceof HTMLInputElement && campo.type === 'radio') && !(campo instanceof HTMLSelectElement)) return;
+                const dq = campo.closest('[data-tappa] .dq');
+                if (!dq) return;
+                if (dq.hasAttribute('data-cloze')) { campo.classList.remove('ok', 'ko'); dq.classList.remove('mancante'); return; }
+                pulisciDomanda(dq);
+            });
+
+            // passi della barra cliccabili
+            document.querySelectorAll('.progress-step[data-fase]').forEach(step => {
+                const vai = () => { const f = parseInt(step.dataset.fase, 10); if (f !== faseCorrente) cambiaFase(f); };
+                step.addEventListener('click', vai);
+                step.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vai(); } });
+            });
+
+            // carte del ripasso
+            const carte = Array.from(document.querySelectorAll('.carta'));
+            const contaCarte = () => {
+                const c = document.querySelector('.carte-conta');
+                const n = carte.filter(x => x.classList.contains('girata')).length;
+                if (c) c.textContent = `Carte girate: ${n} di ${carte.length}` + (n === carte.length ? ' · Ripasso completato! 🎉' : '');
+            };
+            carte.forEach(c => c.addEventListener('click', () => {
+                c.classList.toggle('girata');
+                c.setAttribute('aria-pressed', c.classList.contains('girata') ? 'true' : 'false');
+                contaCarte();
+            }));
+
+            // il testo della fase si aggiorna anche con l'avviso
+            const originale = window.cambiaFase;
+            if (typeof originale === 'function') {
+                window.cambiaFase = function (n) {
+                    document.querySelectorAll('.avviso-fase').forEach(a => { a.hidden = true; });
+                    originale(n);
+                    aggiornaPagella();
+                };
+            }
+
+            // alla riapertura si rimostrano i risultati delle tappe già controllate
+            window.addEventListener('mo:progress-restored', () => {
+                tappe().forEach(t => { if (stato(t).esito) controlla(t, { silenzioso: true }); else aggiornaStato(t); });
+            });
+
+            tappe().forEach(aggiornaStato);
+        })();
+
+    </script>
+    <script>
         window.MO_PROGRESS_CONFIG = {
             pagePath: window.location.pathname,
-            inputSelector: 'textarea, input:not([type=\"file\"])',
+            inputSelector: 'textarea, input:not([type=\"file\"]), select',
             onBeforeSave(data) {
                 data.fase_corrente = String(faseCorrente);
                 return data;
