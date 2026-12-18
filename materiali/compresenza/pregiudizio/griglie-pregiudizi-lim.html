@@ -136,6 +136,16 @@
             font-size: 1.5em;
             margin-right: 15px;
         }
+        /* Sul telefono: la griglia si stringe e, se serve, scorre di lato dentro la pagina */
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .header h1 { font-size: 1.8em; }
+            table { display: block; overflow-x: auto; font-size: 1em; }
+            th { padding: 12px; font-size: 1.05em; }
+            td { padding: 12px; min-width: 9rem; }
+            td:first-child { width: auto; min-width: 7rem; }
+            .story-number { width: 40px; height: 40px; line-height: 40px; font-size: 1.2em; margin-right: 8px; }
+        }
     </style>
 </head>
 <body>

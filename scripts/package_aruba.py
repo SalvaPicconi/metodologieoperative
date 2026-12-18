@@ -93,6 +93,11 @@ def transform(name, raw, tutor=False):
         before.feed(raw.decode("utf-8"))
         after.feed(text)
         assert before.fields == after.fields, f"Campi cambiati: {name}"
+        # Misure minime di tocco per i controlli ricorrenti (assets/tocco.css), dopo gli stili della pagina;
+        # si aggiunge dopo il controllo dei campi, che confronta tutti i tag della pagina.
+        chiusura = text.lower().find("</head>")
+        if chiusura >= 0:
+            text = text[:chiusura] + '<link rel="stylesheet" href="/assets/tocco.css?v=1">\n' + text[chiusura:]
         if tutor and pubblico_per_tutor(name):
             if name == "index.html":
                 # Niente pulsante «Installa App» né istruzioni di installazione in home.
