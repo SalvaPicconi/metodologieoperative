@@ -579,6 +579,12 @@ function renderDashboard() {
             detail: { classCode: code, schoolYear: selectedSchoolYear() }
         }));
     }
+    // Il registro delle valutazioni vive in assets/registro-valutazioni.js (18/12/2026).
+    if (dashboardState.view === 'registro') {
+        window.dispatchEvent(new CustomEvent('mo:docente-registro', {
+            detail: { classCode: code, schoolYear: selectedSchoolYear() }
+        }));
+    }
     if (dashboardState.view === 'avvisi') {
         window.dispatchEvent(new CustomEvent('mo:docente-avvisi', {
             detail: { classCode: code, schoolYear: selectedSchoolYear() }

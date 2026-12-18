@@ -6,7 +6,7 @@
     <title>Area docente · Metodologie Operative</title>
     <meta name="description" content="Pannello di controllo per monitorare i progressi degli studenti nelle attività di Metodologie Operative.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/area-docente.css?v=20261209b">
+    <link rel="stylesheet" href="assets/area-docente.css?v=20261218">
     <link rel="stylesheet" href="assets/quadro-uda9.css?v=20261214">
 </head>
 <body>
@@ -134,6 +134,7 @@
                             <button type="button" data-class-view="activities" aria-pressed="true">Attività e riepilogo</button>
                             <button type="button" data-quadro-uda9 id="q9-classe" aria-haspopup="dialog" hidden>Quadro UDA 9</button>
                             <button type="button" data-class-view="correggere" aria-pressed="false">Da correggere</button>
+                            <button type="button" data-class-view="registro" aria-pressed="false">Registro valutazioni</button>
                             <button type="button" data-class-view="students" aria-pressed="false">Alunni e lavori</button>
                             <button type="button" data-class-view="codes" aria-pressed="false">Verifica codici</button>
                             <button type="button" data-class-view="accessi" aria-pressed="false">Accessi alunni</button>
@@ -194,6 +195,17 @@
                         <section id="dashboard-montagna" class="docente-panel docente-montagna" aria-labelledby="dashboard-montagna-title" hidden>
                             <h3 id="dashboard-montagna-title" tabindex="-1">La strada delle competenze · cartellone della quinta</h3>
                             <div id="montagna-contenuto"><p class="docente-muted">Caricamento…</p></div>
+                        </section>
+                        <section id="dashboard-registro" class="docente-panel docente-registro" aria-labelledby="dashboard-registro-title" hidden>
+                            <h3 id="dashboard-registro-title" tabindex="-1">Registro delle valutazioni</h3>
+                            <p class="docente-muted">Media ponderata dei voti di compiti web, verifiche e laboratorio: ogni attività pesa 1, 2 o 3 secondo la griglia approvata e conta per la competenza della sua UDA. Livelli: sotto 6 non raggiunto, da 6 base, da 7,5 intermedio, da 9 avanzato. La media è un voto proposto: il voto finale lo decidi tu.</p>
+                            <div class="docente-views registro-periodi" role="group" aria-label="Periodo del registro">
+                                <button type="button" data-registro-q="1" aria-pressed="true">1° quadrimestre</button>
+                                <button type="button" data-registro-q="2" aria-pressed="false">2° quadrimestre</button>
+                                <button type="button" data-registro-q="0" aria-pressed="false">Tutto l’anno</button>
+                            </div>
+                            <p id="registro-stato" role="status"></p>
+                            <div id="registro-contenuto"></div>
                         </section>
                         <section id="dashboard-avvisi" class="docente-panel docente-avvisi" aria-labelledby="dashboard-avvisi-title" hidden>
                             <h3 id="dashboard-avvisi-title" tabindex="-1">Avvisi in «I miei lavori»</h3>
@@ -256,7 +268,7 @@
                             </a>
                             <a class="docente-tool" href="verifiche_correzione.html?verifica=compito-ripasso-terzo">
                                 <strong>Correggi i compiti</strong>
-                                <span>Attività svolte online · commento per ogni risposta, senza voto, e restituzione</span>
+                                <span>Attività svolte online · commento per ogni risposta, voto in decimi e restituzione</span>
                             </a>
                             <a class="docente-tool" href="stroop_statistiche.html">
                                 <strong>Apri le statistiche Stroop</strong>
@@ -302,7 +314,9 @@
         </div>
     </dialog>
     <script src="assets/docente-accesso.js?v=20261121"></script>
-    <script type="module" src="assets/progress-dashboard.js?v=20261214lim"></script>
+    <script src="assets/valutazione-ponderata.js?v=20261218"></script>
+    <script type="module" src="assets/progress-dashboard.js?v=20261218registro"></script>
+    <script type="module" src="assets/registro-valutazioni.js?v=20261218"></script>
     <script type="module" src="assets/area-alunni-docente.js?v=20261121"></script>
     <script type="module" src="assets/docente-avvisi.js?v=20261130a"></script>
     <script type="module" src="assets/percorso-quinquennale-docente.js?v=20261209b"></script>

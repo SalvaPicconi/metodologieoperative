@@ -130,7 +130,9 @@ def risolvi(errori: list) -> dict:
             if not (ROOT / vid).exists():
                 errori.append(f"{vid}: la pagina non esiste")
             titolo = v.get("titolo") or titoli.get(vid) or vid
-            anni = sorted({x["anno"] for x in curricolo.get(vid, [])}, key=list(ANNI.values()).index)
+            anni = v.get("anni") or sorted({x["anno"] for x in curricolo.get(vid, [])}, key=list(ANNI.values()).index)
+        if v.get("tipo") == "laboratorio" and not anni:
+            errori.append(f"{vid}: attività di laboratorio senza anno: scrivi \"anni\" (es. [\"Terzo anno\"])")
         base = v
         if "comeVersioneDi" in v:
             base = grezze.get(v["comeVersioneDi"])

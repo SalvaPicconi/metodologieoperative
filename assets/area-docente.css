@@ -858,3 +858,29 @@
 .montagna-voci { margin: 0; padding-inline-start: 1.1rem; }
 .montagna-rami td:last-child { overflow-wrap: anywhere; }
 .docente-montagna-riga { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: .85rem 1rem; }
+
+/* Registro delle valutazioni (assets/registro-valutazioni.js, 18/12/2026) */
+.registro-periodi{margin:.6rem 0}
+.registro-elenco{list-style:none;margin:.8rem 0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+.registro-alunno{border:1px solid #e3e6ee;border-radius:12px;padding:.8rem 1rem;background:#fff}
+.registro-riga{display:grid;grid-template-columns:minmax(8rem,1fr) 10rem minmax(16rem,1.4fr);gap:.6rem 1rem;align-items:center}
+.registro-nome{font-size:1.05rem}
+.registro-media{display:flex;flex-direction:column;line-height:1.2}
+.registro-media span{font-size:.78rem;color:#475569;text-transform:uppercase;letter-spacing:.04em}
+.registro-media strong{font-size:1.5rem;color:#17385a}
+.registro-media small{color:#475569}
+.registro-conferma{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+.registro-conferma label{font-weight:600;font-size:.9rem}
+.registro-conferma input{width:4.2rem;margin-left:.3rem;font-weight:700;text-align:center}
+.registro-conferma small{flex-basis:100%;color:#475569}
+.registro-competenze{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .3rem;padding:0}
+.registro-competenze li{padding:.25rem .6rem;border-radius:999px;background:#eef2f8;font-size:.9rem}
+.registro-competenze select{margin-left:.3rem;font-size:.85rem}
+.registro-competenze small{color:#475569}
+.registro-alunno details summary{cursor:pointer;color:#17385a;font-size:.9rem;margin-top:.3rem}
+.registro-voci{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:.88rem}
+.registro-voci th,.registro-voci td{text-align:left;padding:.3rem .4rem;border-bottom:1px solid #e3e6ee}
+.registro-fonte{display:inline-block;padding:0 .4rem;border-radius:999px;background:#fdeef4;color:#8a0f42;font-size:.75rem;margin-right:.3rem}
+@media(max-width:760px){.registro-riga{grid-template-columns:1fr auto}.registro-conferma{grid-column:1/-1}
+  .registro-voci thead{display:none}.registro-voci tr{display:grid;grid-template-columns:auto 1fr auto;gap:.1rem .5rem;padding:.3rem 0;border-bottom:1px solid #e3e6ee}
+  .registro-voci td{border:0;padding:0}.registro-voci td:nth-child(2){grid-column:2}.registro-voci td:nth-child(4),.registro-voci td:nth-child(5){font-size:.8rem;color:#475569}}

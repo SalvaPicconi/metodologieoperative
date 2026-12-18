@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rubriche semplici per artefatti digitali e manuali, giochi di ruolo e giochi di gruppo. Valutazioni salvate nel proprio browser.">
+  <meta name="description" content="Rubriche per artefatti digitali e manuali, giochi di ruolo e giochi di gruppo. Voti di laboratorio online legati alla classe, con peso e competenza.">
   <title>Valutazione artefatti e attività laboratoriali · Metodologie Operative</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/valutazione.css?v=1">
@@ -11,6 +11,10 @@
   <script defer src="assets/valutazione-fonti.js?v=1"></script>
   <script defer src="assets/valutazione-core.js?v=1"></script>
   <script defer src="assets/valutazione.js?v=1"></script>
+  <link rel="stylesheet" href="assets/valutazione-online.css?v=20261218">
+  <script src="assets/docente-accesso.js?v=20261121"></script>
+  <script src="assets/valutazione-ponderata.js?v=20261218"></script>
+  <script defer src="assets/valutazione-online.js?v=20261218"></script>
 </head>
 <body>
   <a class="val-skip" href="#val-main">Vai alla valutazione</a>
@@ -69,7 +73,9 @@
     <script src="assets/nav.js?v=20261024" defer></script>
     <!-- /briciole -->
   <main id="val-main" class="container val-app">
-    <div class="val-heading"><p class="val-eyebrow">OSSERVARE · VALUTARE · MIGLIORARE</p><h2>Valutazione artefatti e attività laboratoriali</h2><p>Cinque criteri, da 1 a 5 punti. Scegli l’attività e l’anno, poi inserisci i nomi.</p></div>
+    <div class="val-heading"><p class="val-eyebrow">OSSERVARE · VALUTARE · MIGLIORARE</p><h2>Valutazione artefatti e attività laboratoriali</h2><p>Cinque criteri, da 1 a 5 punti. Con il <strong>registro online</strong> i voti restano legati a classe e codice dell’alunno ed entrano nella media ponderata per competenze; le <strong>schede nel browser</strong>, più sotto, servono solo a osservare.</p></div>
+    <section id="vo-registro" class="val-panel vo-registro" aria-label="Registro online dei voti di laboratorio"></section>
+    <h3 class="vo-sezione">Schede nel browser <span>(senza registro)</span></h3>
     <noscript><p>Per usare la rubrica, attiva JavaScript nel browser.</p></noscript>
     <div id="val-warning" class="val-warning" role="alert" hidden></div>
     <div class="val-toolbar">
