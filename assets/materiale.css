@@ -313,3 +313,13 @@ body > #resetStudent { background: var(--color-surface) !important; color: var(-
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     a { color: #111; }
 }
+
+/* ---------- Tocco comodo e spazio per l'assistente (18/12/2026) ---------- */
+/* I link della barra in alto e del piede («Torna all'inizio») erano alti poco più di 20px. */
+.barra a, .piede a { display: inline-flex; align-items: center; min-height: 44px; }
+strong, b { font-weight: 700; }
+@media (max-width: 760px) {
+    .barra { padding-block: 8px; gap: 0 18px; }
+    /* Il pulsante dell'Assistente del Prof. sta fisso in basso a destra: il fondo pagina lascia spazio. */
+    body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

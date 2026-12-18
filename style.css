@@ -4118,3 +4118,19 @@ footer a:hover { color: #ffffff; }
     header.testata, .home .home-hero, .home-voci-classi .home-voce { background: #ffffff; color: #000000; }
     .home .home-hero::before { display: none; }
 }
+
+/* ---------- Schermi piccoli e telefoni (18/12/2026) ---------- */
+/* Il secondo link accanto al programma dell'anno era un link di testo alto 26px: ora si tocca comodamente. */
+.anno-programma .azioni > a:not(.btn-download) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 .25rem;
+}
+@media (max-width: 768px) {
+    .anno-programma { padding: 1rem; }
+    .anno-programma .azioni { width: 100%; }
+    .anno-programma .btn-download { flex: 1 1 100%; text-align: center; }
+    /* Il pulsante dell'Assistente del Prof. resta fisso in basso: il piede lascia spazio per non finirci sotto. */
+    footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}

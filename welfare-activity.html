@@ -922,6 +922,19 @@
                 padding: 0.75rem 0;
             }
         }
+
+        /* Sul telefono le tabelle scorrono di lato dentro il loro spazio, invece di allargare la pagina */
+        @media (max-width: 700px) {
+            .pillars-table {
+                display: block;
+                overflow-x: auto;
+                font-size: .95rem;
+            }
+            .pillars-table th, .pillars-table td {
+                min-width: 9rem;
+                padding: .75rem;
+            }
+        }
     </style>
 </head>
 <body>

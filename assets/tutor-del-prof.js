@@ -8,6 +8,7 @@ widget.innerHTML = `
     <header class="tp-header">
       <span class="tp-icona" aria-hidden="true">✦</span>
       <h2 id="tp-titolo">Assistente del Prof.</h2>
+      <button class="tp-comando" type="button" data-nuova aria-label="Nuova conversazione" title="Nuova conversazione" hidden>↺</button>
       <button class="tp-comando" type="button" data-sposta aria-label="Sposta l’assistente a sinistra" title="Sposta l’assistente">⇆</button>
       <button class="tp-comando" type="button" data-chiudi aria-label="Chiudi l’assistente">×</button>
     </header>
@@ -19,6 +20,7 @@ widget.innerHTML = `
     <div class="tp-messaggi" role="log" aria-label="Conversazione" aria-live="polite">
 
     </div>
+    <button class="tp-in-fondo" type="button" hidden>↓ Ultimo messaggio</button>
     <div class="tp-scelte" aria-label="Domande suggerite">
       <button type="button" data-domanda="Come trovo e riprendo un’attività?">Come uso il sito?</button>
       <button type="button" data-domanda="Cosa devo fare qui?">Cosa devo fare qui?</button>
@@ -29,12 +31,13 @@ widget.innerHTML = `
       <button class="tp-esci" type="button" data-esci hidden>Esci dall’assistente</button>
     </p>
     <form class="tp-form">
-      <input type="text" aria-label="Scrivi all’Assistente del Prof." aria-describedby="tp-riservatezza" placeholder="Scrivi una domanda" maxlength="400" autocomplete="off" required>
-      <button type="submit" class="tp-invia">Invia</button>
+      <textarea rows="1" aria-label="Scrivi all’Assistente del Prof." aria-describedby="tp-riservatezza tp-tasti" placeholder="Scrivi una domanda" maxlength="400" autocomplete="off" enterkeyhint="send" required></textarea>
+      <button type="submit" class="tp-invia" aria-label="Invia la domanda"><span aria-hidden="true">➤</span><span class="tp-invia-testo">Invia</span></button>
+      <span class="tp-tasti" id="tp-tasti">Invio per mandare, Maiuscole+Invio per andare a capo.</span>
     </form>
   </section>
   <button class="tp-apri" type="button" aria-expanded="false" aria-controls="tp-panel">
-    <span class="tp-icona" aria-hidden="true">✦</span><span>Assistente del Prof.</span>
+    <span class="tp-icona" aria-hidden="true">✦</span><span class="tp-apri-testo">Assistente del Prof.</span>
   </button>`;
 document.body.append(widget);
 
@@ -48,6 +51,8 @@ const input = form.elements[0];
 const invia = form.querySelector('button');
 const scelte = widget.querySelector('.tp-scelte');
 const esci = widget.querySelector('[data-esci]');
+const nuova = widget.querySelector('[data-nuova]');
+const inFondo = widget.querySelector('.tp-in-fondo');
 const cronologia = [];
 const entraOspite = widget.querySelector('.tp-entra');
 const pannelloOspite = widget.querySelector('.tp-ospite');
@@ -67,6 +72,7 @@ function impostaModo(alunno) {
     widget.dataset.modo = alunno ? 'alunno' : 'ospite';
     pannelloOspite.hidden = alunno;
     for (const parte of soloAlunni) parte.hidden = !alunno;
+    nuova.hidden = !alunno;
     if (!alunno) { esci.hidden = true; stato.hidden = true; }
 }
 impostaModo(false);
@@ -220,7 +226,9 @@ spostaSul(widget.dataset.lato || 'destra');
 
 function apri(mostra, fuoco = true) {
     panel.hidden = !mostra;
+    widget.classList.toggle('tp-aperto', mostra);
     toggle.setAttribute('aria-expanded', String(mostra));
+    if (mostra) { adattaAlloSchermo(); scorriInFondo(); }
     if (widget.dataset.modo === 'alunno') salvaConversazione(c => { c.aperto = mostra; });
     if (!fuoco) return;
     if (mostra) (widget.dataset.modo === 'alunno' ? input : entraOspite).focus({ preventScroll: true });
@@ -256,7 +264,9 @@ widget.addEventListener('keydown', evento => {
 });
 scelte.addEventListener('click', evento => {
     const domanda = evento.target.closest('button')?.dataset.domanda;
-    if (domanda) { input.value = domanda; input.focus(); }
+    if (!domanda || invia.disabled) return;
+    input.value = domanda;
+    form.requestSubmit();
 });
 
 // Solo l'id della parte di pagina che l'alunno sta guardando: nessun testo, campo o salvataggio.
@@ -284,9 +294,12 @@ const FONTE = /^\/(?!\/)[^?#]+\.(html|pdf|docx|pptx)(#[A-Za-z][A-Za-z0-9_:=-]{0,
 function messaggio(tipo, testo, fonti = [], salva = true) {
     const blocco = document.createElement('div');
     blocco.className = 'tp-' + tipo;
-    const paragrafo = document.createElement('p');
-    paragrafo.textContent = testo;
-    blocco.append(paragrafo);
+    if (tipo === 'tutor') blocco.append(...testoFormattato(testo));
+    else {
+        const paragrafo = document.createElement('p');
+        paragrafo.textContent = testo;
+        blocco.append(paragrafo);
+    }
     for (const fonte of fonti) {
         const formato = typeof fonte.url === 'string' && fonte.url.match(FONTE);
         if (!formato) continue;
@@ -297,13 +310,99 @@ function messaggio(tipo, testo, fonti = [], salva = true) {
         link.textContent = fonte.titolo + (DOCUMENTI[formato[1]] ? ` (${DOCUMENTI[formato[1]]})` : '');
         blocco.append(link);
     }
+    const eraInFondo = vicinoAlFondo();
     messaggi.append(blocco);
-    messaggi.scrollTop = messaggi.scrollHeight;
+    if (tipo === 'utente' || eraInFondo) scorriInFondo();
+    else inFondo.hidden = false;
     if (salva && widget.dataset.modo === 'alunno') {
         const sicure = fonti.filter(f => typeof f.url === 'string' && FONTE.test(f.url))
             .map(f => ({ titolo: String(f.titolo || '').slice(0, 470), url: f.url }));
         salvaConversazione(c => { c.messaggi.push({ tipo, testo, fonti: sicure }); });
     }
+    return blocco;
+}
+
+// Le risposte arrivano come testo semplice: si riconoscono solo **grassetto** ed elenchi a inizio riga.
+// Tutto passa da textContent, quindi nessun HTML del modello entra nella pagina.
+function testoFormattato(testo) {
+    const parti = [];
+    let elenco = null;
+    const riga = (contenitore, t) => {
+        const pezzi = String(t).split(/\*\*(.+?)\*\*/g);
+        pezzi.forEach((pezzo, i) => {
+            if (!pezzo) return;
+            if (i % 2) { const b = document.createElement('strong'); b.textContent = pezzo; contenitore.append(b); }
+            else contenitore.append(pezzo);
+        });
+        return contenitore;
+    };
+    for (const linea of String(testo).split('\n')) {
+        const voce = linea.match(/^\s*(?:[-•*]|(\d+)[.)])\s+(.*)$/);
+        if (voce) {
+            const tag = voce[1] ? 'OL' : 'UL';
+            if (!elenco || elenco.tagName !== tag) { elenco = document.createElement(tag); parti.push(elenco); }
+            elenco.append(riga(document.createElement('li'), voce[2]));
+            continue;
+        }
+        elenco = null;
+        if (!linea.trim()) continue;
+        parti.push(riga(document.createElement('p'), linea.trim()));
+    }
+    if (!parti.length) parti.push(riga(document.createElement('p'), testo));
+    return parti;
+}
+
+function vicinoAlFondo() {
+    return messaggi.scrollHeight - messaggi.scrollTop - messaggi.clientHeight < 48;
+}
+function scorriInFondo() {
+    messaggi.scrollTop = messaggi.scrollHeight;
+    inFondo.hidden = true;
+}
+messaggi.addEventListener('scroll', () => { if (vicinoAlFondo()) inFondo.hidden = true; }, { passive: true });
+inFondo.addEventListener('click', () => { scorriInFondo(); input.focus({ preventScroll: true }); });
+
+// Sul telefono il pannello aperto occupa lo schermo visibile: quando compare la tastiera si accorcia
+// invece di finirle sotto (visualViewport), così il campo di scrittura resta sempre in vista.
+function adattaAlloSchermo() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    widget.style.setProperty('--tp-vv-h', Math.round(vv.height) + 'px');
+    widget.style.setProperty('--tp-vv-top', Math.round(vv.offsetTop) + 'px');
+}
+window.visualViewport?.addEventListener('resize', () => { if (!panel.hidden) { adattaAlloSchermo(); if (document.activeElement === input) scorriInFondo(); } });
+window.visualViewport?.addEventListener('scroll', () => { if (!panel.hidden) adattaAlloSchermo(); });
+
+// Il campo cresce con il testo fino a sei righe; Invio manda, Maiuscole+Invio va a capo.
+function adattaCampo() {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 150) + 'px';
+}
+input.addEventListener('input', adattaCampo);
+input.addEventListener('keydown', evento => {
+    if (evento.key === 'Enter' && !evento.shiftKey && !evento.isComposing) {
+        evento.preventDefault();
+        form.requestSubmit();
+    }
+});
+
+nuova.addEventListener('click', () => {
+    if (attivita) return;
+    try { sessionStorage.removeItem(CONVERSAZIONE); } catch { }
+    salvaConversazione(c => { c.aperto = !panel.hidden; });
+    mostraConversazione();
+    input.focus({ preventScroll: true });
+});
+
+function inScrittura() {
+    const blocco = document.createElement('div');
+    blocco.className = 'tp-tutor tp-scrive';
+    blocco.setAttribute('aria-label', 'L’assistente sta scrivendo');
+    blocco.innerHTML = '<span></span><span></span><span></span>';
+    const eraInFondo = vicinoAlFondo();
+    messaggi.append(blocco);
+    if (eraInFondo) scorriInFondo();
+    return blocco;
 }
 
 async function inviaDomanda(dati) {
@@ -333,8 +432,12 @@ form.addEventListener('submit', async evento => {
     invia.disabled = true;
     stato.hidden = false;
     stato.textContent = 'Sto cercando nei materiali…';
-    messaggio('utente', domanda);
+    // «Riprova» rimanda la stessa domanda senza ripeterla nella conversazione.
+    if (form.dataset.riprova) delete form.dataset.riprova;
+    else messaggio('utente', domanda);
     input.value = '';
+    adattaCampo();
+    const puntini = inScrittura();
     try {
         const richiesta = { domanda, pagina: location.pathname, cronologia: cronologia.slice(-2) };
         const sezione = sezioneCorrente();
@@ -354,11 +457,32 @@ form.addEventListener('submit', async evento => {
             riformula: 'Prova a riscrivere la domanda in una frase, con un solo collegamento se serve.',
             indisponibile: 'L’assistente è momentaneamente indisponibile. Riprova tra poco.',
         };
-        messaggio('tutor', avvisi[errore.message] || avvisi.indisponibile);
+        const avviso = messaggio('tutor', avvisi[errore.message] || avvisi.indisponibile, [], false);
+        avviso.classList.add('tp-errore');
+        if (errore.message !== 'riformula') {
+            const riprova = document.createElement('button');
+            riprova.type = 'button';
+            riprova.className = 'tp-riprova';
+            riprova.textContent = 'Riprova';
+            const domandaPersa = domanda;
+            riprova.addEventListener('click', () => {
+                if (invia.disabled) return;
+                avviso.remove();
+                input.value = domandaPersa;
+                form.dataset.riprova = '1';
+                form.requestSubmit();
+            });
+            avviso.append(riprova);
+        } else {
+            input.value = domanda;
+            adattaCampo();
+        }
     } finally {
+        puntini.remove();
         attivita = null;
         stato.hidden = true;
         stato.textContent = '';
         invia.disabled = false;
+        if (!panel.hidden && matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
     }
 });
