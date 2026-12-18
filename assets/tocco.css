@@ -1,0 +1,28 @@
+/* Tocco comodo su telefono: aggiunto a ogni pagina dal pacchetto per Aruba (scripts/package_aruba.py),
+   dopo gli stili della pagina. Solo misure minime di pulsanti e link ricorrenti: niente colori né layout. */
+
+/* Finestra «Accedi come studente» creata da assets/progress.js (stili in linea, qui solo le misure) */
+button#guest, button#gen, button#ok { min-height: 44px !important; padding: 8px 14px !important; }
+input#cls, input#cod { min-height: 44px !important; font-size: 16px !important; }
+
+/* «🏠 Home» fluttuante creato da assets/progress-global.js */
+a.home-floating-link { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+
+/* «🏠 Torna alla Home» in fondo alle pagine */
+.home-link a, .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* I campi per caricare un file non allargano la pagina sul telefono */
+input[type="file"] { max-width: 100%; }
+
+/* Link isolati delle pagine dei materiali: «← indietro», «Torna all'inizio», indici e fondo pagina.
+   Solo i link figli diretti di nav, header, footer e details, cioè fuori dal testo corrente. */
+nav > a, header > a, footer > a, details > a,
+a.torna, a.back, a.back-link, a.civica-back, .scelte > a, .footer-links > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+a.an-altro { display: flex; align-items: center; min-height: 44px; }
+
+/* Pulsanti piccoli con stile proprio */
+.phase-btn, .dashboard-topbar .btn { min-height: 44px; }

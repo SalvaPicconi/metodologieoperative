@@ -142,6 +142,14 @@
             background: white;
             min-height: 40px;
         }
+        /* Sul telefono le tre storie vanno una sotto l'altra e la griglia scorre di lato se serve */
+        @media (max-width: 900px) {
+            body { padding: 12px; }
+            .header h1 { font-size: 1.8em; }
+            .columns-container { flex-direction: column; }
+            .story-column { min-width: 0; }
+            table { display: block; overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
