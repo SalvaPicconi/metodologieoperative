@@ -7,13 +7,13 @@ description: Correggere i compiti svolti dagli alunni sulle pagine del sito Meto
 
 Regole decise dal titolare il 23 novembre 2026. Valgono sempre, senza chiedere conferma.
 
-## Prima e dopo ogni giro di correzioni: monitoraggio
+## A ogni giro di correzioni: il peso dell'attività
 
-- **Prima**: leggere `monitoraggio/lezioni.md` (regole imparate dalle correzioni precedenti).
-- **Dopo**: controllo e registro secondo `monitoraggio/LEGGIMI.md` (estrazione con `monitoraggio/estrai.sql`,
-  poi `python3 scripts/monitora_valutazione.py controlla <file> --registra`). Gli errori di correzione si
-  sistemano subito e si registrano come «risolta»; pesi, criteri, soglie e rubriche restano decisioni del docente
-  (proposte). Nel riepilogo finale al docente: criticità aperte e proposte in attesa.
+Nella revisione di Claude, per ogni attività corretta nel giro (una volta, non per alunno): leggere
+`monitoraggio/lezioni.md`, poi dare i punti ai sei criteri come gli elaborati mostrano che è stata davvero
+l'attività e registrarli (`python3 scripts/monitora_valutazione.py osserva …`), quindi `controlla --registra`.
+Le proposte di nuovo peso si portano al docente nel riepilogo finale; si applicano solo se lui le accetta.
+Procedura: `monitoraggio/LEGGIMI.md`.
 
 ## Classi del titolare
 

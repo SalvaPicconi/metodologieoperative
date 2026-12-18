@@ -208,9 +208,10 @@ Pesi (1–3) e competenze delle attività valutate stanno in `programmi-src/valu
 criteri approvata dal titolare il 18/12/2026); `scripts/valutazione.py`, dentro `programmi.py build|check`, genera
 `valutazione-pesi.json` e l'avviso «Questa attività viene valutata» nelle pagine. I voti di laboratorio e le conferme
 del Registro valutazioni stanno nelle tabelle private `valutazioni_laboratorio` e `valutazioni_registro`
-(`supabase/migrations/20261218150000_valutazione_ponderata.sql`). Ogni giro di correzioni si controlla con il
-**monitoraggio** (`monitoraggio/LEGGIMI.md`): registro dei controlli, proposte quando una criticità si ripete,
-lezioni da leggere prima di correggere. La cartella `monitoraggio/` non va online.
+(`supabase/migrations/20261218150000_valutazione_ponderata.sql`). I pesi migliorano con il **monitoraggio dei
+pesi** (`monitoraggio/LEGGIMI.md`): a ogni giro di correzioni chi rivede osserva i sei criteri sul lavoro reale;
+le differenze ripetute diventano proposte di nuovo peso, che si applicano solo se il titolare le accetta.
+La cartella `monitoraggio/` non va online.
 
 ---
 
