@@ -265,6 +265,9 @@ export const AreaAlunni = {
     // Correzioni delle verifiche che il docente ha reso visibili.
     correzioni: () => chiama('alunni_correzioni'),
     correzione: id => chiama('alunni_correzione', { p_id: id }),
+    // Dialogo sulla correzione: commenti e domande dell'alunno, risposte del correttore e del docente.
+    dialogo: id => chiama('alunni_dialogo', { p_id: id }),
+    dialogoScrivi: (id, campo, testo) => chiama('alunni_dialogo_scrivi', { p_id: id, p_campo: campo, p_testo: testo }),
 
     // La pagina «I miei lavori» indica quale lavoro aprire senza metterlo nell'URL.
     preparaApertura(id, path) {

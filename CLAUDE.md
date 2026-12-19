@@ -195,6 +195,13 @@ restano scrivibili**, e le risposte non date non si correggono. Nella vista alun
 con commento e risposta; chi entra con classe e codice legge la correzione con `progress_correzione`
 (`supabase/correzione-in-pagina.sql`). Come si correggono i compiti: `.claude/skills/correzione-compiti/SKILL.md`.
 La vecchia vista a elenco resta con `verifiche_correzione.html?…&vista=elenco`.
+**Dialogo sulla correzione** (richiesta del titolare, 19/12/2026): sotto ogni commento e sotto il commento finale
+l'alunno trova «Commenta o chiedi una spiegazione». I messaggi stanno in `private.correzioni_dialogo`
+(`supabase/migrations/20261219090000_correzioni_dialogo.sql`; funzioni `progress_dialogo*` con classe e codice,
+`alunni_dialogo*` con «I miei lavori», `docente_dialog*` con la sessione docente). Sul Mac del titolare
+`~/Servizi/ia-locale/correzioni/dialoghi.py` (avvio ogni 5 minuti, `it.picconi.ia-locale.dialoghi`) fa rispondere
+subito il correttore automatico, con lo stile del professore e senza mai cambiare il voto, e avvisa il docente con una
+notifica; il docente legge e risponde da «Domande degli alunni» nell'Area docente o nella pagina di correzione.
 
 Ogni pagina nuova con risposte nasce agganciata (regola del 23/11/2026, passo 4b della skill
 `nuovo-materiale`): voce nel JSON, script nella pagina, riga in `private.verifiche_elenco`

@@ -18,7 +18,7 @@
     if (window.MOCorrezioneAvviata) return;
     window.MOCorrezioneAvviata = true;
 
-    const VERSIONE = '20261218voto';
+    const VERSIONE = '20261219dialogo';
     const sorgente = document.currentScript && document.currentScript.src;
     if (!sorgente) return;
     const BASE = new URL('.', sorgente);
@@ -101,6 +101,15 @@
 .mo-corr-esito[data-esito="corretta"]{color:#15603f;background:#eefaf2}
 .mo-corr-esito[data-esito="errata"]{color:#892341;background:#fff2f5}
 .mo-corr-esito[data-esito="indeterminata"]{color:#654518;background:#fff8e6}
+.mo-dialogo{margin-top:.55rem;padding-top:.45rem;border-top:1px dashed #e6a3bf}
+.mo-dialogo-msg{margin:.35rem 0;padding:.4rem .6rem;border-radius:.4rem;background:#fff;border:1px solid #f0c5d6}
+.mo-dialogo-msg[data-autore=alunno]{background:#eef4fb;border-color:#b3c6de;color:#17385a}
+.mo-dialogo-msg[data-autore=docente]{background:#eefaf2;border-color:#9fd3b4;color:#15603f}
+.mo-dialogo-chi{display:block;font-size:.8rem;font-weight:700;opacity:.85;margin-bottom:.15rem}
+.mo-dialogo button{font:inherit;cursor:pointer;margin-top:.35rem;padding:.4rem .8rem;border-radius:999px;border:1px solid #d6105f;background:#fff;color:#d6105f;min-height:2.4rem}
+.mo-dialogo button.mo-dialogo-invia{background:#d6105f;color:#fff}
+.mo-dialogo-esito{font-size:.9rem;margin:.3rem 0 0}
+.mo-dialogo-docente .mo-dialogo-msg[data-autore=alunno]{background:#eef4fb}
 body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] #mo-barra .mo-stato{display:none!important}
 `;
         document.head.appendChild(s);
@@ -601,6 +610,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         }).observe(document.body, { childList: true, subtree: true });
         costruisciBozza();
         aggiornaStato();
+        montaDialogoDocente(pannello, c.id, commenti);      // [CLAUDE 2026-12-19]
         disponi();
         ripristino.then(dati => {
             mostraEsitiRadio(dati);
@@ -682,19 +692,192 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         if (!codice) return null;
         const v = await verificaDellaPagina();
         if (!v) return null;
-        const url = 'https://ruplzgcnheddmqqdephp.supabase.co/rest/v1/rpc/progress_correzione';
-        const chiave = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ1cGx6Z2NuaGVkZG1xcWRlcGhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAxMTYyMjksImV4cCI6MjA3NTY5MjIyOX0.tOLIkgi5yTt61_0rMlXUqxnbil4DLD7kBaqZBVAv1CI';
         for (const c of [...new Set([codice.toLowerCase(), codice])]) {
             try {
-                const r = await fetch(url, { method: 'POST', headers: { apikey: chiave, Authorization: `Bearer ${chiave}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ p_student_code: c, p_page_path: percorsoPagina() }) });
-                if (!r.ok) continue;
-                const t = await r.text();
-                const dati = t ? JSON.parse(t) : null;
-                if (dati && typeof dati === 'object') return { dati, v };
+                const dati = await rpcPubblica('progress_correzione', { p_student_code: c, p_page_path: percorsoPagina() });
+                if (dati && typeof dati === 'object') return { dati, v, canale: canaleCodice(c) };
             } catch { }
         }
         return null;
+    }
+
+    const RPC = 'https://ruplzgcnheddmqqdephp.supabase.co/rest/v1/rpc/';
+    const CHIAVE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ1cGx6Z2NuaGVkZG1xcWRlcGhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAxMTYyMjksImV4cCI6MjA3NTY5MjIyOX0.tOLIkgi5yTt61_0rMlXUqxnbil4DLD7kBaqZBVAv1CI';
+    async function rpcPubblica(nome, corpo) {
+        const r = await fetch(RPC + nome, { method: 'POST', cache: 'no-store',
+            headers: { apikey: CHIAVE_ANON, Authorization: `Bearer ${CHIAVE_ANON}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(corpo) });
+        const t = await r.text();
+        let dati = null;
+        try { dati = t ? JSON.parse(t) : null; } catch { dati = null; }
+        if (!r.ok) {
+            const e = new Error((dati && dati.message) || `HTTP ${r.status}`);
+            e.hint = dati && dati.hint;
+            throw e;
+        }
+        return dati;
+    }
+
+    // ---------- dialogo sulla correzione [CLAUDE 2026-12-19] ----------
+    // L'alunno commenta o chiede una spiegazione su ogni commento e sul commento finale (campo «_nota»).
+    // Risponde subito il correttore automatico; il docente legge e risponde dall'Area docente o da qui.
+    function canaleCodice(codice) {
+        return {
+            carica: () => rpcPubblica('progress_dialogo', { p_student_code: codice, p_page_path: percorsoPagina() }),
+            scrivi: (campo, testo) => rpcPubblica('progress_dialogo_scrivi',
+                { p_student_code: codice, p_page_path: percorsoPagina(), p_campo: campo, p_testo: testo })
+        };
+    }
+    function canaleArea(modulo, id) {
+        const A = modulo && modulo.AreaAlunni;
+        if (!A || typeof A.dialogo !== 'function') return null;
+        return { carica: () => A.dialogo(id), scrivi: (campo, testo) => A.dialogoScrivi(id, campo, testo) };
+    }
+    function quando(t) {
+        try { return new Date(t).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+        catch { return ''; }
+    }
+    const CHI_ALUNNO = { alunno: 'Tu', correttore: 'Risposta automatica del correttore · il professore leggerà anche lui', docente: 'Il professore' };
+    const CHI_DOCENTE = { alunno: 'Alunno', correttore: 'Correttore automatico', docente: 'Tu (docente)' };
+    function elencoMessaggi(lista, chi) {
+        const box = el('div', `mo-dialogo-lista ${ZONA}`);
+        for (const m of lista) {
+            const r = el('div', `mo-dialogo-msg ${ZONA}`);
+            r.dataset.autore = m.autore;
+            r.append(el('span', `mo-dialogo-chi ${ZONA}`, `${chi[m.autore] || m.autore} · ${quando(m.creato_il)}`), el('p', ZONA, m.testo));
+            box.append(r);
+        }
+        return box;
+    }
+    function statoDialogo(canale) {
+        const stato = { messaggi: [], canale, viste: new Set(), giri: 0, timer: null };
+        stato.ridisegna = () => stato.viste.forEach(f => f());
+        stato.carica = async () => {
+            try {
+                const l = await canale.carica();
+                if (Array.isArray(l)) { stato.messaggi = l; stato.ridisegna(); }
+            } catch { }
+        };
+        // Dopo un invio controlla la risposta ogni minuto, per un quarto d'ora al massimo.
+        stato.attendi = () => {
+            stato.giri = 15;
+            if (stato.timer) return;
+            stato.timer = setInterval(async () => {
+                if (document.hidden) return;
+                await stato.carica();
+                const ultimo = stato.messaggi[stato.messaggi.length - 1];
+                if (--stato.giri <= 0 || (ultimo && ultimo.autore !== 'alunno')) { clearInterval(stato.timer); stato.timer = null; }
+            }, 60000);
+        };
+        return stato;
+    }
+    function montaDialogoAlunno(box, campo, stato) {
+        if (!stato || box.querySelector('.mo-dialogo')) return;
+        const zona = el('div', `mo-dialogo ${ZONA}`);
+        const lista = el('div', ZONA);
+        const apri = el('button', `mo-dialogo-apri ${ZONA}`, '💬 Commenta o chiedi una spiegazione');
+        apri.type = 'button';
+        apri.setAttribute('aria-expanded', 'false');
+        const form = el('div', `mo-dialogo-form ${ZONA}`);
+        form.hidden = true;
+        const t = el('textarea', ZONA);
+        t.rows = 3;
+        t.maxLength = 1000;
+        t.placeholder = 'Scrivi qui il tuo commento o la tua domanda su questa correzione.';
+        t.setAttribute('aria-label', 'Il tuo commento o la tua domanda su questa correzione');
+        const invia = el('button', `mo-dialogo-invia ${ZONA}`, 'Invia');
+        invia.type = 'button';
+        const esito = el('p', `mo-dialogo-esito ${ZONA}`);
+        esito.setAttribute('role', 'status');
+        form.append(t, invia);
+        zona.append(lista, apri, form, esito);
+        const disegna = () => {
+            if (!zona.isConnected && box.isConnected) return;
+            const miei = stato.messaggi.filter(m => m.campo === campo);
+            lista.replaceChildren(miei.length ? elencoMessaggi(miei, CHI_ALUNNO) : '');
+            apri.textContent = miei.length ? '💬 Scrivi ancora' : '💬 Commenta o chiedi una spiegazione';
+        };
+        stato.viste.add(disegna);
+        disegna();
+        apri.addEventListener('click', () => {
+            form.hidden = !form.hidden;
+            apri.setAttribute('aria-expanded', String(!form.hidden));
+            if (!form.hidden) t.focus();
+        });
+        invia.addEventListener('click', async () => {
+            const testo = t.value.trim();
+            if (testo.length < 2) { esito.textContent = 'Scrivi almeno qualche parola.'; return; }
+            invia.disabled = true;
+            esito.textContent = 'Invio in corso…';
+            try {
+                const l = await stato.canale.scrivi(campo, testo);
+                if (Array.isArray(l)) stato.messaggi = l;
+                t.value = '';
+                form.hidden = true;
+                apri.setAttribute('aria-expanded', 'false');
+                esito.textContent = 'Messaggio inviato. Il correttore automatico ti risponde a breve e il professore leggerà il tuo messaggio.';
+                stato.ridisegna();
+                stato.attendi();
+            } catch (e) {
+                esito.textContent = /limite/.test(String(e && e.hint))
+                    ? 'Oggi hai già scritto molti messaggi su questo lavoro: riprova domani o parlane in classe.'
+                    : 'Non sono riuscito a inviare il messaggio: controlla la connessione e riprova.';
+            } finally {
+                invia.disabled = false;
+            }
+        });
+        box.append(zona);
+    }
+
+    // Sezione del docente nella pagina di correzione: tutti i messaggi dell'alunno su questo lavoro.
+    async function montaDialogoDocente(pannello, id, commenti) {
+        let lista = null;
+        try { lista = await window.MODocente.chiama('docente_dialogo', { p_id: id }); } catch { return; }
+        if (!Array.isArray(lista) || !lista.length) return;
+        const sez = el('section', `mo-dialogo-docente ${ZONA}`);
+        sez.append(el('h3', null, 'Commenti e domande dell’alunno su questa correzione'));
+        for (const campo of [...new Set(lista.map(m => m.campo))]) {
+            const blocco = el('div', `mo-corr-box ${ZONA}`);
+            const et = campo === '_nota' ? 'Commento finale' : ((commenti.get(campo) || {}).etichetta || campo);
+            blocco.append(el('p', 'mo-corr-domanda', et));
+            const vista = el('div', ZONA);
+            const disegna = l => vista.replaceChildren(elencoMessaggi(l.filter(m => m.campo === campo), CHI_DOCENTE));
+            disegna(lista);
+            const t = el('textarea', ZONA);
+            t.rows = 2;
+            t.placeholder = 'Rispondi all’alunno (lo vede subito)';
+            t.setAttribute('aria-label', `Risposta all’alunno: ${et}`);
+            const rispondi = el('button', `mo-corr-primario ${ZONA}`, 'Rispondi');
+            rispondi.type = 'button';
+            const letto = el('button', ZONA, 'Segna come letto');
+            letto.type = 'button';
+            const esito = el('span', ZONA);
+            esito.setAttribute('role', 'status');
+            const az = el('div', `mo-corr-azioni ${ZONA}`);
+            az.append(rispondi, letto, esito);
+            blocco.append(vista, t, az);
+            rispondi.addEventListener('click', async () => {
+                const testo = t.value.trim();
+                if (!testo) { t.focus(); return; }
+                rispondi.disabled = true;
+                try {
+                    const l = await window.MODocente.chiama('docente_dialogo_rispondi', { p_id: id, p_campo: campo, p_testo: testo, p_autore: 'docente' });
+                    t.value = '';
+                    if (Array.isArray(l)) disegna(l);
+                    esito.textContent = 'Risposta inviata: l’alunno la vede subito.';
+                } catch { esito.textContent = 'Invio non riuscito: riprova.'; }
+                finally { rispondi.disabled = false; }
+            });
+            letto.addEventListener('click', async () => {
+                try {
+                    await window.MODocente.chiama('docente_dialogo_letto', { p_id: id, p_campo: campo });
+                    esito.textContent = 'Segnato come letto.';
+                } catch { esito.textContent = 'Non riuscito: riprova.'; }
+            });
+            sez.append(blocco);
+        }
+        const azioni = pannello.querySelector(':scope > .mo-corr-azioni');
+        pannello.insertBefore(sez, azioni || null);
     }
 
     function avviaAlunno() {
@@ -705,7 +888,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
             const trovata = await correzioneDaCodice();
             if (!trovata || caricato) return;
             caricato = 'codice';
-            mostraAlunno(trovata.dati, trovata.v, await ripristino);
+            mostraAlunno(trovata.dati, trovata.v, await ripristino, trovata.canale);
         }, { once: true });
         window.addEventListener('mo:area-alunni', async e => {
             const d = e.detail;
@@ -713,15 +896,16 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
             caricato = d.id;
             const v = await verificaDellaPagina();
             if (!v) return;
-            let correzione = null;
+            let correzione = null, canale = null;
             try {
-                const modulo = await import(new URL('alunni-sessione.js?v=20261216schede', BASE).href);
+                const modulo = await import(new URL('alunni-sessione.js?v=20261219dialogo', BASE).href);
                 correzione = await modulo.AreaAlunni.correzione(d.id);
+                canale = canaleArea(modulo, d.id);
             } catch { correzione = null; }
             if (!correzione || typeof correzione !== 'object') return;
             if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
             const dati = await ripristino;
-            if (caricato === d.id) mostraAlunno(correzione, v, dati);
+            if (caricato === d.id) mostraAlunno(correzione, v, dati, canale);
         });
     }
 
@@ -738,11 +922,12 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         });
     }
 
-    function mostraAlunno(c, v, dati) {
+    function mostraAlunno(c, v, dati, canale) {
         stile();
         sbloccaPagina();
         document.body.setAttribute('data-mo-correzione', 'alunno');
         const compito = c.tipo === 'compito';
+        const dialogo = canale && (c.nota || (c.commenti || []).length) ? statoDialogo(canale) : null;
         const pannello = el('section', `mo-corr-pannello ${ZONA}`);
         pannello.setAttribute('aria-label', 'Correzione del docente');
         pannello.append(el('h2', null, compito ? 'Il tuo lavoro corretto' : 'La tua verifica corretta'));
@@ -763,6 +948,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
             const n = el('div', 'mo-corr-box');
             n.append(el('strong', null, 'Commento del docente'), el('p', null, c.nota));
             pannello.append(n);
+            if (dialogo) montaDialogoAlunno(n, '_nota', dialogo);
         }
         if ((c.sezioni || []).length) {
             const g = el('div', 'mo-corr-sezioni');
@@ -776,6 +962,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         }
         const commenti = (c.commenti || []).filter(k => pulisci(k.commento));
         const piatti = new Map(campiPiatti(dati, v));
+        if (dialogo) pannello.append(el('p', null, 'Se un commento non ti è chiaro o vuoi dire la tua, usa «Commenta o chiedi una spiegazione» sotto il commento.'));
         if (commenti.length) pannello.append(el('p', null, 'Trovi i commenti del docente nei riquadri rosa sotto le tue risposte.'));
         const altri = el('div', 'mo-corr-altri');
         pannello.append(altri);
@@ -793,6 +980,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
                 box.append(el('strong', null, 'Commento del docente'));
                 if (!gruppo.some(campoModulo) && k.etichetta) box.append(el('p', 'mo-corr-domanda', k.etichetta));
                 box.append(el('p', null, k.commento));
+                if (dialogo) montaDialogoAlunno(box, k.campo, dialogo);
                 inserisci(gruppo, box);
                 riquadri.set(k.campo, box);
                 bloccaSeRisposta(gruppo);
@@ -810,6 +998,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
                 const risposta = piatti.has(k.campo) ? testoRisposta(piatti.get(k.campo)) : k.risposta;
                 if (risposta) b.append(el('p', null, `La tua risposta: ${risposta}`));
                 b.append(el('strong', null, 'Commento del docente'), el('p', null, k.commento));
+                if (dialogo) montaDialogoAlunno(b, k.campo, dialogo);
                 altri.append(b);
             }
         }
@@ -821,6 +1010,7 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         }).observe(document.body, { childList: true, subtree: true });
         disponi();
         mostraEsitiRadio(dati, new Set(commenti.map(k => k.campo)));
+        if (dialogo) dialogo.carica();
         window.dispatchEvent(new CustomEvent('mo:correzione-applicata', { detail: { modo: 'alunno', commenti } }));
         setTimeout(disponi, 1500);
     }

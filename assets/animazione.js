@@ -1,4 +1,4 @@
-import { AreaAlunni } from './alunni-sessione.js?v=20261216schede';
+import { AreaAlunni } from './alunni-sessione.js?v=20261219dialogo';
 import { Progress } from './progress.js?v=20261212';
 import { consegnaProgressi } from './progress-global.js?v=20261213ada';
 

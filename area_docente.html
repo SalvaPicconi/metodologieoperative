@@ -6,7 +6,7 @@
     <title>Area docente · Metodologie Operative</title>
     <meta name="description" content="Pannello di controllo per monitorare i progressi degli studenti nelle attività di Metodologie Operative.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/area-docente.css?v=20261218">
+    <link rel="stylesheet" href="assets/area-docente.css?v=20261219">
     <link rel="stylesheet" href="assets/quadro-uda9.css?v=20261214">
 </head>
 <body>
@@ -87,6 +87,12 @@
                 </div>
 
                 <div id="docente-dashboard-content" class="hidden">
+                    <section id="dashboard-dialoghi" class="docente-panel docente-dialoghi" aria-labelledby="dashboard-dialoghi-title" hidden>
+                        <h3 id="dashboard-dialoghi-title" tabindex="-1">Domande degli alunni sulle correzioni</h3>
+                        <p>Gli alunni possono commentare o chiedere una spiegazione sotto ogni correzione. Il correttore automatico risponde subito; qui leggi tutto e rispondi tu.</p>
+                        <p id="docente-dialoghi-stato" role="status"></p>
+                        <ul id="docente-dialoghi-elenco" class="docente-dialoghi-elenco"></ul>
+                    </section>
                     <div class="docente-toolbar">
                         <button id="dashboard-back" class="docente-button" type="button" hidden>Tutte le classi</button>
                         <div class="docente-period">
@@ -319,6 +325,7 @@
     <script type="module" src="assets/registro-valutazioni.js?v=20261218"></script>
     <script type="module" src="assets/area-alunni-docente.js?v=20261121"></script>
     <script type="module" src="assets/docente-avvisi.js?v=20261130a"></script>
+    <script type="module" src="assets/docente-dialoghi.js?v=20261219"></script>
     <script type="module" src="assets/percorso-quinquennale-docente.js?v=20261209b"></script>
 
     <dialog id="assessment-modal" class="docente-dialog" aria-label="Dettaglio del test">

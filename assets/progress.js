@@ -1,4 +1,4 @@
-import { AreaAlunni, apiBase } from './alunni-sessione.js?v=20261216schede';
+import { AreaAlunni, apiBase } from './alunni-sessione.js?v=20261219dialogo';
 
 // In produzione è sempre il progetto Supabase del sito; solo su localhost può puntare a un collaudo.
 const SUPABASE_URL = apiBase();
