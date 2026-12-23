@@ -358,3 +358,37 @@
 @media (max-width: 560px) { .aa-hero > .aa-illustrazione { bottom: .5rem; transform: none; width: 112px; right: .8rem; } }
 /* La risposta dell'alunno sopra il commento del docente. */
 .aa-commento-risposta .aa-risposta { margin: .2rem 0; padding: .4rem .6rem; background: var(--color-primary-tint); border-radius: var(--radius-md); white-space: pre-line; font-size: .92rem; }
+
+/* ── Compiti per le vacanze · 23/12/2026 ── */
+.aa-compiti {
+    position: relative; display: grid; gap: .45rem; margin-bottom: 1.75rem; padding: 1.4rem 1.4rem 1.1rem;
+    border-radius: 18px; border: 2px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #ec166c, #ffd25e, #3b6a96) border-box;
+    box-shadow: 0 30px 60px -36px rgba(7, 15, 28, .7);
+}
+.aa-compiti-intro { margin: 0; color: var(--color-ink); }
+.aa-compiti-conto { margin: .2rem 0 0; font-weight: 700; color: var(--color-primary); }
+.aa-compiti-elenco { list-style: none; counter-reset: compito; margin: .4rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.aa-compito {
+    counter-increment: compito; display: flex; align-items: center; justify-content: space-between; gap: .75rem 1rem;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: .9rem 1rem;
+}
+.aa-compito { flex-wrap: wrap; }
+.aa-compito > div:first-child { flex: 1 1 280px; min-width: 0; }
+.aa-compito-azioni { flex: 0 1 auto; }
+.aa-compiti .aa-riprendi-nome { font-size: 1.6rem; font-weight: 800; }
+.aa-compito .aa-lavoro-nome::before { content: counter(compito) ". "; color: var(--color-accent); }
+.aa-compito-fatto { border-color: rgba(31, 138, 91, .45); background: #f3fbf6; }
+.aa-compito-spiega { margin: .15rem 0 0; font-size: .95rem; color: var(--color-ink); }
+.aa-compito-stato { margin: .3rem 0 0; font-size: .9rem; font-weight: 600; color: var(--color-ink-soft); }
+.aa-compito-stato-fatto { color: #1f7a4f; }
+.aa-compito-azioni { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
+.aa-compiti-metodo { margin-top: .4rem; padding-top: .6rem; border-top: 1px dashed var(--color-line); }
+.aa-compiti-metodo summary { cursor: pointer; font-weight: 700; color: var(--color-primary); }
+.aa-compiti-metodo ol { margin: .5rem 0 0; padding-left: 1.3rem; display: grid; gap: .3rem; }
+@media (max-width: 560px) {
+    .aa-compito { flex-direction: column; align-items: stretch; }
+    .aa-compito > div:first-child, .aa-compito-azioni { flex: none; }
+    .aa-compito-azioni { justify-content: stretch; }
+    .aa-compito-azioni .aa-azione { width: 100%; text-align: center; }
+}

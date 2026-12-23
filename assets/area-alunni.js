@@ -239,6 +239,88 @@ async function caricaTitoli() {
     } catch { }
 }
 
+// ── Compiti per le vacanze (assets/compiti-vacanze.json, decisione del docente del 23/12/2026) ──
+// La card elenca tutti i compiti della classe, con lo stato del lavoro dell'alunno su ciascuno.
+let compitiVacanze = null;
+
+async function caricaCompiti() {
+    try {
+        const res = await fetch('assets/compiti-vacanze.json', { cache: 'no-cache' });
+        compitiVacanze = res.ok ? await res.json() : null;
+    } catch { compitiVacanze = null; }
+}
+
+function compitiDellaClasse(profilo) {
+    const c = compitiVacanze;
+    if (!c || c.attivo !== true || !profilo || !profilo.classe || profilo.anno_corrente !== c.anno) return null;
+    let voci = c.classi?.[String(profilo.classe).replace(/\s/g, '').toLowerCase()];
+    if (typeof voci === 'string') voci = c.classi[voci];
+    return Array.isArray(voci) && voci.length ? voci : null;
+}
+
+const formatoScadenza = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
+
+function svolto(lavoro) {
+    if (!lavoro) return false;
+    if (prontoOCorretto(lavoro)) return true;
+    const p = percento(lavoro);
+    return p !== null && p >= 85;
+}
+
+function disegnaCompiti(profilo, lavori) {
+    const voci = compitiDellaClasse(profilo);
+    if (!voci) return;
+    const c = compitiVacanze;
+    const t = Date.parse(`${c.scadenza}T12:00:00`);
+    $('aa-compiti-scadenza').textContent = Number.isFinite(t) ? `Da completare entro ${formatoScadenza.format(new Date(t))}` : '';
+    $('aa-compiti-titolo').textContent = c.titolo || 'Compiti per le vacanze';
+    $('aa-compiti-intro').textContent = c.introduzione || '';
+    const elenco = $('aa-compiti-elenco');
+    let fatti = 0;
+    for (const v of voci) {
+        // Tutte le versioni dell'attività: la principale e le alternative (per esempio la semplificata).
+        const versioni = [v, ...(Array.isArray(v.alternative) ? v.alternative : [])];
+        const percorsi = versioni.map(x => x.salvaCome || x.pagina);
+        const suoi = lavori.filter(l => l.school_year === profilo.anno_corrente && percorsi.includes(l.page_path));
+        const lavoro = suoi.find(svolto) || suoi[0] || null;
+        const fatto = svolto(lavoro);
+        if (fatto) fatti++;
+        const li = elemento('li', null, fatto ? 'aa-compito aa-compito-fatto' : 'aa-compito');
+        const testo = document.createElement('div');
+        const nome = elemento('p', v.titolo, 'aa-lavoro-nome');
+        const spiega = elemento('p', v.spiega || '', 'aa-compito-spiega');
+        const stato = elemento('p', fatto ? `✔ ${statoLavoro(lavoro)}` : lavoro ? statoLavoro(lavoro) : 'Da iniziare',
+            fatto ? 'aa-compito-stato aa-compito-stato-fatto' : 'aa-compito-stato');
+        testo.append(nome, spiega, stato);
+        const azioni = document.createElement('div');
+        azioni.className = 'aa-compito-azioni';
+        for (const x of versioni) {
+            const href = hrefPagina(x.pagina);
+            if (!href) continue;
+            const percorso = x.salvaCome || x.pagina;
+            const suo = suoi.find(l => l.page_path === percorso) || null;
+            const a = document.createElement('a');
+            a.href = href;
+            // In evidenza la versione su cui l'alunno sta già lavorando, altrimenti la principale.
+            const principale = lavoro ? percorso === lavoro.page_path : x === v;
+            a.className = principale ? 'aa-azione' : 'aa-azione aa-azione-lettura';
+            const azione = svolto(suo) ? 'Apri il lavoro' : suo ? 'Continua' : 'Inizia';
+            const versione = versioni.length > 1 ? (x === v ? 'versione completa' : x.titolo) : '';
+            a.textContent = versione ? `${azione} · ${versione}` : azione;
+            a.setAttribute('aria-label', `${a.textContent}: ${v.titolo}`);
+            // Come nell'archivio: su una pagina non collegata all'area il lavoro si apre con il flusso di sempre.
+            if (!suo || suo.modificabile) a.addEventListener('click', () => AreaAlunni.preparaApertura(suo ? suo.id : null, percorso));
+            azioni.append(a);
+        }
+        li.append(testo, azioni);
+        elenco.append(li);
+    }
+    $('aa-compiti-conto').textContent = `Hai completato ${fatti} ${fatti === 1 ? 'compito' : 'compiti'} su ${voci.length}.`;
+    const metodo = $('aa-compiti-metodo');
+    for (const passo of (Array.isArray(c.metodo) ? c.metodo : [])) metodo.append(elemento('li', passo));
+    mostra('aa-compiti', true);
+}
+
 function mostra(id, visibile) { $(id).hidden = !visibile; }
 
 function messaggio(testo) {
@@ -254,7 +336,9 @@ function svuotaArea() {
     $('aa-parole').textContent = '';
     $('aa-classe').textContent = '';
     $('aa-saluto').textContent = 'I miei lavori';
-    for (const id of ['aa-animazione', 'aa-lezione-anzianita', 'aa-riprendi', 'aa-vuoto', 'aa-archivio', 'aa-competenze']) mostra(id, false);
+    $('aa-compiti-elenco').replaceChildren();
+    $('aa-compiti-metodo').replaceChildren();
+    for (const id of ['aa-compiti', 'aa-animazione', 'aa-lezione-anzianita', 'aa-riprendi', 'aa-vuoto', 'aa-archivio', 'aa-competenze']) mostra(id, false);
     $('aa-comp-griglia').replaceChildren();
     messaggio('');
 }
@@ -355,6 +439,7 @@ function disegna(profilo, lavori) {
     mostra('aa-animazione', Number(profilo?.anno_corso) === 4);
     mostra('aa-lezione-anzianita', Number(profilo?.anno_corso) === 5);
     disegnaCompetenze(profilo);
+    disegnaCompiti(profilo, lavori);
 
     const riprendibile = lavori.find(l => l.modificabile && !prontoOCorretto(l) && hrefPagina(l.page_path));
     if (riprendibile) {
@@ -424,7 +509,7 @@ async function caricaArea(aggiorna = false) {
     try {
         const [profilo, lavori, correzioni] = await Promise.all([
             AreaAlunni.profilo(), AreaAlunni.lavori(), AreaAlunni.correzioni().catch(() => null),
-            aggiorna ? null : caricaTitoli(), aggiorna ? null : caricaCurricolo()]);
+            aggiorna ? null : caricaTitoli(), aggiorna ? null : caricaCurricolo(), aggiorna ? null : caricaCompiti()]);
         if (giro !== caricamenti || !AreaAlunni.attiva() || $('aa-area').hidden) return;
         const idCorretti = correzioni ? correzioni.map(c => c.id) : aggiorna ? [...corrette] : [];
         const firma = JSON.stringify([profilo, lavori, idCorretti]);
