@@ -337,12 +337,13 @@ function disegnaCompiti(profilo, lavori) {
 
 // Giochino del primo ingresso (richiesta del docente, 23/12/2026): un anagramma con una parola chiave
 // dell'anno; risolto, gli auguri e poi il piano delle vacanze. Una volta per alunno e browser, si può saltare.
+// Una parola per anno, dal nucleo della programmazione (programmi-src/moduli-*.json).
 const ANAGRAMMI = {
-    1: { parola: 'BISOGNO', indizio: 'Ciò che manca a una persona per stare bene: l’operatore parte sempre da qui.' },
-    2: { parola: 'BISOGNO', indizio: 'Ciò che manca a una persona per stare bene: l’operatore parte sempre da qui.' },
-    3: { parola: 'SERVIZIO', indizio: 'La risposta organizzata a un bisogno: per esempio il consultorio o il SerD.' },
-    4: { parola: 'BARRIERE', indizio: 'Ostacoli dell’ambiente che limitano la partecipazione della persona.' },
-    5: { parola: 'AUTONOMIA', indizio: 'Ciò che l’operatore aiuta a conservare: fare da sé nel proprio ambiente di vita.' }
+    1: { parola: 'OPERATORE', indizio: 'La figura professionale che studi in questo indirizzo: aiuta le persone nei servizi sociali e sanitari.' },
+    2: { parola: 'WELFARE', indizio: 'L’insieme di servizi e aiuti con cui lo Stato risponde ai bisogni dei cittadini.' },
+    3: { parola: 'SERVIZI', indizio: 'Le strutture che rispondono ai bisogni delle persone: il consultorio, il SerD, l’assistenza domiciliare.' },
+    4: { parola: 'PROGETTO', indizio: 'Ciò che l’operatore costruisce insieme alla persona con disabilità: si dice «… di vita».' },
+    5: { parola: 'ANZIANI', indizio: 'Le persone al centro di quest’anno: assistenza, qualità della vita e invecchiamento attivo.' }
 };
 
 function mescola(lettere) {
