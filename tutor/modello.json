@@ -1,25 +1,13 @@
 {
   "schema": 1,
-  "modello": "qwen4:35b-a3b-nvfp4",
+  "modello": "qwen3.6:35b-mlx",
   "ollama": "http://127.0.0.1:11435",
   "istruzioni": "istruzioni.md",
   "think": false,
   "keep_alive": "2m",
   "timeout": 36,
   "concorrenti": 10,
-  "opzioni": {
-    "num_ctx": 2048,
-    "num_predict": 360,
-    "temperature": 0.25
-  },
-  "embedding": {
-    "modello": "bge-m3",
-    "ollama": "http://127.0.0.1:11435",
-    "timeout": 4
-  },
-  "ocr": {
-    "modello": "glm-ocr:q8_0",
-    "ollama": "http://127.0.0.1:11435",
-    "timeout": 180
-  }
+  "opzioni": {"num_ctx": 2048, "num_predict": 360, "temperature": 0.25},
+  "embedding": {"modello": "bge-m3", "ollama": "http://127.0.0.1:11435", "timeout": 4},
+  "ocr": {"modello": "glm-ocr:q8_0", "ollama": "http://127.0.0.1:11435", "timeout": 180}
 }
