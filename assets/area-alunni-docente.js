@@ -14,7 +14,8 @@ const data = v => Number.isFinite(Date.parse(v))
     ? new Date(v).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }) : '—';
 const AZIONI = {
     stesso_alunno: 'unite due grafie come stesso alunno', alunni_diversi: 'segnati come alunni diversi',
-    variante_separata: 'grafia separata', ingresso_attivato: 'ingresso attivato', ingresso_sospeso: 'ingresso sospeso'
+    variante_separata: 'grafia separata', ingresso_attivato: 'ingresso attivato', ingresso_sospeso: 'ingresso sospeso',
+    alunno_aggiunto: 'alunno aggiunto', codici_ufficiali_attivi: 'acceso «solo codici ufficiali»', codici_ufficiali_spenti: 'spento «solo codici ufficiali»'
 };
 
 const chiama = (nome, args) => window.MODocente.chiama(nome, args);
@@ -38,11 +39,12 @@ async function disegna(messaggio) {
         return;
     }
     box.innerHTML = '<p class="docente-muted">Caricamento…</p>';
-    let stato, dettaglio;
+    let stato, dettaglio, ufficiali;
     try {
-        [stato, dettaglio] = await Promise.all([
+        [stato, dettaglio, ufficiali] = await Promise.all([
             chiama('alunni_docente_stato'),
-            chiama('alunni_docente_classe', { p_school_year: anno, p_sigla: classe })
+            chiama('alunni_docente_classe', { p_school_year: anno, p_sigla: classe }),
+            chiama('alunni_docente_codici_ufficiali').catch(() => null)
         ]);
     } catch (e) {
         box.innerHTML = `<p class="docente-notice">${esc(erroreTesto(e))}</p>`;
@@ -85,6 +87,17 @@ async function disegna(messaggio) {
                 <ul>${pagine.map(p => `<li>${esc(p.titolo)}</li>`).join('') || '<li class="docente-muted">Nessuna.</li>'}</ul>
                 <p class="docente-muted">Le altre attività si aprono dall’area come sempre, chiedendo classe e codice.</p></details>
         </div>
+        ${ufficiali ? `<div class="accessi-stato">
+            <p><strong>Solo codici ufficiali: ${ufficiali.attivo ? 'acceso' : 'spento'}.</strong>
+               <span class="docente-muted">${ufficiali.attivo
+                   ? 'In tutto il sito si entra e si salva solo con la classe e il codice principale dell’elenco qui sotto; un codice diverso riceve un errore.'
+                   : 'Il sito accetta anche codici scritti male e li unisce dopo.'}</span></p>
+            <button type="button" class="docente-button" data-ufficiali="${ufficiali.attivo ? 'off' : 'on'}">${ufficiali.attivo ? 'Spegni il controllo' : 'Accendi il controllo'}</button>
+            <form class="accessi-aggiungi" data-aggiungi>
+                <label>Aggiungi un alunno alla ${esc(classe)}: <input name="codice" required pattern="[A-Za-z0-9]{2,60}" placeholder="cognome e iniziale, es. rossim" autocomplete="off"></label>
+                <button type="submit" class="docente-button">Aggiungi</button>
+            </form>
+        </div>` : ''}
 
         ${dubbi.length ? `<h4>Da decidere (${dubbi.length})</h4><ul class="accessi-lista">${casi}</ul>` : ''}
 
@@ -127,11 +140,27 @@ document.addEventListener('click', async event => {
     } else if (b.dataset.diversi) {
         const [a, c] = b.dataset.diversi.split('|');
         await esegui(() => chiama('alunni_docente_diversi', { p_iscrizione_a: a, p_iscrizione_b: c }), 'Segnati come alunni diversi.');
+    } else if (b.dataset.ufficiali) {
+        const attivo = b.dataset.ufficiali === 'on';
+        if (!confirm(attivo ? 'Accendere il controllo? Da ora si entra e si salva solo con i codici ufficiali.' : 'Spegnere il controllo? Il sito accetterà di nuovo qualunque codice.')) return;
+        await esegui(() => chiama('alunni_docente_codici_ufficiali', { p_attivo: attivo }), attivo ? 'Controllo acceso.' : 'Controllo spento.');
     } else if (b.dataset.ingresso) {
         const attivo = b.dataset.ingresso === 'on';
         if (!attivo && !confirm('Sospendere l’ingresso a «I miei lavori» per tutti gli alunni?')) return;
         await esegui(() => chiama('alunni_docente_ingresso', { p_attivo: attivo }), attivo ? 'Ingresso attivato.' : 'Ingresso sospeso.');
     }
+});
+
+document.addEventListener('submit', async event => {
+    const form = event.target.closest?.('[data-aggiungi]');
+    if (!form || !contenitore()?.contains(form)) return;
+    event.preventDefault();
+    const codice = String(form.elements.codice.value || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if (!codice) return;
+    await esegui(async () => {
+        const r = await chiama('alunni_docente_aggiungi', { p_sigla: sigla(contesto.classCode), p_codice: codice });
+        if (r?.esito === 'esiste') throw new Error(`«${codice.toLowerCase()}» è già nell’elenco.`);
+    }, `«${codice.toLowerCase()}» aggiunto: ora può entrare e salvare.`);
 });
 
 document.addEventListener('toggle', event => {

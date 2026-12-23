@@ -1,4 +1,4 @@
-import { Progress } from './progress.js?v=20261123d';
+import { Progress } from './progress.js?v=20261223codici';
 
 const DEFAULTS = {
   inputSelector: 'input:not([type="file"]), textarea, select',

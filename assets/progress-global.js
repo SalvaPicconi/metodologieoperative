@@ -1,4 +1,4 @@
-import { Progress } from './progress.js?v=20261212';
+import { Progress } from './progress.js?v=20261223codici';
 import { AreaAlunni } from './alunni-sessione.js?v=20261219dialogo';
 
 console.log('✅ progress-global attivo');

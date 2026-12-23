@@ -49,6 +49,15 @@ class ProgressStore {
     });
   }
 
+  // Classe e codice ufficiali? (decisione del docente del 23/12/2026: solo codici ufficiali)
+  async verificaCodice(classCode, studentCode) {
+    const esito = await this._req('rpc/alunni_codice_verifica', {
+      method: 'POST',
+      body: JSON.stringify({ p_classe: classCode, p_codice: studentCode })
+    });
+    return esito !== false;
+  }
+
   async load({ studentCode, pagePath }) {
     const data = await this._req('rpc/progress_carica', {
       method: 'POST',
@@ -427,8 +436,10 @@ function clearIdentity() {
   notifyIdentityChange({ classCode: null, studentCode: null });
 }
 
-function askIdentity() {
-  const existing = readIdentity();
+const MESSAGGIO_CODICE_NON_UFFICIALE = 'Classe o codice non riconosciuti. Scrivi la classe (per esempio 3sb) e il codice ufficiale che ti ha dato il professore: cognome e iniziale del nome, senza spazi.';
+
+function askIdentity(errore = '') {
+  const existing = errore ? null : readIdentity();
   if (existing) return Promise.resolve(existing);
 
   // crea popup grafico
@@ -449,6 +460,7 @@ function askIdentity() {
       <p style="margin:0 0 8px;color:#666;">${instructions}</p>
       <input id="cls" placeholder="${classPlaceholder}" style="width:100%;margin-bottom:8px;padding:6px;border:1px solid #ccc;border-radius:6px;">
       <input id="cod" placeholder="${codePlaceholder}" style="width:100%;margin-bottom:12px;padding:6px;border:1px solid #ccc;border-radius:6px;">
+      <p id="mo-codice-errore" role="alert" style="margin:0 0 10px;color:#b00e4f;font-weight:600;font-size:14px;"></p>
       <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;">
         ${allowGuest ? '<button id="guest" style="padding:6px 10px;border:1px solid #ccc;background:#fff;color:#111827;border-radius:6px;cursor:pointer;">Entra come ospite</button>' : ''}
         ${showGenerator ? '<button id="gen" style="padding:6px 10px;border:1px solid #ccc;background:#fff;color:#111827;border-radius:6px;cursor:pointer;">Genera codice</button>' : ''}
@@ -456,6 +468,7 @@ function askIdentity() {
       </div>
     </div>`;
   document.body.appendChild(overlay);
+  overlay.querySelector('#mo-codice-errore').textContent = errore;
 
   const classPattern = config.classPattern ? new RegExp(config.classPattern) : null;
   const codePattern = config.codePattern ? new RegExp(config.codePattern) : null;
@@ -540,7 +553,19 @@ function askIdentity() {
         return;
       }
 
-      completeIdentity(cls, cod, false);
+      // Solo classe e codice ufficiali: se il sito non li riconosce, l'alunno li corregge qui.
+      const avviso = overlay.querySelector('#mo-codice-errore');
+      okBtn.disabled = true;
+      avviso.textContent = '';
+      verificaCodiceUfficiale(cls, cod).then(valido => {
+        okBtn.disabled = false;
+        if (!valido) {
+          avviso.textContent = MESSAGGIO_CODICE_NON_UFFICIALE;
+          codeInput.focus();
+          return;
+        }
+        completeIdentity(cls, cod, false);
+      });
     };
 
     const guestBtn = overlay.querySelector('#guest');
@@ -554,9 +579,14 @@ function askIdentity() {
   });
 }
 
+let verificaCodiceUfficiale = async () => true;
+
 export const Progress = (() => {
   const store = new ProgressStore({ url: SUPABASE_URL, key: SUPABASE_ANON_KEY });
   let identityPromise = null;
+  verificaCodiceUfficiale = async (cls, cod) => {
+    try { return await store.verificaCodice(cls, cod); } catch { return true; }
+  };
 
   // ── Area «I miei lavori» ────────────────────────────────────────────────
   // Entrati da «I miei lavori», sulle pagine abilitate il lavoro si carica e si salva dal profilo
@@ -737,13 +767,25 @@ export const Progress = (() => {
       return null;
     }
     console.log('[Progress] 💾 Salvataggio su:', normalizedPath, '| Campi:', Object.keys(data).length);
-    return store.save({
-      classCode: id.classCode,
-      studentCode: id.studentCode,
-      pagePath: normalizedPath,
-      data,
-      keepalive
-    });
+    try {
+      return await store.save({
+        classCode: id.classCode,
+        studentCode: id.studentCode,
+        pagePath: normalizedPath,
+        data,
+        keepalive
+      });
+    } catch (errore) {
+      if (!/codice_non_ufficiale/.test(String(errore && errore.message)) || keepalive) throw errore;
+      // Classe o codice salvati nel browser non sono quelli ufficiali: si chiedono di nuovo e si riprova.
+      clearIdentity();
+      if (!identityPromise) {
+        identityPromise = askIdentity(MESSAGGIO_CODICE_NON_UFFICIALE).finally(() => { identityPromise = null; });
+      }
+      const nuovo = await identityPromise;
+      if (!nuovo || nuovo.isGuest) return null;
+      return store.save({ classCode: nuovo.classCode, studentCode: nuovo.studentCode, pagePath: normalizedPath, data, keepalive });
+    }
   }
 
   function clearSuperSession(path = CURRENT_PAGE_PATH) {

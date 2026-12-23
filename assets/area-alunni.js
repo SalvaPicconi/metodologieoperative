@@ -780,7 +780,7 @@ $('aa-form').addEventListener('submit', async event => {
         } else if (esito === 'non_disponibile') {
             $('aa-errore').textContent = 'L’area «I miei lavori» non è disponibile in questo momento.';
         } else {
-            $('aa-errore').textContent = 'Non trovo lavori con questa classe e questo codice quest’anno. Controllali: sono quelli che scrivi nelle attività.';
+            $('aa-errore').textContent = 'Classe o codice non riconosciuti. Scrivi la classe (per esempio 3sb) e il codice ufficiale che ti ha dato il professore: cognome e iniziale del nome, senza spazi.';
         }
     } catch {
         $('aa-errore').textContent = 'Non riesco a raggiungere il sito dei salvataggi. Controlla la connessione e riprova.';

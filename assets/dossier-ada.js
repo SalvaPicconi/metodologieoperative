@@ -1,6 +1,6 @@
 import { aggiungiTutor } from './dossier-ada-tutor.js?v=20261213chat2';
-import { Progress } from './progress.js?v=20261212';
-import { consegnaProgressi } from './progress-global.js?v=20261213ada';
+import { Progress } from './progress.js?v=20261223codici';
+import { consegnaProgressi } from './progress-global.js?v=20261223codici';
 
 const modulo = document.querySelector('#ada-form');
 const invia = document.querySelector('#ada-consegna');
