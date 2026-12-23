@@ -15,7 +15,7 @@ const data = v => Number.isFinite(Date.parse(v))
 const AZIONI = {
     stesso_alunno: 'unite due grafie come stesso alunno', alunni_diversi: 'segnati come alunni diversi',
     variante_separata: 'grafia separata', ingresso_attivato: 'ingresso attivato', ingresso_sospeso: 'ingresso sospeso',
-    alunno_aggiunto: 'alunno aggiunto', codici_ufficiali_attivi: 'acceso «solo codici ufficiali»', codici_ufficiali_spenti: 'spento «solo codici ufficiali»'
+    alunno_aggiunto: 'alunno aggiunto', alunno_nuovo: 'alunno nuovo entrato da solo', codici_ufficiali_attivi: 'acceso «solo codici ufficiali»', codici_ufficiali_spenti: 'spento «solo codici ufficiali»'
 };
 
 const chiama = (nome, args) => window.MODocente.chiama(nome, args);
@@ -90,7 +90,7 @@ async function disegna(messaggio) {
         ${ufficiali ? `<div class="accessi-stato">
             <p><strong>Solo codici ufficiali: ${ufficiali.attivo ? 'acceso' : 'spento'}.</strong>
                <span class="docente-muted">${ufficiali.attivo
-                   ? 'In tutto il sito si entra e si salva solo con la classe e il codice principale dell’elenco qui sotto; un codice diverso riceve un errore.'
+                   ? 'In tutto il sito si entra e si salva con il codice dell’elenco qui sotto. Un alunno nuovo entra da solo con un codice corretto (cognome e iniziale); un codice che somiglia a quello di un compagno già in elenco riceve un errore: se è davvero un alunno diverso, aggiungilo qui.'
                    : 'Il sito accetta anche codici scritti male e li unisce dopo.'}</span></p>
             <button type="button" class="docente-button" data-ufficiali="${ufficiali.attivo ? 'off' : 'on'}">${ufficiali.attivo ? 'Spegni il controllo' : 'Accendi il controllo'}</button>
             <form class="accessi-aggiungi" data-aggiungi>
