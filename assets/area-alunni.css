@@ -361,34 +361,152 @@
 
 /* ── Compiti per le vacanze · 23/12/2026 ── */
 .aa-compiti {
-    position: relative; display: grid; gap: .45rem; margin-bottom: 1.75rem; padding: 1.4rem 1.4rem 1.1rem;
-    border-radius: 18px; border: 2px solid transparent;
-    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #ec166c, #ffd25e, #3b6a96) border-box;
-    box-shadow: 0 30px 60px -36px rgba(7, 15, 28, .7);
+    display: grid; gap: 0; margin-bottom: 1.9rem; overflow: hidden; border-radius: 22px; background: #fff;
+    border: 1px solid rgba(23, 56, 90, .08); box-shadow: 0 30px 60px -34px rgba(7, 15, 28, .75), 0 0 0 6px rgba(236, 22, 108, .05);
 }
-.aa-compiti-intro { margin: 0; color: var(--color-ink); }
-.aa-compiti-conto { margin: .2rem 0 0; font-weight: 700; color: var(--color-primary); }
-.aa-compiti-elenco { list-style: none; counter-reset: compito; margin: .4rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.aa-compiti-testa {
+    position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 1.5rem 1.5rem 1.6rem;
+    color: #fff; background: radial-gradient(120% 140% at 100% 0%, #7b2a8a 0%, transparent 55%),
+                             linear-gradient(135deg, #0b1d33 0%, #17385a 55%, #2a1034 100%);
+}
+.aa-compiti-testa-testo { position: relative; z-index: 1; flex: 1; min-width: 0; display: grid; gap: .45rem; }
+.aa-compiti-testa h2 {
+    margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.1; font-size: clamp(1.6rem, 5.5vw, 2.25rem);
+    background: linear-gradient(90deg, #fff, #ffd6e7 55%, #fff); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.aa-compiti-pillola {
+    justify-self: start; margin: 0; padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700;
+    color: #3a2500; background: linear-gradient(135deg, #ffe27a, #ffc93d); box-shadow: 0 6px 16px -8px rgba(255, 201, 61, .9);
+}
+.aa-compiti-intro { margin: 0; color: rgba(255, 255, 255, .86); font-size: 1rem; max-width: 46ch; }
+.aa-compiti-regalo { position: relative; z-index: 1; flex: none; width: 108px; height: 108px; animation: aa-regalo 3.2s ease-in-out infinite; }
+@keyframes aa-regalo { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+.aa-compiti-neve { position: absolute; inset: 0; pointer-events: none; }
+.aa-compiti-neve i { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .75);
+    animation: aa-neve 9s linear infinite; }
+.aa-compiti-neve i:nth-child(1) { left: 8%; animation-delay: 0s; }
+.aa-compiti-neve i:nth-child(2) { left: 22%; animation-delay: 2.5s; width: 4px; height: 4px; }
+.aa-compiti-neve i:nth-child(3) { left: 37%; animation-delay: 5s; }
+.aa-compiti-neve i:nth-child(4) { left: 51%; animation-delay: 1.2s; width: 3px; height: 3px; }
+.aa-compiti-neve i:nth-child(5) { left: 64%; animation-delay: 6.5s; }
+.aa-compiti-neve i:nth-child(6) { left: 76%; animation-delay: 3.6s; width: 4px; height: 4px; }
+.aa-compiti-neve i:nth-child(7) { left: 88%; animation-delay: 7.7s; }
+.aa-compiti-neve i:nth-child(8) { left: 95%; animation-delay: 4.4s; width: 3px; height: 3px; }
+@keyframes aa-neve { from { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } to { transform: translateY(260px); opacity: 0; } }
+
+.aa-compiti-progresso { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.5rem; background: #fff7fb; border-bottom: 1px solid #f6dbe7; }
+.aa-compiti-progresso #aa-compiti-anello { flex: none; display: flex; }
+.aa-compiti-conto { margin: 0; font-weight: 800; font-size: 1.1rem; color: var(--color-primary); }
+.aa-compiti-incoraggia { margin: .15rem 0 0; color: var(--color-ink-soft); }
+
+.aa-compiti-elenco { list-style: none; margin: 0; padding: 1.1rem 1.25rem .4rem; display: grid; gap: .75rem; }
 .aa-compito {
-    counter-increment: compito; display: flex; align-items: center; justify-content: space-between; gap: .75rem 1rem;
-    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: .9rem 1rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: 1rem 1.1rem; border-radius: 16px;
+    background: #fff; border: 1px solid var(--color-border); box-shadow: 0 10px 24px -22px rgba(10, 27, 46, .8);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
-.aa-compito { flex-wrap: wrap; }
-.aa-compito > div:first-child { flex: 1 1 280px; min-width: 0; }
-.aa-compito-azioni { flex: 0 1 auto; }
-.aa-compiti .aa-riprendi-nome { font-size: 1.6rem; font-weight: 800; }
-.aa-compito .aa-lavoro-nome::before { content: counter(compito) ". "; color: var(--color-accent); }
-.aa-compito-fatto { border-color: rgba(31, 138, 91, .45); background: #f3fbf6; }
-.aa-compito-spiega { margin: .15rem 0 0; font-size: .95rem; color: var(--color-ink); }
-.aa-compito-stato { margin: .3rem 0 0; font-size: .9rem; font-weight: 600; color: var(--color-ink-soft); }
-.aa-compito-stato-fatto { color: #1f7a4f; }
-.aa-compito-azioni { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
-.aa-compiti-metodo { margin-top: .4rem; padding-top: .6rem; border-top: 1px dashed var(--color-line); }
-.aa-compiti-metodo summary { cursor: pointer; font-weight: 700; color: var(--color-primary); }
-.aa-compiti-metodo ol { margin: .5rem 0 0; padding-left: 1.3rem; display: grid; gap: .3rem; }
+.aa-compito:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(10, 27, 46, .8); }
+.aa-compito-numero {
+    flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+    font: 800 1.1rem/1 var(--font-display); color: #fff; background: radial-gradient(circle at 30% 25%, #ff7aa8, #d6105f 65%);
+    box-shadow: 0 8px 18px -8px rgba(214, 16, 95, .9);
+}
+.aa-compito > div:not(.aa-compito-azioni) { flex: 1 1 240px; min-width: 0; }
+.aa-compito .aa-lavoro-nome { font-size: 1.05rem; }
+.aa-compito-spiega { margin: .2rem 0 0; font-size: .95rem; color: var(--color-ink); }
+.aa-compito-stato {
+    display: inline-block; margin: .45rem 0 0; padding: .2rem .65rem; border-radius: 999px; font-size: .82rem; font-weight: 700;
+    color: #4a5868; background: #eef1f5;
+}
+.aa-compito-stato-corso { color: #7a4b00; background: #fff1cc; }
+.aa-compito-stato-fatto { color: #146c43; background: #d9f5e6; }
+.aa-compito-fatto { background: linear-gradient(135deg, #f2fbf6, #fff); border-color: rgba(31, 138, 91, .35); }
+.aa-compito-fatto .aa-compito-numero { background: radial-gradient(circle at 30% 25%, #6fe0a6, #1f9d63 65%); box-shadow: 0 8px 18px -8px rgba(31, 157, 99, .9); }
+.aa-compito-azioni { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: .45rem; justify-content: flex-end; }
+.aa-compito-azioni .aa-azione { padding: .6rem 1.15rem; }
+.aa-compito-versioni { flex-basis: 100%; justify-content: flex-start; padding-left: calc(42px + 1rem); }
+.aa-compito-azioni .aa-azione:not(.aa-azione-lettura) { background: linear-gradient(135deg, #ec166c, #b00e4f); box-shadow: 0 10px 20px -12px rgba(214, 16, 95, .9); }
+
+.aa-compiti-metodo { margin: .6rem 1.25rem 1.25rem; padding: .9rem 1.1rem; border-radius: 16px; background: #f3f6fb; }
+.aa-compiti-metodo summary { cursor: pointer; font-weight: 800; color: var(--color-primary); }
+.aa-compiti-metodo ol { list-style: none; counter-reset: passo; margin: .7rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.aa-compiti-metodo li { counter-increment: passo; position: relative; padding-left: 2.2rem; line-height: 1.45; }
+.aa-compiti-metodo li::before {
+    content: counter(passo); position: absolute; left: 0; top: -.05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #fff; background: #3b6a96;
+}
 @media (max-width: 560px) {
-    .aa-compito { flex-direction: column; align-items: stretch; }
-    .aa-compito > div:first-child, .aa-compito-azioni { flex: none; }
-    .aa-compito-azioni { justify-content: stretch; }
-    .aa-compito-azioni .aa-azione { width: 100%; text-align: center; }
+    .aa-compiti-testa { padding: 1.2rem 1.1rem 1.3rem; }
+    .aa-compiti-regalo { width: 72px; height: 72px; align-self: flex-start; }
+    .aa-compiti-progresso { padding: 1rem 1.1rem; }
+    .aa-compiti-elenco { padding: 1rem .8rem .3rem; }
+    .aa-compito > div:not(.aa-compito-azioni) { flex: 1 1 0; }
+    .aa-compito-azioni { flex: 1 1 100%; }
+    .aa-compito-versioni { padding-left: 0; }
+    .aa-compito-azioni .aa-azione { flex: 1 1 100%; text-align: center; }
+    .aa-compiti-metodo { margin: .5rem .8rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .aa-compiti-regalo, .aa-compiti-neve i { animation: none; } .aa-compiti-neve { display: none; } .aa-compito { transition: none; } }
+
+/* ── Giochino del primo ingresso: la parola segreta · 23/12/2026 ── */
+.aa-sorpresa {
+    width: min(460px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: hidden auto; border: 0; border-radius: 24px;
+    padding: 1.6rem 1.3rem 1.5rem; text-align: center; color: #fff;
+    background: radial-gradient(120% 120% at 100% 0%, #7b2a8a 0%, transparent 55%), linear-gradient(150deg, #0b1d33, #17385a 60%, #2a1034);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8);
+}
+.aa-sorpresa[open] { position: fixed; inset: 0; margin: auto; height: fit-content; }
+.aa-sorpresa h2, .aa-sorpresa p { color: inherit; }
+.aa-sorpresa h2 { color: #fff; }
+.aa-sorpresa::backdrop { background: rgba(7, 15, 28, .62); backdrop-filter: blur(4px); }
+.aa-sorpresa-occhiello { margin: 0; color: #ffe27a; font-weight: 800; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+.aa-sorpresa h2 { margin: .3rem 0 .4rem; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.15; }
+.aa-sorpresa-indizio { margin: 0 auto .9rem; max-width: 34ch; color: rgba(255, 255, 255, .85); }
+.aa-sorpresa-caselle { display: flex; justify-content: center; gap: .3rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.aa-sorpresa-caselle span {
+    display: grid; place-items: center; width: 2.3rem; height: 2.6rem; border-radius: 10px; font: 800 1.35rem/1 var(--font-display);
+    background: rgba(255, 255, 255, .08); border: 2px dashed rgba(255, 255, 255, .3);
+}
+.aa-sorpresa-caselle span.aa-piena { border: 2px solid #ffd25e; background: rgba(255, 210, 94, .16); animation: aa-entra-lettera .3s ease; }
+.aa-vinto span { background: linear-gradient(135deg, #ec166c, #b00e4f) !important; border-color: transparent !important; animation: aa-salta .6s ease; }
+.aa-vinto span:nth-child(2n) { animation-delay: .08s; }
+.aa-vinto span:nth-child(3n) { animation-delay: .16s; }
+@keyframes aa-entra-lettera { from { transform: scale(.4); } to { transform: none; } }
+@keyframes aa-salta { 0%, 100% { transform: none; } 40% { transform: translateY(-12px); } }
+.aa-sorpresa-guida { margin: 0 0 .8rem; color: #ffe27a; font-weight: 700; min-height: 1.4em; }
+.aa-sorpresa-lettere { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.aa-sorpresa-lettere[hidden] { display: none; }
+.aa-sorpresa-lettera {
+    width: 3rem; height: 3rem; border: 0; border-radius: 14px; cursor: pointer; font: 800 1.4rem/1 var(--font-display); color: #17385a;
+    background: linear-gradient(180deg, #fff, #e8eef6); box-shadow: 0 6px 0 #9fb3c8, 0 10px 18px -8px rgba(0, 0, 0, .6);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.aa-sorpresa-lettera:active { transform: translateY(4px); box-shadow: 0 2px 0 #9fb3c8; }
+.aa-sorpresa-lettera:focus-visible { outline: 3px solid #ffd25e; outline-offset: 3px; }
+.aa-sorpresa-lettera.aa-usata { opacity: .25; transform: scale(.9); cursor: default; }
+.aa-sorpresa-lettera.aa-scuoti { animation: aa-scuoti .4s ease; background: linear-gradient(180deg, #ffd9e6, #ffb3cc); }
+@keyframes aa-scuoti { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+.aa-sorpresa-finale { display: grid; gap: .6rem; justify-items: center; margin-top: .4rem; animation: aa-compare .5s ease both; }
+.aa-sorpresa-finale[hidden] { display: none; }
+@keyframes aa-compare { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.aa-sorpresa-bravo { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: #ffe27a; }
+.aa-sorpresa-testo { margin: 0; font-size: 1.02rem; color: rgba(255, 255, 255, .92); max-width: 36ch; }
+.aa-sorpresa-vai { margin-top: .3rem; border: 0; cursor: pointer; padding: .85rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: 1.02rem; color: #fff;
+    background: linear-gradient(135deg, #ec166c, #b00e4f); box-shadow: 0 12px 24px -10px rgba(236, 22, 108, .9); }
+.aa-sorpresa-salta { position: absolute; top: .8rem; right: .9rem; border: 0; cursor: pointer; padding: .35rem .8rem; border-radius: 999px;
+    color: #fff; background: rgba(255, 255, 255, .14); font-size: .85rem; }
+.aa-sorpresa-coriandoli { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.aa-sorpresa-coriandoli i { position: absolute; top: 40%; width: 8px; height: 12px; border-radius: 2px; opacity: 0;
+    animation: aa-coriandolo 1.7s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes aa-coriandolo {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+    30% { opacity: 1; transform: translate(calc(var(--deriva) * .5), -170px) rotate(220deg); }
+    100% { opacity: 0; transform: translate(var(--deriva), 280px) rotate(720deg); }
+}
+@media (max-width: 400px) {
+    .aa-sorpresa-caselle span { width: 1.95rem; height: 2.3rem; font-size: 1.15rem; }
+    .aa-sorpresa-lettera { width: 2.6rem; height: 2.7rem; font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aa-sorpresa-caselle span, .aa-sorpresa-lettera, .aa-sorpresa-finale { animation: none !important; transition: none; }
 }

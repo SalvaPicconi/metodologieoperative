@@ -272,7 +272,13 @@ function disegnaCompiti(profilo, lavori) {
     if (!voci) return;
     const c = compitiVacanze;
     const t = Date.parse(`${c.scadenza}T12:00:00`);
-    $('aa-compiti-scadenza').textContent = Number.isFinite(t) ? `Da completare entro ${formatoScadenza.format(new Date(t))}` : '';
+    let scadenza = '';
+    if (Number.isFinite(t)) {
+        const giorni = Math.ceil((t - Date.now()) / 86400000);
+        const mancano = giorni > 1 ? ` · mancano ${giorni} giorni` : giorni === 1 ? ' · manca 1 giorno' : giorni === 0 ? ' · è oggi!' : '';
+        scadenza = `Entro ${formatoScadenza.format(new Date(t))}${mancano}`;
+    }
+    $('aa-compiti-scadenza').textContent = scadenza;
     $('aa-compiti-titolo').textContent = c.titolo || 'Compiti per le vacanze';
     $('aa-compiti-intro').textContent = c.introduzione || '';
     const elenco = $('aa-compiti-elenco');
@@ -290,10 +296,12 @@ function disegnaCompiti(profilo, lavori) {
         const nome = elemento('p', v.titolo, 'aa-lavoro-nome');
         const spiega = elemento('p', v.spiega || '', 'aa-compito-spiega');
         const stato = elemento('p', fatto ? `✔ ${statoLavoro(lavoro)}` : lavoro ? statoLavoro(lavoro) : 'Da iniziare',
-            fatto ? 'aa-compito-stato aa-compito-stato-fatto' : 'aa-compito-stato');
+            `aa-compito-stato ${fatto ? 'aa-compito-stato-fatto' : lavoro ? 'aa-compito-stato-corso' : ''}`);
         testo.append(nome, spiega, stato);
+        const numero = elemento('span', fatto ? '✔' : String(elenco.children.length + 1), 'aa-compito-numero');
+        numero.setAttribute('aria-hidden', 'true');
         const azioni = document.createElement('div');
-        azioni.className = 'aa-compito-azioni';
+        azioni.className = versioni.length > 1 ? 'aa-compito-azioni aa-compito-versioni' : 'aa-compito-azioni';
         for (const x of versioni) {
             const href = hrefPagina(x.pagina);
             if (!href) continue;
@@ -312,13 +320,135 @@ function disegnaCompiti(profilo, lavori) {
             if (!suo || suo.modificabile) a.addEventListener('click', () => AreaAlunni.preparaApertura(suo ? suo.id : null, percorso));
             azioni.append(a);
         }
-        li.append(testo, azioni);
+        li.append(numero, testo, azioni);
         elenco.append(li);
     }
-    $('aa-compiti-conto').textContent = `Hai completato ${fatti} ${fatti === 1 ? 'compito' : 'compiti'} su ${voci.length}.`;
+    $('aa-compiti-conto').textContent = `Hai completato ${fatti} ${fatti === 1 ? 'compito' : 'compiti'} su ${voci.length}`;
+    const quota = Math.round(100 * fatti / voci.length);
+    $('aa-compiti-anello').replaceChildren(anello(quota, `${fatti} compiti completati su ${voci.length}`, 64));
+    $('aa-compiti-incoraggia').textContent = fatti === voci.length ? 'Tutto fatto: complimenti! Controlla le correzioni quando arrivano.'
+        : fatti === 0 ? 'Comincia dal primo compito: un passo alla volta.'
+        : quota >= 50 ? 'Sei oltre la metà: continua così!' : 'Buon inizio: vai avanti con il prossimo compito.';
     const metodo = $('aa-compiti-metodo');
     for (const passo of (Array.isArray(c.metodo) ? c.metodo : [])) metodo.append(elemento('li', passo));
     mostra('aa-compiti', true);
+    sorpresaCompiti(profilo, voci);
+}
+
+// Giochino del primo ingresso (richiesta del docente, 23/12/2026): un anagramma con una parola chiave
+// dell'anno; risolto, gli auguri e poi il piano delle vacanze. Una volta per alunno e browser, si può saltare.
+const ANAGRAMMI = {
+    1: { parola: 'BISOGNO', indizio: 'Ciò che manca a una persona per stare bene: l’operatore parte sempre da qui.' },
+    2: { parola: 'BISOGNO', indizio: 'Ciò che manca a una persona per stare bene: l’operatore parte sempre da qui.' },
+    3: { parola: 'SERVIZIO', indizio: 'La risposta organizzata a un bisogno: per esempio il consultorio o il SerD.' },
+    4: { parola: 'BARRIERE', indizio: 'Ostacoli dell’ambiente che limitano la partecipazione della persona.' },
+    5: { parola: 'AUTONOMIA', indizio: 'Ciò che l’operatore aiuta a conservare: fare da sé nel proprio ambiente di vita.' }
+};
+
+function mescola(lettere) {
+    const a = [...lettere];
+    for (let k = 0; k < 20; k++) {
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        if (a.join('') !== lettere.join('')) break;
+    }
+    return a;
+}
+
+function sorpresaCompiti(profilo, voci) {
+    const chiave = `mo:compiti-vacanze-visti:${compitiVacanze.anno}:${String(profilo.classe).toLowerCase()}:${String(profilo.pseudonimo).toLowerCase()}`;
+    try { if (window.localStorage.getItem(chiave)) return; } catch { return; }
+    if (document.getElementById('aa-sorpresa')) return;
+    const gioco = ANAGRAMMI[Number(profilo.anno_corso)];
+    if (!gioco) return;
+    const fermo = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const parola = [...gioco.parola];
+
+    const dialogo = document.createElement('dialog');
+    dialogo.id = 'aa-sorpresa';
+    dialogo.className = 'aa-sorpresa';
+    dialogo.setAttribute('aria-labelledby', 'aa-sorpresa-titolo');
+    const salta = elemento('button', 'Salta', 'aa-sorpresa-salta');
+    salta.type = 'button';
+    const occhiello = elemento('p', '❄ Gioco di benvenuto', 'aa-sorpresa-occhiello');
+    const titolo = elemento('h2', 'Ricomponi la parola segreta');
+    titolo.id = 'aa-sorpresa-titolo';
+    const indizio = elemento('p', `Indizio: ${gioco.indizio}`, 'aa-sorpresa-indizio');
+    const caselle = elemento('div', null, 'aa-sorpresa-caselle');
+    caselle.setAttribute('aria-hidden', 'true');
+    const slot = parola.map(() => { const s = elemento('span', ''); caselle.append(s); return s; });
+    const stato = elemento('p', 'Tocca le lettere nell’ordine giusto.', 'aa-sorpresa-guida');
+    stato.setAttribute('aria-live', 'polite');
+    const tastiera = elemento('div', null, 'aa-sorpresa-lettere');
+    const finale = document.createElement('div');
+    finale.className = 'aa-sorpresa-finale';
+    finale.hidden = true;
+    finale.append(
+        elemento('p', '🎉 Bravo, ce l’hai fatta!', 'aa-sorpresa-bravo'),
+        elemento('p', 'Buone feste! Riposati, divertiti e passa del tempo con chi ti vuole bene.', 'aa-sorpresa-testo'),
+        elemento('p', `Per tenere allenata la mente ti aspettano ${voci.length} attività di Metodologie Operative, da fare con calma, una alla volta, entro il 7 gennaio.`, 'aa-sorpresa-testo'));
+    const vai = elemento('button', 'Vedi il mio piano per le vacanze', 'aa-sorpresa-vai');
+    vai.type = 'button';
+    finale.append(vai);
+    const coriandoli = elemento('div', null, 'aa-sorpresa-coriandoli');
+    coriandoli.setAttribute('aria-hidden', 'true');
+    dialogo.append(salta, occhiello, titolo, indizio, caselle, stato, tastiera, finale, coriandoli);
+    document.body.append(dialogo);
+
+    let pos = 0;
+    let errori = 0;
+    const tasti = mescola(parola).map(lettera => {
+        const b = elemento('button', lettera, 'aa-sorpresa-lettera');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Lettera ${lettera}`);
+        b.addEventListener('click', () => {
+            if (lettera !== parola[pos]) {
+                errori++;
+                b.classList.remove('aa-scuoti'); void b.offsetWidth; b.classList.add('aa-scuoti');
+                stato.textContent = errori >= 3 ? `Aiutino: la prossima lettera è «${parola[pos]}».` : 'Non è questa: prova un’altra lettera.';
+                return;
+            }
+            b.disabled = true;
+            b.classList.add('aa-usata');
+            slot[pos].textContent = lettera;
+            slot[pos].classList.add('aa-piena');
+            pos++;
+            errori = 0;
+            stato.textContent = pos < parola.length ? `Giusto! ${parola.length - pos} ${parola.length - pos === 1 ? 'lettera' : 'lettere'} ancora.` : `La parola è ${gioco.parola}!`;
+            if (pos === parola.length) vittoria();
+        });
+        tastiera.append(b);
+        return b;
+    });
+
+    function vittoria() {
+        caselle.classList.add('aa-vinto');
+        tastiera.hidden = true;
+        indizio.hidden = true;
+        const colori = ['#ec166c', '#ffd25e', '#8fe3c4', '#7b5cff', '#3b6a96', '#ff86b4'];
+        if (!fermo) for (let i = 0; i < 70; i++) {
+            const c = document.createElement('i');
+            c.style.left = `${Math.random() * 100}%`;
+            c.style.background = colori[i % colori.length];
+            c.style.animationDelay = `${Math.random() * .4}s`;
+            c.style.setProperty('--deriva', `${(Math.random() - .5) * 180}px`);
+            coriandoli.append(c);
+        }
+        setTimeout(() => { finale.hidden = false; vai.focus(); }, fermo ? 0 : 500);
+    }
+
+    const chiudi = () => {
+        try { window.localStorage.setItem(chiave, new Date().toISOString()); } catch { }
+        dialogo.close();
+        dialogo.remove();
+        $('aa-compiti').scrollIntoView({ behavior: fermo ? 'auto' : 'smooth', block: 'start' });
+        $('aa-compiti-titolo').setAttribute('tabindex', '-1');
+        $('aa-compiti-titolo').focus({ preventScroll: true });
+    };
+    vai.addEventListener('click', chiudi);
+    salta.addEventListener('click', chiudi);
+    dialogo.addEventListener('cancel', evento => { evento.preventDefault(); chiudi(); });
+    dialogo.showModal();
+    tasti[0].focus();
 }
 
 function mostra(id, visibile) { $(id).hidden = !visibile; }
@@ -338,6 +468,7 @@ function svuotaArea() {
     $('aa-saluto').textContent = 'I miei lavori';
     $('aa-compiti-elenco').replaceChildren();
     $('aa-compiti-metodo').replaceChildren();
+    $('aa-compiti-anello').replaceChildren();
     for (const id of ['aa-compiti', 'aa-animazione', 'aa-lezione-anzianita', 'aa-riprendi', 'aa-vuoto', 'aa-archivio', 'aa-competenze']) mostra(id, false);
     $('aa-comp-griglia').replaceChildren();
     messaggio('');
