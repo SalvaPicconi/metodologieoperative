@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come impara una macchina · Teoria</title>
+<meta name="description" content="Teoria per il terzo anno: apprendimento automatico, scorciatoie, dati e informazioni, intelligenza artificiale debole e forte, hardware e uso nei servizi.">
+<link rel="stylesheet" href="../../assets/materiale.css?v=20261024">
+<script src="../../assets/materiale.js?v=20261024" defer></script>
+<style>body .t-rosa .num,body .t-verde .num,body .indice .t-rosa a .n,body .indice .t-verde a .n{color:#fff}.rinvio{line-height:0;font-size:.72em;font-weight:700;margin-left:.1em}.rinvio a{padding:.3em .2em;text-decoration:none;color:#b30d4f}.rinvio a:hover,.rinvio a:focus-visible{text-decoration:underline}.rinvio a,.biblio li{scroll-margin-top:90px}.biblio ol{margin:0;padding-left:28px}.biblio li:target{background:#fff3c4}.rinvio a:target{background:#fff3c4}.domanda{font-family:inherit;font-size:1.18rem;font-weight:600;color:var(--color-primary);max-width:820px;margin:.2rem 0 1rem}</style>
+</head>
+<body data-tinta="acqua">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<div class="barra shell">
+<a href="../../terzo.html?uda=uda-3-1">← Materiali della UDA</a>
+<span class="sito">Metodologie Operative</span>
+</div>
+<main id="contenuto">
+<!-- obiettivi:qui -->
+<!-- obiettivi:inizio · generato da scripts/obiettivi.py dai programmi: non modificare a mano -->
+<details class="mo-obiettivi" id="mo-obiettivi"><summary class="mo-ob-tit">Obiettivi di apprendimento <span class="mo-ob-sub">competenza, abilità e conoscenze</span></summary><div class="mo-ob-corpo"><div class="mo-ob-uda"><p class="mo-ob-uda-tit">Terzo anno, UDA 1: Intelligenza artificiale e competenze digitali</p><p class="mo-ob-et">Competenza</p><p class="mo-ob-testo"><span class="mo-ob-cod">C10</span>Raccogliere, conservare, elaborare e trasmettere dati relativi alle attività professionali svolte ai fini del monitoraggio e della valutazione degli interventi e dei servizi utilizzando adeguati strumenti informativi in condizioni di sicurezza e affidabilità delle fonti utilizzate.</p><p class="mo-ob-nota">Traguardo dell'anno: Attuare tecniche di raccolta ed elaborazione di dati relativi a realtà sociali, socio-sanitarie e attinenti la gestione dei servizi, utilizzando sistemi di protezione e trasmissione dati</p><p class="mo-ob-et">Abilità</p><ul class="mo-ob-lista"><li>Utilizzare forme di comunicazione coerenti all'ambito professionale e alla situazione specifica</li><li>Identificare nei fenomeni sociali i comportamenti prevalenti dei diversi soggetti</li></ul><p class="mo-ob-et">Conoscenze</p><ul class="mo-ob-lista"><li>Metodi e strumenti di osservazione e documentazione utilizzati nei servizi sociali</li></ul></div></div></details>
+<style>
+details.mo-obiettivi{box-sizing:border-box;max-width:min(900px,calc(100% - 1.5rem));margin:1rem auto;padding:0;background:#fff;border:1px solid #e3e6ee;border-left:6px solid #ec166c;border-radius:12px;color:#1e293b;font-size:1rem;line-height:1.5;text-align:left}
+details.mo-obiettivi>summary.mo-ob-tit{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;padding:.75rem 1rem;margin:0;font-weight:700;font-size:1.05rem;color:#17385a;background:none;border:0}
+details.mo-obiettivi>summary.mo-ob-tit::-webkit-details-marker{display:none}
+details.mo-obiettivi>summary.mo-ob-tit::before{content:"▸";color:#d6105f;font-size:.9em}
+details.mo-obiettivi[open]>summary.mo-ob-tit::before{content:"▾"}
+details.mo-obiettivi .mo-ob-sub{font-weight:400;font-size:.9rem;color:#475569}
+details.mo-obiettivi .mo-ob-corpo{padding:0 1rem .8rem}
+details.mo-obiettivi .mo-ob-uda{border-top:1px solid #e3e6ee;padding:.6rem 0 .2rem}
+details.mo-obiettivi .mo-ob-uda-tit{margin:.2rem 0 .5rem;font-weight:700;color:#d6105f;font-size:.95rem}
+details.mo-obiettivi .mo-ob-et{margin:.6rem 0 .2rem;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#17385a}
+details.mo-obiettivi .mo-ob-testo{margin:.1rem 0}
+details.mo-obiettivi .mo-ob-nota{margin:.2rem 0;color:#475569;font-size:.92rem}
+details.mo-obiettivi ul.mo-ob-lista{margin:.2rem 0 .3rem;padding-left:1.3rem}
+details.mo-obiettivi ul.mo-ob-lista li{margin:.15rem 0}
+details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-right:.3rem;padding:0 .35rem;border-radius:999px;background:#ec166c;color:#fff;font-weight:700;font-size:.85rem;text-align:center}
+@media print{details.mo-obiettivi{break-inside:avoid}details.mo-obiettivi .mo-ob-corpo{display:block}}
+</style>
+<!-- obiettivi:fine --><header class="shell"><div class="testata testata--banda">
+<p class="occhiello">Terzo anno · UDA 1 · Teoria</p>
+<h1>Come impara una macchina</h1>
+<p class="lead">Perché un pennarello può ingannare un programma, che cosa sparisce dai dati e che cosa resta a chi lavora con le persone.</p>
+</div></header>
+<nav class="indice" aria-label="Argomenti"><ol class="shell">
+<li class="t-rosa"><a href="#regole"><span class="n">1</span>Come impara</a></li>
+<li class="t-lime"><a href="#scorciatoia"><span class="n">2</span>La scorciatoia</a></li>
+<li class="t-verde"><a href="#dati"><span class="n">3</span>I dati</a></li>
+<li class="t-acqua"><a href="#forte"><span class="n">4</span>Debole e forte</a></li>
+<li class="t-rosa"><a href="#copia"><span class="n">5</span>La fotocopia</a></li>
+<li class="t-lime"><a href="#volti"><span class="n">6</span>I volti</a></li>
+<li class="t-verde"><a href="#servizi"><span class="n">7</span>Nei servizi</a></li>
+<li class="t-acqua"><a href="#ferro"><span class="n">8</span>L'hardware</a></li>
+<li class="t-rosa"><a href="#sintesi"><span class="n">9</span>Da ricordare</a></li>
+</ol></nav>
+<div class="shell">
+<section class="sezione t-rosa" id="regole">
+<h2><span class="num">1</span>Regole o esempi</h2>
+<p class="domanda">Come spieghi a una macchina che cos'è un gatto?</p>
+<p>Primo modo: scrivi le regole. Quattro zampe, baffi, coda. Poi arriva un gatto senza coda, un gatto in una scatola, un cane con i baffi. Le regole non finiscono mai.</p>
+<p>Secondo modo: <strong>le mostri centomila foto</strong> e per ognuna dici «gatto» o «non gatto». La macchina prova, sbaglia, si corregge. È l'<dfn>apprendimento automatico</dfn>, in inglese <em>machine learning</em>.</p>
+<ol class="passi">
+<li><b>Vede un esempio</b>Una foto.</li>
+<li><b>Prova</b>«Gatto, al 60 per cento».</li>
+<li><b>Riceve la risposta</b>Era un cane.</li>
+<li><b>Si corregge</b>Cambia di poco i suoi numeri. E ricomincia.</li>
+</ol>
+<p>L'idea ha quasi settant'anni: nel 1958 lo psicologo Frank Rosenblatt descrisse una macchina che imparava così, ispirata ai neuroni<sup class="rinvio"><a id="rif-1" href="#nota-1" aria-label="Nota 1">1</a></sup>. Quando gli strati di questi «neuroni» artificiali sono molti, si parla di <dfn>apprendimento profondo</dfn>. Mancavano due cose, arrivate dopo: tantissimi dati e computer velocissimi.</p>
+</section>
+<section class="sezione t-lime" id="scorciatoia">
+<h2><span class="num">2</span>Il pennarello viola</h2>
+<p>Un programma riconosceva i tumori della pelle molto bene, quasi come uno specialista. Alcuni ricercatori presero 130 macchie, quasi tutte <strong>benigne</strong>, e vi tracciarono accanto un segno con il pennarello viola dei chirurghi. La pelle era la stessa.</p>
+<div class="confronto">
+<div class="t-verde"><h3>Senza segno</h3><p>Su 100 macchie benigne ne giudicava innocue <strong>84</strong>.</p></div>
+<div class="t-rosa"><h3>Con il segno viola</h3><p>Ne giudicava innocue solo <strong>46</strong>. Le altre, per lui, erano sospette<sup class="rinvio"><a id="rif-2" href="#nota-2" aria-label="Nota 2">2</a></sup>.</p></div>
+</div>
+<p>Che cosa era successo? I medici segnano con il pennarello le macchie che li preoccupano. Nelle foto usate per l'addestramento, probabilmente, <strong>il viola compariva spesso accanto ai tumori</strong>. La macchina aveva trovato una scorciatoia.</p>
+<p>Un altro programma doveva trovare la polmonite nelle radiografie. Sapeva riconoscere anche <strong>da quale ospedale</strong> veniva l'immagine. E poiché in uno degli ospedali i malati di polmonite erano molti di più, quell'indizio bastava a fare una buona figura. Con radiografie di altri ospedali spesso andava peggio<sup class="rinvio"><a id="rif-3" href="#nota-3" aria-label="Nota 3">3</a></sup>.</p>
+<div class="in-breve"><p><strong>Che cosa cambia per l'operatore.</strong> La macchina non impara ciò che volevi insegnarle. Impara ciò che funziona negli esempi che le hai dato. Se un programma ti dà un consiglio, chiedi su chi è stato provato: su persone come quelle del tuo servizio?</p></div>
+</section>
+<section class="sezione t-verde" id="dati">
+<h2><span class="num">3</span>Un dato non è un'informazione</h2>
+<div class="tabella-wrap"><table class="tabella"><thead><tr><th>Passaggio</th><th>Esempio</th><th>Chi lo fa</th></tr></thead><tbody>
+<tr><th scope="row">Dato</th><td>38,2</td><td>Il termometro</td></tr>
+<tr><th scope="row">Informazione</th><td>Ieri sera Maria aveva 38,2 di febbre</td><td>Chi sa di chi e di quando si parla</td></tr>
+<tr><th scope="row">Conoscenza</th><td>Maria, quando ha la febbre, si confonde e può cadere</td><td>Chi la conosce</td></tr>
+<tr><th scope="row">Decisione</th><td>Stanotte qualcuno passa ogni due ore</td><td>Una persona, che ne risponde</td></tr>
+</tbody></table></div>
+<p>Un computer è fortissimo nella prima riga, bravo nella seconda. Nella terza ha bisogno di qualcuno che scriva ciò che sa. L'ultima <strong>non è sua</strong>.</p>
+<h3>I dati hanno forme diverse</h3>
+<ul>
+<li><strong>In tabella:</strong> età, date, presenze. Facili da contare.</li>
+<li><strong>Liberi:</strong> una foto, una voce, il diario di un turno. Dicono di più e sono più difficili da trattare.</li>
+<li><strong>Assenti:</strong> chi non è mai venuto al servizio. Non compare da nessuna parte, e per la macchina <strong>non esiste</strong>.</li>
+</ul>
+</section>
+<section class="sezione t-acqua" id="forte">
+<h2><span class="num">4</span>Debole e forte</h2>
+<p>Quella che usiamo è <dfn>intelligenza artificiale debole</dfn>: svolge compiti che, fatti da noi, richiedono intelligenza. Quella <dfn>forte</dfn> avrebbe una mente: capirebbe e proverebbe qualcosa. Per ora esiste nei film e nelle discussioni dei filosofi.</p>
+<p>I due nomi vengono da un articolo del 1980. L'autore, John Searle, propose un esperimento da fare con l'immaginazione<sup class="rinvio"><a id="rif-4" href="#nota-4" aria-label="Nota 4">4</a></sup>.</p>
+<div class="esempio"><p><strong>La stanza cinese.</strong> Sei chiuso in una stanza. Da una fessura arrivano biglietti in cinese, che non conosci. Hai un libro enorme di istruzioni: «Se vedi questi segni, rispondi con questi altri». Le tue risposte sono perfette. Chi sta fuori è sicuro che tu sappia il cinese. Lo sai?</p></div>
+<p>Secondo Searle no: <strong>maneggiare i segni non è capire</strong>. Altri rispondono che, se tutto il sistema si comporta come chi capisce, allora in un certo senso capisce. La discussione è ancora aperta. Tu da che parte stai, e perché?</p>
+</section>
+<section class="sezione t-rosa" id="copia">
+<h2><span class="num">5</span>La fotocopia della fotocopia</h2>
+<p>Le macchine imparano dai testi che trovano in rete. Ma la rete si riempie di testi <strong>scritti da macchine</strong>. Che cosa succede se una generazione impara dalla precedente?</p>
+<p>Alcuni ricercatori hanno provato. A ogni passaggio sparivano <strong>le cose rare</strong>: le parole insolite, i casi particolari. Restava una media sempre più povera<sup class="rinvio"><a id="rif-5" href="#nota-5" aria-label="Nota 5">5</a></sup>. Come una fotocopia fatta da una fotocopia.</p>
+<p>Per chi lavora nel sociale non è un dettaglio. Le persone che segui sono spesso <strong>il caso raro</strong>: la malattia poco nota, la famiglia che non assomiglia alle altre, il sardo parlato in casa. Quello che scrivi tu, dopo aver visto davvero, diventa più prezioso e non meno.</p>
+</section>
+<section class="sezione t-lime" id="volti">
+<h2><span class="num">6</span>Questa persona non esiste</h2>
+<p class="domanda">Sai distinguere un volto vero da uno inventato?</p>
+<p>Con i volti creati al computer, chi non è allenato fa in media <strong>peggio che tirando a caso</strong>: scambia per veri proprio quelli finti. C'è una buona notizia: con cinque minuti di allenamento, che insegnano dove guardare, si migliora<sup class="rinvio"><a id="rif-6" href="#nota-6" aria-label="Nota 6">6</a></sup>.</p>
+<p>Però i programmi cambiano in fretta, e l'indizio di oggi domani non vale più. Il controllo più solido non è guardare meglio la foto. È <strong>chiedersi da dove viene</strong>.</p>
+<div class="attenzione"><p><strong>«Nonna, sono io, ho avuto un incidente, mi servono soldi.»</strong> Oggi anche una voce si può imitare. Una difesa semplice, da spiegare alle famiglie: chiudere la telefonata e richiamare il numero che si conosce. E una parola segreta, decisa insieme.</p></div>
+</section>
+<section class="sezione t-verde" id="servizi">
+<h2><span class="num">7</span>Che cosa può fare in un servizio</h2>
+<div class="tabella-wrap"><table class="tabella"><thead><tr><th>Compito</th><th>Può aiutare</th><th>Che cosa resta a noi</th></tr></thead><tbody>
+<tr><th scope="row">Riscrivere un avviso in parole semplici</th><td>Sì, bene</td><td>Controllare date, luoghi, diritti</td></tr>
+<tr><th scope="row">Tradurre per una famiglia</th><td>Sì, per le cose pratiche</td><td>Un mediatore, quando si parla di salute o di figli</td></tr>
+<tr><th scope="row">Sottotitoli e lettura ad alta voce</th><td>Sì: per molte persone è autonomia</td><td>Chiedere se è ciò che vogliono</td></tr>
+<tr><th scope="row">Inventare un'attività</th><td>Dà idee, spesso banali</td><td>Conoscere il gruppo</td></tr>
+<tr><th scope="row">Dire chi ha più bisogno di aiuto</th><td>No, non da sola</td><td>Decidere, spiegare, risponderne</td></tr>
+<tr><th scope="row">Tenere compagnia</th><td>Può distrarre</td><td>Accorgersi che oggi qualcosa non va</td></tr>
+</tbody></table></div>
+<h3>La nota di trasparenza</h3>
+<p>In fondo a un materiale per il pubblico bastano quattro righe: <strong>quale strumento</strong> hai usato, <strong>per che cosa</strong>, <strong>che cosa hai controllato e dove</strong>, <strong>chi ne risponde</strong>. Con nome e data.</p>
+</section>
+<section class="sezione t-acqua" id="ferro">
+<h2><span class="num">8</span>La nuvola è fatta di ferro</h2>
+<p>Si dice «sta nel cloud», nella nuvola. In realtà sta in capannoni pieni di computer, che chiedono energia e vanno raffreddati.</p>
+<div class="tabella-wrap"><table class="tabella"><thead><tr><th>Pezzo</th><th>A che cosa serve</th><th>Se fosse una cucina</th></tr></thead><tbody>
+<tr><th scope="row">Processore</th><td>Esegue i calcoli, uno dopo l'altro, molto in fretta</td><td>Un cuoco bravissimo</td></tr>
+<tr><th scope="row">Scheda grafica</th><td>Fa migliaia di calcoli semplici insieme. Nata per i videogiochi, oggi addestra le macchine</td><td>Mille aiutanti che pelano patate</td></tr>
+<tr><th scope="row">Memoria di lavoro</th><td>Tiene ciò che serve adesso</td><td>Il piano della cucina</td></tr>
+<tr><th scope="row">Disco</th><td>Conserva i dati</td><td>La dispensa</td></tr>
+<tr><th scope="row">Rete</th><td>Fa arrivare la domanda e tornare la risposta</td><td>I camerieri</td></tr>
+</tbody></table></div>
+<p>Senza rete quasi nessuno di questi strumenti risponde. Un servizio che si affida solo a loro deve sapere <strong>che cosa fa il giorno in cui la rete non c'è</strong>.</p>
+</section>
+<section class="sezione t-rosa" id="sintesi">
+<h2><span class="num">9</span>Da ricordare</h2>
+<ol>
+<li>La macchina impara dagli esempi, non dalle spiegazioni.</li>
+<li>Può imparare una scorciatoia: il pennarello invece della malattia.</li>
+<li>Chi manca nei dati, per la macchina non esiste.</li>
+<li>Dato, informazione, conoscenza, decisione: l'ultima è di una persona.</li>
+<li>Le macchine perdono i casi rari. Noi lavoriamo con quelli.</li>
+<li>Per una foto o una voce, chiediti da dove viene.</li>
+<li>Se hai usato uno strumento, scrivilo e firma i controlli.</li>
+</ol>
+<div class="esempio"><p><strong>Adesso tocca a te.</strong> Continua con <a href="../ai/definitivo%20percorso_ia_completo_6fasi.html">Il percorso sull'intelligenza artificiale in sei fasi</a>.</p></div>
+</section>
+<!-- NOTE, BIBLIOGRAFIA E SITOGRAFIA -->
+<style>
+.biblio{max-width:980px;margin:32px auto;padding:22px 24px;background:#fff;color:#17385a;border:1px solid #d5dde6;border-radius:12px;font-size:.92rem;line-height:1.55}
+.biblio h2{font-size:1.3rem;margin:0 0 6px;color:#17385a}.biblio h3{font-size:1.02rem;margin:16px 0 6px;color:#17385a}
+.biblio ul{margin:0;padding-left:20px}.biblio li{margin:0 0 7px;overflow-wrap:anywhere}.biblio a{color:#1b5e8c;text-decoration:underline}
+</style>
+<section class="biblio" id="note" aria-labelledby="titolo-note">
+<h2 id="titolo-note">Note</h2>
+<ol>
+<li id="nota-1"><a href="#f-ros">Rosenblatt, 1958</a>. <a class="torna" href="#rif-1" aria-label="Torna al testo, nota 1">↩</a></li>
+<li id="nota-2"><a href="#f-win">Winkler e altri, 2019</a>: 130 macchie della pelle, 107 benigne e 23 melanomi. <a class="torna" href="#rif-2" aria-label="Torna al testo, nota 2">↩</a></li>
+<li id="nota-3"><a href="#f-zec">Zech e altri, 2018</a>: 158.323 radiografie. <a class="torna" href="#rif-3" aria-label="Torna al testo, nota 3">↩</a></li>
+<li id="nota-4"><a href="#f-sea">Searle, 1980</a>. È sua la distinzione fra intelligenza artificiale «debole» e «forte». <a class="torna" href="#rif-4" aria-label="Torna al testo, nota 4">↩</a></li>
+<li id="nota-5"><a href="#f-shu">Shumailov e altri, 2024</a>. <a class="torna" href="#rif-5" aria-label="Torna al testo, nota 5">↩</a></li>
+<li id="nota-6"><a href="#f-gra">Gray e altri, 2025</a>: 664 persone; volti creati con un tipo di programma chiamato GAN. <a class="torna" href="#rif-6" aria-label="Torna al testo, nota 6">↩</a></li>
+</ol>
+</section>
+<section class="biblio" id="bibliografia" aria-labelledby="titolo-bibliografia">
+<h2 id="titolo-bibliografia">Bibliografia e sitografia</h2>
+<h3>Bibliografia e siti</h3>
+<ul>
+<li id="f-gra">Gray, K. L. H., Davis, J. P., Bunce, C., Noyes, E., e Ritchie, K. L. (2025). Training human super-recognizers’ detection and discrimination of AI-generated faces [Addestrare persone con eccezionale capacità di riconoscere i volti a individuare e distinguere i volti generati dall’intelligenza artificiale]. <cite>Royal Society Open Science</cite>, 12(11), 250921. <a href="https://doi.org/10.1098/rsos.250921" target="_blank" rel="noopener">https://doi.org/10.1098/rsos.250921</a></li>
+<li id="f-ros">Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain [Il percettrone: un modello probabilistico per la conservazione e l’organizzazione delle informazioni nel cervello]. <cite>Psychological Review</cite>, 65(6), 386-408. <a href="https://doi.org/10.1037/h0042519" target="_blank" rel="noopener">https://doi.org/10.1037/h0042519</a></li>
+<li id="f-sea">Searle, J. R. (1980). Minds, brains, and programs [Menti, cervelli e programmi]. <cite>Behavioral and Brain Sciences</cite>, 3(3), 417-424. <a href="https://doi.org/10.1017/S0140525X00005756" target="_blank" rel="noopener">https://doi.org/10.1017/S0140525X00005756</a></li>
+<li id="f-shu">Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., e Gal, Y. (2024). AI models collapse when trained on recursively generated data [I modelli di intelligenza artificiale collassano se vengono addestrati su dati generati da altri modelli]. <cite>Nature</cite>, 631(8022), 755-759. <a href="https://doi.org/10.1038/s41586-024-07566-y" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-024-07566-y</a></li>
+<li id="f-win">Winkler, J. K., Fink, C., Toberer, F., Enk, A., Deinlein, T., Hofmann-Wellenhof, R., e altri (2019). Association between surgical skin markings in dermoscopic images and diagnostic performance of a deep learning convolutional neural network for melanoma recognition [Associazione fra segni chirurgici sulla pelle nelle immagini dermoscopiche e prestazioni diagnostiche di una rete neurale profonda per il riconoscimento del melanoma]. <cite>JAMA Dermatology</cite>, 155(10), 1135-1141. <a href="https://doi.org/10.1001/jamadermatol.2019.1735" target="_blank" rel="noopener">https://doi.org/10.1001/jamadermatol.2019.1735</a></li>
+<li id="f-zec">Zech, J. R., Badgeley, M. A., Liu, M., Costa, A. B., Titano, J. J., e Oermann, E. K. (2018). Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study [Capacità variabile di generalizzare di un modello di apprendimento profondo per individuare la polmonite nelle radiografie del torace: uno studio trasversale]. <cite>PLoS Medicine</cite>, 15(11), e1002683. <a href="https://doi.org/10.1371/journal.pmed.1002683" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pmed.1002683</a></li>
+</ul>
+<p>Fonti consultate in rete il 24 dicembre 2026. Tra parentesi quadre, la traduzione dei titoli.</p>
+</section>
+<footer class="piede">
+<p>Metodologie Operative · Come impara una macchina, teoria</p>
+<a href="#contenuto">Torna all'inizio</a>
+</footer>
+</div>
+</main>
+</body>
+</html>
