@@ -40,11 +40,9 @@ LIVELLI = [
         ("Orientamento", "orientamento.html"),
         ("Glossario", "glossario.html"),
     ]),
-    # Prima gli strumenti di ogni giorno, poi la programmazione.
+    # Correzione e valutazione si aprono dall'Area docente: qui solo l'ingresso e la programmazione.
     ("Docente", "docente", "tendina", [
         ("Area docente", "area_docente.html"),
-        ("Correzione verifiche e compiti", "verifiche_correzione.html"),
-        ("Valutazione artefatti", "valutazione-artefatti.html"),
         ("Programmi SSAS", "programmi.html"),
         ("Programmazione individuale", "programmazione.html"),
         ("Programmazione condivisa", "programmi-carola.html"),
@@ -59,6 +57,8 @@ ALIAS = {
     "lab_animazione.html": ("laboratorio.html", "Animazione ludico-ricreativa"),
     "percorso_quinquennale_ssas.html": ("laboratorio.html", "La strada delle competenze"),
     "percorso_quinquennale_gruppo.html": ("laboratorio.html", "Scheda del gruppo SSAS"),
+    "verifiche_correzione.html": ("area_docente.html", "Correzione verifiche e compiti"),
+    "valutazione-artefatti.html": ("area_docente.html", "Valutazione artefatti"),
     "stroop_statistiche.html": ("area_docente.html", "Statistiche Test di Stroop"),
 }
 

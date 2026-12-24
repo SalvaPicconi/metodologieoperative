@@ -84,10 +84,10 @@ Tre livelli, in quest'ordine, sia in home sia nel menu:
 1. **Le classi** — `biennio.html`, `terzo.html`, `quarto.html`, `quinto.html`, direttamente nella barra;
 2. **Metodi e laboratori** (tendina) — laboratorio, lezioni partecipate, peer tutoring, compresenza,
    intelligenza artificiale, educazione civica, orientamento, glossario;
-3. **Docente** (tendina) — area docente, correzione verifiche e compiti, valutazione artefatti,
-   programmi SSAS, programmazione individuale, programmazione condivisa (`programmi-carola.html`). Gli strumenti di ogni giorno
-   vengono prima della programmazione. La pagina `anno-di-prova.html` resta nel sito ma fuori da menu e
-   home (24 ottobre 2026).
+3. **Docente** (tendina) — area docente, programmi SSAS, programmazione individuale, programmazione
+   condivisa (`programmi-carola.html`). Correzione verifiche e compiti e valutazione artefatti si aprono
+   **solo dall'Area docente**, fuori da menu e home (decisione del titolare, 24 dicembre 2026). La pagina
+   `anno-di-prova.html` resta nel sito ma fuori da menu e home (24 ottobre 2026).
 
 Ogni pagina anno elenca **tutti** i materiali delle sue UDA, anche quelli che vivono in una sezione
 trasversale (Laboratorio, Intelligenza artificiale, Compresenza): in `materiali.json` la stessa voce si

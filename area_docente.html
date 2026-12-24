@@ -6,7 +6,7 @@
     <title>Area docente · Metodologie Operative</title>
     <meta name="description" content="Pannello di controllo per monitorare i progressi degli studenti nelle attività di Metodologie Operative.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/area-docente.css?v=20261219">
+    <link rel="stylesheet" href="assets/area-docente.css?v=20261224">
     <link rel="stylesheet" href="assets/quadro-uda9.css?v=20261214">
 </head>
 <body>
@@ -46,8 +46,6 @@
             <li class="nav-group"><a href="index.html#docente" class="active">Docente</a>
                 <ul class="nav-sub">
                     <li><a href="area_docente.html" class="active" aria-current="page">Area docente</a></li>
-                    <li><a href="verifiche_correzione.html">Correzione verifiche e compiti</a></li>
-                    <li><a href="valutazione-artefatti.html">Valutazione artefatti</a></li>
                     <li><a href="programmi.html">Programmi SSAS</a></li>
                     <li><a href="programmazione.html">Programmazione individuale</a></li>
                     <li><a href="programmi-carola.html">Programmazione condivisa</a></li>
@@ -59,7 +57,7 @@
     <div class="briciole" role="navigation" aria-label="Sei qui">
         <div class="container">
             <p class="briciole-percorso"><a href="index.html">Home</a><span class="briciole-sep" aria-hidden="true">›</span><a href="index.html#docente">Docente</a><span class="briciole-sep" aria-hidden="true">›</span><span aria-current="page">Area docente</span></p>
-            <p class="briciole-vicini"><a href="verifiche_correzione.html" rel="next">Correzione verifiche e compiti →</a></p>
+            <p class="briciole-vicini"><a href="programmi.html" rel="next">Programmi SSAS →</a></p>
         </div>
     </div>
     <script src="assets/nav.js?v=20261024" defer></script>
@@ -87,6 +85,10 @@
                 </div>
 
                 <div id="docente-dashboard-content" class="hidden">
+                    <div class="docente-scorciatoie" role="navigation" aria-label="Vai a">
+                        <a href="#strumenti-valutare">Correggere e valutare</a>
+                        <a href="#strumenti-programmare">Programmare</a>
+                    </div>
                     <section id="dashboard-dialoghi" class="docente-panel docente-dialoghi" aria-labelledby="dashboard-dialoghi-title" hidden>
                         <h3 id="dashboard-dialoghi-title" tabindex="-1">Domande degli alunni sulle correzioni</h3>
                         <p>Gli alunni possono commentare o chiedere una spiegazione sotto ogni correzione. Il correttore automatico risponde subito; qui leggi tutto e rispondi tu.</p>
@@ -231,6 +233,31 @@
 
                     <section class="docente-tools" aria-labelledby="dashboard-tools-title">
                         <h2 id="dashboard-tools-title">Strumenti del docente</h2>
+                        <h3 id="strumenti-valutare" tabindex="-1">Correggere e valutare</h3>
+                        <div class="docente-tool-list">
+                            <a class="docente-tool" href="verifiche_correzione.html">
+                                <strong>Correzione verifiche e compiti</strong>
+                                <span>Scegli prova e classe, commenta le risposte e dai il voto</span>
+                            </a>
+                            <a class="docente-tool" href="valutazione-artefatti.html">
+                                <strong>Valutazione artefatti</strong>
+                                <span>Rubriche e voti per manufatti e attività di laboratorio</span>
+                            </a>
+                            <a class="docente-tool" href="stroop_statistiche.html">
+                                <strong>Statistiche Stroop</strong>
+                                <span>Analisi dei risultati e confronti</span>
+                            </a>
+                        </div>
+                        <p class="docente-diretti"><strong>Vai subito a:</strong>
+                            <a href="materiali/biennio/verifica-operatore-terza.html?docente=1">L’operatore sociale (terzo)</a>
+                            <a href="verifiche_correzione.html?verifica=sommativa-biennio">Sommativa biennio</a>
+                            <a href="verifiche_correzione.html?verifica=sommativa-terzo">Sommativa terzo</a>
+                            <a href="verifiche_correzione.html?verifica=sommativa-quarto">Sommativa quarto</a>
+                            <a href="verifiche_correzione.html?verifica=verifica-ia">Intelligenza artificiale</a>
+                            <a href="verifiche_correzione.html?verifica=compito-dossier-ada">Dossier di Ada (quinto)</a>
+                            <a href="verifiche_correzione.html?verifica=compito-ripasso-terzo">Ripasso (terzo)</a>
+                        </p>
+                        <h3 id="strumenti-programmare" tabindex="-1">Programmare</h3>
                         <div class="docente-tool-list">
                             <a class="docente-tool" href="programmi.html">
                                 <strong>Programmi SSAS</strong>
@@ -244,41 +271,12 @@
                                 <strong>Programmazione individuale</strong>
                                 <span>Componi il piano della classe e scaricalo in Word</span>
                             </a>
-                            <a class="docente-tool" href="materiali/biennio/verifica-operatore-terza.html?docente=1">
-                                <strong>Correggi la verifica «L’operatore sociale»</strong>
-                                <span>Terzo anno · Elaborati delle versioni A e B</span>
-                            </a>
-                            <a class="docente-tool" href="verifiche_correzione.html?verifica=sommativa-biennio">
-                                <strong>Correggi la verifica sommativa · biennio</strong>
-                                <span>Primo quadrimestre · elaborati, punti per sezione, voto e restituzione</span>
-                            </a>
-                            <a class="docente-tool" href="verifiche_correzione.html?verifica=sommativa-terzo">
-                                <strong>Correggi la verifica sommativa · terzo anno</strong>
-                                <span>Primo quadrimestre · elaborati, punti per sezione, voto e restituzione</span>
-                            </a>
-                            <a class="docente-tool" href="verifiche_correzione.html?verifica=sommativa-quarto">
-                                <strong>Correggi la verifica sommativa · quarto anno</strong>
-                                <span>Primo quadrimestre · elaborati, punti per sezione, voto e restituzione</span>
-                            </a>
-                            <a class="docente-tool" href="verifiche_correzione.html?verifica=verifica-ia">
-                                <strong>Correggi la verifica sull’intelligenza artificiale</strong>
-                                <span>Elaborati, punti per parte, voto e restituzione</span>
-                            </a>
+                        </div>
+                        <h3 id="strumenti-presentare" tabindex="-1">Presentare in classe</h3>
+                        <div class="docente-tool-list">
                             <a class="docente-tool" href="materiali/quinto/anzianita-societa-welfare.html">
                                 <strong>Presentazione docente · UDA 9</strong>
                                 <span>Quinto anno · Anzianità, società e welfare</span>
-                            </a>
-                            <a class="docente-tool" href="verifiche_correzione.html?verifica=compito-dossier-ada">
-                                <strong>Correggi il dossier di Ada</strong>
-                                <span>Quinto anno · consegne, rubrica e correzione assistita</span>
-                            </a>
-                            <a class="docente-tool" href="verifiche_correzione.html?verifica=compito-ripasso-terzo">
-                                <strong>Correggi i compiti</strong>
-                                <span>Attività svolte online · commento per ogni risposta, voto in decimi e restituzione</span>
-                            </a>
-                            <a class="docente-tool" href="stroop_statistiche.html">
-                                <strong>Apri le statistiche Stroop</strong>
-                                <span>Analisi dei risultati e confronti</span>
                             </a>
                         </div>
                     </section>
