@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-24** · Claude · Le tre verifiche sommative e quella sull’intelligenza artificiale non mostrano più password e domande nel codice della pagina: il docente le apre e le chiude dall’Area docente, con una password nuova.
 - **2026-12-24** · Claude · Dopo 10 password docente sbagliate in 15 minuti l’accesso si blocca davvero, solo per la connessione da cui arrivano. Le statistiche del test di Stroop si aprono con l’accesso docente e non più con una password scritta nella pagina. (f640a62, run 51575758953)
 - **2026-12-24** · Claude · Correzione verifiche e compiti e Valutazione artefatti si aprono dall’Area docente, non più da home e menu; gli strumenti del docente sono in tre gruppi. Nei Programmi le istruzioni sono chiuse e filtri e UDA vengono prima. (7e76795, run 51572500046)
 - **2026-12-24** · Claude · Sezione Laboratorio riordinata: si sceglie prima la classe (prima e seconda sotto «Biennio», poi terza, quarta e quinta), poi l’UDA e infine l’attività. Aggiunti il laboratorio sull’area anziani in quinta e «Servizi in giallo» in terza. (8fff077, run 51552903551)
