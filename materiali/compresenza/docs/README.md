@@ -122,10 +122,9 @@ Aggiungi un link dalla tua pagina `compresenza.html`:
 
 #### Accesso alle Statistiche
 
-1. Vai alla sezione "Casi Clinici"
-2. Clicca su "Visualizza Statistiche Classe"
-3. Inserisci la password: `metodologie2024` o `picconi`
-4. Visualizza:
+1. Entra nell'Area docente del sito
+2. Apri le statistiche del test di Stroop
+3. Visualizza:
    - Numero totale partecipanti
    - Punteggi medi classe
    - Grafici distribuzione
@@ -148,15 +147,9 @@ I dati sono salvati in `localStorage` del browser. Per analisi avanzate:
 
 ## ⚙️ Configurazione Avanzata
 
-### Cambio Password Statistiche
+### Password delle statistiche
 
-Modifica in `js/stroop-test.js` alla riga ~580:
-
-```javascript
-if (password === 'TUA_NUOVA_PASSWORD') {
-    // ...
-}
-```
+È quella dell'Area docente: si cambia da lì, con «Cambia password». Nel codice non va mai scritta una password.
 
 ### Integrazione Google Sheets (Opzionale)
 

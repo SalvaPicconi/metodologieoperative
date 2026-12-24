@@ -28,6 +28,7 @@
 --   progress_carica(p_student_code, p_page_path) → jsonb
 --   progress_salva(p_class_code, p_student_code, p_page_path, p_data) → void
 --   progress_docente_accesso(p_password) → (token, scade_il)
+--     (dal 24/12/2026 vale la versione in migrations/20261224120000_blocco_tentativi_docente.sql)
 --   progress_docente_esci(p_token)
 --   progress_docente_elenco(p_token, p_limite) → id, class_code, student_code, page_path, updated_at, meta
 --   progress_docente_elenco_con_anno(p_token, p_limite) → stesso elenco con school_year

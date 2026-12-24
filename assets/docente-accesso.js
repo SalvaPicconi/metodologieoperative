@@ -69,7 +69,12 @@
     async function accedi(password) {
         const righe = await rpc('progress_docente_accesso', { p_password: String(password || '') });
         const riga = Array.isArray(righe) ? righe[0] : righe;
-        if (!riga || !riga.token) throw new Error('Accesso non riuscito');
+        if (!riga || !riga.token) {
+            // Nessuna riga = password sbagliata: un errore del database annullerebbe il conto dei tentativi.
+            const errore = new Error('password non corretta');
+            errore.code = '28P01';
+            throw errore;
+        }
         try { localStorage.setItem(TOKEN_KEY, JSON.stringify({ token: riga.token, scade: riga.scade_il })); } catch { }
         return true;
     }

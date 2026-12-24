@@ -596,109 +596,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
             <div class="final-actions">
                 <button id="btn-restart-from-cases" class="btn btn-primary">🔄 Ripeti il Test</button>
-                <button id="btn-view-class-stats" class="btn btn-secondary">📊 Statistiche della classe</button>
-            </div>
-        </section>
-
-        <!-- Sezione Statistiche Classe (Protetta) -->
-        <section id="class-stats" class="section class-stats-section hidden">
-            <div class="auth-overlay" id="auth-overlay">
-                <div class="auth-box">
-                    <h3>🔐 Area riservata docente</h3>
-                    <p>Inserisci la password per accedere alle statistiche della classe</p>
-                    <form id="form-auth">
-                        <input type="password" id="auth-password" placeholder="Password" required>
-                        <button type="submit" class="btn btn-primary">Accedi</button>
-                    </form>
-                    <button id="btn-close-auth" class="btn btn-outline">Annulla</button>
-                </div>
-            </div>
-
-            <div id="stats-content" class="stats-content hidden">
-                <h2>📊 Statistiche classe</h2>
-                    <div class="stats-dashboard">
-                        <div class="dashboard-header">
-                            <h3>Dashboard generale</h3>
-                            <button id="btn-export-data" class="btn btn-secondary">📥 Esporta i dati CSV</button>
-                        </div>
-
-                        <div class="class-filter-bar">
-                            <div class="filter-control">
-                                <label for="class-filter-select">Filtra per classe</label>
-                                <select id="class-filter-select">
-                                    <option value="">Tutte le classi</option>
-                                </select>
-                            </div>
-                            <p id="class-filter-message" class="filter-message">Mostrando tutte le classi</p>
-                        </div>
-                        
-                        <div class="stats-overview">
-                            <div class="stat-card">
-                                <h4>👥 Partecipanti totali</h4>
-                                <p id="total-participants" class="stat-value">0</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>📊 Punteggio medio classe</h4>
-                            <p id="class-avg-score" class="stat-value">0</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>⏱️ Tempo medio classe</h4>
-                            <p id="class-avg-time" class="stat-value">0s</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>🎯 Accuratezza media</h4>
-                            <p id="class-avg-accuracy" class="stat-value">0%</p>
-                        </div>
-                    </div>
-
-                    <div class="charts-grid">
-                        <div class="chart-box">
-                            <h4>Distribuzione punteggi</h4>
-                            <canvas id="score-distribution-chart"></canvas>
-                        </div>
-                        <div class="chart-box">
-                            <h4>Performance per età</h4>
-                            <canvas id="age-performance-chart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="class-summary-container">
-                        <h4>📚 Riepilogo per classe</h4>
-                        <table class="data-table" id="class-summary-table">
-                            <thead>
-                                <tr>
-                                    <th>Classe</th>
-                                    <th>Partecipanti</th>
-                                    <th>Punteggio medio</th>
-                                    <th>Accuratezza media</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Riepilogo classi -->
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="data-table-container">
-                        <h4>📋 Dati dettagliati</h4>
-                        <table id="participants-table" class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Data</th>
-                                    <th>Nome</th>
-                                    <th>Età</th>
-                                    <th>Sesso</th>
-                                    <th>Punteggio</th>
-                                    <th>Tempo totale</th>
-                                    <th>Accuratezza</th>
-                                </tr>
-                            </thead>
-                            <tbody id="participants-tbody">
-                                <!-- Popolato dinamicamente -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                <a href="../../stroop_statistiche.html" class="btn btn-secondary">📊 Statistiche della classe (docente)</a>
             </div>
         </section>
 
@@ -716,7 +614,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     </footer>
 
     <!-- Script -->
-    <script src="js/stroop-test.js"></script>
+    <script src="js/stroop-test.js?v=20261224"></script>
     <script src="js/stroop-results.js"></script>
     <script src="js/stroop-data.js"></script>
     <script>
