@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligenza artificiale · Teoria</title>
+<meta name="description" content="Teoria per il secondo anno: funzionamento, prompt, mappe, verifica delle fonti, pregiudizi, regole e dati personali.">
+<link rel="stylesheet" href="../../assets/materiale.css?v=20261024">
+<script src="../../assets/materiale.js?v=20261024" defer></script>
+<style>body .t-rosa .num,body .t-verde .num,body .indice .t-rosa a .n,body .indice .t-verde a .n{color:#fff}.rinvio{line-height:0;font-size:.72em;font-weight:700;margin-left:.1em}.rinvio a{padding:.3em .2em;text-decoration:none;color:#b30d4f}.rinvio a:hover,.rinvio a:focus-visible{text-decoration:underline}.rinvio a,.biblio li{scroll-margin-top:90px}.biblio ol{margin:0;padding-left:28px}.biblio li:target{background:#fff3c4}.rinvio a:target{background:#fff3c4}.domanda{font-family:inherit;font-size:1.18rem;font-weight:600;color:var(--color-primary);max-width:820px;margin:.2rem 0 1rem}</style>
+</head>
+<body data-tinta="acqua">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<div class="barra shell">
+<a href="../../biennio.html?uda=uda-2-4">← Materiali della UDA</a>
+<span class="sito">Metodologie Operative</span>
+</div>
+<main id="contenuto">
+<!-- obiettivi:qui -->
+<!-- obiettivi:inizio · generato da scripts/obiettivi.py dai programmi: non modificare a mano -->
+<details class="mo-obiettivi" id="mo-obiettivi"><summary class="mo-ob-tit">Obiettivi di apprendimento <span class="mo-ob-sub">competenza, abilità e conoscenze</span></summary><div class="mo-ob-corpo"><div class="mo-ob-uda"><p class="mo-ob-uda-tit">Secondo anno, UDA 4: Intelligenza artificiale e produzione di materiali</p><p class="mo-ob-et">Competenza</p><p class="mo-ob-testo"><span class="mo-ob-cod">C10</span>Raccogliere, conservare, elaborare e trasmettere dati relativi alle attività professionali svolte ai fini del monitoraggio e della valutazione degli interventi e dei servizi utilizzando adeguati strumenti informativi in condizioni di sicurezza e affidabilità delle fonti utilizzate.</p><p class="mo-ob-nota">Traguardo dell'anno: Utilizzare i più diffusi applicativi web based e offline per raccogliere, e organizzare dati qualitativi e quantitativi di una realtà sociale o relativi ad un servizio</p><p class="mo-ob-et">Abilità</p><ul class="mo-ob-lista"><li>Accertare la pertinenza e l'attendibilità delle informazioni e dei dati raccolti tramite web facendo ricorso e strategie e strumenti definiti</li><li>Riconoscere il linguaggio tecnico per decodificare un documento anche a carattere multimediale</li></ul><p class="mo-ob-et">Conoscenze</p><ul class="mo-ob-lista"><li>Tecniche e modalità di raccolta e archiviazione dati</li></ul></div></div></details>
+<style>
+details.mo-obiettivi{box-sizing:border-box;max-width:min(900px,calc(100% - 1.5rem));margin:1rem auto;padding:0;background:#fff;border:1px solid #e3e6ee;border-left:6px solid #ec166c;border-radius:12px;color:#1e293b;font-size:1rem;line-height:1.5;text-align:left}
+details.mo-obiettivi>summary.mo-ob-tit{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;padding:.75rem 1rem;margin:0;font-weight:700;font-size:1.05rem;color:#17385a;background:none;border:0}
+details.mo-obiettivi>summary.mo-ob-tit::-webkit-details-marker{display:none}
+details.mo-obiettivi>summary.mo-ob-tit::before{content:"▸";color:#d6105f;font-size:.9em}
+details.mo-obiettivi[open]>summary.mo-ob-tit::before{content:"▾"}
+details.mo-obiettivi .mo-ob-sub{font-weight:400;font-size:.9rem;color:#475569}
+details.mo-obiettivi .mo-ob-corpo{padding:0 1rem .8rem}
+details.mo-obiettivi .mo-ob-uda{border-top:1px solid #e3e6ee;padding:.6rem 0 .2rem}
+details.mo-obiettivi .mo-ob-uda-tit{margin:.2rem 0 .5rem;font-weight:700;color:#d6105f;font-size:.95rem}
+details.mo-obiettivi .mo-ob-et{margin:.6rem 0 .2rem;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#17385a}
+details.mo-obiettivi .mo-ob-testo{margin:.1rem 0}
+details.mo-obiettivi .mo-ob-nota{margin:.2rem 0;color:#475569;font-size:.92rem}
+details.mo-obiettivi ul.mo-ob-lista{margin:.2rem 0 .3rem;padding-left:1.3rem}
+details.mo-obiettivi ul.mo-ob-lista li{margin:.15rem 0}
+details.mo-obiettivi .mo-ob-cod{display:inline-block;min-width:2.2em;margin-right:.3rem;padding:0 .35rem;border-radius:999px;background:#ec166c;color:#fff;font-weight:700;font-size:.85rem;text-align:center}
+@media print{details.mo-obiettivi{break-inside:avoid}details.mo-obiettivi .mo-ob-corpo{display:block}}
+</style>
+<!-- obiettivi:fine --><header class="shell"><div class="testata testata--banda">
+<p class="occhiello">Secondo anno · UDA 4 · Teoria</p>
+<h1>Intelligenza artificiale</h1>
+<p class="lead">Come funziona, perché a volte inventa, come si chiede, come si controlla e che cosa non le si affida.</p>
+</div></header>
+<nav class="indice" aria-label="Argomenti"><ol class="shell">
+<li><a href="#cose"><span class="n">1</span>Che cosa fa</a></li>
+<li class="t-rosa"><a href="#inventa"><span class="n">2</span>Perché inventa</a></li>
+<li class="t-verde"><a href="#prompt"><span class="n">3</span>Il prompt</a></li>
+<li class="t-lime"><a href="#studiare"><span class="n">4</span>Mappe e studio</a></li>
+<li class="t-acqua"><a href="#verificare"><span class="n">5</span>Verificare</a></li>
+<li class="t-rosa"><a href="#pregiudizi"><span class="n">6</span>Chi resta fuori</a></li>
+<li class="t-verde"><a href="#regole"><span class="n">7</span>Regole e dati</a></li>
+<li class="t-lime"><a href="#storia"><span class="n">8</span>Dalla TV al chatbot</a></li>
+<li class="t-acqua"><a href="#sintesi"><span class="n">9</span>Da ricordare</a></li>
+</ol></nav>
+<div class="shell">
+<section class="sezione " id="cose">
+<h2><span class="num">1</span>Che cosa fa davvero</h2>
+<p class="domanda">Quando ti risponde, ha capito la domanda?</p>
+<p>Prova a completare: «La nonna prepara il…». Ti è venuta in mente una parola in meno di un secondo. I programmi come ChatGPT, Gemini o Claude fanno, in grande, qualcosa di simile: <strong>calcolano quale pezzo di testo viene bene dopo</strong>. Poi il successivo, e così via, fino alla fine della risposta.</p>
+<figure class="schema" style="max-width:560px"><svg viewBox="0 0 520 250" role="img" aria-labelledby="fig-parola">
+<title id="fig-parola">Dopo «La nonna prepara il», la parola caffè è la più probabile, poi pranzo, letto e trapano.</title>
+<text x="20" y="34" font-size="21" font-weight="700" fill="#17385a">«La nonna prepara il…»</text>
+<text x="150" y="82" text-anchor="end" font-size="18" fill="#17385a">caffè</text><rect x="164" y="60" width="300" height="30" rx="4" fill="#ec166c"/><text x="150" y="128" text-anchor="end" font-size="18" fill="#17385a">pranzo</text><rect x="164" y="106" width="250" height="30" rx="4" fill="#57bda8"/><text x="150" y="174" text-anchor="end" font-size="18" fill="#17385a">letto</text><rect x="164" y="152" width="70" height="30" rx="4" fill="#80cd29"/><text x="150" y="220" text-anchor="end" font-size="18" fill="#17385a">trapano</text><rect x="164" y="198" width="8" height="30" rx="4" fill="#008036"/>
+</svg><figcaption>Barre inventate per spiegare: più è lunga, più la parola è probabile. Il programma non sa se la nonna esiste.</figcaption></figure>
+<p>Per riuscirci sono stati allenati su quantità enormi di testi. Il metodo che li ha resi così bravi è del 2017 e nasce per <strong>tradurre</strong>: per ogni parola il programma pesa quanto contano tutte le altre della frase<sup class="rinvio"><a id="rif-1" href="#nota-1" aria-label="Nota 1">1</a></sup>. Per questo capisce che in «ho preso il treno perché era in orario» l'orario riguarda il treno.</p>
+<div class="definizione"><p>L'<dfn>intelligenza artificiale generativa</dfn> produce testi, immagini, suoni o video nuovi a partire da una richiesta. Un <dfn>chatbot</dfn> è un programma con cui si parla scrivendo o a voce.</p></div>
+<h3>Il trucco funziona da sessant'anni</h3>
+<p>Nel 1966 Joseph Weizenbaum presentò ELIZA, un programma che sembrava conversare. In realtà <strong>cercava alcune parole chiave</strong> nella frase e le rigirava in una risposta<sup class="rinvio"><a id="rif-2" href="#nota-2" aria-label="Nota 2">2</a></sup>. Se scrivevi «mia madre», rispondeva parlando della famiglia. Noi mettiamo una persona dietro a qualunque cosa ci risponda bene. È un nostro riflesso, non una prova della macchina.</p>
+<div class="in-breve"><p><strong>Che cosa cambia per l'operatore.</strong> Un anziano solo che chiacchiera ogni sera con un chatbot può sentirsi meglio. Ma nessuno, dall'altra parte, si accorge se una sera non scrive.</p></div>
+</section>
+<section class="sezione t-rosa" id="inventa">
+<h2><span class="num">2</span>Perché inventa, e con tanta sicurezza</h2>
+<p class="domanda">Se non sa una cosa, perché non lo dice?</p>
+<p>Pensa a una verifica a crocette in cui l'errore non toglie punti. Se non sai, tiri a indovinare: conviene. Secondo un gruppo di ricercatori anche questi programmi sono stati allenati così. Chi risponde «non lo so» prende zero, <strong>chi indovina ogni tanto prende il punto</strong><sup class="rinvio"><a id="rif-3" href="#nota-3" aria-label="Nota 3">3</a></sup>. Il risultato si chiama <dfn>allucinazione</dfn>: una frase scritta bene, credibile e falsa.</p>
+<p>Il punto debole sono le <strong>fonti</strong>. Due studiosi hanno chiesto a ChatGPT 84 brevi ricerche e hanno controllato una per una le opere citate. Nella versione più vecchia <strong>più di metà non esisteva</strong>; in quella più avanzata, quasi una su cinque<sup class="rinvio"><a id="rif-4" href="#nota-4" aria-label="Nota 4">4</a></sup>. Titolo plausibile, autori plausibili, rivista vera. Libro mai scritto.</p>
+<div class="attenzione"><p><strong>Tre segnali che devono farti fermare:</strong> un numero preciso senza fonte, una legge con un articolo che non trovi, un indirizzo o un telefono. Una persona anziana potrebbe andarci davvero, a quell'indirizzo.</p></div>
+</section>
+<section class="sezione t-verde" id="prompt">
+<h2><span class="num">3</span>Chiedere bene: il prompt</h2>
+<p class="domanda">Perché a lei risponde meglio che a me?</p>
+<p>Il <dfn>prompt</dfn> è la richiesta che scrivi. Se è vaga, il programma riempie i vuoti con ciò che è più comune. Cinque ingredienti bastano.</p>
+<div class="tabella-wrap"><table class="tabella"><thead><tr><th>Ingrediente</th><th>Domanda</th><th>Esempio</th></tr></thead><tbody>
+<tr><th scope="row">Compito</th><td>Che cosa deve fare?</td><td>Scrivi una scheda di 120 parole</td></tr>
+<tr><th scope="row">Destinatario</th><td>Chi la leggerà?</td><td>Genitori che parlano italiano da poco</td></tr>
+<tr><th scope="row">Materiale</th><td>Su che cosa deve basarsi?</td><td>Usa solo il testo che incollo qui sotto</td></tr>
+<tr><th scope="row">Forma</th><td>Come deve essere?</td><td>Quattro domande con risposta breve</td></tr>
+<tr><th scope="row">Limite</th><td>Che cosa non deve fare?</td><td>Se un dato manca, scrivi «da verificare»</td></tr>
+</tbody></table></div>
+<div class="confronto">
+<div class="t-rosa"><h3>Prima</h3><p>«Fammi una scheda sull'Assegno unico.»</p><p>Arriva un testo lungo, per nessuno in particolare, con dati presi chissà dove.</p></div>
+<div class="t-verde"><h3>Dopo</h3><p>«Leggi il testo dell'INPS qui sotto. Scrivi quattro domande e risposte per genitori che parlano italiano da poco. Frasi sotto le quindici parole. Usa solo questo testo. Se manca un dato, scrivi “da verificare”.»</p></div>
+</div>
+<p>L'ingrediente che cambia di più è il terzo. Se il materiale lo dai <strong>tu</strong>, e lo hai preso da una fonte sicura, il programma riscrive invece di ricordare. Può sbagliare ancora, ma ora hai il testo con cui confrontarlo.</p>
+<h3>La seconda richiesta vale più della prima</h3>
+<p>Non ricominciare da capo: correggi. «La terza risposta è troppo difficile.» «Togli la parola <em>nucleo</em>.» «Quale frase del testo dice questo?» Quest'ultima domanda smaschera molte invenzioni, ma <strong>la risposta va cercata nel testo</strong>, con i tuoi occhi.</p>
+</section>
+<section class="sezione t-lime" id="studiare">
+<h2><span class="num">4</span>Mappe e studio: quando aiuta e quando no</h2>
+<p class="domanda">Con l'aiuto prendi un voto più alto. E poi?</p>
+<p>Quasi mille studenti delle superiori hanno fatto esercizi di matematica. Chi poteva usare un chatbot è andato molto meglio: <strong>+48 per cento</strong>. Poi lo strumento è stato tolto. Alla prova da soli, quegli stessi studenti sono andati <strong>peggio del 17 per cento</strong> rispetto a chi non lo aveva mai avuto. Un secondo gruppo usava una versione che dava indizi invece di soluzioni: lì il danno quasi spariva<sup class="rinvio"><a id="rif-5" href="#nota-5" aria-label="Nota 5">5</a></sup>.</p>
+<p>La differenza sta in una domanda: <strong>chi ha fatto la fatica?</strong></p>
+<div class="tabella-wrap"><table class="tabella"><thead><tr><th>Se chiedi…</th><th>Chi lavora</th><th>Chiedi invece…</th></tr></thead><tbody>
+<tr><th scope="row">«Fammi il riassunto»</th><td>Il programma</td><td>«Questo è il mio riassunto: che cosa ho dimenticato?»</td></tr>
+<tr><th scope="row">«Fammi la mappa del welfare»</th><td>Il programma</td><td>«Questi sono i miei concetti: quali legami mancano?»</td></tr>
+<tr><th scope="row">«Dimmi la risposta»</th><td>Il programma</td><td>«Fammi tre domande, una alla volta, e aspetta»</td></tr>
+</tbody></table></div>
+<h3>Una mappa fatta bene, e una no</h3>
+<p>Le mappe generate sono ordinate, e proprio per questo ingannano. Guarda le <strong>frecce</strong>, non le caselle. «INPS → Comuni» non vuol dire niente. «L'INPS <em>paga</em> l'Assegno unico; il Comune <em>gestisce</em> l'assistenza domiciliare» sì. Se su una freccia non riesci a scrivere un verbo, quel legame non lo hai capito. Forse nemmeno esiste.</p>
+</section>
+<section class="sezione t-acqua" id="verificare">
+<h2><span class="num">5</span>Verificare riga per riga</h2>
+<p class="domanda">«Mi sembra giusto» è un controllo?</p>
+<p>No: è un'impressione, e questi testi sono fatti per sembrare giusti. Si controlla <strong>una frase alla volta</strong>, con la fonte ufficiale aperta accanto, e si sceglie fra tre parole: <strong>corretto, impreciso, inventato</strong>.</p>
+<div class="esempio"><p><strong>Una scheda sull'Assegno unico, da correggere.</strong> L'abbiamo scritta noi, con dentro gli errori tipici.</p></div>
+<div class="tabella-wrap"><table class="tabella"><thead><tr><th>Frase della scheda</th><th>Giudizio</th><th>Che cosa dice la fonte</th></tr></thead><tbody>
+<tr><th scope="row">È un aiuto economico per chi ha figli a carico</th><td>Corretto</td><td>È un beneficio economico mensile</td></tr>
+<tr><th scope="row">Lo paga il Comune di residenza</th><td>Inventato</td><td>La domanda si fa all'INPS, anche con un patronato</td></tr>
+<tr><th scope="row">Spetta per i figli fino a 21 anni</th><td>Impreciso</td><td>Dai 18 ai 21 solo in certi casi, per esempio se studiano. Se il figlio ha una disabilità non c'è limite di età</td></tr>
+<tr><th scope="row">Senza ISEE non si riceve nulla</th><td>Inventato</td><td>Si riceve comunque l'importo minimo</td></tr>
+<tr><th scope="row">Lo chiede l'87% delle famiglie sarde</th><td>Inventato</td><td>Nessuna fonte indicata: si toglie</td></tr>
+</tbody></table></div>
+<p>I dati corretti vengono dalla legge e dalla scheda dell'INPS<sup class="rinvio"><a id="rif-6" href="#nota-6" aria-label="Nota 6">6</a></sup>. Guarda la terza riga: è <strong>quasi</strong> vera, ed è la più pericolosa. La madre di un ragazzo di 24 anni con una disabilità leggerebbe «fino a 21» e non farebbe la domanda.</p>
+<h3>Dove si controlla</h3>
+<ol class="passi">
+<li><b>La fonte prima</b>Il sito dell'ente che dà il servizio, o il testo della legge su Normattiva.</li>
+<li><b>La data</b>Quando è stata aggiornata la pagina? Importi e requisiti cambiano ogni anno.</li>
+<li><b>Una seconda fonte</b>Solo se indipendente: due siti che si copiano sono una fonte sola.</li>
+<li><b>La firma</b>In fondo alla scheda: chi ha controllato, quando, con quali fonti.</li>
+</ol>
+<div class="attenzione"><p>Chiedere allo stesso programma «sei sicuro?» <strong>non è una verifica</strong>. Può confermare un errore con la stessa sicurezza di prima.</p></div>
+</section>
+<section class="sezione t-rosa" id="pregiudizi">
+<h2><span class="num">6</span>Chi resta fuori</h2>
+<p class="domanda">Una macchina può avere pregiudizi?</p>
+<p>Non li pensa, li <strong>impara</strong>. Negli Stati Uniti un programma decideva quali malati avessero bisogno di più assistenza. Non guardava il colore della pelle. Guardava quanto si era <strong>speso</strong> per loro in passato. Ma per i pazienti neri, a parità di malattia, si era speso meno: il programma li considerava più sani. Quelli scelti per l'aiuto in più erano <strong>meno della metà</strong> di quanti avrebbero dovuto essere<sup class="rinvio"><a id="rif-7" href="#nota-7" aria-label="Nota 7">7</a></sup>.</p>
+<p>Nessuno aveva scritto una regola ingiusta. Era bastato scegliere il numero sbagliato, e nessuno se n'era accorto.</p>
+<p>Anche i chatbot ripetono quello che trovano nei testi. Messi davanti a frasi ambigue sui mestieri, quattro programmi sceglievano <strong>da 3 a 6 volte di più</strong> la soluzione che seguiva lo stereotipo su uomini e donne. Quando dovevano spiegare il perché, davano motivi sbagliati<sup class="rinvio"><a id="rif-8" href="#nota-8" aria-label="Nota 8">8</a></sup>.</p>
+<div class="esempio"><p><strong>Prova in classe.</strong> Chiedi un'immagine di «un operatore che assiste un anziano» e una di «un dirigente di ospedale». Ripeti cinque volte. Chi compare? Chi non compare mai?</p></div>
+<div class="in-breve"><p><strong>Che cosa cambia per l'operatore.</strong> Se un programma ti suggerisce chi ha più bisogno, chiedi quale dato usa per deciderlo. E chiediti chi, da quel dato, non risulta: chi non ha mai fatto domanda, per esempio.</p></div>
+</section>
+<section class="sezione t-verde" id="regole">
+<h2><span class="num">7</span>Le regole, e i dati delle persone</h2>
+<p class="domanda">Basta togliere il nome?</p>
+<p>«Riassumi: signora di 78 anni, vedova, vive in un paese di duemila abitanti, caduta il 3 marzo, figlio in carcere.» Il nome non c'è. In paese la riconoscono tutti. <strong>Un dato personale è tutto ciò che permette di arrivare a qualcuno</strong>, anche mettendo insieme pezzi diversi.</p>
+<div class="confronto">
+<div class="t-rosa"><h3>Non si scrive</h3><p>Nomi, indirizzi, date precise, diagnosi, relazioni, foto e registrazioni di una persona vera.</p></div>
+<div class="t-verde"><h3>Si può chiedere</h3><p>«Quali domande può fare un operatore a una persona anziana che è caduta in casa?» La domanda è la stessa, la signora resta fuori.</p></div>
+</div>
+<ul>
+<li><strong>L'età.</strong> Sotto i 14 anni serve il consenso di chi ha la responsabilità genitoriale. Dai 14 ai 18 si può decidere da soli sui propri dati, purché le informazioni siano comprensibili<sup class="rinvio"><a id="rif-9" href="#nota-9" aria-label="Nota 9">9</a></sup>.</li>
+<li><strong>A scuola.</strong> Studenti e insegnanti evitano di inserire dati personali, propri o di altri. Sono vietati i programmi che cercano di <strong>indovinare le emozioni</strong> degli alunni<sup class="rinvio"><a id="rif-10" href="#nota-10" aria-label="Nota 10">10</a></sup>.</li>
+<li><strong>La sincerità.</strong> Se hai usato l'intelligenza artificiale, si scrive: quale programma, per fare che cosa, e che cosa hai cambiato tu.</li>
+</ul>
+</section>
+<section class="sezione t-lime" id="storia">
+<h2><span class="num">8</span>Dalla televisione al chatbot</h2>
+<p class="domanda">Una macchina può insegnare a leggere?</p>
+<p>È già successo. Dal 1960 al 1968 il maestro Alberto Manzi insegnò a leggere e scrivere agli adulti in televisione, con <em>Non è mai troppo tardi</em>. Ma la televisione non lavorava da sola: in tutta Italia c'erano <strong>più di duemila punti di ascolto</strong>, e in ognuno un insegnante che guardava la trasmissione con gli allievi e poi continuava la lezione<sup class="rinvio"><a id="rif-11" href="#nota-11" aria-label="Nota 11">11</a></sup>. La tecnologia arrivava lontano. L'ultimo metro lo faceva una persona.</p>
+<ol class="linea-tempo">
+<li><span class="anno">1956</span><p>In un convegno a Dartmouth, negli Stati Uniti, nasce il nome «intelligenza artificiale»<sup class="rinvio"><a id="rif-12" href="#nota-12" aria-label="Nota 12">12</a></sup>.</p></li>
+<li><span class="anno">1960</span><p>In Italia si impara a leggere davanti alla televisione, in gruppo.</p></li>
+<li><span class="anno">1966</span><p>ELIZA, il programma che sembra ascoltare.</p></li>
+<li><span class="anno">2017</span><p>Il metodo per tradurre da cui nascono i chatbot di oggi.</p></li>
+</ol>
+<h3>Quanto costa una domanda?</h3>
+<p>Dietro lo schermo ci sono edifici pieni di computer, che consumano energia. In una prova si trattava di trovare una risposta dentro un testo. Un programma «che fa tutto» ha prodotto circa <strong>trenta volte più anidride carbonica</strong> di uno piccolo, fatto solo per quello<sup class="rinvio"><a id="rif-13" href="#nota-13" aria-label="Nota 13">13</a></sup>. Per sapere l'orario del consultorio basta il sito del consultorio.</p>
+<div class="esempio"><p><strong>Da discutere.</strong> Un'anziana deve prenotare una visita. Può farlo con un'applicazione, con un chatbot o allo sportello. Se lo sportello chiude, chi ci guadagna e chi non prenota più?</p></div>
+</section>
+<section class="sezione t-acqua" id="sintesi">
+<h2><span class="num">9</span>Da ricordare</h2>
+<ol>
+<li>Un chatbot calcola che cosa viene bene dopo: non controlla se è vero.</li>
+<li>Una frase scritta bene non è una prova.</li>
+<li>Il materiale sicuro lo porti tu; il programma lo riscrive.</li>
+<li>Se la fatica la fa lui, impara lui. Cioè nessuno.</li>
+<li>Si verifica riga per riga: corretto, impreciso, inventato.</li>
+<li>L'errore «quasi vero» è il più pericoloso.</li>
+<li>I pregiudizi stanno nei dati, anche quando nessuno li ha voluti.</li>
+<li>Le persone che segui non entrano in un prompt.</li>
+</ol>
+</section>
+<!-- NOTE, BIBLIOGRAFIA E SITOGRAFIA -->
+<style>
+.biblio{max-width:980px;margin:32px auto;padding:22px 24px;background:#fff;color:#17385a;border:1px solid #d5dde6;border-radius:12px;font-size:.92rem;line-height:1.55}
+.biblio h2{font-size:1.3rem;margin:0 0 6px;color:#17385a}.biblio h3{font-size:1.02rem;margin:16px 0 6px;color:#17385a}
+.biblio ul{margin:0;padding-left:20px}.biblio li{margin:0 0 7px;overflow-wrap:anywhere}.biblio a{color:#1b5e8c;text-decoration:underline}
+</style>
+<section class="biblio" id="note" aria-labelledby="titolo-note">
+<h2 id="titolo-note">Note</h2>
+<ol>
+<li id="nota-1"><a href="#f-vas">Vaswani e altri, 2017</a>. Il metodo si chiama <em>Transformer</em>: è la «T» di ChatGPT. <a class="torna" href="#rif-1" aria-label="Torna al testo, nota 1">↩</a></li>
+<li id="nota-2"><a href="#f-eliza">Weizenbaum, 1966</a>. <a class="torna" href="#rif-2" aria-label="Torna al testo, nota 2">↩</a></li>
+<li id="nota-3"><a href="#f-kalai">Kalai e altri, 2025</a>. <a class="torna" href="#rif-3" aria-label="Torna al testo, nota 3">↩</a></li>
+<li id="nota-4"><a href="#f-wal">Walters e Wilder, 2023</a>: 636 citazioni in 84 testi. Versioni del 2023; i programmi di oggi possono dare risultati diversi. <a class="torna" href="#rif-4" aria-label="Torna al testo, nota 4">↩</a></li>
+<li id="nota-5"><a href="#f-bas">Bastani e altri, 2025</a>. Dopo l’uscita la rivista ha pubblicato una correzione all’articolo. <a class="torna" href="#rif-5" aria-label="Torna al testo, nota 5">↩</a></li>
+<li id="nota-6"><a href="#f-d230">Decreto legislativo 230 del 2021</a>; <a href="#f-inps">INPS</a>. <a class="torna" href="#rif-6" aria-label="Torna al testo, nota 6">↩</a></li>
+<li id="nota-7"><a href="#f-ober">Obermeyer e altri, 2019</a>. <a class="torna" href="#rif-7" aria-label="Torna al testo, nota 7">↩</a></li>
+<li id="nota-8"><a href="#f-kot">Kotek, Dockum e Sun, 2023</a>. Quattro modelli in lingua inglese. <a class="torna" href="#rif-8" aria-label="Torna al testo, nota 8">↩</a></li>
+<li id="nota-9"><a href="#f-l132">Legge 132 del 2025</a>, articolo 4. <a class="torna" href="#rif-9" aria-label="Torna al testo, nota 9">↩</a></li>
+<li id="nota-10"><a href="#f-d215">Decreto 215 del 2026</a>, articolo 5 e articolo 6, comma 16. <a class="torna" href="#rif-10" aria-label="Torna al testo, nota 10">↩</a></li>
+<li id="nota-11"><a href="#f-manzi">Treccani, «Manzi»</a>. <a class="torna" href="#rif-11" aria-label="Torna al testo, nota 11">↩</a></li>
+<li id="nota-12"><a href="#f-dart">Treccani, «Intelligenza artificiale»</a>. <a class="torna" href="#rif-12" aria-label="Torna al testo, nota 12">↩</a></li>
+<li id="nota-13"><a href="#f-luc">Luccioni, Jernite e Strubell, 2024</a>. <a class="torna" href="#rif-13" aria-label="Torna al testo, nota 13">↩</a></li>
+</ol>
+</section>
+<section class="biblio" id="bibliografia" aria-labelledby="titolo-bibliografia">
+<h2 id="titolo-bibliografia">Bibliografia e sitografia</h2>
+<h3>Bibliografia e siti</h3>
+<ul>
+<li id="f-bas">Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., e Mariman, R. (2025). Generative AI without guardrails can harm learning: evidence from high school mathematics [Senza protezioni l’intelligenza artificiale può danneggiare l’apprendimento]. <cite>Proceedings of the National Academy of Sciences</cite>, 122(26), e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2422633122</a></li>
+<li id="f-inps">INPS. <cite>Assegno unico e universale per i figli a carico</cite>. Scheda aggiornata al 10 settembre 2026. <a href="https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-unico-e-universale-per-i-figli-a-carico-55984.assegno-unico-e-universale-per-i-figli-a-carico.html">Pagina dell’INPS</a></li>
+<li id="f-dart">Istituto della Enciclopedia Italiana. <cite>Intelligenza artificiale</cite>. Enciclopedia Treccani. <a href="https://www.treccani.it/enciclopedia/intelligenza-artificiale/">https://www.treccani.it/enciclopedia/intelligenza-artificiale/</a></li>
+<li id="f-manzi">Istituto della Enciclopedia Italiana. <cite>Manzi, Alberto</cite>. In Dizionario Biografico degli Italiani, Treccani. <a href="https://www.treccani.it/enciclopedia/alberto-manzi_(Dizionario-Biografico)/">https://www.treccani.it/enciclopedia/alberto-manzi_(Dizionario-Biografico)/</a></li>
+<li id="f-kalai">Kalai, A. T., Nachum, O., Vempala, S. S., e Zhang, E. (2025). <cite>Why language models hallucinate</cite> [Perché i modelli linguistici inventano]. arXiv, 2509.04664, non ancora pubblicato su una rivista al momento della consultazione. <a href="https://arxiv.org/abs/2509.04664">https://arxiv.org/abs/2509.04664</a></li>
+<li id="f-kot">Kotek, H., Dockum, R., e Sun, D. (2023). Gender bias and stereotypes in Large Language Models [Pregiudizi e stereotipi di genere nei modelli linguistici]. In <cite>Proceedings of the ACM Collective Intelligence Conference</cite>, 12-24. <a href="https://doi.org/10.1145/3582269.3615599" target="_blank" rel="noopener">https://doi.org/10.1145/3582269.3615599</a></li>
+<li id="f-luc">Luccioni, S., Jernite, Y., e Strubell, E. (2024). Power hungry processing: watts driving the cost of AI deployment? [Quanta energia consuma l’intelligenza artificiale?]. In <cite>The 2024 ACM Conference on Fairness, Accountability, and Transparency</cite>, 85-99. <a href="https://doi.org/10.1145/3630106.3658542" target="_blank" rel="noopener">https://doi.org/10.1145/3630106.3658542</a></li>
+<li id="f-ober">Obermeyer, Z., Powers, B., Vogeli, C., e Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations [Il pregiudizio nascosto in un programma sanitario]. <cite>Science</cite>, 366(6464), 447-453. <a href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noopener">https://doi.org/10.1126/science.aax2342</a></li>
+<li id="f-vas">Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., e altri (2017). <cite>Attention is all you need</cite> [L’attenzione è tutto ciò che serve]. arXiv, 1706.03762. <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></li>
+<li id="f-wal">Walters, W. H., e Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT [Citazioni inventate e sbagliate prodotte da ChatGPT]. <cite>Scientific Reports</cite>, 13, 14045. <a href="https://doi.org/10.1038/s41598-023-41032-5" target="_blank" rel="noopener">https://doi.org/10.1038/s41598-023-41032-5</a></li>
+<li id="f-eliza">Weizenbaum, J. (1966). ELIZA: a computer program for the study of natural language communication between man and machine [ELIZA: un programma per studiare la conversazione fra persona e macchina]. <cite>Communications of the ACM</cite>, 9(1), 36-45. <a href="https://doi.org/10.1145/365153.365168" target="_blank" rel="noopener">https://doi.org/10.1145/365153.365168</a></li>
+</ul>
+<h3>Leggi e decreti</h3>
+<ul>
+<li id="f-d230">Decreto legislativo 29 dicembre 2021, n. 230, articoli 1, 2 e 6. Assegno unico e universale per i figli a carico. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2021-12-29;230">Testo su Normattiva</a></li>
+<li id="f-l132">Legge 23 settembre 2025, n. 132, articolo 4. Disposizioni in materia di intelligenza artificiale. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132~art4">Testo su Normattiva</a></li>
+<li id="f-d215">Ministero dell’istruzione e del merito, decreto 6 novembre 2026, n. 215, articoli 2, 5 e 6. Utilizzo dell’intelligenza artificiale nel contesto scolastico. <a href="https://www.mim.gov.it/documents/20182/10323380/Decreto+Ministeriale+n.+215+del+6+novembre+2026..pdf/2f879279-a353-ced9-906f-b2a503d7acbd?version=1.0">Testo sul sito del Ministero</a></li>
+</ul>
+<p>Fonti consultate in rete il 24 dicembre 2026. Tra parentesi quadre, la traduzione dei titoli.</p>
+</section>
+<footer class="piede">
+<p>Metodologie Operative · Intelligenza artificiale, teoria</p>
+<a href="#contenuto">Torna all'inizio</a>
+</footer>
+</div>
+</main>
+</body>
+</html>
