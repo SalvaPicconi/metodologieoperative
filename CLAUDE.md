@@ -144,7 +144,11 @@ Le verifiche (`"tipo": "verifica"`) non hanno argomento: stanno nel loro blocco,
 Un materiale senza argomento finisce in «Altri materiali»: è il segnale che manca l'aggancio.
 Niente segnaposto: un file di esempio non va in `materiali.json`.
 
-Lo stesso schema vale per le sezioni **Laboratorio** e **Peer tutoring** (argomenti propri in
+La sezione **Laboratorio** è divisa per classe e per UDA (decisione del titolare, 24 dicembre 2026): `laboratorio.html`
+mostra i tasti delle classi (prima e seconda sotto «Biennio»), `?classe=3` le card delle UDA, `?uda=uda-3-5` le attività.
+In `materiali.json` ogni voce porta come `argomento` l'id della UDA; `percorso-quinta` è l'unico percorso senza UDA.
+
+Lo stesso schema vale per la sezione **Peer tutoring** (argomenti propri in
 `materiali.json`). Una sottopagina del sito, come `lab_dipendenze.html`, si elenca con
 `"tipo": "laboratorio"`: si apre nella stessa scheda, con il bottone «Entra». Le sottopagine dei
 laboratori hanno il link «← Laboratorio» in testa. Diari e annotazioni stanno sempre in fondo, chiusi.

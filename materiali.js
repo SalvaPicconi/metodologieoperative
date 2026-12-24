@@ -330,7 +330,9 @@ const ANNI = {
     biennio: { nome: 'Biennio', del: 'del biennio' },
     terzo: { nome: 'Terzo anno', del: 'del terzo anno' },
     quarto: { nome: 'Quarto anno', del: 'del quarto anno' },
-    quinto: { nome: 'Quinto anno', del: 'del quinto anno' }
+    quinto: { nome: 'Quinto anno', del: 'del quinto anno' },
+    // Il laboratorio raccoglie UDA di tutti gli anni: l'indice le divide per classe
+    laboratorio: { nome: 'Laboratorio', del: 'del laboratorio' }
 };
 
 function etichettaUda(id) {
@@ -338,6 +340,7 @@ function etichettaUda(id) {
     if (n) return `UDA ${n[1]}`;
     if (id === 'verifiche') return '📝';
     if (id === 'altri') return '📦';
+    if (id === 'percorso-quinta') return '🧪';
     return '🔁';
 }
 
@@ -345,9 +348,45 @@ function titoloUda(titolo) {
     return String(titolo || '').replace(/^\s*[1-5]ª\s*·\s*/, '');
 }
 
+// Laboratorio: laboratorio.html mostra i tasti delle classi, ?classe=3 le UDA della classe, ?uda=… le attività.
+const CLASSI_LABORATORIO = {
+    1: { nome: 'Prima classe', del: 'della prima' },
+    2: { nome: 'Seconda classe', del: 'della seconda' },
+    3: { nome: 'Terza classe', del: 'della terza' },
+    4: { nome: 'Quarta classe', del: 'della quarta' },
+    5: { nome: 'Quinta classe', del: 'della quinta' }
+};
+
+// I percorsi senza UDA (percorso-quinta) stanno in quinta
+function classeLaboratorio(id) {
+    return Number((/^uda-(\d)-/.exec(id) || [])[1]) || 5;
+}
+
+function renderClassiLaboratorio(piene) {
+    const tasto = n => {
+        const quante = piene.filter(u => classeLaboratorio(u.id) === n).length;
+        return quante ? `
+            <a class="uda-card uda-card--classe" href="?classe=${n}">
+                <span class="uda-badge">${n}ª</span>
+                <h4>${CLASSI_LABORATORIO[n].nome}</h4>
+                <span class="uda-card-piede">
+                    <span class="uda-card-conta">${quante} ${quante === 1 ? 'laboratorio' : 'laboratori'}</span>
+                    <span class="uda-card-entra">Entra →</span>
+                </span>
+            </a>` : '';
+    };
+    return `
+        <section class="mat-blocco uda-indice" id="uda" data-indice="Le classi">
+            <h2 class="mat-blocco-titolo">🧪 Scegli la classe</h2>
+            ${[['Biennio', [1, 2]], ['Triennio', [3, 4, 5]]].map(([titolo, classi]) => `
+                <h3 class="uda-indice-gruppo">${titolo}</h3>
+                <div class="uda-griglia">${classi.map(tasto).join('')}</div>`).join('')}
+        </section>`;
+}
+
 // Restituisce true se ha già costruito l'indice "In questa pagina" (vista della singola UDA: nessun indice)
 function renderAnnoPerUda(sezione, materiali, argomenti, container, percorso, argomentoPercorso) {
-    const anno = ANNI[sezione];
+    let anno = ANNI[sezione];
     const verifiche = materiali.filter(m => determinaTipoMateriale(m) === 'verifiche');
     const studio = materiali.filter(m => determinaTipoMateriale(m) !== 'verifiche');
     const noti = new Set(argomenti.map(a => a.id));
@@ -360,7 +399,7 @@ function renderAnnoPerUda(sezione, materiali, argomenti, container, percorso, ar
         materiali: studio.filter(m => !noti.has(m.argomento)) });
     uda.push({ id: 'verifiche', titolo: 'Verifiche', descrizione: 'Le verifiche dell’anno, divise per quadrimestre.',
         materiali: verifiche });
-    const piene = uda.filter(u => u.materiali.length);
+    let piene = uda.filter(u => u.materiali.length);
 
     // I vecchi link alle ancore (quarto.html#arg-uda-4-3, #arg-disabilita, #verifiche…) portano alla sotto-pagina
     const parametri = new URLSearchParams(location.search);
@@ -376,6 +415,37 @@ function renderAnnoPerUda(sezione, materiali, argomenti, container, percorso, ar
         }
     }
     const corrente = piene.find(u => u.id === scelta);
+
+    let tornaIndietro = location.pathname;
+    if (sezione === 'laboratorio') {
+        const classe = corrente ? classeLaboratorio(corrente.id) : Number(parametri.get('classe'));
+        if (!CLASSI_LABORATORIO[classe]) {
+            container.innerHTML = renderClassiLaboratorio(piene);
+            return false;
+        }
+        anno = CLASSI_LABORATORIO[classe];
+        piene = piene.filter(u => classeLaboratorio(u.id) === classe);
+        tornaIndietro = `?classe=${classe}`;
+        const briciola = document.querySelector('.briciole-percorso [aria-current="page"]');
+        if (briciola) {
+            const link = document.createElement('a');
+            link.href = location.pathname;
+            link.textContent = 'Laboratorio';
+            briciola.before(link);
+            link.insertAdjacentHTML('afterend', '<span class="briciole-sep" aria-hidden="true">›</span>');
+            briciola.textContent = anno.nome;
+        }
+        if (!corrente) {
+            document.body.classList.add('vista-uda');
+            document.title = `Laboratorio · ${anno.nome} - Metodologie Operative`;
+            const testata = document.querySelector('.page-title');
+            if (testata) testata.innerHTML = `<p class="uda-sopratitolo">🧪 Laboratorio</p><h2>${anno.nome}</h2>`;
+            container.innerHTML = `<p class="uda-indietro"><a href="${location.pathname}">← Tutte le classi</a></p>${renderIndiceUda(sezione, piene)}`;
+            const indice = document.getElementById('indice-pagina');
+            if (indice) indice.hidden = true;
+            return true;
+        }
+    }
 
     if (!corrente) {
         if (percorso) percorso.hidden = true;
@@ -399,7 +469,7 @@ function renderAnnoPerUda(sezione, materiali, argomenti, container, percorso, ar
     const briciola = document.querySelector('.briciole-percorso [aria-current="page"]');
     if (briciola) {
         const link = document.createElement('a');
-        link.href = location.pathname;
+        link.href = tornaIndietro;
         link.textContent = anno.nome;
         briciola.replaceWith(link);
         link.insertAdjacentHTML('afterend',
@@ -414,7 +484,7 @@ function renderAnnoPerUda(sezione, materiali, argomenti, container, percorso, ar
             ${prima ? `<a class="uda-naviga-prec" href="?uda=${encodeURIComponent(prima.id)}"><span>← UDA precedente</span>${escapeHtml(titoloUda(prima.titolo))}</a>` : '<span></span>'}
             ${dopo ? `<a class="uda-naviga-succ" href="?uda=${encodeURIComponent(dopo.id)}"><span>UDA successiva →</span>${escapeHtml(titoloUda(dopo.titolo))}</a>` : '<span></span>'}
         </nav>`;
-    const indietro = `<p class="uda-indietro"><a href="${location.pathname}">← Tutte le UDA ${escapeHtml(anno.del)}</a></p>`;
+    const indietro = `<p class="uda-indietro"><a href="${tornaIndietro}">← Tutte le UDA ${escapeHtml(anno.del)}</a></p>`;
 
     if (corrente.id === argomentoPercorso && percorso) {
         // L'UDA con il percorso scritto a mano (quinto anno, area anziani) lo mostra così com'è
@@ -474,7 +544,7 @@ function renderIndiceUda(sezione, piene) {
     return `
         <section class="mat-blocco uda-indice" id="uda" data-indice="Le UDA">
             <h2 class="mat-blocco-titolo">📚 Le unità di apprendimento</h2>
-            <p class="uda-indice-guida">Scegli un’UDA: dentro trovi la teoria, gli esercizi e i laboratori di quell’unità.</p>
+            <p class="uda-indice-guida">Scegli un’UDA: dentro trovi ${sezione === 'laboratorio' ? 'le attività di laboratorio' : 'la teoria, gli esercizi e i laboratori'} di quell’unità.</p>
             ${blocchi.map(b => `
                 ${b.titolo ? `<h3 class="uda-indice-gruppo">${escapeHtml(b.titolo)}</h3>` : ''}
                 <div class="uda-griglia">${b.voci.map(card).join('')}</div>`).join('')}
