@@ -213,6 +213,14 @@ Ogni pagina nuova con risposte nasce agganciata (regola del 23/11/2026, passo 4b
 blocca le pagine con risposte non agganciate. Dal 23/11/2026 sono agganciate tutte (33 pagine) e `da_agganciare`
 è vuoto: resta solo come appoggio temporaneo, da svuotare.
 
+### Verifiche protette da password
+
+Le tre sommative e la verifica sull'IA tengono il testo **cifrato nella pagina**; la chiave e la password stanno
+solo nel database (`supabase/migrations/20261224150000_verifiche_protette.sql`) e `assets/verifica-protetta.js`
+apre la prova. Il docente apre, chiude e cambia password dall'Area docente («Apri e chiudi le verifiche»).
+Il testo si modifica con `scripts/verifica_protetta.py`, lavorando fuori dal repository, che è pubblico: né testo
+in chiaro, né chiave, né password vanno mai in un file del progetto. Una verifica nuova nasce così.
+
 ### Valutazione ponderata e monitoraggio
 
 Pesi (1–3) e competenze delle attività valutate stanno in `programmi-src/valutazione-pesi.json` (griglia a sei
