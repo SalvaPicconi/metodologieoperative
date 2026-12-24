@@ -94,6 +94,12 @@ async function caricaMateriali(sezione, containerId = 'materiali-lista') {
             const curricolo = percorso.querySelector('[data-curricolo-percorso]');
             curricolo.innerHTML = renderCurricolo(curricolo.dataset.curricoloPercorso);
         }
+        if (ANNI[sezione]) {
+            // Pagine d'anno: l'indice mostra una card per UDA, ogni UDA ha la sua sotto-pagina (?uda=…)
+            if (renderAnnoPerUda(sezione, materiali, argomenti, container, percorso, argomentoPercorso)) return;
+            costruisciIndicePagina();
+            return;
+        }
         const materialiCatalogo = argomentoPercorso
             ? materiali.filter(m => m.argomento !== argomentoPercorso)
             : materiali;
@@ -316,6 +322,163 @@ function renderVerificaCard(materiale) {
             <a href="${filePath}" class="btn-download" ${linkAttributes}>${btnLabel}</a>
         </article>
     `;
+}
+
+// ── Pagine d'anno divise per UDA · 24/12/2026 ──
+// biennio.html mostra le card delle UDA; biennio.html?uda=uda-2-2 mostra solo quell'UDA.
+const ANNI = {
+    biennio: { nome: 'Biennio', del: 'del biennio' },
+    terzo: { nome: 'Terzo anno', del: 'del terzo anno' },
+    quarto: { nome: 'Quarto anno', del: 'del quarto anno' },
+    quinto: { nome: 'Quinto anno', del: 'del quinto anno' }
+};
+
+function etichettaUda(id) {
+    const n = /^uda-\d+-(\d+)$/.exec(id || '');
+    if (n) return `UDA ${n[1]}`;
+    if (id === 'verifiche') return '📝';
+    if (id === 'altri') return '📦';
+    return '🔁';
+}
+
+function titoloUda(titolo) {
+    return String(titolo || '').replace(/^\s*[1-5]ª\s*·\s*/, '');
+}
+
+// Restituisce true se ha già costruito l'indice "In questa pagina" (vista della singola UDA: nessun indice)
+function renderAnnoPerUda(sezione, materiali, argomenti, container, percorso, argomentoPercorso) {
+    const anno = ANNI[sezione];
+    const verifiche = materiali.filter(m => determinaTipoMateriale(m) === 'verifiche');
+    const studio = materiali.filter(m => determinaTipoMateriale(m) !== 'verifiche');
+    const noti = new Set(argomenti.map(a => a.id));
+
+    const uda = argomenti.map(a => ({
+        id: a.id, titolo: a.titolo, descrizione: a.descrizione, alias: a.alias || [],
+        materiali: studio.filter(m => m.argomento === a.id)
+    }));
+    uda.push({ id: 'altri', titolo: 'Altri materiali', descrizione: 'Materiali che non appartengono a una sola UDA.',
+        materiali: studio.filter(m => !noti.has(m.argomento)) });
+    uda.push({ id: 'verifiche', titolo: 'Verifiche', descrizione: 'Le verifiche dell’anno, divise per quadrimestre.',
+        materiali: verifiche });
+    const piene = uda.filter(u => u.materiali.length);
+
+    // I vecchi link alle ancore (quarto.html#arg-uda-4-3, #arg-disabilita, #verifiche…) portano alla sotto-pagina
+    const parametri = new URLSearchParams(location.search);
+    let scelta = parametri.get('uda');
+    if (!scelta && location.hash) {
+        const ancora = decodeURIComponent(location.hash.slice(1));
+        const trovata = ancora === 'verifiche' ? 'verifiche'
+            : ancora === (percorso && percorso.id) ? argomentoPercorso
+            : (piene.find(u => `arg-${u.id}` === ancora || u.alias.some(v => `arg-${v}` === ancora)) || {}).id;
+        if (trovata) {
+            location.replace(`${location.pathname}?uda=${encodeURIComponent(trovata)}`);
+            return true;
+        }
+    }
+    const corrente = piene.find(u => u.id === scelta);
+
+    if (!corrente) {
+        if (percorso) percorso.hidden = true;
+        container.innerHTML = renderIndiceUda(sezione, piene);
+        return false;
+    }
+
+    // Vista della singola UDA
+    document.body.classList.add('vista-uda');
+    const programma = document.getElementById('programma');
+    if (programma) programma.hidden = true;
+    const testata = document.querySelector('.page-title');
+    const titolo = titoloUda(corrente.titolo);
+    if (testata) {
+        testata.innerHTML = `
+            <p class="uda-sopratitolo"><span class="uda-badge">${escapeHtml(etichettaUda(corrente.id))}</span> ${escapeHtml(anno.nome)}</p>
+            <h2>${escapeHtml(titolo)}</h2>
+            ${corrente.descrizione ? `<p>${escapeHtml(corrente.descrizione)}</p>` : ''}`;
+    }
+    document.title = `${titolo} · ${anno.nome} - Metodologie Operative`;
+    const briciola = document.querySelector('.briciole-percorso [aria-current="page"]');
+    if (briciola) {
+        const link = document.createElement('a');
+        link.href = location.pathname;
+        link.textContent = anno.nome;
+        briciola.replaceWith(link);
+        link.insertAdjacentHTML('afterend',
+            `<span class="briciole-sep" aria-hidden="true">›</span><span aria-current="page">${escapeHtml(titolo)}</span>`);
+    }
+
+    const i = piene.indexOf(corrente);
+    const prima = piene[i - 1];
+    const dopo = piene[i + 1];
+    const navigazione = `
+        <nav class="uda-naviga" aria-label="Altre UDA">
+            ${prima ? `<a class="uda-naviga-prec" href="?uda=${encodeURIComponent(prima.id)}"><span>← UDA precedente</span>${escapeHtml(titoloUda(prima.titolo))}</a>` : '<span></span>'}
+            ${dopo ? `<a class="uda-naviga-succ" href="?uda=${encodeURIComponent(dopo.id)}"><span>UDA successiva →</span>${escapeHtml(titoloUda(dopo.titolo))}</a>` : '<span></span>'}
+        </nav>`;
+    const indietro = `<p class="uda-indietro"><a href="${location.pathname}">← Tutte le UDA ${escapeHtml(anno.del)}</a></p>`;
+
+    if (corrente.id === argomentoPercorso && percorso) {
+        // L'UDA con il percorso scritto a mano (quinto anno, area anziani) lo mostra così com'è
+        container.innerHTML = '';
+        percorso.before(document.createRange().createContextualFragment(indietro));
+        percorso.after(document.createRange().createContextualFragment(navigazione));
+        percorso.querySelector('.uda9-percorso-testa')?.setAttribute('hidden', '');
+    } else {
+        if (percorso) percorso.hidden = true;
+        const corpo = corrente.id === 'verifiche'
+            ? renderVerifiche(corrente.materiali)
+            : renderGruppo(corrente, false);
+        container.innerHTML = `${indietro}<section class="mat-blocco uda-contenuto">${corpo}</section>${navigazione}`;
+    }
+    const indice = document.getElementById('indice-pagina');
+    if (indice) indice.hidden = true;
+    window.scrollTo(0, 0);
+    return true;
+}
+
+function renderIndiceUda(sezione, piene) {
+    const card = u => {
+        const conta = {};
+        u.materiali.forEach(m => {
+            const tipo = determinaTipoMateriale(m);
+            conta[tipo] = (conta[tipo] || 0) + 1;
+        });
+        const voci = u.id === 'verifiche'
+            ? [`📝 ${u.materiali.length} ${u.materiali.length === 1 ? 'verifica' : 'verifiche'}`]
+            : [`${u.materiali.length} ${u.materiali.length === 1 ? 'attività' : 'attività'}`];
+        const totale = u.materiali.length;
+        return `
+            <a class="uda-card uda-card--${u.id === 'verifiche' ? 'verifiche' : u.id === 'altri' ? 'altri' : 'uda'}" href="?uda=${encodeURIComponent(u.id)}">
+                <span class="uda-badge">${escapeHtml(etichettaUda(u.id))}</span>
+                <h4>${escapeHtml(titoloUda(u.titolo))}</h4>
+                ${u.descrizione ? `<p>${escapeHtml(u.descrizione)}</p>` : ''}
+                <span class="uda-card-piede">
+                    <span class="uda-card-conta" title="${totale} ${totale === 1 ? 'materiale' : 'materiali'}">${voci.join(' · ')}</span>
+                    <span class="uda-card-entra">Entra →</span>
+                </span>
+            </a>`;
+    };
+    const uda = piene.filter(u => u.id !== 'verifiche' && u.id !== 'altri');
+    const extra = piene.filter(u => u.id === 'verifiche' || u.id === 'altri');
+    let blocchi;
+    if (sezione === 'biennio') {
+        const prima = uda.filter(u => /^\s*1ª/.test(u.titolo));
+        const seconda = uda.filter(u => !/^\s*1ª/.test(u.titolo));
+        blocchi = [
+            { titolo: 'Prima classe', voci: prima },
+            { titolo: 'Seconda classe', voci: seconda }
+        ].filter(b => b.voci.length);
+    } else {
+        blocchi = [{ titolo: '', voci: uda }];
+    }
+    if (extra.length) blocchi.push({ titolo: 'Verifiche e altri materiali', voci: extra });
+    return `
+        <section class="mat-blocco uda-indice" id="uda" data-indice="Le UDA">
+            <h2 class="mat-blocco-titolo">📚 Le unità di apprendimento</h2>
+            <p class="uda-indice-guida">Scegli un’UDA: dentro trovi la teoria, gli esercizi e i laboratori di quell’unità.</p>
+            ${blocchi.map(b => `
+                ${b.titolo ? `<h3 class="uda-indice-gruppo">${escapeHtml(b.titolo)}</h3>` : ''}
+                <div class="uda-griglia">${b.voci.map(card).join('')}</div>`).join('')}
+        </section>`;
 }
 
 // Indice "In questa pagina": raccoglie le sezioni marcate con data-indice
