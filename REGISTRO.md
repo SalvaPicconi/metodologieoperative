@@ -9,7 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
-- **2026-12-24** · Claude · Correzione verifiche e compiti e Valutazione artefatti si aprono dall’Area docente, non più da home e menu; gli strumenti del docente sono in tre gruppi. Nei Programmi le istruzioni sono chiuse e filtri e UDA vengono prima.
+- **2026-12-24** · Claude · Correzione verifiche e compiti e Valutazione artefatti si aprono dall’Area docente, non più da home e menu; gli strumenti del docente sono in tre gruppi. Nei Programmi le istruzioni sono chiuse e filtri e UDA vengono prima. (7e76795, run 51572500046)
 - **2026-12-24** · Claude · Sezione Laboratorio riordinata: si sceglie prima la classe (prima e seconda sotto «Biennio», poi terza, quarta e quinta), poi l’UDA e infine l’attività. Aggiunti il laboratorio sull’area anziani in quinta e «Servizi in giallo» in terza. (8fff077, run 51552903551)
 - **2026-12-24** · Claude · Pagine Biennio, Terzo, Quarto e Quinto anno divise per UDA: l'indice mostra una card per ogni UDA (più Verifiche e Altri materiali) e ogni UDA ha la sua sotto-pagina (`?uda=…`) con le sole attività, il ritorno all'indice e i link a UDA precedente e successiva. I vecchi link alle ancore (`#arg-…`, `#verifiche`, `#area-anziani`) aprono la sotto-pagina giusta. File: materiali.js, style.css.
 - **2026-12-23** · Claude · Con il controllo dei codici acceso, un alunno che non ha mai salvato nulla entra da solo se scrive un codice corretto (cognome e iniziale) in una delle classi del docente e trova subito la card dei compiti; viene rifiutato solo un codice che somiglia a quello di un compagno già in elenco. Database: migrazione 20261223170000_codici_nuovi_automatici.
