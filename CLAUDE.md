@@ -57,6 +57,21 @@ Se qualcosa blocca, si indicano operazione, errore esatto (senza credenziali) e 
 
 ---
 
+## Dashboard del sito (Area docente)
+
+`dashboard-sito.html`, raggiungibile **solo dall'Area docente**, è l'indice del sito con lo stato di ogni UDA: teoria,
+autoapprendimento, laboratorio, verifica. Ogni cosa che manca si apre come istruzione da copiare per l'assistente
+(testi in `assets/dashboard-istruzioni.js`). Lo stato non si scrive a mano: `scripts/cruscotto.py` lo ricava dai file
+e `package_aruba.py` lo rigenera a **ogni pubblicazione** in `api/cruscotto.php`, che risponde soltanto a una sessione
+docente valida. Riepilogo dal terminale: `python3 scripts/cruscotto.py`.
+
+- Una teoria è completa se nel catalogo ha tipo `teoria`, almeno una nota (`id="nota-N"`) e la «Bibliografia».
+- Gli esercizi contano se la pagina è in `assets/verifiche-correzione.json`; se servono a più UDA risultano «in comune».
+- I punti che i file non possono rivelare stanno in `scripts/cruscotto-note.json`: si chiudono da soli quando il testo
+  viene corretto. Un difetto trovato e non risolto si annota lì. Mai nomi, codici o dati di alunni: il repository è pubblico.
+
+---
+
 ## Materiali nuovi da una fonte
 
 Quando il docente consegna una fonte (pagine di un libro, un testo, appunti, un PDF) da trasformare in

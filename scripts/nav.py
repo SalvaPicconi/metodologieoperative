@@ -59,6 +59,7 @@ ALIAS = {
     "percorso_quinquennale_gruppo.html": ("laboratorio.html", "Scheda del gruppo SSAS"),
     "verifiche_correzione.html": ("area_docente.html", "Correzione verifiche e compiti"),
     "valutazione-artefatti.html": ("area_docente.html", "Valutazione artefatti"),
+    "dashboard-sito.html": ("area_docente.html", "Dashboard del sito"),
     "stroop_statistiche.html": ("area_docente.html", "Statistiche Test di Stroop"),
 }
 

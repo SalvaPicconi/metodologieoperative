@@ -13,6 +13,9 @@ import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 import zipfile
+import base64
+
+import cruscotto
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://www.metodologieoperativessas.it"
@@ -45,7 +48,7 @@ def pubblico_per_tutor(name):
         name.endswith(".html") and name not in NON_PUBBLICATI
         and not riservato.search(name)
         and name not in {"offline.html", "programmi.html", "programmazione.html",
-                         "valutazione-artefatti.html", "verifiche_correzione.html"}
+                         "valutazione-artefatti.html", "verifiche_correzione.html", "dashboard-sito.html"}
     )
 
 
@@ -168,6 +171,17 @@ def main():
                 dati = dati.replace(segnaposto, b"const NON_PUBBLICATI_TUTOR = " + elenco + b";")
             (api / nome).write_bytes(dati)
             hashes["api/" + nome] = hashlib.sha256(dati).hexdigest()
+
+    # Dashboard dell'Area docente: stato del sito ricalcolato a ogni pubblicazione, dietro la sessione docente.
+    api = site / "api"
+    api.mkdir(exist_ok=True)
+    stato = json.dumps(cruscotto.dati(pubblicati=set(hashes)), ensure_ascii=False, separators=(",", ":")).encode()
+    dati = (ROOT / "scripts/cruscotto_aruba.php").read_bytes()
+    segnaposto = b"const DATI_CRUSCOTTO = '';"
+    assert dati.count(segnaposto) == 1, "Segnaposto DATI_CRUSCOTTO assente"
+    dati = dati.replace(segnaposto, b"const DATI_CRUSCOTTO = '" + base64.b64encode(stato) + b"';")
+    (api / "cruscotto.php").write_bytes(dati)
+    hashes["api/cruscotto.php"] = hashlib.sha256(dati).hexdigest()
 
     # Compatibilita dei link prefissati, HTTPS e un solo dominio per i salvataggi locali.
     htaccess = '''# Metodologie Operative SSAS - esportazione Aruba

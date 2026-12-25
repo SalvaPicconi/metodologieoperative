@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <title>Dashboard del sito · Metodologie Operative</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/area-docente.css?v=20261224b">
+    <link rel="stylesheet" href="assets/dashboard-sito.css?v=1">
+</head>
+<body>
+    <header class="testata">
+        <div class="container">
+            <a class="testata-marchio" href="index.html">
+                <img src="logo/mark.svg" alt="" width="44" height="44">
+                <span>
+                    <span class="testata-scuola">IIS Meucci-Mattei · Decimomannu</span>
+                    <span class="testata-titolo">Metodologie Operative</span>
+                    <span class="testata-indirizzo">Servizi per la Sanità e l’Assistenza Sociale</span>
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li class="nav-alunni"><a href="area_alunni.html">I miei lavori</a></li>
+            <li class="nav-piatto"><a href="biennio.html">Biennio</a></li>
+            <li class="nav-piatto"><a href="terzo.html">Terzo anno</a></li>
+            <li class="nav-piatto"><a href="quarto.html">Quarto anno</a></li>
+            <li class="nav-piatto nav-fine-livello"><a href="quinto.html">Quinto anno</a></li>
+            <li class="nav-group"><a href="index.html#metodi">Metodi e laboratori</a>
+                <ul class="nav-sub">
+                    <li><a href="laboratorio.html">Laboratorio</a></li>
+                    <li><a href="lezioni-partecipate.html">Lezioni partecipate</a></li>
+                    <li><a href="peer_tutoring.html">Peer tutoring</a></li>
+                    <li><a href="compresenza.html">Compresenza Scienze umane</a></li>
+                    <li><a href="intelligenza-artificiale.html">Intelligenza artificiale</a></li>
+                    <li><a href="educazione-civica.html">Educazione civica</a></li>
+                    <li><a href="orientamento.html">Orientamento</a></li>
+                    <li><a href="glossario.html">Glossario</a></li>
+                </ul>
+            </li>
+            <li class="nav-group"><a href="index.html#docente" class="active">Docente</a>
+                <ul class="nav-sub">
+                    <li><a href="area_docente.html" class="active" aria-current="page">Area docente</a></li>
+                    <li><a href="programmi.html">Programmi SSAS</a></li>
+                    <li><a href="programmazione.html">Programmazione individuale</a></li>
+                    <li><a href="programmi-carola.html">Programmazione condivisa</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <!-- briciole: scripts/nav.py -->
+    <div class="briciole" role="navigation" aria-label="Sei qui">
+        <div class="container">
+            <p class="briciole-percorso"><a href="index.html">Home</a><span class="briciole-sep" aria-hidden="true">›</span><a href="index.html#docente">Docente</a><span class="briciole-sep" aria-hidden="true">›</span><a href="area_docente.html">Area docente</a><span class="briciole-sep" aria-hidden="true">›</span><span aria-current="page">Dashboard del sito</span></p>
+        </div>
+    </div>
+    <script src="assets/nav.js?v=20261024" defer></script>
+    <!-- /briciole -->
+
+    <main>
+        <div class="container">
+            <section class="docente-dashboard ds" aria-labelledby="ds-titolo">
+                <header class="docente-heading">
+                    <h1 id="ds-titolo">Dashboard del sito</h1>
+                    <div class="docente-actions"><a class="docente-button ds-link" href="area_docente.html">Area docente</a></div>
+                </header>
+                <div id="docente-auth-overlay" hidden>
+                    <div class="auth-box">
+                        <h2>Accesso riservato</h2>
+                        <form id="ds-accesso">
+                            <input type="password" id="ds-password" aria-label="Password docente" placeholder="Password docente" autocomplete="current-password" required>
+                            <button type="submit" class="btn btn-primary">Accedi</button>
+                        </form>
+                    </div>
+                </div>
+                <p id="ds-stato" class="ds-stato" role="status">Caricamento…</p>
+                <div id="ds-contenuto" hidden></div>
+                <noscript><p>Per usare la dashboard, attiva JavaScript nel browser.</p></noscript>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="ds-dialogo" class="docente-dialog ds-dialogo" aria-labelledby="ds-dialogo-titolo">
+        <h2 id="ds-dialogo-titolo"></h2>
+        <p>Copia il testo e incollalo a Claude o a un altro assistente. Puoi modificarlo prima di copiarlo.</p>
+        <textarea id="ds-testo" aria-label="Istruzione per l’assistente" spellcheck="false"></textarea>
+        <div class="ds-azioni">
+            <button type="button" class="docente-button docente-primary" id="ds-copia">Copia istruzione</button>
+            <button type="button" class="docente-button" id="ds-chiudi">Chiudi</button>
+            <span id="ds-copiato" role="status"></span>
+        </div>
+    </dialog>
+
+    <script src="assets/docente-accesso.js?v=20261224"></script>
+    <script src="assets/dashboard-istruzioni.js?v=1"></script>
+    <script src="assets/dashboard-sito.js?v=1"></script>
+</body>
+</html>
