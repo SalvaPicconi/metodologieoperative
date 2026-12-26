@@ -1,0 +1,33 @@
+/* «La mappa del paese» (quinta, UDA 12). */
+.mappa { display: grid; gap: 1.1rem; margin: 1rem 0; }
+.mappa-disegno { display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto; border: 1px solid var(--color-line); border-radius: .6rem; }
+.mappa-luogo { font: 600 15px 'DM Sans', system-ui, sans-serif; fill: #17385a; text-anchor: middle; paint-order: stroke; stroke: #eaf3e4; stroke-width: 4px; }
+.mappa-nota { font: 600 15px 'DM Sans', system-ui, sans-serif; fill: #202c3b; paint-order: stroke; stroke: #eaf3e4; stroke-width: 4px; }
+.mappa-nome { font: 700 16px 'DM Sans', system-ui, sans-serif; fill: #202c3b; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+.mappa-segno { font: 700 19px 'DM Sans', system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.mappa-spillo circle { fill: #17385a; stroke: #fff; stroke-width: 3; }
+.mappa-spillo.viene circle { fill: #006b2d; }
+.mappa-spillo.fuori circle { fill: #b3123f; }
+.mappa-scelta { margin: 0 0 1rem; padding: 0; border: 0; }
+.mappa-scelta legend { padding: 0; font-weight: 700; color: var(--color-primary); }
+.attivita .mappa-scelta label { display: flex; align-items: flex-start; gap: .55rem; margin: .3rem 0 0; padding: .45rem .6rem; border: 1px solid var(--color-line); border-radius: .4rem; cursor: pointer; }
+.mappa-scelta label:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-tint); }
+.mappa-scelta input { flex: none; width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; accent-color: var(--color-primary); }
+.mappa .azioni-verifica { display: flex; flex-wrap: wrap; gap: .6rem; }
+.mappa-esito { padding: 0; }
+.mappa-esito[data-stato] { padding: .9rem 1rem; border: 1px solid var(--color-line); border-radius: .4rem; background: #fff; }
+.mappa-esito p { margin: .2rem 0 .7rem; }
+.mappa-esito ul { margin: .2rem 0 0; padding-left: 1.2rem; }
+.attivita .mappa-esito h4 { margin: 0; }
+.mappa-si h4 { color: #006b2d; }
+.mappa-no h4 { color: #b3123f; }
+.persona-paese { margin: 0 0 1rem; padding: .9rem 1.1rem; border: 1px solid var(--color-line); border-left: 4px solid var(--tinta); background: #fff; }
+.persona-paese h4 { margin: 0 0 .3rem; }
+.persona-paese p { margin: 0; }
+.persona-paese .chi { margin-bottom: .4rem; color: var(--color-ink-soft); }
+.etichetta-livello { display: inline-block; margin: 0 0 .6rem; padding: .15rem .7rem; border-radius: 1rem; background: #006b2d; color: #fff; font-size: .9rem; font-weight: 700; }
+.manifesto-paese { max-width: 24rem; margin: 1rem 0; padding: 1.2rem; border: 6px double #b3123f; background: #fffdf5; text-align: center; }
+.manifesto-paese p { margin: .2rem 0; }
+.manifesto-paese strong { display: block; font-size: 1.35rem; line-height: 1.2; }
+@media (min-width: 900px) { .mappa--gioco { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; } .mappa--gioco { grid-template-rows: auto 1fr; } .mappa--gioco [data-comandi] { grid-column: 2; grid-row: 1 / 3; } .mappa--gioco [data-esito-mappa] { grid-column: 1; grid-row: 2; } }
+@media print { .mappa-disegno { max-width: 340px; } .mappa .azioni-verifica { display: none; } }
