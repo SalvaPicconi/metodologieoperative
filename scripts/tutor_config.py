@@ -172,7 +172,16 @@ def chat(config, contenuto_utente, modello=None):
     testo = (risultato.get("message") or {}).get("content", "").strip()
     if not testo:
         raise ValueError("Ollama ha restituito una risposta vuota")
-    return testo
+    return chiudi_frase(testo) if risultato.get("done_reason") == "length" else testo
+
+
+def chiudi_frase(testo):
+    """Una risposta fermata dal limite di lunghezza finisce all'ultima frase completa."""
+    fine = max((m.end() for m in re.finditer(r"[.!?…»](?=\s|$)", testo)), default=0)
+    # Il punto di «3.» in un elenco non chiude una frase.
+    while fine and re.search(r"(?:^|\n)\s*\d+\.$", testo[:fine]):
+        fine = max((m.end() for m in re.finditer(r"[.!?…»](?=\s|$)", testo[:fine - 1])), default=0)
+    return testo[:fine].rstrip() if fine >= len(testo) // 3 else testo.rstrip() + "…"
 
 
 def modelli_installati(url):

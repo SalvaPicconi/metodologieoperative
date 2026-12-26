@@ -5,7 +5,8 @@
 
 Modello e istruzioni arrivano da tutor_config (tutor/modello.json e tutor/istruzioni.md, o
 --config). Configurazione e indice attivo si ricaricano da soli entro 30 secondi: un cambio di
-modello o un nuovo indice non interrompono il servizio. Se la configurazione non è valida
+modello o un nuovo indice non interrompono il servizio. Ogni quarto d'ora il worker controlla se il
+sito pubblicato è cambiato e, se serve, rifà l'indice da solo (tutor_indice.py sincronizza). Se la configurazione non è valida
 all'avvio il worker si ferma con codice 78; se si rompe dopo, resta l'ultima valida.
 """
 
@@ -17,6 +18,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import threading
@@ -27,8 +29,11 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 import tutor_config
 from tutor_config import ErroreConfigurazione
 from tutor_locale import Incorporatore, IndiceTutor, genera_risposta, richiesta_valida
+from tutor_pagina import PagineVive
 
+QUI = Path(__file__).resolve().parent
 ARUBA = "https://www.metodologieoperativessas.it/api/tutor.php"
+OGNI_SINCRONIA = float(os.environ.get("TUTOR_SINCRONIA", "900"))  # secondi; 0 la spegne
 CONTROLLO_RICARICA = float(os.environ.get("TUTOR_RICARICA", "30"))  # secondi
 
 
@@ -59,6 +64,43 @@ def chiama(endpoint, chiave, dati):
         return json.loads(risposta.read(60000))
 
 
+class Sincronia:
+    """Tiene l'indice allineato al sito, in un processo a parte e a bassa priorità."""
+
+    def __init__(self, args):
+        cartella = Path(args.indice).expanduser() if args.indice else None
+        # Solo per il servizio vero, che usa il collegamento «attivo»; mai nei collaudi locali.
+        self.attiva = bool(OGNI_SINCRONIA and args.endpoint == ARUBA and cartella and cartella.name == "attivo")
+        self.dati = cartella.parent.parent if self.attiva else None
+        self.config = args.config
+        self.processo = None
+        self.prossima = time.monotonic() + 20
+        self.ultimo = None
+
+    def giro(self):
+        if not self.attiva:
+            return
+        if self.processo:
+            if self.processo.poll() is None:
+                return
+            righe = (self.processo.stdout.read() or "").strip().splitlines()
+            messaggio = righe[-1][:300] if righe else ""
+            if self.processo.returncode:
+                messaggio = f"Indice non aggiornato, resta il precedente: {messaggio}"
+            if messaggio and messaggio != self.ultimo:
+                print(messaggio, flush=True)
+            self.ultimo = messaggio
+            self.processo = None
+            self.prossima = time.monotonic() + OGNI_SINCRONIA
+        elif time.monotonic() >= self.prossima:
+            ambiente = {**os.environ, "PATH": os.environ.get("PATH", "/usr/bin:/bin") + ":/opt/homebrew/bin:/usr/local/bin",
+                        "GIT_TERMINAL_PROMPT": "0"}
+            comando = [shutil.which("nice") or "/usr/bin/nice", "-n", "10", sys.executable, str(QUI / "tutor_indice.py"),
+                       "--dati", str(self.dati)] + (["--config", str(self.config)] if self.config else [])
+            self.processo = subprocess.Popen(comando + ["sincronizza", "--repo", str(QUI.parent)], env=ambiente, text=True,
+                                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+
 class Stato:
     """Configurazione e indice in uso, sostituiti per intero quando cambiano."""
 
@@ -72,6 +114,7 @@ class Stato:
         self.firma_config = self._firma_config()
         self.incorpora = Incorporatore(self.config.get("embedding"))
         self.origine_indice, self.indice = self._carica_indice()
+        self.vive = PagineVive()
         self.contratto = 1
         self.ultimo_errore = None
         self.prossimo_controllo = time.monotonic() + CONTROLLO_RICARICA
@@ -141,7 +184,7 @@ def elabora(job, stato):
             return None
         domanda, pagina, cronologia, sezione = valida
         return genera_risposta(domanda, pagina, cronologia, indice, config, sezione,
-                               fonti_estese=fonti_estese, incorpora=incorpora)
+                               fonti_estese=fonti_estese, incorpora=incorpora, vive=stato.vive)
     except ErroreConfigurazione as errore:
         print(f"Risposta non generata: {errore}", flush=True)
         return None
@@ -155,6 +198,7 @@ def esegui(args):
     except ErroreConfigurazione as errore:
         print(f"Errore di configurazione: {errore}", file=sys.stderr, flush=True)
         sys.exit(78)
+    sincronia = Sincronia(args)
     in_corso = {}
     da_restituire = {}
     guasto = 0
@@ -165,6 +209,7 @@ def esegui(args):
         while True:
             try:
                 stato.ricarica_se_serve()
+                sincronia.giro()
                 concorrenti = stato.config["concorrenti"]
                 for futuro, job in list(in_corso.items()):
                     if futuro.done():

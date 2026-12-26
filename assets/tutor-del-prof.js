@@ -105,6 +105,15 @@ function salvaConversazione(cambia) {
         sessionStorage.setItem(CONVERSAZIONE, JSON.stringify(c));
     } catch { }
 }
+// L'assistente parla di «questa pagina»: ogni messaggio ricorda la sua, così in un'altra non trae in inganno.
+const PAGINA = location.pathname;
+const TITOLO = (document.title.split(' · ')[0] || document.querySelector('h1')?.textContent || 'questa pagina').trim().slice(0, 120);
+function cambioPagina(titolo) {
+    const riga = document.createElement('p');
+    riga.className = 'tp-cambio';
+    riga.textContent = titolo;
+    messaggi.append(riga);
+}
 function mostraConversazione() {
     const c = leggiConversazione();
     messaggi.replaceChildren();
@@ -113,8 +122,19 @@ function mostraConversazione() {
         messaggio('tutor', 'Ti aiuto a muoverti nel sito e a capire i materiali.');
         return;
     }
-    for (const m of c.messaggi) messaggio(m.tipo, m.testo, m.fonti || [], false);
-    cronologia.push(...c.cronologia);
+    let precedente = null;
+    for (const m of c.messaggi) {
+        const pagina = m.pagina || '';
+        if (pagina !== PAGINA && pagina !== precedente) cambioPagina(m.titolo ? `Nella pagina «${m.titolo}»` : 'In un’altra pagina');
+        else if (pagina === PAGINA && precedente !== null && pagina !== precedente) cambioPagina('In questa pagina');
+        precedente = pagina;
+        const fonti = (m.fonti || []).map(f => pagina === PAGINA || !m.titolo ? f
+            : { ...f, titolo: String(f.titolo || '').replace(/^Questa pagina/, m.titolo) });
+        messaggio(m.tipo, m.testo, fonti, false);
+    }
+    if (precedente !== PAGINA) cambioPagina(`Ora sei in «${TITOLO}»`);
+    // Le domande fatte in un'altra pagina non accompagnano quelle di questa.
+    cronologia.push(...c.cronologia.filter(v => v?.pagina === PAGINA).map(v => v.domanda));
     if (c.aperto) apri(true, false);
 }
 
@@ -274,7 +294,8 @@ const ID_SEZIONE = /^[A-Za-z][A-Za-z0-9_:-]{0,63}$/;
 const STRUTTURALI = 'h1[id], h2[id], h3[id], h4[id], section[id], article[id], fieldset[id], figure[id], '
     + 'details[id], p[id], li[id], .mat-gruppo[id]';
 function sezioneCorrente() {
-    const visibile = el => !widget.contains(el) && el.getClientRects().length > 0;
+    // I riquadri di servizio (obiettivi, avvisi: id «mo-…») non sono la parte su cui l'alunno sta lavorando.
+    const visibile = el => !widget.contains(el) && !el.closest('[id^="mo-"]') && el.getClientRects().length > 0;
     const ancora = (() => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } })();
     if (ID_SEZIONE.test(ancora)) {
         const el = document.getElementById(ancora);
@@ -317,7 +338,7 @@ function messaggio(tipo, testo, fonti = [], salva = true) {
     if (salva && widget.dataset.modo === 'alunno') {
         const sicure = fonti.filter(f => typeof f.url === 'string' && FONTE.test(f.url))
             .map(f => ({ titolo: String(f.titolo || '').slice(0, 470), url: f.url }));
-        salvaConversazione(c => { c.messaggi.push({ tipo, testo, fonti: sicure }); });
+        salvaConversazione(c => { c.messaggi.push({ tipo, testo, fonti: sicure, pagina: PAGINA, titolo: TITOLO }); });
     }
     return blocco;
 }
@@ -447,7 +468,7 @@ form.addEventListener('submit', async evento => {
         messaggio('tutor', risposta, fonti);
         cronologia.push(domanda);
         if (cronologia.length > 2) cronologia.shift();
-        salvaConversazione(c => { c.cronologia = [...cronologia]; });
+        salvaConversazione(c => { c.cronologia = cronologia.map(d => ({ domanda: d, pagina: PAGINA })); });
     } catch (errore) {
         if (errore.message === 'sessione' || attivita.signal.aborted) {
             nascondiPerSessione();

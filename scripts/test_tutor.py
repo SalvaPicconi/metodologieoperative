@@ -33,7 +33,9 @@ sys.path.insert(0, str(QUI))
 import tutor_config  # noqa: E402
 from tutor_config import ErroreConfigurazione  # noqa: E402
 import tutor_indice  # noqa: E402
-from tutor_locale import IndiceTutor, genera_risposta, richiesta_valida, ripulisci_collegamenti, seleziona  # noqa: E402
+from tutor_locale import (IndiceTutor, genera_risposta, richiesta_valida, ripulisci_collegamenti,  # noqa: E402
+                          ripulisci_forma, seleziona)
+from tutor_pagina import PagineVive  # noqa: E402
 
 http = build_opener(ProxyHandler({}))
 TOKEN_SCUOLA = "a" * 64
@@ -523,6 +525,132 @@ class CatalogoEFonti(unittest.TestCase):
         self.assertEqual(totali["vettori"], totali["estratti"])
         self.assertEqual(Ambiente.copertura["avvisi"], [])
         self.assertFalse(Ambiente.copertura["fallite"])
+
+
+class PaginaGiusta(unittest.TestCase):
+    """L'assistente parla della pagina aperta, anche se è uscita dopo l'indice, e mai di un'altra al suo posto."""
+    NUOVA = "materiali/quinto/ricerca_qualitativa_teoria.html"
+
+    @classmethod
+    def setUpClass(cls):
+        Ambiente.prepara()
+        porta = porta_libera()
+        cls.servizio = subprocess.Popen([sys.executable, "-m", "http.server", "--bind", "127.0.0.1", str(porta)],
+                                        cwd=Ambiente.release / "site", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        aspetta_porta(porta)
+        cls.vive = PagineVive(f"http://127.0.0.1:{porta}")
+        # Lo stesso indice, ma preparato «prima» che uscisse la pagina nuova.
+        dati = {**Ambiente.indice.dati}
+        dati["risorse"] = {n: r for n, r in dati["risorse"].items() if n != cls.NUOVA}
+        dati["pagine"] = {n: p for n, p in dati["pagine"].items() if n != cls.NUOVA}
+        cls.vecchio = IndiceTutor(dati)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.servizio.terminate()
+        cls.servizio.wait(5)
+
+    def test_pagina_uscita_dopo_l_indice(self):
+        esito = genera_risposta("Mi spieghi l’argomento di questa pagina?", "/" + self.NUOVA, [], self.vecchio,
+                                Ambiente.config, vive=self.vive)
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertIn("Pagina aperta: «", utente)
+        self.assertIn("Quinto anno", utente.split("FONTI")[0])
+        self.assertIn("Grounded Theory", utente)
+        self.assertNotIn("Riconfigurare la disabilità", utente)
+        self.assertEqual([f["url"] for f in esito["fonti"]], ["/" + self.NUOVA])
+
+    def test_pagina_non_leggibile_mai_sostituita(self):
+        prima = len(Ambiente.ollama.chat())
+        spenta = PagineVive(f"http://127.0.0.1:{porta_libera()}")
+        for vive in (spenta, None):
+            for domanda in ("Mi spieghi l’argomento di questa pagina?", "Cosa devo fare qui?", "E poi?"):
+                esito = genera_risposta(domanda, "/" + self.NUOVA, [], self.vecchio, Ambiente.config, vive=vive)
+                self.assertIn("non riesco a leggere la pagina", esito["risposta"])
+                self.assertEqual(esito["fonti"], [])
+        self.assertEqual(len(Ambiente.ollama.chat()), prima, "il modello non deve inventare")
+
+    def test_verifiche_e_riservate_mai_lette_dal_sito(self):
+        verifiche = [n for n, motivo in Ambiente.indice.esclusi.items() if motivo == "verifica" and n.endswith(".html")]
+        self.assertTrue(verifiche)
+        for nome in verifiche + ["area_docente.html", "programmi.html", "materiali/quinto/anzianita-societa-welfare.html"]:
+            self.assertIsNone(self.vive(nome).pagina, nome)
+
+    def test_ogni_pagina_risponde_di_se_stessa(self):
+        domande = ["Mi spieghi l’argomento di questa pagina?", "Cosa devo fare qui?", "Di cosa parla?", "E poi?",
+                   "Non ho capito, puoi spiegarmi meglio?", "Mi fai un esempio più semplice?"]
+        budget = tutor_config.budget_fonti(Ambiente.config)
+        self.assertGreater(len(Ambiente.indice.pagine), 100)
+        from urllib.parse import quote
+        for nome, pagina in Ambiente.indice.pagine.items():
+            for domanda in domande:
+                for sezione in [None] + list(pagina["ids"])[-1:]:
+                    fonti, intestazione = seleziona(domanda, "/" + nome, ["Che cos’è il SerD?"], Ambiente.indice, budget, sezione)
+                    self.assertIsNotNone(fonti, (nome, domanda))
+                    self.assertIn(Ambiente.indice.titolo(nome), intestazione[0])
+                    altrui = [u for u in fonti.riferimenti if u.split("#")[0] != "/" + quote(nome) and "glossario" not in u]
+                    self.assertEqual(altrui, [], (nome, domanda))
+                    self.assertGreater(sum(map(len, fonti.pezzi)), 250, (nome, domanda))
+                    self.assertLess(sum(map(len, fonti.pezzi)), budget + 200, (nome, domanda))
+
+    def test_in_cima_alla_pagina_vale_la_pagina_intera(self):
+        ada = "materiali/quinto/dossier-ada.html"
+        self.assertIsNone(Ambiente.indice.sezione_di(ada, "mo-obiettivi"))
+        self.assertIsNotNone(Ambiente.indice.sezione_di(ada, "titolo-ada-istruzioni"))
+        self.assertIn('[id^="mo-"]', (RADICE / "assets" / "tutor-del-prof.js").read_text())
+        chiedi("Cosa devo fare qui?", "/" + ada, "mo-obiettivi")
+        utente = ultima_chat()["messages"][1]["content"]
+        self.assertNotIn("Sezione corrente", utente)
+        self.assertIn("Come svolgere il dossier", utente)
+
+    def test_spiegazione_di_tutta_la_pagina(self):
+        budget = tutor_config.budget_fonti(Ambiente.config)
+        fonti, _ = seleziona("Spiegami la pagina", "/" + self.NUOVA, [], Ambiente.indice, budget)
+        testo = " ".join(fonti.pezzi)
+        for parte in ("Contare o capire", "Quando fermarsi"):
+            self.assertIn(parte, testo)
+        self.assertNotIn("[Bibliografia", testo)
+
+    def test_domanda_sul_tema_parte_dalla_pagina(self):
+        budget = tutor_config.budget_fonti(Ambiente.config)
+        fonti, _ = seleziona("Cos’è la saturazione?", "/" + self.NUOVA, [], Ambiente.indice, budget)
+        self.assertIn("Pagina aperta", fonti.pezzi[0])
+        self.assertTrue(next(iter(fonti.riferimenti)).startswith("/" + self.NUOVA))
+
+    def test_rimandi_alle_note_fuori_dai_numeri(self):
+        lettore = tutor_indice.StrutturaPagina("x.html")
+        lettore.feed("<h2><span>7</span>Quando fermarsi</h2><p>Da 16 a 24<sup><a href='#nota-7'>7</a></sup>. "
+                     "Stanza di 12 m<sup>2</sup>, in 3ª.</p>")
+        sezione = lettore.risultato()["sezioni"][0]
+        self.assertEqual(sezione["titolo"], "7 Quando fermarsi")
+        self.assertEqual(sezione["testo"], ["Da 16 a 24. Stanza di 12 m2, in 3ª."])
+
+    def test_forma_della_risposta(self):
+        self.assertEqual(ripulisci_forma("## Di cosa si tratta\n\nLa *Meditazione* è **chiara**.\n---\n* voce"),
+                         "**Di cosa si tratta**\n\nLa Meditazione è **chiara**.\n* voce")
+        self.assertEqual(tutor_config.chiudi_frase("Una frase. Due frasi. E poi che"), "Una frase. Due frasi.")
+
+    def test_glossario_letto_per_intero(self):
+        html = (RADICE / "glossario.html").read_text()
+        avvisi = []
+        voci = tutor_indice.voci_glossario(html, avvisi)
+        self.assertEqual(avvisi, [])
+        self.assertGreater(len(voci), 95)
+        tutor_indice.voci_glossario('{ t: "Rete", zz: 1, a: "x", y: "1ª", d: "d", e: "e" }', avvisi)
+        self.assertTrue(avvisi)
+
+    def test_tempi_coerenti_fra_mac_e_sito(self):
+        # Il sito non deve riassegnare una domanda mentre il modello sta ancora rispondendo.
+        php = (QUI / "tutor_aruba.php").read_text()
+        assegnata = int(re.search(r"assegnata_fino'\] = \$adesso \+ (\d+)", php).group(1))
+        self.assertGreater(assegnata, tutor_config.carica(RADICE / "tutor" / "modello.json")["timeout"])
+
+    def test_vettori_riusati(self):
+        dati, grezzo = tutor_indice.leggi_indice(Ambiente.cartella_indice)
+        noti = tutor_indice.vettori_noti(dati, grezzo, {"modello": "bge-m3"})
+        testo = tutor_indice.testo_per_vettore(dati, dati["estratti"][-1])
+        self.assertEqual(noti[testo].tobytes(), grezzo[-len(noti[testo]) * 4:])
+        self.assertEqual(tutor_indice.vettori_noti(dati, grezzo, {"modello": "altro"}), {})
 
 
 class OcrEIndice(unittest.TestCase):

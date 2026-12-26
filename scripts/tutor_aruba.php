@@ -276,7 +276,7 @@ function per_worker(array &$stato, array $input, int $adesso): array
         foreach ($stato['lavori'] as $id => &$job) {
             if (isset($job['richiesta']) && ($job['assegnata_fino'] ?? 0) <= $adesso
                 && $job['scade'] > $adesso + 8) {
-                $job['assegnata_fino'] = $adesso + 45;
+                $job['assegnata_fino'] = $adesso + 95;
                 $job['presa'] = bin2hex(random_bytes(16));
                 $risultato[] = ['ticket' => $id, 'presa' => $job['presa'], 'richiesta' => $job['richiesta']];
                 if (count($risultato) === $posti) {

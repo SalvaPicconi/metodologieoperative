@@ -15,7 +15,8 @@ pubbliche e risponde con Ollama su loopback. Questo file non va online: i `.md` 
 | `scripts/tutor_config.py` | Carica e valida configurazione e istruzioni; cambio e ripristino del modello. |
 | `scripts/tutor_indice.py` | Indice pubblico da un'esportazione Aruba; attivazione e ripristino. |
 | `scripts/tutor_locale.py` | Ricerca (pagina aperta, catalogo, parole chiave + BGE-M3) e generazione; anteprima locale. |
-| `scripts/tutor_worker.py` | Ritira la coda Aruba, risponde, ricarica a caldo configurazione e indice. |
+| `scripts/tutor_pagina.py` | Legge dal sito la pagina aperta quando l'indice non la conosce ancora, con gli stessi divieti dell'indice. |
+| `scripts/tutor_worker.py` | Ritira la coda Aruba, risponde, ricarica a caldo configurazione e indice, tiene l'indice allineato al sito. |
 | `scripts/tutor_aruba.php` | Coda pubblicata come `/api/tutor.php` (contratto 2). |
 | `assets/tutor-del-prof.js` | Widget, visibile in ogni pagina: senza accesso invita a entrare con classe e codice; con l'accesso invia domanda, percorso, due domande precedenti e l'id della sezione visibile. |
 | `scripts/test_tutor.py` | Collaudo con dati fittizi: Ollama finto, PHP reale (`php -S`), worker reale. |
@@ -53,7 +54,29 @@ entro 30 secondi, senza riavvio. La copia precedente resta in `tutor/modello.jso
 Se il nuovo modello richiede più contesto, si alza `opzioni.num_ctx` nello stesso file: lo spazio per le
 fonti si ricalcola da solo.
 
-### Aggiornare l'indice dopo un rilascio Aruba riuscito
+### Come l'assistente sa in che pagina è l'alunno (26/12/2026)
+
+Il 26/12/2026 il titolare ha segnalato che nella teoria sulla ricerca qualitativa (quinta, UDA 13) l'assistente
+spiegava un'attività di quarta. L'indice era fermo al 16/12, la pagina era del 24: il codice, non trovandola,
+cercava «argomento di questa pagina» in tutto il sito e dava al modello il risultato. Regole nate da lì:
+
+1. **La pagina aperta non si sostituisce mai.** Se è nell'indice si usa quella; se è nuova si legge dal sito;
+   se non si può leggere l'assistente lo dice (`RISPOSTA_NON_LETTA`), senza chiamare il modello.
+2. **Domande sulla pagina = solo la pagina** (più la parola del glossario, se nominata). Anche «E poi?» e «Mi fai un
+   esempio?» restano lì; una domanda sul tema parte dalle sue sezioni e poi cerca altrove.
+3. **«Spiegami la pagina»** dà al modello un assaggio di ogni parte, in ordine; «Cosa devo fare qui?» i passi.
+   Il riquadro «Obiettivi di apprendimento» e la bibliografia non contano come sezione corrente né come fonti.
+4. Nel riquadro ogni messaggio ricorda la sua pagina: cambiandola compare «Ora sei in…» e le domande fatte altrove
+   non accompagnano più quelle nuove.
+
+`PaginaGiusta` in `test_tutor.py` prova queste regole su **tutte** le pagine indicizzate.
+
+### L'indice si aggiorna da solo
+
+Ogni 15 minuti (`TUTOR_SINCRONIA`, in secondi; 0 lo spegne) il worker lancia `tutor_indice.py sincronizza`: se la cima del
+ramo Aruba è cambiata ed è già servita dal sito, rifà e attiva l'indice, ricalcolando solo i testi cambiati. L'ultimo
+esito sta in `~/.tutor-del-prof/sincronia.json` e nel registro del worker. Se qualcosa va storto resta l'indice precedente
+e la lettura dal sito copre le pagine nuove. A mano, quando serve:
 
 ```sh
 python3 scripts/tutor_indice.py aggiorna --repo "$REPO"      # cima remota del ramo Aruba → esporta → prepara → attiva
@@ -137,8 +160,14 @@ con tutte le sue collocazioni (anno, sezione trasversale, UDA, tipo, livello).
   il PHP accetta solo file esistenti nel sito, fuori da `api/`, cartelle nascoste, pagine riservate e
   `NON_PUBBLICATI`. `prendi` e `verifica` rispondono `contratto: 2`.
 
+## Tempi
+
+`timeout` in `modello.json` (85 s) deve restare sotto `assegnata_fino` di `tutor_aruba.php` (95 s), altrimenti il sito
+riassegna la domanda mentre il modello risponde ancora. A freddo il modello si carica in circa 12 secondi; una domanda
+da sola richiede circa 9 secondi, cinque insieme 25–35.
+
 ## Collaudo
 
 ```sh
-python3 scripts/test_tutor.py       # ~40 s: istruzioni, pagina aperta, catalogo, OCR, PHP, worker, 10 domande
+python3 scripts/test_tutor.py       # ~60 s: istruzioni, pagina aperta, catalogo, OCR, PHP, worker, 10 domande
 ```
