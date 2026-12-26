@@ -43,6 +43,53 @@
     ].filter(Boolean);
   }
 
+  // Sul sito vanno le frasi scelte dall'alunno, non le sigle interne di tessere e schede: chi corregge le legge
+  // subito. Nel browser restano le sigle; al ritorno si riconoscono sia le frasi sia i salvataggi vecchi (26/12/2026).
+  const riga = nodo => (nodo?.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+  function vocabolario(key) {
+    const activity = Array.from(document.querySelectorAll('.verifica-attiva[data-tipo="abbinamento"], .scopri-attiva'))
+      .find(node => node.dataset.chiave === key);
+    if (!activity) return null;
+    const posti = Array.from(activity.querySelectorAll('[data-posizione]'), button => ({
+      nome: riga(button.previousElementSibling), attesa: button.dataset.attesa,
+    }));
+    const voci = new Map(Array.from(activity.querySelectorAll('[data-carta], [data-domanda]'),
+      button => [button.dataset.carta ?? button.dataset.domanda, riga(button)]));
+    return { posti, voci };
+  }
+
+  function elenco(value) {
+    try {
+      const lista = JSON.parse(value);
+      return Array.isArray(lista) ? lista : null;
+    } catch { return null; }
+  }
+
+  function inFrasi(key, value) {
+    const v = vocabolario(key);
+    const lista = v && elenco(value);
+    if (!lista) return value;
+    return JSON.stringify(lista.map((sigla, i) => {
+      if (!v.voci.has(sigla)) return sigla;
+      if (!v.posti.length) return 'Ha aperto: ' + v.voci.get(sigla);
+      const posto = v.posti[i];
+      return posto.nome + ': ' + v.voci.get(sigla) + (posto.attesa === sigla ? ' [giusto]' : ' [da rivedere]');
+    }));
+  }
+
+  function inSigle(key, value) {
+    const v = vocabolario(key);
+    const lista = v && elenco(value);
+    if (!lista) return value;
+    return JSON.stringify(lista.map((frase, i) => {
+      if (typeof frase !== 'string' || v.voci.has(frase)) return frase;
+      const inizio = v.posti.length ? v.posti[i]?.nome + ': ' : 'Ha aperto: ';
+      const testo = (frase.startsWith(inizio) ? frase.slice(inizio.length) : frase).replace(/ \[(giusto|da rivedere)\]$/, '');
+      return Array.from(v.voci).find(([, voce]) => voce === testo)?.[0] ?? frase;
+    }));
+  }
+
   // Ponte con il salvataggio sul sito: raccoglie le risposte del browser e, al ritorno, riporta nel browser
   // quelle salvate sul sito.
   window.MOAutoapprendimento = {
@@ -50,14 +97,14 @@
       const dati = {};
       chiavi().forEach(key => {
         const value = read(key);
-        if (value !== null && value !== '') dati[key] = value;
+        if (value !== null && value !== '') dati[key] = inFrasi(key, value);
       });
       return dati;
     },
     scrivi(dati) {
       let cambiato = false;
       chiavi().forEach(key => {
-        const value = typeof dati[key] === 'string' ? dati[key] : '';
+        const value = typeof dati[key] === 'string' ? inSigle(key, dati[key]) : '';
         if (value === (read(key) ?? '')) return;
         cambiato = true;
         if (value) save(key, value, true);
@@ -65,6 +112,8 @@
       });
       return cambiato;
     },
+    // Stesse risposte, anche se una copia ha le frasi e l'altra le sigle: aprire la pagina non deve risalvarle.
+    uguali: (a, b) => chiavi().every(key => inSigle(key, a[key] ?? '') === inSigle(key, b[key] ?? '')),
     avvisaSito,
   };
 
@@ -152,7 +201,7 @@
     function restorePositions(answer) {
       positions.fill(null);
       try {
-        const saved = JSON.parse(answer);
+        const saved = JSON.parse(inSigle(activity.dataset.chiave, answer));
         if (Array.isArray(saved) && saved.length === positions.length) {
           saved.forEach((value, index) => {
             if (cards.has(value) && !positions.includes(value)) positions[index] = value;
@@ -308,7 +357,7 @@
     let aperte = [];
     function leggi(testo) {
       try {
-        const lista = JSON.parse(testo);
+        const lista = JSON.parse(inSigle(activity.dataset.chiave, testo));
         aperte = Array.isArray(lista) ? lista.filter(v => voci.some(n => n.dataset.domanda === v)).slice(0, massimo) : [];
       } catch { aperte = []; }
     }
@@ -410,7 +459,7 @@ window.MO_PROGRESS_CONFIG = {
       } catch { }
     }
     const nelBrowser = R.raccogli();
-    if (Object.keys(nelBrowser).length && JSON.stringify(nelBrowser) !== JSON.stringify(sulSito)) setTimeout(R.avvisaSito, 800);
+    if (Object.keys(nelBrowser).length && !R.uguali(nelBrowser, sulSito)) setTimeout(R.avvisaSito, 800);
     return nelBrowser;
   },
 };

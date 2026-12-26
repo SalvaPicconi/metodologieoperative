@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-26** · Claude · Autoapprendimento: gli esercizi con tessere e schede di sette pagine salvano le frasi scelte dall’alunno, non più sigle, così chi corregge le legge subito; i lavori già salvati restano validi (commit di questa voce).
 - **2026-12-26** · Claude · Assistente del Prof.: ora parla sempre della pagina aperta. Prima non conosceva le pagine uscite dopo il 16 dicembre e al loro posto spiegava materiali di altre UDA. Adesso si aggiorna da solo a ogni pubblicazione, legge le pagine nuove dal sito e, se non riesce, lo dice. Risposte più complete e, cambiando pagina, il riquadro scrive «Ora sei in…». Recuperate 17 parole del glossario (commit di questa voce).
 - **2026-12-26** · Claude · Quinta, UDA 10: l’elenco delle correzioni ora spiega i codici dei quattro esercizi con tessere e schede, così il correttore notturno potrà leggerli quando sarà aggiornato sul Mac. Per gli alunni non cambia niente (commit di questa voce).
 - **2026-12-26** · Claude · Quinta, UDA 10: i video ora sono interattivi. Si fermano e la domanda compare sull’immagine, anche a schermo intero: si sceglie, si toccano le parole, si smista, si stima un dato; al banco la risposta scelta cambia il dialogo con Rosaria. Nella teoria le domande si possono spegnere per la LIM. Risposte già salvate e campi non cambiano (commit di questa voce).
