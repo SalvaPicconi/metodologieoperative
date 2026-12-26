@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-26** · Claude · Quinta, UDA 10: nei video il narratore ha ora la voce maschile scelta dal docente; immagini, sottotitoli e soste seguono i tempi nuovi. Testi, domande, voci dei personaggi e risposte già salvate non cambiano (commit di questa voce).
 - **2026-12-26** · Claude · Quinta, UDA 10: l’elenco delle correzioni ora spiega i codici dei quattro esercizi con tessere e schede, così il correttore notturno potrà leggerli quando sarà aggiornato sul Mac. Per gli alunni non cambia niente (commit di questa voce).
 - **2026-12-26** · Claude · Quinta, UDA 10: i video ora sono interattivi. Si fermano e la domanda compare sull’immagine, anche a schermo intero: si sceglie, si toccano le parole, si smista, si stima un dato; al banco la risposta scelta cambia il dialogo con Rosaria. Nella teoria le domande si possono spegnere per la LIM. Risposte già salvate e campi non cambiano (commit di questa voce).
 - **2026-12-26** · Claude · Quinta, UDA 10 «Parole che curano» completa, con revisione delegata dal docente. La teoria è riscritta con le fonti del Ministero e del corso dell’Istituto Superiore di Sanità (stigma, recovery, progetto individualizzato, Budget di Salute, garanzie nel trattamento obbligatorio) e ha quattro video. Nuovo autoapprendimento «Il caso di Michele», in dieci tappe con video, agganciato a salvataggio, correzione e pesi. Cinque voci nuove nel glossario (commit di questa voce).
