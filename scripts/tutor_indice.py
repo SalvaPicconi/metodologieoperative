@@ -67,7 +67,7 @@ LIMITE_RISORSA = 60000
 LUNGHEZZA_ESTRATTO = 900
 # Le parole del glossario stanno nell'array VOCI di glossario.html, non nel testo della pagina.
 _STRINGA_JS = r'"((?:[^"\\]|\\.)*)"'
-VOCE_GLOSSARIO = re.compile(r"\{\s*t:\s*" + _STRINGA_JS + r",\s*a:\s*" + _STRINGA_JS + r",\s*y:\s*" + _STRINGA_JS
+VOCE_GLOSSARIO = re.compile(r"\{\s*t:\s*" + _STRINGA_JS + r",\s*(?:n:\s*\d+,\s*)?a:\s*" + _STRINGA_JS + r",\s*y:\s*" + _STRINGA_JS
                             + r",\s*d:\s*" + _STRINGA_JS + r",\s*e:\s*" + _STRINGA_JS + r"\s*\}")
 _http = build_opener(ProxyHandler({}))
 
@@ -116,6 +116,7 @@ class StrutturaPagina(HTMLParser):
         self.link = None
         self.bottone = None
         self.liste = []
+        self.apice = None
 
     @staticmethod
     def _sezione(ancora, titolo, livello):
@@ -154,6 +155,10 @@ class StrutturaPagina(HTMLParser):
         if ident and ID_SICURO.fullmatch(ident):
             self.ids.setdefault(ident, len(self.sezioni) - 1)
             self.tag_ids.setdefault(ident, tag)
+        if tag == "sup":
+            self.apice = [len(self.buffer), False]
+        elif tag == "a" and self.apice:
+            self.apice[1] = True
         if tag in TITOLI:
             self._svuota()
             ancora = ident if ident and ID_SICURO.fullmatch(ident) else None
@@ -193,6 +198,12 @@ class StrutturaPagina(HTMLParser):
             if self.ignorati[-1] == tag:
                 self.ignorati.pop()
             return
+        if tag == "sup" and self.apice:
+            # Il rimando a una nota («24⁷») non fa parte del numero; un esponente («m²») sì.
+            inizio, rimando = self.apice
+            self.apice = None
+            if rimando and re.fullmatch(r"[\s\d,;–\[\]()*-]*", "".join(self.buffer[inizio:])):
+                del self.buffer[inizio:]
         if tag == "a" and self.link:
             href, testo = self.link
             self.link = None
@@ -235,6 +246,9 @@ class StrutturaPagina(HTMLParser):
         if self.bottone is not None:
             self.bottone[3].append(data)
             return
+        # «<span>7</span>Quando fermarsi» è un numero accanto a un titolo, non una parola sola.
+        if self.buffer and self.buffer[-1][-1:].isdigit() and data[:1].isalpha() and data[0] not in "ªº":
+            self.buffer.append(" ")
         self.buffer.append(data)
 
     def risultato(self):
@@ -300,7 +314,7 @@ def ocr_pagina(file, numero, ocr):
         return spazi(json.load(risposta).get("response", ""))
 
 
-def voci_glossario(html):
+def voci_glossario(html, avvisi=None):
     """Una voce del glossario per blocco: parola, definizione, anno in cui si incontra ed esempio."""
     def js(valore):
         return json.loads('"' + valore.replace("\\'", "'") + '"')
@@ -309,6 +323,9 @@ def voci_glossario(html):
         t, y, d, e = js(t), js(y), js(d), js(e)
         blocchi.append({"testo": f"{t}: {d} Si incontra dalla {y} classe. Esempio: {e}",
                         "rif": {"ancora": "gl-lista", "sezione": f"Glossario · {t}"}})
+    attese = len(re.findall(r"\{\s*t:\s*\"", html))
+    if attese != len(blocchi) and avvisi is not None:
+        avvisi.append(f"glossario.html: lette {len(blocchi)} parole su {attese}, l'array VOCI ha cambiato forma")
     return blocchi
 
 
@@ -441,7 +458,8 @@ def file_catalogo(valore):
 
 
 class Indicizzatore:
-    def __init__(self, release, config=None, log=print):
+    def __init__(self, release, config=None, log=print, precedente=None):
+        self.precedente = precedente or {}
         self.release = Path(release).resolve()
         self.sito = self.release / "site"
         self.manifest = json.loads((self.release / "release.json").read_text(encoding="utf-8"))
@@ -625,7 +643,8 @@ class Indicizzatore:
                 risultato_pagine[nome] = record
                 blocchi = self.blocchi_pagina(record)
                 if nome == "glossario.html":
-                    blocchi += voci_glossario((self.sito / nome).read_text(encoding="utf-8", errors="replace"))
+                    blocchi += voci_glossario((self.sito / nome).read_text(encoding="utf-8", errors="replace"),
+                                              self.avvisi)
                 risorsa["metodo"] = "struttura"
             else:
                 titolo = titolo or PurePosixPath(nome).stem.replace("_", " ")
@@ -708,6 +727,12 @@ class Indicizzatore:
     def blocchi_allegato(self, nome, risorsa):
         file = self.sito / nome
         formato = risorsa["formato"]
+        prima = self.precedente.get("risorse", {}).get(nome, {})
+        if formato == "pdf" and "ocr" in (prima.get("metodo") or "") and not prima.get("fallito") \
+                and self.precedente.get("release_sha256", {}).get(nome) == self.manifest["sha256"].get(nome):
+            # Stesso PDF già letto con l'OCR: si riusa la lettura.
+            return [{"testo": e["testo"], "rif": e["rif"]} for e in self.precedente["estratti"]
+                    if e["risorsa"] == nome], prima["metodo"]
         if formato == "pdf":
             return blocchi_pdf(file, self.config.get("ocr"), self.avvisi)
         if formato == "docx":
@@ -818,6 +843,21 @@ def incorpora(testi, embedding, lotto=32):
         norma = sum(x * x for x in vettore) ** 0.5 or 1.0
         normalizzati.append([x / norma for x in vettore])
     return normalizzati
+
+
+def vettori_noti(precedente, grezzo, embedding):
+    """Vettori dell'indice precedente per testo: si ricalcolano solo gli estratti cambiati."""
+    meta = (precedente or {}).get("vettori")
+    if not grezzo or not meta or (precedente.get("embedding") or {}).get("modello") != embedding["modello"]:
+        return {}
+    import array
+    numeri = array.array("f")
+    numeri.frombytes(grezzo)
+    if sys.byteorder != "little":
+        numeri.byteswap()
+    d = meta["dimensioni"]
+    return {testo_per_vettore(precedente, e): numeri[i * d:(i + 1) * d]
+            for i, e in enumerate(precedente["estratti"][:meta["numero"]])}
 
 
 def testo_per_vettore(indice, estratto):
@@ -934,13 +974,23 @@ def prepara(args):
     config = carica(args.config)
     if args.senza_ocr:
         config["ocr"] = None
-    indicizzatore = Indicizzatore(args.release, config)
+    precedente, grezzo = None, None
+    attivo = cartella_indici(args.dati) / "attivo"
+    if attivo.exists():
+        try:
+            precedente, grezzo = leggi_indice(attivo.resolve())
+        except (OSError, ValueError) as errore:
+            print(f"Indice attivo non riutilizzabile: {errore}", file=sys.stderr)
+    indicizzatore = Indicizzatore(args.release, config, precedente=precedente)
     indice = indicizzatore.costruisci()
     vettori = None
     if config.get("embedding") and not args.senza_vettori:
         testi = [testo_per_vettore(indice, e) for e in indice["estratti"]]
         try:
-            vettori = incorpora(testi, config["embedding"])
+            noti = vettori_noti(precedente, grezzo, config["embedding"])
+            nuovi = list(dict.fromkeys(t for t in testi if t not in noti))
+            noti.update(zip(nuovi, incorpora(nuovi, config["embedding"])))
+            vettori = [noti[t] for t in testi]
             indice["embedding"] = {"modello": config["embedding"]["modello"]}
         except OSError as errore:
             raise SystemExit(f"BGE-M3 non raggiungibile ({errore}). Riprova o usa --senza-vettori.") from None
@@ -1004,10 +1054,56 @@ def stato(args):
             print(f"{nome}: nessuno")
 
 
-def aggiorna(args):
+def differenze(release, args):
+    """File cambiati rispetto all'indice attivo e, fra questi, quelli che il sito non serve ancora."""
+    nuovi = json.loads((release / "release.json").read_text(encoding="utf-8"))["sha256"]
+    attivo = cartella_indici(args.dati) / "attivo"
+    vecchi = json.loads((attivo.resolve() / "indice.json").read_text(encoding="utf-8")).get("release_sha256", {}) \
+        if attivo.exists() else {}
+    cambiati = sorted(n for n, impronta in nuovi.items() if vecchi.get(n) != impronta)
+    tolti = [n for n in vecchi if n not in nuovi]
+    leggibili = [n for n in cambiati if PurePosixPath(n).suffix in {".html", ".json", ".js", ".css", ".pdf", ".docx", ".vtt"}
+                 and not n.startswith((".", "api/"))]
+    in_attesa = []
+    for nome in leggibili[-60:]:
+        try:
+            if hash_online(args.sito, quote(nome)) != nuovi[nome]:
+                in_attesa.append(nome)
+        except OSError as errore:
+            in_attesa.append(f"{nome} ({errore})")
+        if len(in_attesa) == 5:
+            break
+    return cambiati + tolti, in_attesa
+
+
+def sincronizza(args):
+    """Aggiorna l'indice solo se il sito pubblicato è cambiato. Lo lancia il worker ogni pochi minuti."""
+    registro = cartella_indici(args.dati).parent / "sincronia.json"
+    uscita = subprocess.run(["git", "-C", str(Path(args.repo).resolve()), "ls-remote", "origin", f"refs/heads/{args.ramo}"],
+                            check=True, capture_output=True, text=True, timeout=60).stdout.split()
+    if not uscita:
+        raise SystemExit(f"Ramo {args.ramo} non trovato")
+    commit = uscita[0]
+    try:
+        fatto = json.loads(registro.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        fatto = {}
+    if fatto.get("commit") == commit:
+        return
+    args.commit = commit
+    esito = aggiorna(args, solo_se_cambiato=True)
+    temporaneo = registro.with_suffix(".nuovo")
+    temporaneo.write_text(json.dumps({"commit": commit, "esito": esito,
+                                      "quando": datetime.now().isoformat(timespec="seconds")}, ensure_ascii=False) + "\n",
+                          encoding="utf-8")
+    os.replace(temporaneo, registro)
+    print(f"Sincronia con {commit[:12]}: {esito}")
+
+
+def aggiorna(args, solo_se_cambiato=False):
     """Esporta la cima remota del ramo Aruba in una cartella nuova, prepara e attiva l'indice."""
     repo = Path(args.repo).resolve()
-    subprocess.run(["git", "-C", str(repo), "fetch", "origin", args.ramo], check=True)
+    subprocess.run(["git", "-C", str(repo), "fetch", "--quiet", "origin", args.ramo], check=True)
     commit = args.commit or subprocess.check_output(["git", "-C", str(repo), "rev-parse", "FETCH_HEAD"], text=True).strip()
     with tempfile.TemporaryDirectory(prefix="tutor-aggiorna-") as temporanea:
         albero = Path(temporanea) / "albero"
@@ -1016,13 +1112,21 @@ def aggiorna(args):
         try:
             release = Path(temporanea) / "release"
             subprocess.run([sys.executable, str(albero / "scripts" / "package_aruba.py"), "--output", str(release)],
-                           check=True, cwd=albero)
+                           check=True, cwd=albero, stdout=subprocess.DEVNULL if solo_se_cambiato else None)
+            if solo_se_cambiato:
+                cambiati, in_attesa = differenze(release, args)
+                if not cambiati:
+                    return "nessun file del sito cambiato"
+                if in_attesa:
+                    # Il rilascio su Aruba è in corso: si riprova al prossimo giro, senza preparare niente.
+                    raise SystemExit("Il sito non serve ancora questa revisione: " + ", ".join(in_attesa[:3]))
             comando = [sys.executable, str(albero / "scripts" / "tutor_indice.py"), "--dati", str(args.dati)]
             if args.config:
                 comando += ["--config", args.config]
             subprocess.run(comando + ["prepara", "--release", str(release)]
                            + (["--senza-vettori"] if args.senza_vettori else []), check=True)
             subprocess.run(comando + ["attiva", "--sito", args.sito], check=True)
+            return "indice aggiornato"
         finally:
             subprocess.run(["git", "-C", str(repo), "worktree", "remove", "--force", str(albero)], check=False)
 
@@ -1048,8 +1152,14 @@ def main():
     p.add_argument("--commit")
     p.add_argument("--sito", default=SITO_ARUBA)
     p.add_argument("--senza-vettori", action="store_true")
+    p = comandi.add_parser("sincronizza", help="Come aggiorna, ma solo se il sito pubblicato è cambiato.")
+    p.add_argument("--repo", required=True)
+    p.add_argument("--ramo", default="codex/aruba-metodologieoperativessas")
+    p.add_argument("--sito", default=SITO_ARUBA)
+    p.add_argument("--senza-vettori", action="store_true")
     args = parser.parse_args()
-    {"prepara": prepara, "attiva": attiva, "ripristina": ripristina, "stato": stato, "aggiorna": aggiorna}[args.comando](args)
+    {"prepara": prepara, "attiva": attiva, "ripristina": ripristina, "stato": stato, "aggiorna": aggiorna,
+     "sincronizza": sincronizza}[args.comando](args)
 
 
 if __name__ == "__main__":
