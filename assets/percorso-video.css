@@ -1,0 +1,24 @@
+/* Video delle UDA: riproduttore, testo sotto il video, soste con domanda, messaggi vocali (UDA 10 di quinta, 26/12/2026). */
+.video-uda { margin: 1.5rem auto; max-width: 560px; padding: .7rem; background: #fff; border: 1px solid var(--color-line); border-radius: .8rem; }
+.video-uda.breve { max-width: 420px; margin: .6rem 0 1rem; }
+.video-uda video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: .5rem; background: #17385a; }
+.video-uda figcaption, .audio-uda figcaption { margin: .6rem .2rem 0; color: var(--color-primary); }
+.audio-uda { margin: 1.25rem 0; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--color-line); border-left: 5px solid var(--tinta); border-radius: .6rem; }
+.audio-uda figcaption { margin: 0 0 .6rem; }
+.audio-uda audio { display: block; width: 100%; }
+.testo-video { margin: .3rem .2rem 0; }
+.testo-video summary { min-height: 44px; padding: .6rem 0; cursor: pointer; color: var(--color-primary); font-weight: 600; }
+.testo-video h4 { margin: .9rem 0 .2rem; color: var(--color-primary); }
+.testo-video p { margin: 0 0 .6rem; }
+.nota-video { margin: 1.4rem 0 0; color: var(--color-ink-soft); }
+.scopri-testo { padding: 0 .8rem .4rem; }
+.scopri-testo > p { padding: 0; }
+.in-sosta { outline: 3px solid var(--tinta); outline-offset: 4px; scroll-margin-top: 1rem; }
+.riprendi { margin: .9rem 0 0; }
+.riprendi button { font-weight: 700; }
+.rivedi { margin: .6rem 0 0; font-size: .95rem; }
+.rivedi a { display: inline-block; padding: .5rem 0; }
+.prima-ipotesi { margin: 1rem 0; padding: .8rem 1rem; background: #fff; border-left: 4px solid var(--tinta); border-radius: 0 .4rem .4rem 0; }
+.prima-ipotesi p, .percorso .lettura .prima-ipotesi p { margin: 0 0 .3rem; }
+.prima-ipotesi blockquote { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media print { .video-uda video, .audio-uda audio, .riprendi, .rivedi { display: none; } }
