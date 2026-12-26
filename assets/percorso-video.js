@@ -39,6 +39,8 @@
     const attive = () => !facoltative || accese;
     const fatte = new Set();
     const memoria = {};
+    const ipotesiScelte = new Map();
+    const domande = soste.filter(s => s.tipo !== 'percorso');
     let precedente = 0;
     let inSosta = null;
 
@@ -52,7 +54,7 @@
 
     const conto = el('span', { class: 'vi-conto', role: 'status' });
     const intero = bottone('Schermo intero', () => schermoIntero(true), 'azione-secondaria');
-    const daCapo = bottone('Ricomincia', () => { fatte.clear(); aggiorna(); if (!inSosta) vai(0); }, 'azione-secondaria');
+    const daCapo = bottone('Ricomincia', () => { fatte.clear(); ipotesiScelte.clear(); aggiorna(); if (!inSosta) vai(0); }, 'azione-secondaria');
     const barra = el('div', { class: 'vi-barra' }, conto, intero, daCapo);
     if (facoltative && soste.length) {
       const spunta = el('input', { type: 'checkbox', class: 'vi-spunta' });
@@ -68,11 +70,12 @@
     cornice.after(barra);
 
     function aggiorna() {
-      const n = soste.length;
+      const n = domande.length;
+      const risposte = domande.filter(s => fatte.has(soste.indexOf(s))).length;
       daCapo.hidden = !fatte.size || !attive();
       if (dati.bivio) conto.textContent = 'Alla fine scegli tu che cosa dire.';
       else if (!attive()) conto.textContent = 'Il video scorre senza fermarsi.';
-      else conto.textContent = fatte.size ? 'Domande: ' + fatte.size + ' su ' + n : facoltative ? 'Sono ' + n + '.' : n + ' domande nel video';
+      else conto.textContent = risposte ? 'Domande: ' + risposte + ' su ' + n : facoltative ? 'Sono ' + n + '.' : n + ' domande nel video';
     }
 
     // ---- Schermo intero: su iPhone il riquadro si allarga sulla pagina, perché lì non è disponibile per i riquadri.
@@ -180,6 +183,35 @@
           s.dici(p.giusta ? 'corretto' : 'riprova', (p.giusta ? 'Corretto. ' : 'Non è questa. ') + p.riscontro);
           if (p.giusta) { s.corpo.querySelectorAll('button').forEach(b => { b.disabled = true; }); s.finito(); }
         }, 'vi-parola')));
+        return s.carta;
+      },
+      // La stessa domanda torna a ogni nuovo documento: l’alunno conferma o cambia la sua ipotesi.
+      ipotesi(sosta) {
+        const s = scheda(sosta);
+        const qui = soste.indexOf(sosta);
+        const prima = soste.slice(0, qui).map(x => ipotesiScelte.get(x)).filter(x => x !== undefined).pop();
+        const bottoni = dati.ipotesi.map((testo, i) => {
+          const voce = bottone(testo, () => {
+            ipotesiScelte.set(sosta, i);
+            bottoni.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+            s.dici('nota', (prima === undefined ? '' : prima === i ? 'Confermi la tua ipotesi. ' : 'Hai cambiato ipotesi. ') + sosta.riscontri[i]);
+            s.finito();
+          });
+          if (i === prima) voce.append(el('span', { class: 'vi-vista', testo: 'la tua ipotesi di prima' }));
+          return voce;
+        });
+        s.corpo.append(...bottoni);
+        return s.carta;
+      },
+      // Alla fine: come è cambiata l’ipotesi, documento dopo documento.
+      percorso(sosta) {
+        const s = scheda(sosta);
+        const scelte = soste.filter(x => x.tipo === 'ipotesi').map(x => [x.dopo, ipotesiScelte.get(x)]);
+        s.corpo.append(el('ol', { class: 'vi-percorso' }, ...scelte.map(([nome, i]) =>
+          el('li', {}, el('span', { testo: nome }), el('strong', { testo: i === undefined ? 'Nessuna scelta' : dati.ipotesi[i] })))));
+        const date = scelte.map(x => x[1]).filter(i => i !== undefined);
+        s.dici('nota', (!date.length ? '' : new Set(date).size > 1 ? sosta.cambiata + ' ' : date.length > 1 ? sosta.uguale + ' ' : '') + sosta.nota);
+        s.finito();
         return s.carta;
       },
       // Un elemento alla volta, da mettere nel gruppo giusto.
