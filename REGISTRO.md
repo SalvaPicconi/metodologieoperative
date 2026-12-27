@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-27** · Codex · Quinta, UDA 13 «Dare voce alla cura». Pubblicate le tre lezioni sulle ricerche di Salvini con tre video per lo studio e dispensa PDF di 19 pagine. Autoapprendimento invariato. (73953fc, run 52084437871)
 - **2026-12-27** · Claude · Dashboard del sito: per ogni autoapprendimento ora si vede se manca la versione intermedia o semplificata, con l’istruzione pronta da copiare. Le istruzioni rimandano alla mappa dei progetti del docente. Per gli alunni non cambia niente (commit di questa voce).
 - **2026-12-26** · Claude · Quinta, UDA 12 «Invecchiamento attivo»: nuovo autoapprendimento «La mappa del paese», in versione completa, intermedia e semplificata. L’alunno ascolta persone inventate, organizza un’attività, vede sulla mappa chi resta fuori e scrive il progetto di rete. Due voci nuove nel glossario; la teoria non cambia (commit di questa voce).
 - **2026-12-26** · Claude · Quinta, UDA 8 «Il caso professionale»: in cima alla pagina degli esercizi c’è un video interattivo, «Il fascicolo di Renato». I documenti arrivano uno alla volta e l’alunno conferma o cambia la sua ipotesi. Domande, consegne e risposte già salvate non cambiano; le domande del video non si salvano (commit di questa voce).
