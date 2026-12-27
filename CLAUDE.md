@@ -14,6 +14,18 @@ Due dataset indipendenti:
 
 ---
 
+## Prima di lavorare: innesco e mappa del sito
+
+Il punto di partenza di ogni lavoro sul sito, per Claude, ChatGPT/Codex e Qwen, è l'innesco nell'ecosistema del
+titolare su Google Drive: `00_ECOSISTEMA_AI/20_DIDATTICA/SITO_METODOLOGIE_OPERATIVE/innesco-sito.md`. Accanto c'è
+`mappa-sito.md`: per ogni UDA il progetto, le decisioni in sospeso e il prossimo passo. Alla fine del lavoro si
+aggiorna la mappa e si rigenera la scheda dello stato con
+`python3 scripts/cruscotto.py --scheda <cartella dell'innesco>/stato-sito.md`.
+Che cosa c'è e che cosa manca lo dice sempre la dashboard, non la mappa. Chi non ha accesso a Drive lo dichiara e
+segue questo file.
+
+---
+
 ## Pubblicazione su Aruba
 
 **Unire una PR in `main` non pubblica niente.** Il sito si aggiorna soltanto con il workflow
@@ -67,6 +79,8 @@ docente valida. Riepilogo dal terminale: `python3 scripts/cruscotto.py`.
 
 - Una teoria è completa se nel catalogo ha tipo `teoria`, almeno una nota (`id="nota-N"`) e la «Bibliografia».
 - Gli esercizi contano se la pagina è in `assets/verifiche-correzione.json`; se servono a più UDA risultano «in comune».
+- Dove l'autoapprendimento è proprio della UDA, la dashboard segnala se manca la versione intermedia o semplificata
+  (campo `livello` di `materiali.json`). È un promemoria: non rende incompleta la UDA.
 - I punti che i file non possono rivelare stanno in `scripts/cruscotto-note.json`: si chiudono da soli quando il testo
   viene corretto. Un difetto trovato e non risolto si annota lì. Mai nomi, codici o dati di alunni: il repository è pubblico.
 

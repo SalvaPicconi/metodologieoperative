@@ -1,5 +1,8 @@
 # Sito Metodologie Operative — note di progetto
 
+**La versione completa e aggiornata di queste note è `CLAUDE.md`: va letta anche da ChatGPT e Codex.** Questo file ne
+riporta solo una parte; se i due non coincidono, vale `CLAUDE.md`.
+
 Sito statico pubblicato su **Aruba**: https://www.metodologieoperativessas.it/ (Hosting Basic Linux).
 GitHub Pages è disattivato dal 23 ottobre 2026 e non va riattivato. Le fonti restano scritte per il
 vecchio prefisso `/metodologieoperative/`: l'esportazione per Aruba adatta indirizzi e PWA.
@@ -11,6 +14,18 @@ Due dataset indipendenti:
 - **`materiali.json`** — i materiali didattici per anno, letti da `materiali.js`.
   Si modifica a mano, seguendo `GUIDA-RAPIDA.txt`.
 - **`programmi.json`** — la proposta di programmazione, **generata**: vedi sotto.
+
+---
+
+## Prima di lavorare: innesco e mappa del sito
+
+Il punto di partenza di ogni lavoro sul sito, per Claude, ChatGPT/Codex e Qwen, è l'innesco nell'ecosistema del
+titolare su Google Drive: `00_ECOSISTEMA_AI/20_DIDATTICA/SITO_METODOLOGIE_OPERATIVE/innesco-sito.md`. Accanto c'è
+`mappa-sito.md`: per ogni UDA il progetto, le decisioni in sospeso e il prossimo passo. Alla fine del lavoro si
+aggiorna la mappa e si rigenera la scheda dello stato con
+`python3 scripts/cruscotto.py --scheda <cartella dell'innesco>/stato-sito.md`.
+Che cosa c'è e che cosa manca lo dice sempre la dashboard, non la mappa. Chi non ha accesso a Drive lo dichiara e
+segue questo file.
 
 ---
 

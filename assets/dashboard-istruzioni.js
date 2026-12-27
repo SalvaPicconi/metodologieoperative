@@ -33,6 +33,7 @@
         return `DOVE
 - Repository: ${REPO}, ramo ${RAMO} (non «main»).
 - Prima di cominciare leggi CLAUDE.md del ramo e aggiorna la copia: altri possono averlo modificato.
+- Leggi anche l’innesco e la mappa del sito nell’ecosistema su Drive (20_DIDATTICA/SITO_METODOLOGIE_OPERATIVE): per questa UDA può esserci già un progetto o una decisione del docente.
 - Programma della UDA: programmi-src/moduli-${anno(u)}-anno.json, modulo n. ${u.n}.`;
     }
 
@@ -106,7 +107,7 @@
 - python3 scripts/cruscotto.py (la voce deve risultare completa)
 - Prova la pagina su computer e telefono.
 - Mostrami la bozza in PDF e fammi le domande in banner. Pubblica solo dopo il mio sì.
-- Alla fine aggiungi una riga in REGISTRO.md e dimmi che cosa non hai potuto verificare.
+- Alla fine aggiungi una riga in REGISTRO.md, aggiorna la mappa del sito su Drive e dimmi che cosa non hai potuto verificare.
 - Non inserire mai nomi, codici o risposte degli alunni.`;
 
     function manca(u, parte) {
@@ -164,6 +165,36 @@ ${REGISTRA('ogni pagina nuova')}
 ${CHIUDI}`;
     }
 
+    const VERSIONI = { intermedio: 'intermedia', semplificato: 'semplificata' };
+
+    function perVersioni(u, compiti) {
+        const nomi = u.versioniMancanti.map(v => VERSIONI[v]);
+        const pagina = u.parti.esercizi.pagine[0];
+        return `Prepara ${nomi.length > 1 ? 'le versioni' : 'la versione'} ${nomi.join(' e ')} dell’autoapprendimento della ${nomeUda(u)}, del sito Metodologie Operative.
+
+${dove(u)}
+- Versione completa da cui partire: ${pagina}
+- ${nomi.length > 1 ? 'File da creare (nomi proposti)' : 'File da creare (nome proposto)'}: ${nomi.map(n => pagina.replace(/\.html$/, `_${n}.html`)).join(', ')}
+
+CHE COSA MANCA
+- La UDA ha l’autoapprendimento completo, ma non la versione ${nomi.join(' né quella ')}.
+- Prima controlla se la pagina completa ha già livelli o aiuti al suo interno: in quel caso dimmelo, perché una pagina in più può non servire.
+
+${esistenti(u)}
+
+REGOLE
+${elenco([
+        'Segui la skill .claude/skills/nuovo-materiale/SKILL.md, «Esercitazioni (tre livelli)»: gli obiettivi e la sequenza degli esercizi restano uguali alla versione completa, cambia il sostegno.',
+        'La pagina completa non si modifica: indirizzo, identificativi e nomi dei campi conservano le risposte già salvate.',
+        'Usa come modello le tre versioni di materiali/quinto/invecchiamento_attivo_autoapprendimento.html.',
+        'In materiali.json aggiungi "livello": "intermedio" oppure "semplificato", e aggancia le pagine nuove alla correzione (assets/verifiche-correzione.json).'
+    ])}${vietate(u.materiali.map(m => m.file), compiti)}
+
+${REGISTRA('ogni pagina nuova')}
+
+${CHIUDI}`;
+    }
+
     function perPunto(p, u, compiti) {
         const bloccata = compiti.valido && p.assegnata;
         return `Risolvi questo punto aperto del sito Metodologie Operative: ${p.titolo}.
@@ -198,5 +229,5 @@ CHE COSA FARE
 
 ${CHIUDI}`;
 
-    window.MOIstruzioni = { perParte, perUda, perPunto, perCollegamento, nomeFile, NOMI, CLASSE, data };
+    window.MOIstruzioni = { perParte, perUda, perPunto, perVersioni, perCollegamento, nomeFile, NOMI, CLASSE, VERSIONI, data };
 })();

@@ -7,6 +7,7 @@ tranne i punti di scripts/cruscotto-note.json, che si chiudono da soli quando il
 
 Uso: python3 scripts/cruscotto.py            riepilogo di che cosa manca
      python3 scripts/cruscotto.py --json     dati completi
+     python3 scripts/cruscotto.py --scheda F scrive in F lo stato in Markdown, per chi non apre il repository
 """
 from collections import defaultdict
 import hashlib
@@ -31,13 +32,13 @@ def base(file):
 
 
 def catalogo(materiali):
-    """file -> (titolo, tipo) da materiali.json, archivio escluso."""
+    """file -> (titolo, tipo, livello) da materiali.json, archivio escluso."""
     voci = {}
 
     def visita(x):
         if isinstance(x, dict):
             if x.get("file") and x.get("titolo"):
-                voci.setdefault(base(x["file"]), (x["titolo"], (x.get("tipo") or "").lower()))
+                voci.setdefault(base(x["file"]), (x["titolo"], (x.get("tipo") or "").lower(), x.get("livello", "")))
             for v in x.values():
                 visita(v)
         elif isinstance(x, list):
@@ -108,8 +109,8 @@ def dati(pubblicati=None, commit=None):
 
     def scheda(file, titolo=None):
         t = pagine.get(file, "")
-        tit, tipo = voci.get(file, (None, ""))
-        return {"file": file, "titolo": titolo or tit or titolo_pagina(t, file), "tipo": tipo,
+        tit, tipo, livello = voci.get(file, (None, "", ""))
+        return {"file": file, "titolo": titolo or tit or titolo_pagina(t, file), "tipo": tipo, "livello": livello,
                 "note": len(set(re.findall(r'id="nota-(\d+)"', t))), "bibliografia": "Bibliografia" in t,
                 "esercizi": file in correzione, "assegnata": file in assegnate, "online": file in pubblicati}
 
@@ -148,10 +149,13 @@ def dati(pubblicati=None, commit=None):
             contenuti = [c["attivita"] if isinstance(c, dict) else c for c in u.get("contenuti", [])]
             competenze = sorted({a["competenza"] for c in u.get("contenuti", []) if isinstance(c, dict)
                                  for a in c.get("agganci", []) if a.get("competenza")})
+            # Le versioni si chiedono solo dove c'è un autoapprendimento proprio della UDA.
+            presenti = {r["livello"] for r in righe}
+            versioni = [v for v in ("intermedio", "semplificato") if v not in presenti] if propri else []
             elenco.append({
                 "id": chiave, "n": u["n"], "titolo": u["titolo"], "periodo": u.get("periodo", ""),
                 "ore": u.get("monteOre", ""), "sintesi": u.get("sintesi", ""), "prodotto": u.get("prodottoFinale", ""),
-                "contenuti": contenuti, "competenze": competenze, "materiali": righe,
+                "contenuti": contenuti, "competenze": competenze, "materiali": righe, "versioniMancanti": versioni,
                 "parti": {
                     "teoria": parte("ok" if complete else "rivedere" if teorie else "manca", complete or teorie),
                     "esercizi": parte("ok" if propri else "condivisa" if esercizi else "manca", propri or esercizi),
@@ -195,15 +199,46 @@ def dati(pubblicati=None, commit=None):
     }
 
 
+VERSIONI = {"intermedio": "intermedia", "semplificato": "semplificata"}
+SEGNI = {"ok": "c'è", "manca": "MANCA", "rivedere": "da rivedere", "condivisa": "in comune", "facoltativa": "–"}
+
+
+def scheda_markdown(d):
+    """Fotografia dello stato: si rigenera, non si corregge a mano."""
+    righe = ["# Stato del sito Metodologie Operative", "",
+             f"File generato da `scripts/cruscotto.py --scheda` sul commit `{d['commit']}` del {d['aggiornato'][:16].replace('T', ' ')}. "
+             "Non si modifica a mano: si rigenera dopo ogni pubblicazione. Se il ramo pubblicato è più avanti, vale il ramo.", "",
+             "«In comune» vuol dire che gli esercizi servono a più UDA e manca una pagina dedicata. "
+             "Il trattino indica una parte facoltativa che non c'è."]
+    if d["compiti"]["attivo"]:
+        righe += ["", f"**Pagine assegnate come compito, da non modificare fino al {d['compiti']['scadenza']}:** "
+                  + ", ".join(f"`{p}`" for p in d["compiti"]["pagine"]) + "."]
+    for c in d["classi"]:
+        righe += ["", f"## {c['nome']}", "", "| UDA | Titolo | Teoria | Autoapprendimento | Versioni mancanti | Laboratorio | Verifica |",
+                  "|---|---|---|---|---|---|---|"]
+        for u in c["uda"]:
+            s = {k: SEGNI[v["stato"]] for k, v in u["parti"].items()}
+            righe.append(f"| {u['n']} | {u['titolo']} | {s['teoria']} | {s['esercizi']} | "
+                         f"{', '.join(VERSIONI[v] for v in u['versioniMancanti']) or '–'} | {s['laboratorio']} | {s['verifica']} |")
+    righe += ["", "## Punti da correggere", ""]
+    righe += [f"- `{p['uda']}` · {p['titolo']} (`{p['file']}`){' · pagina assegnata' if p['assegnata'] else ''}" for p in d["punti"]]
+    righe += ["", "## Collegamenti rotti", ""] + [f"- `{r['da']}` → `{r['a']}`" for r in d["rotti"]]
+    return "\n".join(righe) + "\n"
+
+
 def main():
     d = dati()
+    if "--scheda" in sys.argv:
+        Path(sys.argv[sys.argv.index("--scheda") + 1]).write_text(scheda_markdown(d), encoding="utf-8")
+        return
     if "--json" in sys.argv:
         print(json.dumps(d, ensure_ascii=False, indent=1))
         return
     for c in d["classi"]:
         for u in c["uda"]:
             stati = " · ".join(f"{k} {v['stato']}" for k, v in u["parti"].items())
-            print(f"{c['nome']:8} {u['n']:2}  {stati}  | {u['titolo'][:46]}")
+            versioni = f"  | senza versione {' e '.join(VERSIONI[v] for v in u['versioniMancanti'])}" if u["versioniMancanti"] else ""
+            print(f"{c['nome']:8} {u['n']:2}  {stati}  | {u['titolo'][:46]}{versioni}")
     print("\nPunti aperti:", *(f"- {p['uda']} {p['titolo']}{' [assegnata]' if p['assegnata'] else ''}" for p in d["punti"]), sep="\n")
     print("\nCollegamenti rotti:", *(f"- {r['da']} → {r['a']}" for r in d["rotti"]), sep="\n")
     print("\nFuori dalle UDA:", *(x["file"] for x in d["indice"]["fuori"]), sep="\n  ")

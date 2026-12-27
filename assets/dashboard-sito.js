@@ -74,6 +74,10 @@
                 el('div', {}, el('h4', {}, `UDA ${u.n}. ${u.titolo}`),
                     el('p', {}, u.periodo + (u.ore ? ' · ' + u.ore : ''), inCorso(u.periodo) && el('b', { class: 'ds-ora' }, 'in questo periodo')))),
             el('div', { class: 'ds-parti' }, PARTI.map(p => casella(u, p))),
+            u.versioniMancanti.length > 0 && el('button', {
+                type: 'button', class: 'ds-versioni',
+                click: () => mostra(`Versioni · UDA ${u.n} di ${I.CLASSE[u.id.split('-')[0]]}`, I.perVersioni(u, compiti))
+            }, `Autoapprendimento senza versione ${u.versioniMancanti.map(v => I.VERSIONI[v]).join(' e ')}`),
             punti.length > 0 && el('ul', { class: 'ds-punti' }, punti.map(punto)),
             el('details', { open: filtro.vista === 'indice' },
                 el('summary', {}, u.materiali.length ? `Materiali (${u.materiali.length})` : 'Nessun materiale'),
