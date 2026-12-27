@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-27** · Codex [GPT 2026-12-27 10:46] · Quinta, UDA 13. Revisione scientifica e didattica delle tre lezioni, corretti i dati sulle scale e sulla saturazione, allineata la dispensa di 23 pagine. Video e attività invariati. (fd39071, run 52089921485)
 - **2026-12-27** · Codex · Quinta, UDA 13. La prima lezione ora si apre con la distinzione tra ricerca quantitativa e qualitativa, un esempio di centro diurno e una tabella di confronto. Video, PDF e autoapprendimento invariati. (b03474f, run 52086431440)
 - **2026-12-27** · Codex · Quinta, UDA 13 «Dare voce alla cura». Pubblicate le tre lezioni sulle ricerche di Salvini con tre video per lo studio e dispensa PDF di 19 pagine. Autoapprendimento invariato. (73953fc, run 52084437871)
 - **2026-12-27** · Claude · Dashboard del sito: per ogni autoapprendimento ora si vede se manca la versione intermedia o semplificata, con l’istruzione pronta da copiare. Le istruzioni rimandano alla mappa dei progetti del docente. Per gli alunni non cambia niente (commit di questa voce).
