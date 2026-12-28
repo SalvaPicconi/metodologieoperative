@@ -70,18 +70,20 @@
 .vc-nome span { color: #c9d9e6; font-size: .95rem; }
 .vc-pila { display: grid; }
 .vc-pila > * { grid-area: 1 / 1; }
+.percorso .lettura .vc-scena .vc-battuta p { padding: .5rem .8rem; }
 .vc-battuta { display: grid; gap: .4rem; align-content: start; }
 .vc-battuta .tu { justify-self: end; max-width: 92%; padding: .5rem .8rem; border-radius: .8rem .8rem .15rem .8rem; background: #1f6f62; }
 .vc-battuta .lei { justify-self: start; max-width: 96%; padding: .5rem .8rem; border-radius: .8rem .8rem .8rem .15rem; background: #fff; color: #17385a; font-weight: 600; }
 .vc-parcheggio { width: 100%; height: auto; border-radius: .6rem; }
 .vc-auto { transform: translate(0, 0); }
-.vc-auto.on { transform: translate(178px, 34px) !important; }
+.vc-auto.on { transform: translate(178px, 54px) !important; }
 .vc-scena .vc-auto[data-q] { opacity: 1; visibility: visible; }
 .vc-taccuino { padding: .8rem .9rem; border-radius: .5rem; background: #fdf8e8; color: #202c3b; }
-.vc-taccuino .vc-titolo { color: #17385a; margin-bottom: .5rem; }
+.percorso .lettura .vc-taccuino .vc-titolo { color: #17385a; margin-bottom: .5rem; }
 .vc-taccuino ul { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
 .vc-taccuino li { margin: 0; padding: .45rem .6rem; background: #fff; border-radius: .4rem; font-weight: 600; }
 .vc-taccuino li span { display: block; font-size: .9rem; font-weight: 600; color: #5b6570; }
+.vc-taccuino li:not(.on) { order: 1; }
 .vc-taccuino li.nostro { background: #fdebf2; } .vc-taccuino li.nostro span { color: #a3123f; }
 .vc-taccuino li.fatto { background: #e2f5e8; } .vc-taccuino li.fatto span { color: #14502c; }
 @container (min-width: 620px) { .vc-incontro { grid-template-columns: 1.15fr 1fr; gap: 1.2rem; align-items: start; } }
@@ -137,6 +139,7 @@
   .vc-persona svg { grid-row: 1 / 3; } .vc-persona strong { font-size: .96rem; align-self: end; } .vc-persona span { font-size: .85rem; } .vc-persona .vc-onda { grid-column: 1 / -1; justify-self: center; height: 22px; }
   .vc-cornice.in-sosta .vc-voci, .vc-cornice.in-sosta .vc-parcheggio, .vc-cornice.in-sosta .vc-pila:not(.vc-idea .vc-pila) { display: none; }
   .vc-linea { margin-top: .6rem; }
+  .vc-taccuino:not(:has(li.on)) { display: none; }
   .vc-cornice:not(.avviato) .vc-taccuino, .vc-cornice:not(.avviato) .vc-incontro .vc-pila { display: none; }
 }
 @media (max-width: 640px) { .vc { padding: 0; border: 0; background: none; } .vc-scena { padding: .8rem; } .vc-zona, .vc-barra { padding-inline: .8rem; } }
