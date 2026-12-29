@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-29** · Claude · Quinta, correzione sistematica dopo l'audit: apertura, ripasso della UDA precedente e chiusura uguali in tutte le teorie; domande riequilibrate, riscontri ed esempi di confronto negli esercizi, percorso essenziale nella UDA 13, collegamenti fra le UDA verso la seconda prova. Compiti delle vacanze non toccati. (da pubblicare)
 - **2026-12-28** · Claude · Quinta UDA 13, nuovo autoapprendimento «La sala d'ascolto» in tre versioni: tre video interattivi nella pagina, poi codici, categoria e interpretazione su un racconto nuovo. Teoria e suoi video invariati. (dc2c5a2, run 52323709161)
 - **2026-12-27** · Codex [GPT 2026-12-27 11:02] · Quinta UDA 13, sei mappe nella teoria e nella dispensa, più spazio tra i concetti e domande dirette in apertura. (9658760, run 52091250854)
 - **2026-12-27** · Codex [GPT 2026-12-27 10:46] · Quinta, UDA 13. Revisione scientifica e didattica delle tre lezioni, corretti i dati sulle scale e sulla saturazione, allineata la dispensa di 23 pagine. Video e attività invariati. (fd39071, run 52089921485)

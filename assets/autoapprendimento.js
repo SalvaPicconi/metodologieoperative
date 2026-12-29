@@ -121,6 +121,9 @@
     return answer.normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLocaleLowerCase('it')
+      // «8,8 %», «8,8 per cento» e «circa 8,8%» valgono come «8,8%» (29/12/2026).
+      .replace(/\s*(?:%|per\s*cento\b)/g, '%')
+      .replace(/^\s*circa\s+(?=\d)/, '')
       .replace(/[.,;:!?«»“”"]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();

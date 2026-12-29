@@ -31,6 +31,14 @@
     function indiceAttivo() {
         const link = [...document.querySelectorAll('.indice a[href^="#"]')];
         if (!link.length || !('IntersectionObserver' in window)) return;
+        // Nelle pagine con «Prima di cominciare» si legge anche a che punto si è: al telefono l'indice ne mostra poche.
+        let punto = null;
+        if (document.querySelector('.avvio')) {
+            punto = document.createElement('p');
+            punto.className = 'punto-indice';
+            punto.textContent = link.length + ' parti';
+            document.querySelector('.indice').prepend(punto);
+        }
         const perId = new Map(link.map(a => [decodeURIComponent(a.hash.slice(1)), a]));
         const oss = new IntersectionObserver(voci => {
             voci.forEach(v => {
@@ -39,6 +47,7 @@
                 const a = perId.get(v.target.id);
                 if (a) {
                     a.setAttribute('aria-current', 'true');
+                    if (punto) punto.textContent = 'Parte ' + (link.indexOf(a) + 1) + ' di ' + link.length;
                     const lista = a.closest('ol');
                     if (lista) {
                         const dx = a.getBoundingClientRect().left - lista.getBoundingClientRect().left;
