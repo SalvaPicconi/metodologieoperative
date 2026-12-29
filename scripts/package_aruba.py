@@ -84,8 +84,8 @@ class Fields(HTMLParser):
                            or key.startswith("data-progress"))))
 
 
-PRESENTAZIONE_LIM = ('<link rel="stylesheet" href="/assets/presentazione-lim.css?v=3">\n'
-                     '<script src="/assets/presentazione-lim.js?v=3" defer></script>\n')
+PRESENTAZIONE_LIM = ('<link rel="stylesheet" href="/assets/presentazione-lim.css?v=4">\n'
+                     '<script src="/assets/presentazione-lim.js?v=4" defer></script>\n')
 
 
 @functools.lru_cache
