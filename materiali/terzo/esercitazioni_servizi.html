@@ -190,6 +190,14 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
 
+        .confronto-caso { margin: 0 24px 24px; padding: 14px 18px; border: 1px solid #b9c7d6; border-left: 5px solid #008036; border-radius: 4px; background: #f3f9f5; }
+        .confronto-caso summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+        .confronto-caso ul { margin: 10px 0 0; padding-left: 20px; }
+        .confronto-caso li { margin: 6px 0; }
+        .avviso-confronto { margin: 0 24px 20px; font-weight: 600; }
+        .avviso-confronto:empty { display: none; }
+        @media (max-width: 650px) { .confronto-caso, .avviso-confronto { margin-left: 14px; margin-right: 14px; } }
+
         @media print {
             .buttons {
                 display: none;
@@ -328,9 +336,12 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         <div class="istruzioni">
             <h3>📋 Istruzioni per lo svolgimento</h3>
             <ul>
-                <li>Leggi attentamente ogni caso presentato</li>
+                <li><strong>Fai un caso per volta</strong>: servono circa 40 minuti l’uno. Non devi finirli tutti in una lezione</li>
+                <li>Prima ripassa <a href="percorsi_autoapprendimento_teoria.html">servizi integrativi e sostitutivi</a></li>
+                <li>Leggi attentamente il caso</li>
                 <li>Analizza la situazione considerando tutti gli aspetti (bisogni, risorse, criticità)</li>
-                <li>Rispondi in modo completo e motivato a tutte le domande</li>
+                <li>Rispondi alle domande e scrivi perché: contano i motivi, non la lunghezza</li>
+                <li>Alla fine del caso apri «Confronta dopo aver scritto»: è una soluzione possibile, non l’unica</li>
                 <li>Utilizza la terminologia tecnica appropriata</li>
                 <li>Gli spazi di scrittura si espandono automaticamente mentre scrivi</li>
                 <li>Al termine, puoi esportare in PDF o stampare il tuo lavoro</li>
@@ -338,7 +349,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         </div>
 
         <!-- CASO 1 -->
-        <div class="caso" id="caso-lucia">
+        <div class="caso attivita" id="caso-lucia">
             <h2 class="caso-header">CASO 1: Signora Lucia - Anziana con fragilità multiple</h2>
             <div class="caso-testo">
                 La signora Lucia ha <strong>79 anni e vive sola</strong> nel suo appartamento al <strong>terzo piano senza ascensore</strong>. È vedova da 5 anni e ha un figlio che vive a Milano per lavoro, che riesce a venirla a trovare solo <strong>una volta al mese</strong>. 
@@ -371,6 +382,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <label class="domanda-titolo" for="servizi_risposta_04">4. <strong>Progetto individualizzato:</strong> Delinea un progetto di intervento integrato per Lucia, indicando gli obiettivi a breve e lungo termine e come i diversi servizi possono lavorare in sinergia.</label>
                 <textarea id="servizi_risposta_04" name="servizi_risposta_04" data-servizi-legacy="3" placeholder="Scrivi qui la tua risposta..."></textarea>
             </div>
+
+            <details class="approfondimento confronto-caso"><summary>Confronta dopo aver scritto</summary><ul><li><strong>Prima ciò che è urgente:</strong> mangiare ogni giorno e non cadere di nuovo. Poi la solitudine.</li><li><strong>Servizi integrativi:</strong> assistenza domiciliare (SAD) per spesa e pasti, accompagnamento per uscire, centro diurno se le interessa. L’ADI serve solo se occorrono cure sanitarie a casa.</li><li><strong>Che cosa non basta:</strong> attivare i servizi senza chiedere a Lucia. Ha chiamato il figlio, non lei.</li><li><strong>Un obiettivo che si controlla:</strong> «Entro un mese Lucia mangia due pasti al giorno, con la spesa consegnata due volte a settimana».</li><li><strong>I conti:</strong> dopo l’affitto le restano 330 euro. Ogni proposta che costa va verificata con l’ISEE.</li></ul></details>
         <section class="lucia" id="lucia-dossier" aria-labelledby="titolo-dossier">
           <p class="sopratitolo">Caso Lucia · Il dossier operativo</p>
           <h2 id="titolo-dossier">Dai dati a un percorso motivato</h2>
@@ -438,7 +451,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         </div>
 
         <!-- CASO 2 -->
-        <div class="caso">
+        <div class="caso attivita">
             <h2 class="caso-header">CASO 2: Marco - Giovane con disabilità intellettiva</h2>
             <div class="caso-testo">
                 Marco ha 22 anni e presenta una <strong>disabilità intellettiva di grado medio-lieve</strong>. Vive con i genitori, entrambi ultrasessantenni. Ha frequentato la scuola superiore conseguendo un attestato di competenze. È una persona socievole, gli piace stare con gli altri e ha un buon livello di autonomia nelle attività quotidiane di base (igiene personale, vestirsi, mangiare).
@@ -469,10 +482,12 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <label class="domanda-titolo" for="servizi_risposta_08">4. <strong>Lavoro con la famiglia:</strong> Come lavoreresti con i genitori di Marco per supportarli nel processo di "lasciare andare" e promuovere una maggiore autonomia del figlio? Quali strategie educative potresti suggerire?</label>
                 <textarea id="servizi_risposta_08" name="servizi_risposta_08" data-servizi-legacy="7" placeholder="Scrivi qui la tua risposta..."></textarea>
             </div>
+
+            <details class="approfondimento confronto-caso"><summary>Confronta dopo aver scritto</summary><ul><li><strong>Le risorse:</strong> è socievole, si lava e si veste da solo, dice che cosa vuole. <strong>Il limite:</strong> molte cose non le ha mai provate, quindi non sappiamo se le sa fare.</li><li><strong>Un obiettivo che si vede:</strong> «Entro tre mesi Marco compra da solo tre cose nel negozio sotto casa».</li><li><strong>Servizi possibili:</strong> centro diurno o laboratorio con altri giovani, un educatore per i mezzi pubblici, il servizio per il lavoro. Il gruppo per l’autonomia è un’ipotesi per il futuro, non per domani.</li><li><strong>Ai genitori:</strong> non si dice «siete troppo protettivi». Si parte dalla loro domanda sul futuro: una prova piccola di autonomia, oggi, è una risposta.</li></ul></details>
         </div>
 
         <!-- CASO 3 -->
-        <div class="caso">
+        <div class="caso attivita">
             <h2 class="caso-header">CASO 3: Famiglia Russo - Emergenza abitativa e sociale</h2>
             <div class="caso-testo">
                 La famiglia Russo è composta da: Paolo (42 anni, disoccupato da 8 mesi dopo il fallimento della ditta per cui lavorava), Anna (39 anni, fa pulizie a ore guadagnando circa 400€/mese), e due figli - Sofia (15 anni, frequenta il terzo anno delle superiori) e Matteo (9 anni, scuola primaria).
@@ -503,15 +518,17 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <label class="domanda-titolo" for="servizi_risposta_12">4. <strong>Rete formale e informale:</strong> Identifica tutti gli attori della rete (formale e informale) che potrebbero essere coinvolti nel supporto a questa famiglia. Come possono coordinarsi tra loro per offrire un aiuto efficace?</label>
                 <textarea id="servizi_risposta_12" name="servizi_risposta_12" data-servizi-legacy="11" placeholder="Scrivi qui la tua risposta..."></textarea>
             </div>
+
+            <details class="approfondimento confronto-caso"><summary>Confronta dopo aver scritto</summary><ul><li><strong>È un’urgenza:</strong> fra 30 giorni non hanno casa, e ci sono due minorenni.</li><li><strong>Subito:</strong> servizio sociale del Comune, un aiuto economico, una soluzione temporanea per tutta la famiglia insieme. Il pronto intervento sociale serve se si trovano in strada.</li><li><strong>Poi:</strong> bando per la casa popolare (ERP), Centro per l’impiego, scuola di Sofia e di Matteo. Per l’alcol si propone a Paolo un colloquio al SerD, senza farne una condizione per gli altri aiuti.</li><li><strong>Attenzione:</strong> la povertà da sola non è un motivo per separare i figli dai genitori.</li><li><strong>Ruoli:</strong> accanto a ogni azione hai scritto chi la fa ed entro quando?</li></ul></details>
         </div>
 
         <!-- CASO 4 -->
-        <div class="caso">
+        <div class="caso attivita">
             <h2 class="caso-header">CASO 4: Signor Giuseppe - Persona senza fissa dimora</h2>
             <div class="caso-testo">
                 Il signor Giuseppe ha 58 anni. È italiano, originario della provincia di Cagliari. <strong>Vive per strada da circa 3 anni</strong>. Prima lavorava come muratore, ma dopo un grave incidente sul lavoro che gli ha causato problemi alla schiena, non ha più potuto svolgere lavori pesanti. Ha iniziato a bere, ha perso il lavoro, poi la casa, e gradualmente tutti i contatti con la famiglia.
                 <br><br>
-                Dorme sotto i portici e durante il giorno gira per il centro elemosina. È <strong>molto diffidente</strong> verso i servizi sociali ("Non mi fido, vogliono solo schedare la gente"). Ha problemi di salute: oltre ai dolori cronici alla schiena, ha sviluppato una bronchite cronica che non cura, ha problemi dentali gravi (ha perso diversi denti) e probabilmente ha anche problemi cardiaci (riferisce dolori al petto).
+                Dorme sotto i portici e durante il giorno gira per il centro chiedendo l’elemosina. È <strong>molto diffidente</strong> verso i servizi sociali ("Non mi fido, vogliono solo schedare la gente"). Ha problemi di salute: oltre ai dolori cronici alla schiena, ha sviluppato una bronchite cronica che non cura, ha problemi dentali gravi (ha perso diversi denti) e probabilmente ha anche problemi cardiaci (riferisce dolori al petto).
                 <br><br>
                 Con l'arrivo dell'inverno e delle temperature rigide, la Polizia Municipale durante un giro notturno trova Giuseppe che dorme all'addiaccio con <strong>febbre alta</strong>. Decidono di accompagnarlo in ospedale. Dopo le cure d'urgenza, l'ospedale contatta il Servizio Sociale per valutare una soluzione.
                 <br><br>
@@ -537,10 +554,12 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <label class="domanda-titolo" for="servizi_risposta_16">4. <strong>Approccio multidisciplinare:</strong> Questo caso richiede la collaborazione di diversi professionisti e servizi (sanitari, sociali, forse anche legali/amministrativi). Descrivi come dovrebbe essere organizzato un lavoro di équipe multidisciplinare per Giuseppe.</label>
                 <textarea id="servizi_risposta_16" name="servizi_risposta_16" data-servizi-legacy="15" placeholder="Scrivi qui la tua risposta..."></textarea>
             </div>
+
+            <details class="approfondimento confronto-caso"><summary>Confronta dopo aver scritto</summary><ul><li><strong>Le cause sono più di una:</strong> l’incidente, il dolore, il lavoro perso, l’alcol, la casa, i legami. Nessuna da sola spiega tutto.</li><li><strong>La fiducia:</strong> la stessa persona torna più volte, mantiene ciò che promette, spiega a che cosa servono i dati che chiede.</li><li><strong>Subito:</strong> non rimandarlo in strada con la febbre. Il dolore al petto va riferito ai medici. <strong>Più avanti:</strong> medico di famiglia, residenza anagrafica, una casa.</li><li><strong>«Non voglio stare nei dormitori»</strong> è un’informazione: si cerca un’altra soluzione, non la si legge come un rifiuto di tutto.</li></ul></details>
         </div>
 
         <!-- CASO 5 -->
-        <div class="caso">
+        <div class="caso attivita">
             <h2 class="caso-header">CASO 5: Signora Elena - Caregiver in burnout</h2>
             <div class="caso-testo">
                 Elena ha 52 anni e lavora a tempo parziale in un supermercato (4 ore al giorno, 5 giorni a settimana). Da 4 anni si prende cura del marito Roberto (55 anni) che ha avuto un grave ictus che gli ha causato <strong>emiparesi destra e afasia</strong>. Roberto è parzialmente autosufficiente: può mangiare da solo con qualche difficoltà, ma ha bisogno di aiuto per lavarsi, vestirsi, e per spostarsi usa il bastone ma è molto instabile.
@@ -576,6 +595,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <label class="domanda-titolo" for="servizi_risposta_20">4. <strong>Prevenzione del burnout:</strong> Quali strategie concrete suggeriresti a Elena per prevenire il peggioramento del burnout? Come può ritagliarsi spazi per sé senza sentirsi in colpa? Qual è il ruolo dell'operatore sociale nel supportare i caregiver familiari?</label>
                 <textarea id="servizi_risposta_20" name="servizi_risposta_20" data-servizi-legacy="19" placeholder="Scrivi qui la tua risposta..."></textarea>
             </div>
+
+            <details class="approfondimento confronto-caso"><summary>Confronta dopo aver scritto</summary><ul><li><strong>La frase «a volte vorrei che tutto finisse»</strong> viene prima di tutto il resto. Si riferisce subito al medico e all’équipe, e se ne parla con Elena con calma.</li><li><strong>Elena:</strong> dormire, avere ore sue, non sentirsi in colpa. <strong>Roberto:</strong> aiuto per lavarsi e vestirsi, muoversi sicuro, e poter dire la sua anche se ha difficoltà a parlare.</li><li><strong>Proposte:</strong> assistenza domiciliare al mattino, centro diurno integrato per Roberto, un ricovero breve di sollievo, un gruppo di familiari.</li><li><strong>Che cosa non basta:</strong> «Si prenda del tempo per sé». Senza qualcuno che stia con Roberto, quel tempo non c’è.</li></ul></details>
         </div>
 
         <div class="buttons">
@@ -615,5 +636,6 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     <script src="../../assets/correzione-in-pagina.js?v=20261219dialogo"></script>
 <script type="module" src="../../assets/progress.js?v=20261223codici"></script>
     <script type="module" src="../../assets/progress-global.js?v=20261223codici"></script>
+<script src="../../assets/confronto-dopo.js?v=20261229" defer></script>
 </body>
 </html>

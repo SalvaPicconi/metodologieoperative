@@ -843,7 +843,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <div class="info-simple green" style="text-align: left;">
                 <strong>✅ ESEMPIO BUONO</strong>
                 <p style="background: white; padding: 15px; border-radius: 8px; margin-top: 10px;">
-                "Fai un riassunto semplice del capitolo sui dinosauri. Usa 5 frasi corte. È per uno studente di 3° superiore che deve studiare per un'interrogazione."
+                "Fai un riassunto semplice di questo testo sul centro diurno. Usa 5 frasi corte. È per uno studente di 3° superiore che deve studiare per un'interrogazione."
                 </p>
             </div>
             <div class="info-simple yellow" style="text-align: left; margin-top: 20px;">
@@ -871,16 +871,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <div class="question">Cos'è l'intelligenza artificiale?</div>
             
             <label>
-                <input type="radio" name="ex1" value="a">
-                Computer che imparano a fare cose
+                <input type="radio" name="ex1" value="b">
+                Un robot che cammina e parla
             </label>
             <label>
-                <input type="radio" name="ex1" value="b">
-                Un robot con le gambe
+                <input type="radio" name="ex1" value="a">
+                Un programma che impara dagli esempi
             </label>
             <label>
                 <input type="radio" name="ex1" value="c">
-                Una persona molto intelligente
+                Un computer che pensa e prova emozioni
             </label>
             
             <button onclick="checkExercise(1, 'a')">Verifica la risposta</button>
@@ -893,16 +893,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <div class="question">Dove usi già l'IA ogni giorno?</div>
             
             <label>
-                <input type="radio" name="ex2" value="a">
-                Quando chiedo a Siri che tempo fa
-            </label>
-            <label>
                 <input type="radio" name="ex2" value="b">
-                Quando leggo un libro di carta
+                Quando uso la calcolatrice
             </label>
             <label>
                 <input type="radio" name="ex2" value="c">
-                Quando scrivo con una penna
+                Quando scrivo un messaggio e controllo io gli errori
+            </label>
+            <label>
+                <input type="radio" name="ex2" value="a">
+                Quando chiedo a voce al telefono che tempo fa
             </label>
             
             <button onclick="checkExercise(2, 'a')">Verifica la risposta</button>
@@ -916,11 +916,11 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             
             <label>
                 <input type="radio" name="ex3" value="a">
-                Guarda tante foto di gatti e impara
+                Guarda tante foto con scritto «gatto» o «non gatto»
             </label>
             <label>
                 <input type="radio" name="ex3" value="b">
-                Qualcuno le spiega con le parole
+                Qualcuno le scrive tutte le regole
             </label>
             <label>
                 <input type="radio" name="ex3" value="c">
@@ -938,15 +938,15 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             
             <label>
                 <input type="radio" name="ex4" value="a">
-                "Fai qualcosa"
-            </label>
-            <label>
-                <input type="radio" name="ex4" value="b">
-                "Fai un riassunto semplice del testo. Usa frasi corte. È per studiare."
+                «Fai un riassunto»
             </label>
             <label>
                 <input type="radio" name="ex4" value="c">
-                "Ciao"
+                «Fai un riassunto bello e fatto bene»
+            </label>
+            <label>
+                <input type="radio" name="ex4" value="b">
+                «Fai un riassunto di questo testo. Usa cinque frasi corte. È per studiare»
             </label>
             
             <button onclick="checkExercise(4, 'b')">Verifica la risposta</button>
@@ -1031,10 +1031,10 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         <button class="big-button" onclick="window.print()">🖨️ Stampa la verifica</button>
 
         <div class="simple-card" style="background: #e6f2ff; margin-top: 30px;">
-            <h2>🎉 Complimenti!</h2>
+            <h2>Hai finito il percorso</h2>
             <div class="big-icon">⭐</div>
-            <p style="text-align: center; font-size: 20px;">Hai finito tutto il percorso sull'intelligenza artificiale!</p>
-            <p style="text-align: center; margin-top: 20px;">Ora sai cos'è l'IA, come funziona e come usarla bene. Bravo! 👏</p>
+            <p style="text-align: center; font-size: 20px;">Prima di consegnare controlla.</p>
+            <p style="text-align: center; margin-top: 20px;">Rileggi le tue risposte. In ognuna c'è un esempio?</p>
         </div>
     </section>
 
@@ -1122,6 +1122,13 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         // ==================== ESERCIZI ====================
         let correctAnswers = 0;
 
+        const PERCHE_IA = {
+            1: { a: "Impara dagli esempi. Non pensa e non prova emozioni.", b: "Un robot è una macchina che si muove. L'IA può stare anche in un telefono.", c: "Sembra che pensi, ma non capisce e non prova niente." },
+            2: { a: "L'assistente vocale usa l'IA per capire la tua voce.", b: "La calcolatrice segue regole fisse. Non impara.", c: "Se controlli tu, l'IA non lavora. Lavora quando il telefono corregge da solo." },
+            3: { a: "Prova, sbaglia e si corregge. Così impara.", b: "Le regole non bastano: c'è sempre un gatto diverso.", c: "All'inizio non sa niente. Che cosa le serve per imparare?" },
+            4: { b: "Dice che cosa vuoi, come lo vuoi e a che cosa ti serve.", a: "Manca quale testo, quanto lungo e per chi.", c: "«Bello» non spiega niente. Quante frasi? Per che cosa?" }
+        };
+
         function checkExercise(exerciseNum, correctAnswer) {
             const selected = document.querySelector(`input[name="ex${exerciseNum}"]:checked`);
             const feedback = document.getElementById(`feedback${exerciseNum}`);
@@ -1134,10 +1141,10 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             
             if (selected.value === correctAnswer) {
                 feedback.className = 'feedback-simple show correct';
-                feedback.textContent = '✅ Esatto! Risposta corretta! 🎉';
+                feedback.textContent = '✅ Giusto. ' + PERCHE_IA[exerciseNum][selected.value];
             } else {
                 feedback.className = 'feedback-simple show incorrect';
-                feedback.textContent = '❌ Non è giusto. Riprova! Rileggi la lezione se serve.';
+                feedback.textContent = 'Non è questa. ' + PERCHE_IA[exerciseNum][selected.value] + ' Riprova.';
             }
         }
 
@@ -1165,16 +1172,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             
             if (correctAnswers === totalExercises) {
                 scoreIcon.textContent = '🌟';
-                scoreMessage.textContent = 'Perfetto! Hai capito tutto! Sei bravissimo! 🎉';
+                scoreMessage.textContent = 'Tutte giuste. Ora prova a spiegarne una a un compagno.';
             } else if (correctAnswers >= 3) {
                 scoreIcon.textContent = '👍';
-                scoreMessage.textContent = 'Molto bene! Hai capito quasi tutto!';
+                scoreMessage.textContent = 'Ne manca una. Leggi il messaggio sotto la domanda e riprova.';
             } else if (correctAnswers >= 2) {
                 scoreIcon.textContent = '📚';
-                scoreMessage.textContent = 'Buon lavoro! Rileggi le lezioni per migliorare.';
+                scoreMessage.textContent = 'Leggi i messaggi sotto le domande e riprova.';
             } else {
                 scoreIcon.textContent = '💪';
-                scoreMessage.textContent = 'Continua così! Rileggi le lezioni con calma.';
+                scoreMessage.textContent = 'Rileggi le lezioni 1, 2 e 3 con calma. Poi riprova.';
             }
             
             scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });

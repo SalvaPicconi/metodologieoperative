@@ -117,6 +117,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <p class="occhiello">Terzo anno · Versione intermedia</p>
             <h1>Dai bisogni ai servizi</h1>
             <p class="lead">Le stesse persone dell'esercitazione completa, in casi più brevi: per ciascuna si <strong>riconosce il bisogno</strong> e <strong>si sceglie il servizio adatto</strong>.</p>
+            <p><strong>Tempo:</strong> circa 45 minuti. Se sbagli puoi riprovare quante volte vuoi.</p>
             <div class="identita" data-identita></div>
         </div>
 
@@ -398,6 +399,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 </div>
                 <button class="check-btn" onclick="saveOpenAnswer()">Conferma la risposta</button>
                 <div class="feedback" id="open-feedback"></div>
+                <div class="hint-box"><strong>Rileggi la tua risposta:</strong> hai nominato almeno un servizio? Hai fatto l'esempio di una persona? Hai scritto un «perché»? Se manca una delle tre cose, aggiungila.</div>
             </div>
         </div>
 
@@ -411,7 +413,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         document.getElementById('data').valueAsDate = new Date();
 
         let score = 0;
-        let totalActivities = 6;
+        let totalActivities = 7; // tre casi, abbinamenti, frasi, sequenza, risposta aperta
         let completedActivities = new Set();
         let matchingState = { need: null, service: null, matched: [] };
 
@@ -419,7 +421,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             if (window.MOCorrezioneDati || element.querySelector('input[type="radio"]').disabled) return;
             const options = element.parentElement.querySelectorAll('.option');
             options.forEach(opt => {
-                opt.classList.remove('selected');
+                opt.classList.remove('selected', 'incorrect');
                 opt.querySelector('input').checked = false;
             });
             element.classList.add('selected');
@@ -432,6 +434,19 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             "Marco ha bisogno di stare con altri giovani, di svolgere attività e di sviluppare la propria autonomia: il centro diurno offre proprio questo. L'assistenza domiciliare e il trasporto non rispondono al bisogno di socialità.",
             "L'assistente sociale ascolta la situazione della famiglia e attiva gli aiuti per la casa, il lavoro e il reddito. Il medico si occupa della salute; il trasporto, degli spostamenti."
         ];
+
+        // Un indizio per ogni risposta sbagliata: spiega l'errore senza dare la soluzione.
+        const INDIZI_CASI = [
+            { 1: "Al centro diurno Lucia incontrerebbe altre persone, ma resterebbero la spesa, le pulizie e le scale da fare. Dove le serve l'aiuto?", 2: "Così Lucia lascerebbe casa sua. È quello che desidera?" },
+            { 0: "Marco si lava e si veste da solo. Rileggi che cosa dice di volere.", 2: "Il trasporto lo porta in un posto. Ma quale posto risponde al suo desiderio?" },
+            { 0: "Il medico può aiutare Paolo a stare meglio. Ma chi si occupa di casa, lavoro e reddito insieme?", 2: "La famiglia non ha un problema di spostamenti. Qual è la cosa che scade fra trenta giorni?" }
+        ];
+        const INDIZI_BISOGNI = {
+            1: "Rileggi: «a casa mia». Quale servizio va a casa della persona?",
+            2: "Qui il problema è lo spostamento.",
+            3: "«Durante il giorno»: la sera questa persona torna a casa.",
+            4: "Questa persona non sa ancora quale servizio le serve. Chi ascolta e orienta?"
+        };
 
         function checkAnswer(questionNum) {
             if (window.MOCorrezioneDati) return;
@@ -447,8 +462,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             
             options.forEach(opt => {
                 const optionDiv = opt.parentElement;
-                optionDiv.style.pointerEvents = 'none';
-                optionDiv.classList.toggle('correct', opt.hasAttribute('data-corretta'));
+                if (isCorrect) optionDiv.style.pointerEvents = 'none';
+                optionDiv.classList.toggle('correct', opt === scelta && isCorrect);
                 optionDiv.classList.toggle('incorrect', opt === scelta && !isCorrect);
             });
 
@@ -460,8 +475,9 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     score++;
                 }
             } else {
+                // Prima la domanda si bloccava al primo errore e il 100% diventava irraggiungibile (29/12/2026).
                 feedback.className = 'feedback error show';
-                feedback.textContent = '✗ Non è questa. ' + (PERCHE_CASI[questionNum] || '');
+                feedback.textContent = '✗ Non è questa. ' + (INDIZI_CASI[questionNum]?.[scelta.value] || '') + ' Scegli di nuovo.';
             }
             updateProgress();
         }
@@ -501,7 +517,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
                 if (matchingState.matched.length === 4) {
                     setTimeout(() => {
-                        feedback.textContent = '🎉 Complimenti! Hai completato tutti gli abbinamenti!';
+                        feedback.textContent = '✓ Tutti e quattro gli abbinamenti sono giusti.';
                         if (!completedActivities.has('matching')) {
                             completedActivities.add('matching');
                             score++;
@@ -512,11 +528,10 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             } else {
                 const feedback = document.getElementById('matching-feedback');
                 feedback.className = 'feedback error show';
-                feedback.textContent = '✗ Abbinamento non corretto. Riprova!';
+                feedback.textContent = '✗ Non vanno insieme. ' + (INDIZI_BISOGNI[need.dataset.pair] || '');
                 setTimeout(() => {
                     need.classList.remove('selected');
                     service.classList.remove('selected');
-                    feedback.classList.remove('show');
                 }, 1500);
             }
 
@@ -532,6 +547,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 blank4: 'casa famiglia'
             };
 
+            const indizi = { blank1: 'è una persona, non un luogo', blank2: 'è un luogo, e la sera si torna a casa', blank3: 'arriva dove la persona vive', blank4: 'lì si vive, giorno e notte' };
+            const daRivedere = [];
             let allCorrect = true;
             for (let id in answers) {
                 const input = document.getElementById(id);
@@ -543,13 +560,14 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     input.style.borderColor = '#e74c3c';
                     input.style.background = '#f8d7da';
                     allCorrect = false;
+                    daRivedere.push('frase ' + id.slice(-1) + ': ' + indizi[id]);
                 }
             }
 
             const feedback = document.getElementById('blanks-feedback');
             if (allCorrect) {
                 feedback.className = 'feedback success show';
-                feedback.textContent = '✓ Tutte le frasi sono corrette! Ottimo lavoro!';
+                feedback.textContent = '✓ Tutte le frasi sono corrette.';
                 if (!completedActivities.has('blanks')) {
                     completedActivities.add('blanks');
                     score++;
@@ -557,7 +575,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 }
             } else {
                 feedback.className = 'feedback error show';
-                feedback.textContent = '✗ Alcune risposte non sono corrette. Controlla le parole in rosso.';
+                feedback.textContent = '✗ Da rivedere. ' + daRivedere.join('; ') + '. Usa le parole dell\'elenco, scritte per intero.';
             }
         }
 
@@ -581,7 +599,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             const feedback = document.getElementById('sequence-feedback');
             if (allCorrect) {
                 feedback.className = 'feedback success show';
-                feedback.textContent = '✓ Sequenza corretta! Hai capito bene il processo!';
+                feedback.textContent = '✓ Giusto. Il servizio si attiva solo dopo aver ascoltato la persona.';
                 if (!completedActivities.has('sequence')) {
                     completedActivities.add('sequence');
                     score++;
@@ -589,7 +607,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 }
             } else {
                 feedback.className = 'feedback error show';
-                feedback.textContent = '✗ La sequenza non è corretta. Riprova pensando all\'ordine logico degli eventi.';
+                feedback.textContent = '✗ Non ancora. Nessuno può attivare un servizio se prima la persona non si è accorta del problema e non ne ha parlato. I numeri giusti sono in verde.';
             }
         }
 
@@ -600,7 +618,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
             if (text.length >= 100) {
                 feedback.className = 'feedback success show';
-                feedback.textContent = '✓ Risposta salvata! Hai scritto una buona riflessione.';
+                feedback.textContent = '✓ Risposta registrata. Nessuno l\'ha ancora valutata: controllala con le tre domande qui sotto.';
                 if (!completedActivities.has('open')) {
                     completedActivities.add('open');
                     score++;
@@ -608,7 +626,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 }
             } else {
                 feedback.className = 'feedback error show';
-                feedback.textContent = '✗ Scrivi una risposta più lunga (almeno 3 righe). Hai scritto ' + text.length + ' caratteri, servono almeno 100.';
+                feedback.textContent = 'Aggiungi ancora qualcosa: per esempio una persona dei casi e che cosa le succederebbe senza il servizio. Hai scritto ' + text.length + ' caratteri, servono almeno 100.';
             }
         }
 
@@ -620,7 +638,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
             if (percentage === 100) {
                 setTimeout(() => {
-                    if (!window.MOCorrezioneDati) alert('🎉 Complimenti! Hai completato tutta l\'esercitazione con successo!');
+                    if (!window.MOCorrezioneDati) alert('Hai completato tutta l\'esercitazione. Ora prova un caso della versione completa.');
                 }, 500);
             }
         }

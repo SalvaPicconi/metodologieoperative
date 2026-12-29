@@ -40,7 +40,10 @@
         .match-item { display: grid; place-items: center; min-height: 110px; background: #fff; border: 3px solid var(--color-line); border-radius: 8px; cursor: pointer; }
         .match-item.selected { border-color: var(--rosa); background: var(--rosa-tenue); }
         .match-item.correct { border-color: var(--verde); background: var(--verde-tenue); }
-        .match-icon { font-size: 2.6rem; }
+        .match-icon { font-size: 2rem; line-height: 1.2; }
+        .match-item { font: inherit; padding: 12px 8px; align-content: center; }
+        @media (max-width: 760px) { .matching-game { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .match-text { font-weight: 600; font-size: 1.05rem; text-align: center; overflow-wrap: anywhere; }
         .feedback { display: none; margin: 14px 0; padding: 12px; text-align: center; font-weight: 600; }
         .feedback.show { display: block; }
         .feedback.success { background: var(--verde-tenue); color: var(--verde-testo); }
@@ -100,6 +103,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <p class="occhiello">Dai bisogni ai servizi · Versione semplificata</p>
             <h1>Chi mi aiuta?</h1>
             <p>Le persone e i servizi che aiutano</p>
+            <p>Tempo: circa 30 minuti. Puoi riprovare quando vuoi.</p>
             <div class="arcobaleno" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             <div class="identita" data-identita style="justify-content: center"></div>
         </div>
@@ -225,30 +229,30 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
         <!-- SEZIONE 3: GIOCO ABBINAMENTO -->
         <div class="section">
-            <div class="section-title">🎮 Gioco: abbina le immagini</div>
-            <p style="text-align: center; font-size: 26px; margin-bottom: 20px;">
-                Clicca su due carte uguali!
+            <div class="section-title">🔗 Chi fa che cosa?</div>
+            <p style="text-align: center; font-size: 1.25rem; margin-bottom: 20px;">
+                Tocca una persona.<br>Poi tocca che cosa fa.
             </p>
 
             <div class="matching-game" id="matching-game">
-                <div class="match-item" data-value="doctor" onclick="flipCard(this)">
-                    <div class="match-icon">🏥</div>
-                </div>
-                <div class="match-item" data-value="nurse" onclick="flipCard(this)">
-                    <div class="match-icon">👩‍⚕️</div>
-                </div>
-                <div class="match-item" data-value="doctor" onclick="flipCard(this)">
-                    <div class="match-icon">🏥</div>
-                </div>
-                <div class="match-item" data-value="helper" onclick="flipCard(this)">
-                    <div class="match-icon">🤝</div>
-                </div>
-                <div class="match-item" data-value="nurse" onclick="flipCard(this)">
-                    <div class="match-icon">👩‍⚕️</div>
-                </div>
-                <div class="match-item" data-value="helper" onclick="flipCard(this)">
-                    <div class="match-icon">🤝</div>
-                </div>
+                <button type="button" class="match-item" data-value="doctor" onclick="flipCard(this)">
+                    <span class="match-icon">🩺</span><span class="match-text">MEDICO</span>
+                </button>
+                <button type="button" class="match-item" data-value="helper" onclick="flipCard(this)">
+                    <span class="match-icon">🧼</span><span class="match-text">Aiuta a lavarsi, a casa</span>
+                </button>
+                <button type="button" class="match-item" data-value="nurse" onclick="flipCard(this)">
+                    <span class="match-icon">🧑‍⚕️</span><span class="match-text">INFERMIERE</span>
+                </button>
+                <button type="button" class="match-item" data-value="doctor" onclick="flipCard(this)">
+                    <span class="match-icon">🔎</span><span class="match-text">Capisce la malattia e decide la cura</span>
+                </button>
+                <button type="button" class="match-item" data-value="helper" onclick="flipCard(this)">
+                    <span class="match-icon">🤝</span><span class="match-text">ASSISTENTE DOMICILIARE</span>
+                </button>
+                <button type="button" class="match-item" data-value="nurse" onclick="flipCard(this)">
+                    <span class="match-icon">🩹</span><span class="match-text">Cambia una medicazione</span>
+                </button>
             </div>
 
             <div class="feedback" id="matching-feedback"></div>
@@ -256,21 +260,44 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
         <!-- SEZIONE 4: DOVE VADO? -->
         <div class="section">
-            <div class="section-title">🏢 Dove vado?</div>
+            <div class="section-title">🏢 Quale servizio?</div>
+
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <div class="card-title">RESTO A CASA MIA</div>
+                <div class="card-text">
+                    Un servizio mi aiuta.<br>
+                    La sera sono a casa.<br>
+                    Si chiama <strong>integrativo</strong>.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏘️</div>
+                <div class="card-title">VIVO IN UN ALTRO POSTO</div>
+                <div class="card-text">
+                    A casa non posso stare.<br>
+                    Vivo in una comunità.<br>
+                    Si chiama <strong>sostitutivo</strong>.
+                </div>
+            </div>
 
             <div class="story-box">
-                <div class="story-icon">🏥</div>
+                <div class="story-icon">🩹</div>
                 <div class="story-text">
-                    <strong>Dove vado se sto male?</strong>
+                    <strong>Rosa torna dall’ospedale.</strong><br>
+                    Ha una ferita da medicare.<br>
+                    Vuole restare a casa.<br>
+                    Quale servizio serve?
                 </div>
                 <div id="question-4" class="choices">
                     <button class="choice-btn" onclick="checkAnswer(4, 'correct', this)">
-                        <span class="icon">🏥</span>
-                        <span>OSPEDALE</span>
+                        <span class="icon">🏠</span>
+                        <span>CURE A CASA</span>
                     </button>
                     <button class="choice-btn" onclick="checkAnswer(4, 'wrong', this)">
-                        <span class="icon">🏪</span>
-                        <span>NEGOZIO</span>
+                        <span class="icon">🏘️</span>
+                        <span>CASA FAMIGLIA</span>
                     </button>
                 </div>
             </div>
@@ -278,15 +305,17 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <div class="story-box">
                 <div class="story-icon">🎨</div>
                 <div class="story-text">
-                    <strong>Dove vado per giocare e fare attività?</strong>
+                    <strong>Marco vuole incontrare persone e fare attività.</strong><br>
+                    La sera vuole tornare a casa.<br>
+                    Dove può andare?
                 </div>
                 <div id="question-5" class="choices">
                     <button class="choice-btn" onclick="checkAnswer(5, 'wrong', this)">
-                        <span class="icon">🚂</span>
-                        <span>STAZIONE</span>
+                        <span class="icon">🏘️</span>
+                        <span>CASA FAMIGLIA</span>
                     </button>
                     <button class="choice-btn" onclick="checkAnswer(5, 'correct', this)">
-                        <span class="icon">🏢</span>
+                        <span class="icon">🎨</span>
                         <span>CENTRO DIURNO</span>
                     </button>
                 </div>
@@ -294,9 +323,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         </div>
 
         <!-- RISULTATO FINALE -->
-        <div class="celebration" id="celebration">
-            🎉 🎊 👏 🌟
-        </div>
+        <div class="celebration" id="celebration">✅</div>
 
         <div class="feedback" id="final-feedback"></div>
 
@@ -314,8 +341,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             1: "Giuseppe sta male: lo cura il medico.",
             2: "Lucia ha bisogno di aiuto a casa per lavarsi: la aiuta l'assistente domiciliare.",
             3: "Marco non sa prendere l'autobus da solo: l'autista del servizio di trasporto lo accompagna.",
-            4: "Se stai molto male, all'ospedale ti curano.",
-            5: "Al centro diurno si fanno attività e si sta con altre persone."
+            4: "L'infermiere va a casa di Rosa e cambia la medicazione. Rosa resta a casa: è un servizio integrativo.",
+            5: "Al centro diurno Marco fa attività con altre persone. La sera torna a casa: è un servizio integrativo."
+        };
+
+        const INDIZIO_SEMPLICE = {
+            1: "Giuseppe ha dolore. Chi cura chi sta male?",
+            2: "Lucia deve lavarsi, a casa sua. Chi aiuta a casa?",
+            3: "Marco deve arrivare in un posto. Chi accompagna?",
+            4: "In casa famiglia si va a vivere. Rosa vuole restare a casa.",
+            5: "In casa famiglia si va a vivere. Marco la sera vuole tornare a casa."
         };
 
         function checkAnswer(questionNum, result, button) {
@@ -339,7 +374,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 button.style.borderWidth = '6px';
                 button.style.animation = 'shake 0.5s';
                 
-                showFeedback('error', '❌ Non è questa. Guarda di nuovo le schede e riprova.');
+                showFeedback('error', 'Non è questa. ' + (INDIZIO_SEMPLICE[questionNum] || '') + ' Riprova.');
                 
                 setTimeout(() => {
                     button.style.background = '';
@@ -354,21 +389,21 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         }
 
         function showFeedback(type, message) {
-            const allFeedbacks = document.querySelectorAll('.feedback');
-            allFeedbacks.forEach(f => {
-                f.className = 'feedback';
-            });
-
             const feedback = document.createElement('div');
             feedback.className = `feedback ${type} show`;
             feedback.textContent = message;
             
-            event.target.closest('.story-box').appendChild(feedback);
-
-            setTimeout(() => {
-                feedback.classList.remove('show');
-            }, 3000);
+            // Il messaggio resta: prima spariva dopo tre secondi (29/12/2026).
+            const riquadro = event.target.closest('.story-box');
+            riquadro.querySelectorAll('.feedback').forEach(f => f.remove());
+            riquadro.appendChild(feedback);
         }
+
+        const SPIEGA_COPPIA = {
+            doctor: "il medico capisce la malattia e decide la cura.",
+            nurse: "l'infermiere cambia le medicazioni.",
+            helper: "l'assistente domiciliare aiuta a casa."
+        };
 
         function flipCard(card) {
             if (card.classList.contains('correct') || matchingCards.length >= 2) return;
@@ -397,19 +432,17 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     
                     const feedback = document.getElementById('matching-feedback');
                     feedback.className = 'feedback success show';
-                    feedback.textContent = '✅ BRAVO! HAI TROVATO LA COPPIA! 🎉';
+                    feedback.textContent = '✅ Giusto: ' + SPIEGA_COPPIA[card1.dataset.value];
                     
-                    setTimeout(() => feedback.classList.remove('show'), 2000);
-
                     if (matchedPairs === 3) {
                         setTimeout(() => {
                             const feedback = document.getElementById('matching-feedback');
                             feedback.className = 'feedback success show';
-                            feedback.textContent = '🌟 HAI FINITO! SEI BRAVISSIMO! 🌟';
+                            feedback.textContent = '✅ Hai trovato tutte e tre le coppie.';
                             score++;
                             answeredQuestions.add('matching');
                             updateProgress();
-                        }, 1000);
+                        }, 2500);
                     }
                 } else {
                     card1.classList.remove('selected');
@@ -424,9 +457,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
                     const feedback = document.getElementById('matching-feedback');
                     feedback.className = 'feedback error show';
-                    feedback.textContent = '❌ NON SONO UGUALI! RIPROVA! 💪';
+                    feedback.textContent = 'Non vanno insieme. Guarda di nuovo le schede in alto. Riprova.';
                     
-                    setTimeout(() => feedback.classList.remove('show'), 2000);
                 }
                 
                 matchingCards = [];
@@ -450,7 +482,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
             const finalFeedback = document.getElementById('final-feedback');
             finalFeedback.className = 'feedback success show';
-            finalFeedback.innerHTML = '🌟🌟🌟<br>COMPLIMENTI!<br>HAI FINITO TUTTO!<br>SEI BRAVISSIMO!<br>🎉🎉🎉';
+            finalFeedback.innerHTML = 'Hai finito.<br>Ora sai chi aiuta e quale servizio serve.';
 
             // Suoni di celebrazione (solo visivi)
             setTimeout(() => {

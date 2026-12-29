@@ -296,11 +296,17 @@
         const selected = state.answers[key];
         const answered = selected !== undefined;
         const correct = selected === question.answer;
-        const options = question.options.map((option, optionIndex) => {
+        // La posizione della risposta giusta varia da una domanda all'altra: prima era quasi sempre la B (29/12/2026).
+        // Cambia solo l'ordine sullo schermo: nel salvataggio resta l'indice originale.
+        const order = question.options.map((_, optionIndex) => optionIndex);
+        const place = [2, 0, 3, 1, 3, 0, 1, 2][(mission.id * 3 + index) % 8] % order.length;
+        [order[question.answer], order[place]] = [order[place], order[question.answer]];
+        const options = order.map((optionIndex, position) => {
+            const option = question.options[optionIndex];
             const classes = ['option-button'];
             if (selected === optionIndex) classes.push('selected');
             if ((teacherMode || (vistaCorrezione && answered)) && optionIndex === question.answer) classes.push('answer');
-            return `<button type="button" class="${classes.join(' ')}" data-question="${index}" data-option="${optionIndex}"${vistaCorrezione ? ' disabled' : ''}><span>${String.fromCharCode(65 + optionIndex)}</span>${option}</button>`;
+            return `<button type="button" class="${classes.join(' ')}" data-question="${index}" data-option="${optionIndex}"${vistaCorrezione ? ' disabled' : ''}><span>${String.fromCharCode(65 + position)}</span>${option}</button>`;
         }).join('');
         const feedback = answered ? `<p class="feedback ${correct ? 'ok' : 'no'}"><strong>${correct ? 'Risposta corretta.' : 'Risposta da rivedere.'}</strong> ${question.why}</p>` : '';
         return `<article class="question-card${answered ? (correct ? ' correct' : ' incorrect') : ''}"><p class="question-text">${index + 1}. ${question.q}</p><div class="options">${options}</div>${feedback}</article>`;
