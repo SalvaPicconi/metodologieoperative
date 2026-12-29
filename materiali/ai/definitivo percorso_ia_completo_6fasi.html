@@ -3058,36 +3058,43 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             aggiungiPunti(20, 'brainstorm');
         }
 
+        // Un solo controllo per i tre quiz (29/12/2026): serve una risposta a tutte le domande;
+        // al primo errore si riceve un indizio, dal secondo controllo la spiegazione.
+        const INDIZI_QUIZ = {
+            q1: "Pensa alla calcolatrice: dà il risultato giusto. Vuol dire che capisce?",
+            q2: "Come farebbe a riconoscere un gatto, se non ne avesse mai visto uno?",
+            q3: "Rileggi le parole della domanda e pensa a chi usa lo strumento, e a come.",
+            q2_1: "Il modo 1 assomiglia a un quaderno di esercizi con le soluzioni in fondo.",
+            q2_2: "Netflix non sa quale film è «giusto» per te. Sa che cosa guardano persone con gusti simili ai tuoi.",
+            q2_3: "Pensa a come si impara un videogioco senza leggere le istruzioni.",
+            q2_5_1: "Quel programma saprebbe anche cucinare o tradurre?",
+            q2_5_2: "Conta quante cose diverse sa fare. Ne esiste già uno così?",
+            q2_5_3: "Parla di tutto, ma che cosa fa in realtà? Sempre e solo un tipo di lavoro."
+        };
+        const tentativiQuiz = {};
+        function controllaQuiz(risposte, perche, idFeedback, attivita) {
+            const nomi = Object.keys(risposte);
+            const scelta = q => document.querySelector(`input[name="${q}"]:checked`)?.value;
+            const mancanti = nomi.map((q, i) => scelta(q) ? null : i + 1).filter(Boolean);
+            if (mancanti.length) {
+                mostraFeedback(idFeedback, 'error', mancanti.length === 1 ? `Manca la risposta alla domanda ${mancanti[0]}.` : `Mancano le risposte alle domande ${mancanti.join(', ').replace(/, (\d)$/, ' e $1')}.`);
+                return;
+            }
+            const corrette = nomi.filter(q => scelta(q) === risposte[q]).length;
+            tentativiQuiz[attivita] = (tentativiQuiz[attivita] || 0) + 1;
+            if (corrette < nomi.length && tentativiQuiz[attivita] === 1) {
+                const righe = nomi.map((q, i) => `${i + 1}. ` + (scelta(q) === risposte[q] ? '✅ Giusta.' : `Non ancora. ${INDIZI_QUIZ[q]}`));
+                mostraFeedback(idFeedback, 'info', `${corrette} su ${nomi.length}. Leggi gli indizi, cambia le risposte e controlla di nuovo.\n\n${righe.join('\n')}`);
+                return;
+            }
+            const valore = corrette === 3 ? 50 : (corrette === 2 ? 30 : 15);
+            const inizio = corrette === 3 ? '✅ Tutte e 3 giuste.' : `${corrette} su 3. Leggi le spiegazioni.`;
+            mostraFeedback(idFeedback, corrette === 3 ? 'success' : 'info', `${inizio} Vale ${valore} punti.` + spiegaRisposte(risposte, perche));
+            aggiungiPunti(valore, attivita);
+        }
+
         function checkQuiz1() {
-            const risposte = {
-                'q1': 'no',
-                'q2': 'si',
-                'q3': 'dipende'
-            };
-            
-            let corrette = 0;
-            for(let q in risposte) {
-                const sel = document.querySelector(`input[name="${q}"]:checked`);
-                if(sel && sel.value === risposte[q]) corrette++;
-            }
-            
-            let msg = '';
-            let puntiDaAggiungere = 0;
-            
-            if(corrette === 3) {
-                msg = '✅ Tutte e 3 giuste. Vale 50 punti.';
-                puntiDaAggiungere = 50;
-            } else if(corrette === 2) {
-                msg = '👍 2 su 3 giuste. Vale 30 punti.';
-                puntiDaAggiungere = 30;
-            } else {
-                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. Vale 15 punti.';
-                puntiDaAggiungere = 15;
-            }
-            
-            msg += spiegaRisposte(risposte, PERCHE_Q1);
-            mostraFeedback('feedbackQuiz1', corrette === 3 ? 'success' : 'info', msg);
-            aggiungiPunti(puntiDaAggiungere, 'quiz1');
+            controllaQuiz({ q1: 'no', q2: 'si', q3: 'dipende' }, PERCHE_Q1, 'feedbackQuiz1', 'quiz1');
         }
 
         function saveEsempi() {
@@ -3128,68 +3135,11 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         }
 
         function checkQuiz2() {
-            const risposte = {
-                'q2_1': 'a',
-                'q2_2': 'b',
-                'q2_3': 'a'
-            };
-            
-            let corrette = 0;
-            for(let q in risposte) {
-                const sel = document.querySelector(`input[name="${q}"]:checked`);
-                if(sel && sel.value === risposte[q]) corrette++;
-            }
-            
-            let msg = '';
-            let puntiDaAggiungere = 0;
-            
-            if(corrette === 3) {
-                msg = '✅ Tutte e 3 giuste. Vale 50 punti.';
-                puntiDaAggiungere = 50;
-            } else if(corrette === 2) {
-                msg = '👍 2 su 3 giuste. Vale 30 punti.';
-                puntiDaAggiungere = 30;
-            } else {
-                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. Vale 15 punti.';
-                puntiDaAggiungere = 15;
-            }
-            
-            msg += spiegaRisposte(risposte, PERCHE_Q2);
-            mostraFeedback('feedbackQuiz2', corrette === 3 ? 'success' : 'info', msg);
-            aggiungiPunti(puntiDaAggiungere, 'quiz2');
+            controllaQuiz({ q2_1: 'a', q2_2: 'b', q2_3: 'a' }, PERCHE_Q2, 'feedbackQuiz2', 'quiz2');
         }
 
-        // ===== FASE 2.5 (NUOVA) =====
         function checkQuiz2_5() {
-            const risposte = {
-                'q2_5_1': 'debole',
-                'q2_5_2': 'forte',
-                'q2_5_3': 'debole'
-            };
-            
-            let corrette = 0;
-            for(let q in risposte) {
-                const sel = document.querySelector(`input[name="${q}"]:checked`);
-                if(sel && sel.value === risposte[q]) corrette++;
-            }
-            
-            let msg = '';
-            let puntiDaAggiungere = 0;
-            
-            if(corrette === 3) {
-                msg = '✅ Tutte e 3 giuste. Vale 50 punti.';
-                puntiDaAggiungere = 50;
-            } else if(corrette === 2) {
-                msg = '👍 2 su 3 giuste. Vale 30 punti.';
-                puntiDaAggiungere = 30;
-            } else {
-                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. Vale 15 punti.';
-                puntiDaAggiungere = 15;
-            }
-            
-            msg += spiegaRisposte(risposte, PERCHE_Q2_5);
-            mostraFeedback('feedbackQuiz2_5', corrette === 3 ? 'success' : 'info', msg);
-            aggiungiPunti(puntiDaAggiungere, 'quiz25');
+            controllaQuiz({ q2_5_1: 'debole', q2_5_2: 'forte', q2_5_3: 'debole' }, PERCHE_Q2_5, 'feedbackQuiz2_5', 'quiz25');
         }
 
         function saveAttivitaBias() {
@@ -3409,7 +3359,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             const nomePredefinito = infoStudente?.nome || '';
             const classePredefinita = infoStudente?.classe || '';
 
-            const nomeInserito = (prompt('Come ti chiami?', nomePredefinito) || '').trim() || 'Studente';
+            const nomeInserito = (prompt('Scrivi la tua sigla (non il nome):', nomePredefinito) || '').trim() || 'Studente';
             const classeInserita = (prompt('Che classe fai?', classePredefinita) || '').trim() || '3ª';
 
             infoStudente = {
@@ -3503,14 +3453,15 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             
             // Crea riepilogo
             const riepilogo = document.getElementById('printSummaryContent');
+            const testoSicuro = id => (document.getElementById(id).value || '...').replace(/&/g, '&amp;').replace(/</g, '&lt;');
             riepilogo.innerHTML = `
                 <p><strong>📝 Le mie risposte principali:</strong></p>
-                <p><strong>Fase 1 – Cosa pensavo dell'IA:</strong><br>${document.getElementById('brainstorm1').value || '...'}</p>
-                <p><strong>Fase 2.5 – Esempio di bias:</strong><br>${document.getElementById('bias_esempio').value || '...'}</p>
-                <p><strong>Fase 3 – Comando 1:</strong><br>${document.getElementById('comando1').value || '...'}</p>
-                <p><strong>Fase 3.5 – Prompt R.C.C.R.R.S.:</strong><br>Ruolo: ${document.getElementById('prompt_r_ruolo').value || '...'}</p>
-                <p><strong>Fase 4 – Cosa ho imparato:</strong><br>${document.getElementById('imparato').value || '...'}</p>
-                <p><strong>Il mio piano:</strong><br>${document.getElementById('pianoStudio').value || '...'}</p>
+                <p><strong>Fase 1 – Cosa pensavo dell'IA:</strong><br>${testoSicuro('brainstorm1')}</p>
+                <p><strong>Fase 2.5 – Esempio di bias:</strong><br>${testoSicuro('bias_esempio')}</p>
+                <p><strong>Fase 3 – Comando 1:</strong><br>${testoSicuro('comando1')}</p>
+                <p><strong>Fase 3.5 – Prompt R.C.C.R.R.S.:</strong><br>Ruolo: ${testoSicuro('prompt_r_ruolo')}</p>
+                <p><strong>Fase 4 – Cosa ho imparato:</strong><br>${testoSicuro('imparato')}</p>
+                <p><strong>Il mio piano:</strong><br>${testoSicuro('pianoStudio')}</p>
             `;
             
             // Mostra tutte le fasi per la stampa
@@ -3524,18 +3475,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 
                 // Ripristina visualizzazione dopo stampa
                 setTimeout(() => {
-                    document.querySelectorAll('.fase').forEach(f => {
-                        f.style.display = 'none';
-                    });
-                    let faseId;
-                    if (faseCorrente === 2.5) {
-                        faseId = 'fase2_5';
-                    } else if (faseCorrente === 3.5) {
-                        faseId = 'fase3_5';
-                    } else {
-                        faseId = 'fase' + faseCorrente;
-                    }
-                    document.getElementById(faseId).style.display = 'block';
+                    // Si toglie lo stile messo per la stampa: le fasi tornano comandate dalla navigazione.
+                    document.querySelectorAll('.fase').forEach(f => { f.style.display = ''; });
                 }, 500);
             }, 300);
         }

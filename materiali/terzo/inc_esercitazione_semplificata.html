@@ -104,6 +104,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <h1>Chi mi aiuta?</h1>
             <p>Le persone e i servizi che aiutano</p>
             <p>Tempo: circa 30 minuti. Puoi riprovare quando vuoi.</p>
+            <p>Prima ascolta la spiegazione in classe. Poi fai questa pagina.</p>
             <div class="arcobaleno" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             <div class="identita" data-identita style="justify-content: center"></div>
         </div>
@@ -336,6 +337,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         let answeredQuestions = new Set();
         let matchingCards = [];
         let matchedPairs = 0;
+        const coppieTrovate = new Set();
 
                 const PERCHE_SEMPLICE = {
             1: "Giuseppe sta male: lo cura il medico.",
@@ -429,6 +431,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     card2.classList.add('correct');
                     
                     matchedPairs++;
+                    coppieTrovate.add(card1.dataset.value);
                     
                     const feedback = document.getElementById('matching-feedback');
                     feedback.className = 'feedback success show';
@@ -502,7 +505,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     data._semplificataState = {
                         score,
                         answered: Array.from(answeredQuestions || []),
-                        matchedPairs
+                        matchedPairs,
+                        coppie: Array.from(coppieTrovate)
                     };
                 } catch (error) {
                     console.error('Errore onBeforeSave incroci semplificata:', error);
@@ -513,9 +517,23 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 try {
                     const state = saved && saved._semplificataState;
                     if (state) {
-                        score = parseInt(state.score, 10) || 0;
-                        matchedPairs = parseInt(state.matchedPairs, 10) || 0;
                         answeredQuestions = new Set(state.answered || []);
+                        score = answeredQuestions.size;
+                        // Si rimettono i segni sulle risposte giuste e sulle coppie già trovate (29/12/2026).
+                        document.querySelectorAll('.choice-btn').forEach(button => {
+                            const dati = (button.getAttribute('onclick') || '').match(/checkAnswer\((\d+), 'correct'/);
+                            if (!dati || !answeredQuestions.has(Number(dati[1]))) return;
+                            button.style.background = '#d4edda';
+                            button.style.borderColor = '#27ae60';
+                            button.style.borderWidth = '6px';
+                            button.parentElement.querySelectorAll('.choice-btn').forEach(altro => { altro.style.pointerEvents = 'none'; });
+                        });
+                        // Nei salvataggi vecchi non c'è l'elenco delle coppie: se il gioco era finito valgono tutte, altrimenti si rifà.
+                        const coppie = answeredQuestions.has('matching') ? Object.keys(SPIEGA_COPPIA) : (state.coppie || []);
+                        coppieTrovate.clear();
+                        coppie.forEach(valore => coppieTrovate.add(valore));
+                        matchedPairs = coppieTrovate.size;
+                        document.querySelectorAll('.match-item').forEach(carta => carta.classList.toggle('correct', coppieTrovate.has(carta.dataset.value)));
                         updateProgress();
                     }
                 } catch (error) {

@@ -118,13 +118,14 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <h1>Dai bisogni ai servizi</h1>
             <p class="lead">Le stesse persone dell'esercitazione completa, in casi più brevi: per ciascuna si <strong>riconosce il bisogno</strong> e <strong>si sceglie il servizio adatto</strong>.</p>
             <p><strong>Tempo:</strong> circa 45 minuti. Se sbagli puoi riprovare quante volte vuoi.</p>
+            <p><strong>In che ordine:</strong> prima la <a href="percorsi_autoapprendimento_teoria.html">teoria</a>, poi i casi nella versione indicata dal docente, infine il <a href="modulo-progetto-intervento.html">progetto</a>.</p>
             <div class="identita" data-identita></div>
         </div>
 
         <div class="student-info">
             <div class="info-field">
-                <label>Nome e Cognome:</label>
-                <input type="text" id="nome" name="nome" placeholder="Scrivi qui il tuo nome">
+                <label for="nome">Sigla (non il nome):</label>
+                <input type="text" id="nome" name="nome" placeholder="Es. s.p.">
             </div>
             <div class="info-field">
                 <label>Classe:</label>
@@ -391,7 +392,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         <div class="section">
             <div class="section-title">6. Scrivi la tua risposta</div>
             
-            <div class="question">
+            <div class="question es">
                 <div class="question-text">Perché è importante che esistano questi servizi? Rispondi in almeno tre righe.</div>
                 <textarea id="open-answer" name="open-answer" placeholder="Scrivi qui la tua risposta..."></textarea>
                 <div class="hint-box">
@@ -400,6 +401,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <button class="check-btn" onclick="saveOpenAnswer()">Conferma la risposta</button>
                 <div class="feedback" id="open-feedback"></div>
                 <div class="hint-box"><strong>Rileggi la tua risposta:</strong> hai nominato almeno un servizio? Hai fatto l'esempio di una persona? Hai scritto un «perché»? Se manca una delle tre cose, aggiungila.</div>
+                <details class="approfondimento"><summary>Confronta dopo aver scritto</summary><p>Una risposta possibile: «Senza l'assistenza domiciliare Lucia, che cade e fatica a fare la spesa, dovrebbe lasciare la sua casa. Il servizio le permette di restarci. Serve anche al figlio, che vive lontano e da solo non basta».</p><p>Funziona perché nomina un servizio, parte da una persona e dice che cosa cambierebbe. «Sono importanti perché aiutano» non basta: dice che aiutano, non come.</p></details>
             </div>
         </div>
 
@@ -714,5 +716,6 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     <script src="../../assets/correzione-in-pagina.js?v=20261219dialogo"></script>
 <script type="module" src="../../assets/progress.js?v=20261223codici"></script>
     <script type="module" src="../../assets/progress-global.js?v=20261223codici"></script>
+<script src="../../assets/confronto-dopo.js?v=20261229" defer></script>
 </body>
 </html>
