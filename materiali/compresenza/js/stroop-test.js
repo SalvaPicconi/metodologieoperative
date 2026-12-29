@@ -72,7 +72,7 @@ function generateTrials() {
         // Seleziona colori disponibili in base alla difficoltà
         let availableColors;
         if (difficulty === 'BASE') {
-            availableColors = CONFIG.COLORS.slice(0, 3); // Solo primi 3 colori
+            availableColors = CONFIG.COLORS.slice(0, 4); // Stessi colori della MEDIA: il confronto è alla pari
         } else if (difficulty === 'MEDIUM') {
             availableColors = CONFIG.COLORS.slice(0, 4); // Primi 4 colori
         } else if (difficulty === 'HIGH') {
@@ -81,10 +81,10 @@ function generateTrials() {
             availableColors = CONFIG.COLORS; // Tutti i 6 colori
         }
         
-        // Seleziona parola e colore (sempre incongruenti)
+        // BASE: parola e colore uguali (termine di paragone). Dagli altri livelli in poi: sempre diversi
         const wordColor = availableColors[Math.floor(Math.random() * availableColors.length)];
-        let inkColor;
-        do {
+        let inkColor = wordColor;
+        if (difficulty !== 'BASE') do {
             inkColor = availableColors[Math.floor(Math.random() * availableColors.length)];
         } while (inkColor.name === wordColor.name); // Assicura incongruenza
         
@@ -204,7 +204,7 @@ function showTrial() {
     // Aggiorna header
     document.getElementById('current-trial').textContent = trial.trialNumber;
     const difficultyEl = document.getElementById('current-difficulty');
-    difficultyEl.textContent = trial.difficulty;
+    difficultyEl.textContent = CONFIG.DIFFICULTY_LEVELS[trial.difficulty].label;
     difficultyEl.className = 'difficulty-indicator';
     difficultyEl.style.background = getDifficultyColor(trial.difficulty);
     
@@ -251,6 +251,8 @@ function updateTimer() {
 // === GESTIONE RISPOSTA ===
 function handleResponse(selectedColor) {
     const trial = appState.testData.trials[appState.testData.currentTrial];
+    // Un doppio tocco non deve valere come risposta alla prova successiva
+    if (!trial || !trial.trialStartTime) return;
     const responseTime = Date.now() - trial.trialStartTime;
     const isCorrect = selectedColor === trial.correctAnswer;
     
@@ -303,19 +305,8 @@ function calculateResults() {
     const speedScore = Math.max(0, 400 - (avgTime - 1.5) * 100); // 40% del punteggio
     const finalScore = Math.round(Math.max(0, Math.min(1000, accuracyScore + speedScore)));
     
-    // Performance level
-    let performanceLevel;
-    if (finalScore >= 900) {
-        performanceLevel = 'Eccellente - Prestazione Superiore';
-    } else if (finalScore >= 800) {
-        performanceLevel = 'Ottimo - Prestazione nella Norma Alta';
-    } else if (finalScore >= 700) {
-        performanceLevel = 'Buono - Prestazione nella Norma';
-    } else if (finalScore >= 600) {
-        performanceLevel = 'Discreto - Prestazione Accettabile';
-    } else {
-        performanceLevel = 'Da Migliorare - Suggerito Ripetere il Test';
-    }
+    // Una descrizione della prova, non un giudizio sulla persona
+    const performanceLevel = `${correctCount} risposte giuste su ${responses.length}, in media ${avgTime.toFixed(2).replace('.', ',')} secondi l'una`;
     
     // Analisi per difficoltà
     const difficultyStats = {};
@@ -400,7 +391,7 @@ function displayDifficultyStats() {
         const card = document.createElement('div');
         card.className = 'stat-card';
         card.innerHTML = `
-            <h4><span class="level-badge ${level.toLowerCase()}">${level}</span></h4>
+            <h4><span class="level-badge ${level.toLowerCase()}">${CONFIG.DIFFICULTY_LEVELS[level].label}</span></h4>
             <p><strong>Corrette:</strong> ${stat.correct}/${stat.total}</p>
             <p><strong>Accuratezza:</strong> ${stat.accuracy.toFixed(1)}%</p>
             <p><strong>Tempo Medio:</strong> ${stat.avgTime.toFixed(2)}s</p>
@@ -409,48 +400,30 @@ function displayDifficultyStats() {
     });
 }
 
-// === INTERPRETAZIONE RISULTATI ===
+// === LETTURA DEI RISULTATI ===
+// Tempo medio delle sole risposte giuste di un livello, in secondi (null se sono troppo poche)
+function tempoGiuste(level) {
+    const giuste = appState.testData.responses.filter(r => r.difficulty === level && r.isCorrect);
+    if (giuste.length < 4) return null;
+    return giuste.reduce((sum, r) => sum + r.responseTime, 0) / giuste.length / 1000;
+}
+
 function displayInterpretation() {
-    const container = document.getElementById('interpretation-text');
-    const results = appState.testData.results;
-    
-    let interpretation = '<p>';
-    
-    if (results.finalScore >= 900) {
-        interpretation += 'Le tue prestazioni sono <strong>eccellenti</strong>. Hai dimostrato ottime capacità di attenzione selettiva, controllo inibitorio e velocità di elaborazione. ';
-    } else if (results.finalScore >= 800) {
-        interpretation += 'Le tue prestazioni sono <strong>molto buone</strong> e si collocano nella norma alta. Mostri buone capacità cognitive con margine di miglioramento nella velocità o precisione. ';
-    } else if (results.finalScore >= 700) {
-        interpretation += 'Le tue prestazioni sono <strong>nella norma</strong>. Hai completato il test con risultati adeguati, anche se potresti migliorare con più pratica. ';
-    } else if (results.finalScore >= 600) {
-        interpretation += 'Le tue prestazioni sono <strong>accettabili</strong> ma mostrano alcuni margini di miglioramento. Potresti beneficiare di maggiore pratica. ';
+    const uguali = tempoGiuste('BASE');
+    const diversi = tempoGiuste('MEDIUM');
+    const n = x => x.toFixed(2).replace('.', ',');
+    let testo;
+    if (uguali === null || diversi === null) {
+        testo = '<p>In uno dei due livelli le risposte giuste sono troppo poche per fare un confronto. Puoi ripetere la prova.</p>';
     } else {
-        interpretation += 'Le tue prestazioni indicano <strong>difficoltà significative</strong>. Potrebbe essere utile ripetere il test in condizioni ottimali (riposato, concentrato). ';
+        const diff = diversi - uguali;
+        testo = `<p>Parola e colore <strong>uguali</strong> (livello BASE): ${n(uguali)} secondi in media.<br>Parola e colore <strong>diversi</strong> (livello MEDIA): ${n(diversi)} secondi in media.</p>`;
+        testo += diff > 0.05
+            ? `<p>Con parola e colore diversi ci hai messo <strong>${n(diff)} secondi in più</strong>. È l'effetto Stroop: leggere viene automatico, e per dire il colore bisogna frenare la lettura.</p>`
+            : '<p>Questa volta la differenza non si vede. Può succedere: le prove sono solo otto per livello, e all\'inizio si va piano perché si sta imparando il gioco.</p>';
     }
-    
-    interpretation += '</p><p>';
-    
-    if (results.avgTime < 1.5) {
-        interpretation += 'I tuoi tempi di reazione sono molto rapidi, suggerendo buona velocità di elaborazione. ';
-    } else if (results.avgTime < 2.5) {
-        interpretation += 'I tuoi tempi di reazione sono nella norma. ';
-    } else {
-        interpretation += 'I tuoi tempi di reazione sono più lenti della media, suggerendo un approccio cauto o possibile rallentamento nell\'elaborazione. ';
-    }
-    
-    if (results.accuracy >= 90) {
-        interpretation += 'La tua accuratezza è eccellente, dimostrando ottimo controllo inibitorio. ';
-    } else if (results.accuracy >= 80) {
-        interpretation += 'La tua accuratezza è buona. ';
-    } else if (results.accuracy >= 70) {
-        interpretation += 'La tua accuratezza è discreta, con alcuni errori che potrebbero indicare difficoltà nel controllo inibitorio. ';
-    } else {
-        interpretation += 'La tua accuratezza è bassa, suggerendo significative difficoltà nel controllo inibitorio o impulsività nelle risposte. ';
-    }
-    
-    interpretation += '</p><div class="note"><strong>⚠️ Importante:</strong> Questo è uno strumento didattico. I risultati non costituiscono una diagnosi clinica e devono essere interpretati nel contesto educativo.</div>';
-    
-    container.innerHTML = interpretation;
+    testo += '<div class="note"><strong>Che cosa non dice questo risultato.</strong> Non misura quanto sei bravo né se hai una difficoltà. Contano anche lo schermo, la stanchezza, il rumore e come distingui i colori. Un dato solo non basta mai per dire qualcosa di una persona.</div>';
+    document.getElementById('interpretation-text').innerHTML = testo;
 }
 
 // === UTILITY ===
@@ -545,6 +518,10 @@ function restartTest() {
             startTime: null,
             responses: []
         };
+        
+        // La riflessione si può scrivere di nuovo
+        document.getElementById('form-reflection').classList.remove('hidden');
+        document.getElementById('reflection-thanks').classList.add('hidden');
         
         // Torna all'inizio
         showSection('intro');

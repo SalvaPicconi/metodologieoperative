@@ -50,6 +50,9 @@ function displayResponseChart() {
         return 'rgba(239, 68, 68, 0.5)';
     });
     
+    // Se la prova viene ripetuta, il grafico precedente va tolto: altrimenti la pagina si blocca
+    if (typeof Chart.getChart === 'function') Chart.getChart(canvas)?.destroy();
+    
     // Crea grafico
     new Chart(canvas, {
         type: 'bar',
@@ -273,7 +276,7 @@ function generateCertificatePDF(participantData, results) {
     doc.text('ATTESTATO', 105, 15, { align: 'center' });
     
     doc.setFontSize(16);
-    doc.text('Test di Stroop - Valutazione Cognitiva', 105, 25, { align: 'center' });
+    doc.text('Test di Stroop - Laboratorio didattico', 105, 25, { align: 'center' });
     
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
@@ -307,7 +310,7 @@ function generateCertificatePDF(participantData, results) {
     doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
     doc.text(`${results.finalScore}/1000`, 105, 110, { align: 'center' });
     
-    doc.setFontSize(12);
+    doc.setFontSize(10);
     doc.setTextColor(textColor[0], textColor[1], textColor[2]);
     doc.text(results.performanceLevel, 105, 117, { align: 'center' });
     
@@ -322,8 +325,7 @@ function generateCertificatePDF(participantData, results) {
     const stats = [
         ['Tempo Totale:', `${results.totalTime.toFixed(1)} secondi`],
         ['Tempo Medio per Risposta:', `${results.avgTime.toFixed(2)} secondi`],
-        ['Risposte Corrette:', `${results.correctCount}/30 (${results.accuracy.toFixed(1)}%)`],
-        ['Livello di Accuratezza:', results.accuracy >= 90 ? 'Eccellente' : results.accuracy >= 80 ? 'Ottimo' : results.accuracy >= 70 ? 'Buono' : 'Discreto']
+        ['Risposte Corrette:', `${results.correctCount}/30 (${results.accuracy.toFixed(1)}%)`]
     ];
     
     let yPos = 145;
