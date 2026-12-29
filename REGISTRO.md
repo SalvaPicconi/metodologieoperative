@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Dicembre 2026
 
+- **2026-12-29** · Claude · Quinta, UDA 13 «Dare voce alla cura»: nella teoria le mappe a passaggi si leggono di nuovo per intero sul computer, non più a colonnine strette. Testi invariati.
 - **2026-12-29** · Claude · Presentazione LIM delle teorie: si tocca un pezzo qualsiasi (frase, riga di tabella, riquadro, disegno, foto) e si apre grande al centro, con un cerchio di scintille; un altro tocco lo chiude. Testi invariati.
 - **2026-12-29** · Claude · Pagine di teoria: nuovo tasto «Presentazione LIM» in alto. Apre la stessa pagina a schermo intero, una schermata alla volta, con testi, tabelle, schemi, immagini e video ingranditi per la lavagna; frecce, elenco degli argomenti e misura del testo regolabile. Testi e pagina normale non cambiano. (PR 52)
 - **2026-12-29** · Claude · Prima, correzione sistematica dopo l'audit: apertura con tempo e prova su foglio con confronto nelle teorie delle UDA 2, 3, 6, 7 e 10; confronti nell'autoapprendimento sul progetto operativo; percorso sull'animazione con punti solo a tappa completa, indizi e secondo tentativo; percorso sull'operatore sociale con indizi, risposte mescolate, caso di Maria corretto e «Casa Serena» facoltativa; sigle al posto dei nomi e niente classifiche nel tutoraggio fra pari; consegne nelle schede Word «Il dilemma di Sofia» e sulla rete. Nomi dei campi e indirizzi invariati. (da pubblicare)
