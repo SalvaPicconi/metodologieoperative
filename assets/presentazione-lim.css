@@ -101,7 +101,7 @@ html.lim .art-card :is(.collage-art-title, .collage-art-title *, .collage-look s
 html.lim .hero .secondary { display: none; }
 html.lim .section-heading h2 { max-width: none; }
 /* La numerazione continua anche quando un elenco prosegue nella schermata dopo. */
-html.lim ol > li { counter-set: list-item var(--lim-n, 0) passo var(--lim-n, 0); }
+html.lim ol > li[style*="--lim-n"] { counter-set: list-item var(--lim-n, 0) passo var(--lim-n, 0); }
 
 /* Comandi: in basso, grandi da toccare */
 html.lim .lim-barra {
