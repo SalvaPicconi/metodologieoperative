@@ -5,7 +5,7 @@
     'use strict';
 
     const FUORI = 'script,style,template,link,nav,.skip,.skip-link,.barra,.topline,.indice,.strumenti,.identita,' +
-        '.mo-obiettivi,.biblio,.piede,footer,.non-stampare,.avviso-confronto:empty,[hidden],.lim-barra,.lim-indice,.lim-avvio';
+        '.mo-obiettivi,.biblio,.piede,footer,.non-stampare,.avviso-confronto:empty,[hidden],.lim-barra,.lim-indice,.lim-avvio,.lim-fonti';
     const DIVISIBILI = 'main,header,section,article,div,ul,ol,dl,table,blockquote,details[open]';
     const INTERI = '.schema,.equazione,.card,.art-card,.hero,svg,[data-lim-intero]';
     const CHIAVE_MISURA = 'mo-lim-misura';
@@ -13,7 +13,7 @@
 
     const html = document.documentElement;
     let attiva = false, schermate = [], corrente = 0, registrati = new Set(), sezioni = [];
-    let misura = 1, barra, indice, avvio, attesa = 0;
+    let misura = 1, barra, indice, fonti, avvio, attesa = 0;
     try { misura = MISURE.includes(+localStorage.getItem(CHIAVE_MISURA)) ? +localStorage.getItem(CHIAVE_MISURA) : 1; } catch { /* senza memoria */ }
 
     const testo = el => el.textContent.replace(/\s+/g, ' ').trim();
@@ -70,9 +70,81 @@
     function mostra(nodi) {
         registrati.forEach(el => el.classList.add('lim-via'));
         nodi.forEach(n => { for (let x = n; x; x = x.padre) x.el.classList.remove('lim-via'); });
+        scriviFonti(nodi);
     }
 
-    const altezzaUtile = () => barra.getBoundingClientRect().top - 2;
+    // ---------- Le fonti ----------
+    // Chi cita uno studio o una legge mostra la fonte: in fondo alla schermata, solo per le note che vi compaiono.
+    const metaDi = a => document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const noteDi = el => [...el.querySelectorAll('.rinvio a[href^="#"]')].filter(a => a.checkVisibility()).map(metaDi).filter(Boolean);
+    // Il segno è quello che si legge nel testo: un numero o una lettera.
+    function numeroDi(nota) {
+        const a = [...document.querySelectorAll('.lim-dentro .rinvio a[href^="#"]')].find(x => metaDi(x) === nota);
+        return a ? testo(a).replace(/[[\]]/g, '') : '';
+    }
+
+    // La nota intera: dove, su quante persone, con quali limiti. Se è lunga si ferma a fine frase; il resto è nella lente.
+    function fonteBreve(nota) {
+        const copia = nota.cloneNode(true);
+        copia.querySelectorAll('.torna').forEach(t => t.remove());
+        const tutto = testo(copia);
+        if (!nota.id.startsWith('nota-')) {
+            // Voce di bibliografia: autore, anno e titolo, senza la lettera che la precede.
+            const voce = tutto.replace(numeroDi(nota) + '. ', '');
+            return (voce.match(/^.{3,140}?\d{4}\)\S*.{3,120}?(?<!cap|pp| p)\.(?=\s|$)/) || [voce])[0];
+        }
+        if (tutto.length <= 170) return tutto;
+        const frasi = tutto.slice(0, 170).match(/^.*[^\s.]{3,}[.;](?=\s)/);
+        return frasi ? frasi[0].replace(/;$/, '.') : tutto;
+    }
+
+    function scriviFonti(nodi) {
+        const note = [...new Set(nodi.flatMap(n => noteDi(n.el)))];
+        const chiave = note.map(n => n.id).join(' ');
+        if (fonti.dataset.note !== chiave) {
+            fonti.dataset.note = chiave;
+            fonti.replaceChildren();
+            if (note.length) {
+                const titolo = document.createElement('b');
+                titolo.textContent = note.length > 1 ? 'Fonti ' : 'Fonte ';
+                fonti.append(titolo);
+                note.forEach(n => {
+                    const voce = document.createElement('span'), num = document.createElement('sup');
+                    num.textContent = numeroDi(n);
+                    voce.append(num, ' ' + fonteBreve(n));
+                    fonti.append(voce, ' ');
+                });
+            }
+            fonti.hidden = !note.length;
+        }
+        html.style.setProperty('--lim-piede', (76 + fonti.offsetHeight) + 'px');
+    }
+
+    // La nota completa, con la voce della bibliografia, si legge nella lente.
+    function apriFonti(note, x, y) {
+        const foglio = document.createElement('div');
+        foglio.className = 'lim-note';
+        note.forEach(n => {
+            const p = document.createElement('p');
+            const copia = n.cloneNode(true);
+            copia.querySelectorAll('.torna').forEach(t => t.remove());
+            p.innerHTML = (n.id.startsWith('nota-') ? '<b>' + numeroDi(n) + '.</b> ' : '') + copia.innerHTML;
+            foglio.append(p);
+            n.querySelectorAll('a[href^="#f-"]').forEach(a => {
+                const voce = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+                if (!voce) return;
+                const q = document.createElement('p');
+                q.className = 'lim-voce';
+                q.innerHTML = voce.innerHTML;
+                foglio.append(q);
+            });
+        });
+        foglio.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+        foglio.querySelectorAll('a').forEach(a => a.replaceWith(...a.childNodes));
+        apriLente(fonti, x, y, foglio);
+    }
+
+    const altezzaUtile = () => innerHeight - 78 - fonti.offsetHeight;
     function occupato(nodi) {
         const ultimo = nodi[nodi.length - 1];
         let fondo = 0;
@@ -89,7 +161,6 @@
         html.style.removeProperty('--lim-cala');
         html.scrollTop = 0;
         schermate = [];
-        const utile = altezzaUtile();
         const radici = [...document.body.children].filter(el => visibile(el) && el.classList.contains('lim-dentro'));
         const coda = radici.map(el => nodo(el, null));
         radici.forEach(el => registrati.add(el));
@@ -121,12 +192,12 @@
             html.classList.toggle('lim-continua', !!prec && sezioneDi(prec[0]) === sezioneDi(n));
             mostra([...cur, n]);
             if (!n.el.getClientRects().length) continue;
-            if (occupato([...cur, n]) <= utile) { cur.push(n); continue; }
+            if (occupato([...cur, n]) <= altezzaUtile()) { cur.push(n); continue; }
             const soloTitoli = cur.every(annuncia);
             if (cur.length && !soloTitoli) {
                 // Se sotto c'è ancora molto spazio, il blocco comincia qui e continua dopo.
                 mostra(cur);
-                if (occupato(cur) < utile * .55 && parti(n).length > 1) { coda.unshift(...dividi(n)); continue; }
+                if (occupato(cur) < altezzaUtile() * .55 && parti(n).length > 1) { coda.unshift(...dividi(n)); continue; }
                 coda.unshift(n); chiudi(); continue;
             }
             if (parti(n).length) { coda.unshift(...dividi(n)); continue; }
@@ -250,7 +321,7 @@
         return copia;
     }
 
-    function apriLente(el, x, y) {
+    function apriLente(el, x, y, contenuto) {
         const da = el.getBoundingClientRect();
         lente = document.createElement('div');
         lente.className = 'lim-lente';
@@ -271,9 +342,9 @@
             foglio.append(figura);
         } else {
             const dentro = document.createElement('div');
-            dentro.append(copiaDi(el));
+            dentro.append(contenuto || copiaDi(el));
             foglio.append(dentro);
-            const sta = z => { dentro.style.zoom = z; return dentro.offsetHeight * z <= innerHeight * .78 && foglio.scrollWidth <= foglio.clientWidth + 1; };
+            const sta = z => { dentro.style.zoom = z; return dentro.offsetHeight * z <= (innerHeight - 76) * .86 && foglio.scrollWidth <= foglio.clientWidth + 1; };
             let basso = 1, alto = 2.4;
             if (!sta(alto)) { for (let i = 0; i < 6; i++) { const m = (basso + alto) / 2; if (sta(m)) basso = m; else alto = m; } sta(basso); }
         }
@@ -340,7 +411,15 @@
         indice = document.createElement('div');
         indice.className = 'lim-indice';
         indice.hidden = true;
-        document.body.append(barra, indice);
+        fonti = document.createElement('div');
+        fonti.className = 'lim-fonti';
+        fonti.hidden = true;
+        fonti.addEventListener('click', e => {
+            e.stopPropagation();
+            if (lente) { chiudiLente(); return; }
+            apriFonti(fonti.dataset.note.split(' ').map(id => document.getElementById(id)), e.clientX, e.clientY);
+        });
+        document.body.append(fonti, barra, indice);
 
         const azioni = {
             esci: chiudiPresentazione, avanti, indietro,
@@ -395,12 +474,13 @@
         mosse[e.key]();
     }
 
-    // I rimandi interni portano alla schermata giusta; quelli alle note non servono alla LIM.
+    // I rimandi interni portano alla schermata giusta; il numero di una nota la apre nella lente.
     function rimandi(e) {
         const a = e.target.closest('a[href^="#"]');
         if (!a || barra.contains(a)) return;
         e.preventDefault();
         const meta = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+        if (meta && a.closest('.rinvio')) { if (!lente) { e.stopImmediatePropagation(); apriFonti([meta], e.clientX, e.clientY); } return; }
         if (meta && !meta.closest('.biblio')) vai(schermataDi(meta));
     }
 
@@ -453,6 +533,7 @@
         html.style.removeProperty('--lim-base');
         html.style.removeProperty('--lim-cresce');
         html.style.removeProperty('--lim-cala');
+        html.style.removeProperty('--lim-piede');
         chiudiIndice();
         removeEventListener('keydown', tasti);
         removeEventListener('resize', suRidimensiona);
