@@ -112,6 +112,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
                 <div class="theory-card">
                     <h3>🏥 Applicazioni cliniche</h3>
+                    <p><strong>Attenzione:</strong> questi usi riguardano il test fatto da uno psicologo, insieme ad altre prove. La tua prova di oggi non dice nulla sulla tua salute. Essere lenti o sbagliare capita a tutti.</p>
                     <div class="clinical-grid">
                         <div class="clinical-item">
                             <h4>Demenze e deterioramento cognitivo</h4>
@@ -246,6 +247,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <li>✓ Non ci sono pause tra una prova e l'altra</li>
                         <li>✓ Ci saranno <strong>30 prove</strong> in totale</li>
                     </ul>
+                    <p><strong>Distingui male alcuni colori?</strong> Lavora in coppia: un compagno fa la prova, tu osservi quando rallenta e lo scrivi. Poi ragionate insieme sui suoi tempi. La riflessione vale allo stesso modo.</p>
                 </div>
 
                 <div class="difficulty-info">
@@ -314,15 +316,12 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
         <!-- Sezione Risultati -->
         <section id="results" class="section results-section hidden">
-            <h2>🎉 Test completato!</h2>
+            <h2>I tuoi dati</h2>
+            <p class="instruction">Qui non c’è un voto. Ci sono i tempi e le risposte di oggi: servono per ragionare.</p>
             
             <div class="score-container">
                 <div class="main-score">
-                    <div class="score-circle">
-                        <span id="final-score">0</span>
-                        <span class="score-max">/1000</span>
-                    </div>
-                    <div id="performance-level" class="performance-level"></div>
+                    <div id="performance-level" class="performance-level" style="color:#17385a;font-size:1.15rem"></div>
                 </div>
             </div>
 
@@ -365,10 +364,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             </div>
 
             <div class="action-buttons">
-                <button id="btn-download-certificate" class="btn btn-primary">
-                    📄 Scarica l'attestato PDF
-                </button>
-                <button id="btn-reflect" class="btn btn-secondary">
+                <button id="btn-reflect" class="btn btn-primary">
                     💭 Prosegui con la Riflessione
                 </button>
                 <button id="btn-restart" class="btn btn-outline">
@@ -411,11 +407,20 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     <textarea id="reflection-5" rows="3" placeholder="Pensa anche a una situazione quotidiana, per esempio vestirsi con la televisione accesa..."></textarea>
                 </div>
 
+                <p id="reflection-avviso" class="instruction hidden" role="alert"></p>
                 <button type="submit" class="btn btn-primary">Invia la riflessione</button>
             </form>
 
             <div id="reflection-thanks" class="thanks-message hidden">
                 <h3>✅ Grazie per la tua riflessione!</h3>
+                <details open style="text-align:left;margin:16px 0"><summary><strong>Confronta le tue risposte</strong></summary>
+                    <ul>
+                        <li><strong>Domanda 3.</strong> Un confronto usa due numeri: «Nel livello BASE 1,20 secondi, nel livello MEDIA 1,55: 0,35 in più». Se la differenza non c’è, si scrive lo stesso, e si cerca un motivo.</li>
+                        <li><strong>Domanda 4.</strong> Allo psicologo il test può mostrare quanto costa frenare una risposta automatica. Da solo non dice perché: la persona può vedere poco, essere stanca, non conoscere bene la lingua o aver capito male la consegna.</li>
+                        <li><strong>Domanda 5.</strong> Può leggere la parola invece di dire il colore, dimenticare la consegna, innervosirsi. Nella vita di ogni giorno: si veste con la televisione accesa e si ferma a metà. L’aiuto è togliere un disturbo, non fare al posto suo.</li>
+                    </ul>
+                    <p>Hai scritto «non è attento» o «è confuso»? Prova a dirlo con un fatto.</p>
+                </details>
                 <p>Adesso guarda tre situazioni di lavoro.</p>
                 <button id="btn-cases" class="btn btn-primary">📚 Vai alle tre situazioni</button>
             </div>
@@ -479,7 +484,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     </footer>
 
     <!-- Script -->
-    <script src="js/stroop-test.js?v=20261229"></script>
+    <script src="js/stroop-test.js?v=20261229b"></script>
     <script src="js/stroop-results.js?v=20261229"></script>
     <script src="js/stroop-data.js"></script>
     <script>

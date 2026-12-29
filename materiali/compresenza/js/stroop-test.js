@@ -131,7 +131,6 @@ function initializeApp() {
     document.getElementById('btn-start-test')?.addEventListener('click', startTest);
     
     // Bottoni risultati
-    document.getElementById('btn-download-certificate')?.addEventListener('click', downloadCertificate);
     document.getElementById('btn-reflect')?.addEventListener('click', () => showSection('reflection'));
     document.getElementById('btn-restart')?.addEventListener('click', restartTest);
     
@@ -344,7 +343,7 @@ function displayResults() {
     const results = appState.testData.results;
     
     // Punteggio principale
-    document.getElementById('final-score').textContent = results.finalScore;
+    // finalScore resta nei dati salvati, ma non si mostra: non è un giudizio sulla persona
     document.getElementById('performance-level').textContent = results.performanceLevel;
     
     // Statistiche
@@ -466,16 +465,6 @@ function saveTestData() {
     }
 }
 
-// === CERTIFICATO PDF ===
-function downloadCertificate() {
-    // Questa funzionalità sarà implementata in stroop-results.js con jsPDF
-    if (typeof generateCertificatePDF === 'function') {
-        generateCertificatePDF(appState.participantData, appState.testData.results);
-    } else {
-        alert('Funzionalità certificato in fase di implementazione');
-    }
-}
-
 // === FORM RIFLESSIONE ===
 function handleReflectionForm(e) {
     e.preventDefault();
@@ -487,6 +476,17 @@ function handleReflectionForm(e) {
         elderly: document.getElementById('reflection-4').value,
         deficit: document.getElementById('reflection-5').value
     };
+    
+    // Le domande 3 e 4 sono il cuore dell'attività: senza quelle non si invia
+    const avviso = document.getElementById('reflection-avviso');
+    const mancano = [['3', reflections.interference], ['4', reflections.elderly]].filter(d => d[1].trim().length < 15).map(d => d[0]);
+    if (mancano.length) {
+        avviso.textContent = 'Prima di inviare scrivi almeno una frase ' + (mancano.length === 2 ? 'nelle domande 3 e 4.' : 'nella domanda ' + mancano[0] + '.');
+        avviso.classList.remove('hidden');
+        document.getElementById('reflection-' + mancano[0]).focus();
+        return;
+    }
+    avviso.classList.add('hidden');
     
     // Salva riflessioni
     appState.reflections = reflections;
