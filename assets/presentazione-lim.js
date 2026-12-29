@@ -144,6 +144,7 @@
     }
 
     function vai(i, { fondo = false } = {}) {
+        chiudiLente();
         corrente = Math.max(0, Math.min(schermate.length - 1, i));
         mostra(schermate[corrente]);
         html.classList.toggle('lim-continua', corrente > 0 && sezioneDi(schermate[corrente - 1][0]) === sezioneDi(schermate[corrente][0]));
@@ -208,12 +209,106 @@
     }
     function rimanda(ancora) {
         clearTimeout(attesa);
-        attesa = setTimeout(() => ricomponi(ancora), 120);
+        // Con la lente aperta si aspetta: un'immagine che arriva in ritardo non deve chiuderla.
+        attesa = setTimeout(() => lente ? rimanda(ancora) : ricomponi(ancora), 120);
     }
 
     function schermataDi(el) {
         const i = schermate.findIndex(s => s.some(n => n.el.contains(el) || el.contains(n.el)));
         return Math.max(0, i);
+    }
+
+    // ---------- La lente: si tocca un pezzo e si ingrandisce al centro ----------
+    const RIQUADRI = 'tr,.passi > li,.confronto > *,.card,.mappa li,.definizione,.esempio,.attenzione,.in-breve,.essenziale,.stessa-idea,.verso-esame,.linea-tempo > li';
+    const PEZZI = 'li,p,dt,dd,h1,h2,h3,h4,figcaption,blockquote';
+    let lente = null;
+
+    function pezzoDa(bersaglio) {
+        if (bersaglio.closest('a,button,summary,video,input,textarea,select,label,.lim-barra,.lim-indice')) return null;
+        const figura = bersaglio.closest('svg,img');
+        if (figura) return figura;
+        const riquadro = bersaglio.closest(RIQUADRI);
+        const pezzo = bersaglio.closest(PEZZI);
+        // Un riquadro che occupa già quasi tutto non si ingrandisce: si prende il pezzo toccato.
+        if (riquadro && (!pezzo || riquadro.offsetHeight * riquadro.offsetWidth < innerHeight * innerWidth * .4)) return riquadro;
+        return pezzo;
+    }
+
+    // Copia con i contenitori vuoti intorno, perché colori, elenchi e tabelle restino uguali.
+    function copiaDi(el) {
+        let copia = el.cloneNode(true);
+        copia.querySelectorAll('.lim-via').forEach(x => x.remove());
+        for (let x = el.parentElement; x && x !== document.body; x = x.parentElement) {
+            const guscio = x.cloneNode(false);
+            if (x.matches('table')) { const testa = x.querySelector('thead'); if (testa && !testa.contains(el)) guscio.append(testa.cloneNode(true)); }
+            else if (!x.matches('tbody,thead,tr,ul,ol,dl')) guscio.classList.add('lim-guscio');
+            guscio.append(copia);
+            copia = guscio;
+        }
+        copia.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+        copia.removeAttribute('id');
+        return copia;
+    }
+
+    function apriLente(el, x, y) {
+        const da = el.getBoundingClientRect();
+        lente = document.createElement('div');
+        lente.className = 'lim-lente';
+        const foglio = document.createElement('div');
+        foglio.className = 'lim-foglio';
+        lente.append(foglio);
+        document.body.append(lente);
+        if (el.matches('svg,img')) {
+            // Nei disegni e nelle foto si ingrandisce il punto toccato.
+            const figura = el.cloneNode(true);
+            figura.removeAttribute('id');
+            foglio.classList.add('lim-foglio--figura');
+            const k = Math.max(1.5, Math.min(2.2, innerWidth * .88 / da.width * 1.3));
+            const largo = Math.min(innerWidth * .9, da.width * k), alto = Math.min(innerHeight * .84, da.height * k);
+            Object.assign(foglio.style, { width: largo + 'px', height: alto + 'px' });
+            const sposta = (punto, misura, vista) => Math.max(Math.min(0, vista - misura * k), Math.min(0, vista / 2 - punto * k));
+            figura.style.cssText += `;position:absolute;max-width:none!important;max-height:none!important;width:${da.width * k}px!important;height:${da.height * k}px!important;left:${sposta(x - da.left, da.width, largo)}px;top:${sposta(y - da.top, da.height, alto)}px`;
+            foglio.append(figura);
+        } else {
+            const dentro = document.createElement('div');
+            dentro.append(copiaDi(el));
+            foglio.append(dentro);
+            const sta = z => { dentro.style.zoom = z; return dentro.offsetHeight * z <= innerHeight * .78 && foglio.scrollWidth <= foglio.clientWidth + 1; };
+            let basso = 1, alto = 2.4;
+            if (!sta(alto)) { for (let i = 0; i < 6; i++) { const m = (basso + alto) / 2; if (sta(m)) basso = m; else alto = m; } sta(basso); }
+        }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !foglio.animate) return;
+        const a = foglio.getBoundingClientRect();
+        const dx = da.left + da.width / 2 - (a.left + a.width / 2), dy = da.top + da.height / 2 - (a.top + a.height / 2);
+        foglio.animate([
+            { transform: `translate(${dx}px, ${dy}px) scale(.45)`, opacity: .3 },
+            { transform: 'translate(0, 0) scale(1.05)', opacity: 1, offset: .7 },
+            { transform: 'none', opacity: 1 }
+        ], { duration: 420, easing: 'ease-out' });
+        scintille(a);
+    }
+
+    // Scintille nei colori del logo, lungo il bordo del foglio: durano meno di un secondo.
+    function scintille(a) {
+        const colori = ['#80cd29', '#ec166c', '#008036', '#57bda8'];
+        for (let i = 0; i < 28; i++) {
+            const s = document.createElement('i');
+            const g = i / 28 * Math.PI * 2, cos = Math.cos(g), sen = Math.sin(g);
+            s.style.cssText = `left:${a.left + a.width / 2 + cos * a.width / 2}px;top:${a.top + a.height / 2 + sen * a.height / 2}px;background:${colori[i % 4]}`;
+            lente.append(s);
+            const lungo = 60 + (i * 37) % 70;
+            s.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1.3)', opacity: 1, offset: .35 }, { transform: `translate(${cos * lungo}px, ${sen * lungo}px) scale(0)`, opacity: 0 }],
+                { duration: 650, delay: 240, easing: 'ease-out', fill: 'both' }).onfinish = () => s.remove();
+        }
+    }
+
+    function chiudiLente() { lente?.remove(); lente = null; }
+
+    function tocco(e) {
+        if (lente) { if (!e.target.closest('.lim-barra')) { e.preventDefault(); chiudiLente(); } return; }
+        if (e.defaultPrevented || !indice.hidden || String(getSelection()).trim()) return;
+        const el = pezzoDa(e.target);
+        if (el && el.closest('.lim-dentro')) apriLente(el, e.clientX, e.clientY);
     }
 
     // ---------- Comandi ----------
@@ -287,6 +382,7 @@
 
     function tasti(e) {
         if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select,video')) return;
+        if (lente && ['Escape', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); chiudiLente(); return; }
         const suControllo = e.target.closest?.('button,summary,a');
         const mosse = {
             ArrowRight: avanti, ArrowDown: avanti, PageDown: avanti, ArrowLeft: indietro, ArrowUp: indietro, PageUp: indietro,
@@ -329,6 +425,7 @@
         addEventListener('resize', suRidimensiona);
         addEventListener('scroll', segnalaScorrimento, { passive: true });
         document.addEventListener('click', rimandi);
+        document.addEventListener('click', tocco);
         document.addEventListener('toggle', suApertura, true);
         document.addEventListener('load', suImmagine, true);
         document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
@@ -361,6 +458,8 @@
         removeEventListener('resize', suRidimensiona);
         removeEventListener('scroll', segnalaScorrimento);
         document.removeEventListener('click', rimandi);
+        document.removeEventListener('click', tocco);
+        chiudiLente();
         document.removeEventListener('toggle', suApertura, true);
         document.removeEventListener('load', suImmagine, true);
         if (document.fullscreenElement) document.exitFullscreen();

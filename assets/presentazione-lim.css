@@ -15,7 +15,7 @@
 
 html.lim { font-size: calc(var(--lim-base, 40px) * var(--lim-cresce, 1)) !important; scroll-behavior: auto; background: #fff; scroll-padding: 0; }
 html.lim body { font-size: 1rem !important; line-height: 1.42 !important; background: #fff !important; color: #141d29 !important; margin: 0; padding: 0 0 76px !important; min-height: 0; }
-html.lim body > *:not(.lim-dentro):not(.lim-barra):not(.lim-indice), html.lim .lim-via { display: none !important; }
+html.lim body > *:not(.lim-dentro):not(.lim-barra):not(.lim-indice):not(.lim-lente), html.lim .lim-via { display: none !important; }
 html.lim :is(.skip, .skip-link, .barra, .topline, .indice, .strumenti, .identita, .mo-obiettivi, .biblio, .piede, main nav, header nav, footer, .rinvio) { display: none !important; }
 
 /* Tutta la larghezza della LIM, con un margine comodo */
@@ -102,6 +102,20 @@ html.lim .hero .secondary { display: none; }
 html.lim .section-heading h2 { max-width: none; }
 /* La numerazione continua anche quando un elenco prosegue nella schermata dopo. */
 html.lim ol > li[style*="--lim-n"] { counter-set: list-item var(--lim-n, 0) passo var(--lim-n, 0); }
+
+/* La lente: il pezzo toccato si apre grande al centro, il resto si scurisce */
+html.lim .lim-dentro :is(p, li, tr, dt, dd, h1, h2, h3, h4, svg, img, .card, .confronto > *) { cursor: zoom-in; }
+html.lim .lim-dentro :is(a, summary) { cursor: pointer; }
+html.lim body > .lim-lente { display: grid !important; place-items: center; position: fixed; inset: 0 0 76px; z-index: 9990; background: rgba(16, 32, 54, .74); cursor: zoom-out; overflow: hidden; }
+.lim-foglio { position: relative; width: 88vw; box-sizing: border-box; padding: 3vh 2.4vw; background: #fff; border-radius: 18px; box-shadow: 0 0 0 8px #ec166c, 0 30px 80px rgba(0, 0, 0, .45); overflow: hidden; }
+.lim-foglio--figura { padding: 0; }
+.lim-foglio .lim-guscio { display: contents !important; }
+.lim-foglio :is(ul, ol, dl) { margin-bottom: 0 !important; }
+.lim-foglio :is(dl, ol.passi, .confronto, .mappa ul, .mappa ol) { display: block !important; }
+.lim-foglio .mappa :is(ul, ol, li)::before, .lim-foglio .mappa :is(ul, ol)::after { display: none; }
+.lim-foglio ol.passi > li::after { display: none; }
+.lim-foglio .lim-guscio > *, .lim-foglio li, .lim-foglio p:last-child { margin-block: 0 !important; }
+.lim-lente > i { position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; pointer-events: none; }
 
 /* Comandi: in basso, grandi da toccare */
 html.lim .lim-barra {
