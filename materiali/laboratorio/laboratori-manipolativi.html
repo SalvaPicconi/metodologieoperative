@@ -80,7 +80,7 @@
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <div class="barra shell">
     <a href="../../laboratorio.html">← Laboratorio</a>
-    <a href="../../terzo.html">Materiali del terzo anno</a>
+    <a href="../../biennio.html">Materiali del biennio</a>
     <span class="sito">Metodologie Operative</span>
 </div>
 
@@ -129,7 +129,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     <div class="shell">
         <a id="guida-das" class="guida-statuette" href="statuette-presepe-das.html">
             <strong>Statuette del presepe in DAS</strong>
-            <span>Guida pratica per 3ª SA e 3ª SB</span>
+            <span>Guida pratica, passo per passo</span>
         </a>
     </div>
 
@@ -145,8 +145,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     <div class="shell">
         <div class="progress-section">
             <div class="progress-header">
-                <span><strong>Il tuo percorso</strong> · la lista di controllo del compito autentico</span>
-                <span id="progress-text">0% completato</span>
+                <span><strong>La tua lista di controllo</strong> · conta le voci spuntate, non quanto è buono il progetto</span>
+                <span id="progress-text">0 voci su 9</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
         </div>
@@ -422,7 +422,7 @@ Non riscriverlo. Fammi tre domande, una alla volta, come farebbe un collega espe
             <ol>
                 <li><strong>Sintesi</strong>: i 3 concetti chiave che porterai con te;</li>
                 <li><strong>Collegamenti</strong>: come l'argomento si lega ad altre materie o a esperienze personali;</li>
-                <li><strong>Applicazione</strong>: un'idea concreta per un laboratorio da realizzare durante il tirocinio;</li>
+                <li><strong>Applicazione</strong>: un'idea concreta per un laboratorio da realizzare a scuola;</li>
                 <li><strong>Domande aperte</strong>: che cosa vorresti approfondire.</li>
             </ol>
             <div class="ai-box">
@@ -440,7 +440,7 @@ Fammi 5 domande a risposta multipla sui seguenti argomenti:
 Dopo ogni mia risposta, dimmi se è corretta e spiega brevemente perché.</div>
                 <button class="btn-copy" onclick="copyPrompt(this)">📋 Copia il prompt</button>
             </div>
-            <div class="in-breve"><p><strong>Percorso completato.</strong> È solo l'inizio: la vera competenza si costruisce con la <strong>pratica sul campo</strong>, durante il tirocinio e nella professione.</p></div>
+            <div class="in-breve"><p><strong>Percorso completato.</strong> È solo l'inizio: la vera competenza si costruisce con la <strong>pratica</strong>: a scuola adesso, nei servizi più avanti.</p></div>
 
             <h3>Per approfondire</h3>
             <ul>
@@ -556,7 +556,7 @@ Dopo ogni mia risposta, dimmi se è corretta e spiega brevemente perché.</div>
             const percentage = total > 0 ? Math.round((checked / total) * 100) : 0;
             
             document.getElementById('progress-fill').style.width = percentage + '%';
-            document.getElementById('progress-text').textContent = percentage + '% completato';
+            document.getElementById('progress-text').textContent = checked + (checked === 1 ? ' voce su ' : ' voci su ') + total;
             
             if (persist) {
                 saveChecklistLocally();

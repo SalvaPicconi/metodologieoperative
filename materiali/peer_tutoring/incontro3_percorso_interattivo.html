@@ -799,8 +799,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 </style>
 <!-- valutazione:fine -->
 
-    <div class="overlay" id="overlay"></div>
-    <div class="points-popup" id="pointsPopup">
+    <div class="overlay" id="overlay" style="pointer-events:none"></div>
+    <div class="points-popup" id="pointsPopup" style="pointer-events:none">
         <div style="font-size: 3em;">🎉</div>
         <div class="points-value" id="pointsValue">+15</div>
         <p style="font-size: 1.2em; color: #666;">Punti guadagnati!</p>
@@ -818,14 +818,14 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         <!-- HEADER -->
         <div class="header">
             <h1>🎓 L'Operatore sociale per la Sanità e l'Assistenza Sociale</h1>
-            <p>Percorso guidato in sei tappe. Tempo: circa tre ore, da dividere in più volte</p>
+            <p>Percorso in sei tappe, da fare con il tuo tutor. Tempo: circa tre ore, da dividere in più volte</p>
         </div>
 
         <!-- SCORE SECTION -->
         <div class="score-section">
             <div class="score-box">
                 <div class="label">PUNTI TOTALI</div>
-                <div class="value"><span id="currentScore">0</span><span class="max">/290</span></div>
+                <div class="value"><span id="currentScore">0</span><span class="max">/155</span></div>
             </div>
             <div class="score-box">
                 <div class="label">FASE ATTUALE</div>
@@ -888,7 +888,6 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     <ul>
                         <li>Pensa a quello che sai già</li>
                         <li>Scrivi liberamente cosa sai già sull'Operatore sociale</li>
-                        <li>Guarda il video introduttivo (opzionale)</li>
                         <li>Rifletti sulla domanda-stimolo finale</li>
                     </ul>
                 </div>
@@ -896,6 +895,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <div class="info-box info-box-green">
                     <h3><span class="emoji">💡</span> Perché lo fai</h3>
                     <p>Parti da quello che già sai. Alla fine rileggerai queste righe e vedrai che cosa è cambiato.</p>
+                    <p style="margin-top: 10px;"><strong>Hai già fatto il percorso a tappe della UDA 2?</strong> Ritrovi Maria e Casa Serena, ma il compito è diverso: là studi da solo, qui ragioni ad alta voce con il tutor. Spiegagli che cosa ricordi, poi scrivete.</p>
                 </div>
 
                 <div class="input-area">
@@ -913,14 +913,9 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base di partenza!" name="brainstorming-iniziale"></textarea>
                 </div>
 
-                <div class="card">
-                    <h4>🎥 VIDEO INTRODUTTIVO (Opzionale)</h4>
-                    <p style="color: #666; margin-bottom: 15px;">Se il docente lo propone, prima di proseguire guarderete insieme un breve video che presenta la figura dell'operatore sociale e i luoghi in cui lavora.</p>
-                </div>
-
                 <div class="input-area">
                     <label>🤔 DOMANDA-STIMOLO (5 punti)</label>
-                    <p style="margin-bottom: 10px; color: #666; font-size: 0.95em;">Dopo il brainstorming (e l'eventuale video), rifletti:</p>
+                    <p style="margin-bottom: 10px; color: #666; font-size: 0.95em;">Dopo il brainstorming, rifletti:</p>
                     <textarea 
                         id="domanda-stimolo-1" 
                         data-points="5"
@@ -1047,15 +1042,15 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_1')">
                                 <input type="radio" name="q2_1" id="q2_1_c" value="c">
-                                <label for="q2_1_c">Principalmente il contesto sociale della persona</label>
+                                <label for="q2_1_c">Il contesto sociale della persona, che decide tutto il resto</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_1')">
                                 <input type="radio" name="q2_1" id="q2_1_a" value="a">
-                                <label for="q2_1_a">Solo gli aspetti biologici e fisici della persona</label>
+                                <label for="q2_1_a">Gli aspetti biologici e fisici, cioè la salute del corpo</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_1')">
                                 <input type="radio" name="q2_1" id="q2_1_d" value="d">
-                                <label for="q2_1_d">Solo gli aspetti psicologici ed emotivi</label>
+                                <label for="q2_1_d">Gli aspetti psicologici, cioè le emozioni e i pensieri</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_q2_1"></div>
@@ -1091,7 +1086,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_3')">
                                 <input type="radio" name="q2_3" id="q2_3_a" value="a">
-                                <label for="q2_3_a">Utilizzare principalmente internet e i social media</label>
+                                <label for="q2_3_a">Tenere i contatti con le persone usando soprattutto internet e i social media</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_3')">
                                 <input type="radio" name="q2_3" id="q2_3_c" value="c" data-corretta>
@@ -1099,11 +1094,11 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_3')">
                                 <input type="radio" name="q2_3" id="q2_3_b" value="b">
-                                <label for="q2_3_b">Lavorare esclusivamente con i servizi formali pubblici</label>
+                                <label for="q2_3_b">Lavorare con i servizi pubblici, senza coinvolgere amici e vicini</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_3')">
                                 <input type="radio" name="q2_3" id="q2_3_d" value="d">
-                                <label for="q2_3_d">Lavorare solo con la famiglia dell'utente</label>
+                                <label for="q2_3_d">Lavorare solo con la famiglia, perché conosce meglio la persona</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_q2_3"></div>
@@ -1115,15 +1110,15 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_4')">
                                 <input type="radio" name="q2_4" id="q2_4_a" value="a">
-                                <label for="q2_4_a">Il Servizio Sanitario Nazionale</label>
+                                <label for="q2_4_a">Il medico di base e gli infermieri del distretto</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_4')">
                                 <input type="radio" name="q2_4" id="q2_4_c" value="c">
-                                <label for="q2_4_c">I servizi sociali del Comune</label>
+                                <label for="q2_4_c">Lo sportello dei servizi sociali del Comune</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_4')">
                                 <input type="radio" name="q2_4" id="q2_4_d" value="d">
-                                <label for="q2_4_d">Una cooperativa sociale accreditata</label>
+                                <label for="q2_4_d">Una cooperativa sociale che gestisce l’assistenza</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_4')">
                                 <input type="radio" name="q2_4" id="q2_4_b" value="b" data-corretta>
@@ -1143,15 +1138,15 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_5')">
                                 <input type="radio" name="q2_5" id="q2_5_a" value="a">
-                                <label for="q2_5_a">Fornisce aiuti economici alle persone in difficoltà</label>
+                                <label for="q2_5_a">Decide a chi dare aiuti economici fra le persone in difficoltà</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_5')">
                                 <input type="radio" name="q2_5" id="q2_5_c" value="c">
-                                <label for="q2_5_c">Si occupa solo di assistenza fisica e infermieristica</label>
+                                <label for="q2_5_c">Si occupa dell’assistenza infermieristica quando in reparto manca il personale</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_5')">
                                 <input type="radio" name="q2_5" id="q2_5_d" value="d">
-                                <label for="q2_5_d">Lavora esclusivamente in ambito ospedaliero</label>
+                                <label for="q2_5_d">Lavora in ospedale, accanto alle persone ricoverate e ai loro parenti</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_q2_5"></div>
@@ -1681,7 +1676,7 @@ ANNA:
 - Dimensione sociale: ..." name="task1-analisi-casi"></textarea>
                     </div>
 
-                    <div class="input-area">
+                    <div class="input-area es">
                         <label>B) Identifica le cause delle tensioni di gruppo e del calo di partecipazione</label>
                         <textarea 
                             id="task1-analisi-gruppo" 
@@ -1689,7 +1684,7 @@ ANNA:
                             placeholder="Le tensioni nel gruppo sono causate da...
 Il calo di partecipazione può dipendere da...
 Le dinamiche relazionali mostrano...
-Il ruolo dell'animatore in questa situazione..." name="task1-analisi-gruppo"></textarea>
+Il ruolo dell'animatore in questa situazione..." name="task1-analisi-gruppo"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Giuseppe.</strong> Biologica: ha 82 anni e non si cura più di sé: sta mangiando? dorme? Sono domande da fare. Psicologica: si isola, rifiuta le attività, per il figlio «non è più lui». Sociale: è vedovo e a casa resta solo mentre il figlio lavora.</p><p><strong>Anna.</strong> Biologica: la pressione è peggiorata, lo dice il medico. Psicologica: ha accusato un altro ospite. È un fatto da riferire alla coordinatrice, non una colpa e nemmeno una diagnosi. Sociale: vive sola. Forse al centro cerca le parole che a casa non può scambiare. «Forse» vuol dire ipotesi.</p><p><strong>Il gruppo.</strong> Meno partecipazione, gruppetti chiusi, un animatore stanco. Non c’è un solo colpevole: ogni cosa spinge le altre.</p></details>
                     </div>
                 </div>
 
@@ -1734,14 +1729,14 @@ Per il gruppo:
 • Riorganizzazione spazi/tempi..." name="task2-gruppo"></textarea>
                     </div>
 
-                    <div class="input-area">
+                    <div class="input-area es">
                         <label>D) Strategie di coinvolgimento delle famiglie</label>
                         <textarea 
                             id="task2-famiglie" 
                             data-points="4"
                             placeholder="• Modalità di comunicazione periodica...
 • Incontri/eventi...
-• Co-progettazione attività..." name="task2-famiglie"></textarea>
+• Co-progettazione attività..." name="task2-famiglie"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Un obiettivo per Giuseppe:</strong> «Giuseppe sceglie e fa almeno un’attività a settimana con un altro ospite, con la mia presenza all’inizio, entro due mesi».</p><p><strong>Un’azione:</strong> prima del gruppo, un compito a due. Gli chiedo che cosa sapeva fare e a chi vorrebbe insegnarlo.</p><p><strong>Per Anna e il gruppo:</strong> un cerchio breve, con un oggetto che passa di mano. Parla chi lo tiene, poi lo passa. La regola vale per tutti, così Anna non viene messa da parte.</p><p><strong>Famiglie:</strong> un incontro al mese e un avviso uguale per tutti sulle attività. Le notizie personali si danno solo alla famiglia giusta.</p></details>
                     </div>
                 </div>
 
@@ -1779,7 +1774,7 @@ Nella comunicazione con le famiglie, tutelo la privacy...
 Il coinvolgimento degli ospiti nelle decisioni..." name="task3-etica"></textarea>
                     </div>
 
-                    <div class="input-area">
+                    <div class="input-area es">
                         <label>C) Valutazione dell'efficacia del progetto</label>
                         <p style="margin-bottom: 10px; color: #666; font-size: 0.9em;">Come capirai se il progetto funziona? Quali indicatori userai?</p>
                         <textarea 
@@ -1788,7 +1783,7 @@ Il coinvolgimento degli ospiti nelle decisioni..." name="task3-etica"></textarea
                             placeholder="Indicatori per Giuseppe: ...
 Indicatori per il clima di gruppo: ...
 Strumenti di verifica (osservazione, questionari, colloqui...): ...
-Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
+Tempi di monitoraggio: ..." name="task3-valutazione"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Équipe e risorse:</strong> non serve personale nuovo. L’animatore sceglie l’attività con me, la collega osserva, la coordinatrice parla con le famiglie. Con il fisioterapista, prima delle ferie, si concorda quali movimenti si possono proporre e quali no.</p><p><strong>Etica:</strong> Giuseppe può dire di no. Continuo a proporre, non obbligo.</p><p><strong>Come lo verifico:</strong> conto le attività scelte da Giuseppe e le persone che si parlano in cerchio, ogni settimana, sulla stessa scheda. Dopo un mese si rilegge in riunione.</p><p>Hai scritto «Giuseppe starà meglio»? Chiediti da che cosa lo vedresti.</p></details>
                     </div>
                 </div>
 
@@ -1832,7 +1827,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                     <p>Controlli che cosa sai fare e scegli una cosa sola da migliorare.</p>
                 </div>
 
-                <h3 style="color: var(--color-turchese); margin: 30px 0 20px;">📊 AUTOVALUTAZIONE COMPETENZE (20 punti)</h3>
+                <h3 style="color: var(--color-turchese); margin: 30px 0 20px;">📊 AUTOVALUTAZIONE COMPETENZE (senza punti: serve a te)</h3>
 
                 <p style="margin-bottom: 25px; color: #666;">Valuta onestamente il tuo livello di competenza su scala 1-5 per ciascun aspetto:</p>
 
@@ -1945,11 +1940,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf1')">
                                 <input type="radio" name="qf1" id="qf1_a" value="a">
-                                <label for="qf1_a">Dell'area sanitaria che si occupa di cure mediche</label>
+                                <label for="qf1_a">Dell'area sanitaria, che cura le malattie insieme al medico</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf1')">
                                 <input type="radio" name="qf1" id="qf1_c" value="c">
-                                <label for="qf1_c">Dell'area amministrativa dei servizi sociali</label>
+                                <label for="qf1_c">Dell'area amministrativa, che segue le pratiche e gli uffici dei servizi</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf1')">
                                 <input type="radio" name="qf1" id="qf1_b" value="b" data-corretta>
@@ -1969,11 +1964,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf2')">
                                 <input type="radio" name="qf2" id="qf2_a" value="a">
-                                <label for="qf2_a">Concentrarsi solo sulla gestione del diabete</label>
+                                <label for="qf2_a">Concentrarsi sulla gestione del diabete, che è il rischio più grave</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf2')">
                                 <input type="radio" name="qf2" id="qf2_c" value="c">
-                                <label for="qf2_c">Occuparsi solo della socializzazione</label>
+                                <label for="qf2_c">Occuparsi della socializzazione, perché al resto pensa il medico</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf2"></div>
@@ -1985,11 +1980,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf3')">
                                 <input type="radio" name="qf3" id="qf3_a" value="a">
-                                <label for="qf3_a">È sempre composta da due genitori sposati e figli</label>
+                                <label for="qf3_a">È composta da due genitori sposati e dai loro figli</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf3')">
                                 <input type="radio" name="qf3" id="qf3_c" value="c">
-                                <label for="qf3_c">Non è più un'utenza rilevante dei servizi</label>
+                                <label for="qf3_c">Non è più un’utenza: i servizi seguono le singole persone</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf3')">
                                 <input type="radio" name="qf3" id="qf3_b" value="b" data-corretta>
@@ -2009,11 +2004,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf4')">
                                 <input type="radio" name="qf4" id="qf4_a" value="a">
-                                <label for="qf4_a">Cambia soltanto il corpo</label>
+                                <label for="qf4_a">Cambia il corpo, mentre l’idea di sé resta la stessa</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf4')">
                                 <input type="radio" name="qf4" id="qf4_c" value="c">
-                                <label for="qf4_c">Ci si ribella soltanto, e non serve ascoltare</label>
+                                <label for="qf4_c">Ci si ribella e basta: ascoltare in quegli anni non serve</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf4"></div>
@@ -2025,11 +2020,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf5')">
                                 <input type="radio" name="qf5" id="qf5_a" value="a">
-                                <label for="qf5_a">È solo una condizione biologica individuale</label>
+                                <label for="qf5_a">È una condizione biologica della persona, che resta uguale in ogni ambiente in cui vive</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf5')">
                                 <input type="radio" name="qf5" id="qf5_c" value="c">
-                                <label for="qf5_c">Riguarda solo le persone con disabilità fisiche gravi</label>
+                                <label for="qf5_c">Riguarda le persone che hanno una disabilità fisica grave e visibile</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf5')">
                                 <input type="radio" name="qf5" id="qf5_b" value="b" data-corretta>
@@ -2049,11 +2044,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf6')">
                                 <input type="radio" name="qf6" id="qf6_c" value="c">
-                                <label for="qf6_c">Solo problemi che riguardano gli adulti</label>
+                                <label for="qf6_c">Problemi degli adulti, come il fumo e i farmaci per dormire</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf6')">
                                 <input type="radio" name="qf6" id="qf6_a" value="a">
-                                <label for="qf6_a">Solo alcol e droghe</label>
+                                <label for="qf6_a">Alcol, eroina e altre droghe, quando le usano persone molto più giovani</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf6"></div>
@@ -2065,11 +2060,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf7')">
                                 <input type="radio" name="qf7" id="qf7_a" value="a">
-                                <label for="qf7_a">Reti informali come la famiglia</label>
+                                <label for="qf7_a">Reti informali, come la famiglia</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf7')">
                                 <input type="radio" name="qf7" id="qf7_c" value="c">
-                                <label for="qf7_c">Non fanno parte del lavoro di rete dell'Operatore sociale</label>
+                                <label for="qf7_c">Fuori dal lavoro di rete dell’operatore</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf7')">
                                 <input type="radio" name="qf7" id="qf7_b" value="b" data-corretta>
@@ -2085,11 +2080,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf8')">
                                 <input type="radio" name="qf8" id="qf8_a" value="a">
-                                <label for="qf8_a">Fornire soluzioni pronte senza coinvolgere l'utente</label>
+                                <label for="qf8_a">Offrire subito una soluzione pronta, per far risparmiare tempo</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf8')">
                                 <input type="radio" name="qf8" id="qf8_c" value="c">
-                                <label for="qf8_c">Sostituirsi completamente all'utente nelle decisioni</label>
+                                <label for="qf8_c">Decidere al posto della persona quando la vediamo in difficoltà</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf8')">
                                 <input type="radio" name="qf8" id="qf8_b" value="b" data-corretta>
@@ -2109,11 +2104,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf9')">
                                 <input type="radio" name="qf9" id="qf9_a" value="a">
-                                <label for="qf9_a">L'anziano è solo un peso per la società</label>
+                                <label for="qf9_a">L’anziano è ormai soprattutto una persona da assistere e proteggere</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf9')">
                                 <input type="radio" name="qf9" id="qf9_c" value="c">
-                                <label for="qf9_c">Dopo i 65 anni non c'è più possibilità di crescita personale</label>
+                                <label for="qf9_c">Dopo i 65 anni non si impara più nulla: si può soltanto mantenere ciò che c’è</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf9"></div>
@@ -2125,11 +2120,11 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         <div class="quiz-options">
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf10')">
                                 <input type="radio" name="qf10" id="qf10_a" value="a">
-                                <label for="qf10_a">Si applica lo stesso protocollo a tutti gli utenti</label>
+                                <label for="qf10_a">Applica a tutti gli utenti lo stesso protocollo, così nessuno è trattato meglio di un altro</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf10')">
                                 <input type="radio" name="qf10" id="qf10_c" value="c">
-                                <label for="qf10_c">L'Operatore sociale lavora da solo senza collaborare con altri</label>
+                                <label for="qf10_c">È portato avanti da un solo operatore, così la persona non deve parlare con troppa gente</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf10')">
                                 <input type="radio" name="qf10" id="qf10_b" value="b" data-corretta>
@@ -2183,7 +2178,8 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                     <p style="font-size: 1.3em; color: #333; margin-bottom: 25px;">Hai completato il percorso interattivo sull'Operatore sociale!</p>
                     <div style="background: white; display: inline-block; padding: 20px 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
                         <p style="color: #666; margin-bottom: 10px;">Punteggio finale:</p>
-                        <p style="font-size: 3em; font-weight: bold; color: var(--color-fucsia);"><span id="finalScore">0</span>/290</p>
+                        <p style="font-size: 3em; font-weight: bold; color: var(--color-fucsia);"><span id="finalScore">0</span>/155</p>
+                        <p style="color: #475569; margin-top: 10px;">Le parti facoltative (sfida extra e Fase 5) valgono fino a 60 punti in più: il massimo è 215.</p>
                     </div>
                 </div>
 
@@ -2254,6 +2250,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
         let completedTextareas = new Set();
         let unlockedBadges = new Set();
 
+        // Punti veri: 155 nel percorso, più 60 nelle parti facoltative (sfida extra 10, Fase 5 50). 29/12/2026
         // Badge definitions
         const badges = {
             1: { id: 'badge1', phase: 1, points: 20 },
@@ -2261,7 +2258,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
             3: { id: 'badge3', phase: 3, points: 60 },
             4: { id: 'badge4', phase: 4, points: 95 },
             5: { id: 'badge5', phase: 5, points: 125 },
-            6: { id: 'badge6', phase: 6, points: 200 }
+            6: { id: 'badge6', phase: 6, points: 140 }
         };
 
         // Phase descriptions
@@ -2588,7 +2585,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
             },
             "q2_3": {
                         "si": "Rete vuol dire collegare: famiglia, vicini, servizi, associazioni.",
-                        "a": "La parola «rete» qui parla di persone, non di computer.",
+                        "a": "I social possono aiutare, ma la parola «rete» qui parla di persone che si aiutano, non di computer.",
                         "b": "E i vicini, gli amici, i volontari? Anche loro sono rete.",
                         "d": "La famiglia è un nodo. Una rete ne ha molti."
             },
@@ -2631,8 +2628,8 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
             },
             "qf6": {
                         "si": "Non c’è una sostanza: c’è un comportamento che prende il controllo.",
-                        "a": "Queste sono le forme classiche.",
-                        "c": "Pensa ai videogiochi e al telefono: riguardano anche i ragazzi."
+                        "a": "Queste sono le dipendenze da sostanze, le più conosciute. «Nuove» vuol dire senza sostanza.",
+                        "c": "Fumo e farmaci sono sostanze. Pensa ai videogiochi e al telefono: c’è una sostanza?"
             },
             "qf7": {
                         "si": "Chi ci lavora ha un compito preciso e un orario.",
@@ -2646,8 +2643,8 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
             },
             "qf9": {
                         "si": "Un anziano ha una storia, capacità e desideri, e può ancora imparare.",
-                        "a": "È uno stereotipo. Pensa a quanti nonni si occupano dei nipoti.",
-                        "c": "Si impara e si cambia a ogni età."
+                        "a": "È uno stereotipo: vede solo il bisogno. Pensa a quanti nonni si occupano dei nipoti.",
+                        "c": "Si impara e si cambia a ogni età, anche dopo i 65 anni."
             },
             "qf10": {
                         "si": "Su misura, guardando la persona intera, insieme agli altri.",
@@ -2785,8 +2782,8 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                 fase.style.display = 'block';
             });
 
-            const nome = prompt('Inserisci il tuo nome e cognome:', '') || 'Studente';
-            const classe = prompt('Inserisci la tua classe:', '') || '';
+            const nome = (prompt('Scrivi la tua sigla, non il nome (es. M.R.):', '') || '').slice(0, 12).replace(/[<>&]/g, '') || '________';
+            const classe = (prompt('Scrivi la tua classe (es. 1SA):', '') || '').slice(0, 12).replace(/[<>&]/g, '');
             const dataOggi = new Date().toLocaleDateString('it-IT');
 
             const copertina = `
@@ -2798,13 +2795,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         Percorso guidato - Elaborato dello Studente
                     </h2>
                     <div style="margin-top: 80px; font-size: 1.3em; color: #333;">
-                        <p><strong>Studente:</strong> ${nome}</p>
+                        <p><strong>Sigla:</strong> ${nome}</p>
                         <p><strong>Classe:</strong> ${classe}</p>
                         <p><strong>Data:</strong> ${dataOggi}</p>
                     </div>
                     <div style="margin-top: 80px; color: #666;">
-                        <p>IIS Meucci Mattei - Cagliari</p>
-                        <p>Sede Decimomannu</p>
+                        <p>IIS Meucci-Mattei</p>
+                        <p>Sede di Decimomannu</p>
                         <p>Indirizzo: Servizi per la Sanità e l'Assistenza Sociale</p>
                     </div>
                 </div>
@@ -2821,13 +2818,8 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                     cover.remove();
                 }
 
-                document.querySelectorAll('.fase').forEach(fase => {
-                    fase.style.display = 'none';
-                });
-                const active = document.getElementById(PHASE_MAP[currentPhaseNum]);
-                if (active) {
-                    active.style.display = 'block';
-                }
+                // Si toglie lo stile messo per la stampa: a mostrare la fase giusta pensa la classe «active».
+                document.querySelectorAll('.fase').forEach(fase => { fase.style.display = ''; });
             }, 500);
         }
     </script>
