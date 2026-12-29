@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>L'animazione ludica e sociale · Esercizio pratico</title>
 
-    <link rel="stylesheet" href="../../assets/materiale.css?v=20261024">
-    <script src="../../assets/materiale.js?v=20261024" defer></script>
+    <link rel="stylesheet" href="../../assets/materiale.css?v=20261229">
+    <script src="../../assets/materiale.js?v=20261229" defer></script>
 
     <!-- jsPDF e html2canvas per l'esportazione PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -234,14 +234,15 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             <input type="hidden" id="state-badges" name="state_badges" value="[]">
             <input type="hidden" id="state-quiz-status" name="state_quiz_status" value="{}">
         </div>
+        <div class="avvio"><h2>Prima di cominciare</h2><p>Otto tappe brevi: alla fine avrai progettato un'attività che non lascia fuori nessuno. <strong>Tempo:</strong> circa tre ore in tutto, da dividere in più volte.</p><p>I punti di una tappa arrivano quando hai risposto a tutto. Puoi andare avanti anche prima e tornare dopo: quello che scrivi resta.</p></div>
         <section id="fase1" class="phase bg-white p-6 rounded-lg shadow-md">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 1 · Si apre il sipario <span
-                    class="text-lg font-medium text-gray-500">(15 punti)</span></h2>
+                    class="text-lg font-medium text-gray-500">(10 minuti · 15 punti)</span></h2>
 
             <div class="mb-6">
                 <label for="brainstorming1" class="block text-lg font-semibold text-gray-700 mb-2">Brainstorming
                     iniziale</label>
-                <p class="text-gray-600 mb-2">Cosa significa per te la parola "Animazione"? Scrivi le <strong>prime 5 parole</strong> o
+                <p class="text-gray-600 mb-2">Che cosa significa per te la parola "Animazione"? Scrivi le <strong>prime 5 parole</strong> o
                     idee che ti vengono in mente.</p>
                 <textarea id="brainstorming1" rows="5"
                     class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
@@ -255,20 +256,20 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     un luogo di incontro e divertimento <strong>in meno di 15 minuti</strong>. Da dove inizieresti?</p>
             </div>
 
-            <div>
+            <div class="es">
                 <label for="domanda_stimolo1"
                     class="block text-lg font-semibold text-gray-700 mb-2">Domanda-stimolo</label>
-                <p class="text-gray-600 mb-2">Secondo te, un buon animatore <strong>si nasce o si diventa</strong>? Cosa fa davvero la
+                <p class="text-gray-600 mb-2">Secondo te, buon animatore <strong>si nasce o si diventa</strong>? Che cosa fa davvero la
                     differenza tra una semplice attività e un'esperienza di animazione memorabile?</p>
                 <textarea id="domanda_stimolo1" rows="3"
                     class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
-                    placeholder="Pensa a qualità personali, tecniche, preparazione..."></textarea>
+                    placeholder="Pensa a qualità personali, tecniche, preparazione..."></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p>Si diventa, con l’allenamento. Una persona può essere portata a stare con gli altri, ma preparare, osservare e adattare si imparano. La differenza la fa una domanda: «Che cosa serve a <em>questo</em> gruppo?».</p></details>
             </div>
         </section>
 
         <section id="fase2" class="phase bg-white p-6 rounded-lg shadow-md hidden">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 2 · La cassetta degli attrezzi <span
-                    class="text-lg font-medium text-gray-500">(25 punti)</span></h2>
+                    class="text-lg font-medium text-gray-500">(15 minuti · 25 punti)</span></h2>
 
             <div class="mb-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-md">
                 <p class="text-blue-800">
@@ -285,40 +286,36 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <div class="mb-4">
                     <p class="font-medium">1. L'animazione socio-culturale ha come scopo principale:</p>
                     <div class="space-y-1 mt-1">
-                        <div><input type="radio" name="q1" value="a"> a) Far passare <strong>il tempo</strong> agli utenti</div>
-                        <div><input type="radio" name="q1" value="b"> b) Promuovere la crescita personale e la
-                            socializzazione</div>
-                        <div><input type="radio" name="q1" value="c"> c) Organizzare feste e spettacoli</div>
+                        <div><label><input type="radio" name="q1" value="b"> Promuovere la crescita personale e la socializzazione</label></div>
+                        <div><label><input type="radio" name="q1" value="a"> Far passare <strong>il tempo</strong> agli utenti</label></div>
+                        <div><label><input type="radio" name="q1" value="c"> Organizzare feste e spettacoli</label></div>
                     </div>
                     <div id="feedback-q1" class="mt-1 text-sm font-semibold"></div>
                 </div>
                 <div class="mb-4">
                     <p class="font-medium">2. Un gioco si definisce "cooperativo" quando:</p>
                     <div class="space-y-1 mt-1">
-                        <div><input type="radio" name="q2" value="a"> a) Si gioca in due squadre che si sfidano</div>
-                        <div><input type="radio" name="q2" value="b"> b) C'è un solo vincitore finale</div>
-                        <div><input type="radio" name="q2" value="c"> c) Tutti i giocatori collaborano per un fine
-                            comune</div>
+                        <div><label><input type="radio" name="q2" value="a"> Si gioca in due squadre che si sfidano</label></div>
+                        <div><label><input type="radio" name="q2" value="b"> C'è un solo vincitore finale</label></div>
+                        <div><label><input type="radio" name="q2" value="c"> Tutti i giocatori collaborano per un fine comune</label></div>
                     </div>
                     <div id="feedback-q2" class="mt-1 text-sm font-semibold"></div>
                 </div>
                 <div class="mb-4">
                     <p class="font-medium">3. Il "setting" in animazione si riferisce a:</p>
                     <div class="space-y-1 mt-1">
-                        <div><input type="radio" name="q3" value="a"> a) Le regole del gioco</div>
-                        <div><input type="radio" name="q3" value="b"> b) La preparazione dell'ambiente fisico e
-                            relazionale</div>
-                        <div><input type="radio" name="q3" value="c"> c) Il materiale necessario per l'attività</div>
+                        <div><label><input type="radio" name="q3" value="a"> Le regole del gioco</label></div>
+                        <div><label><input type="radio" name="q3" value="c"> Il materiale necessario per l'attività</label></div>
+                        <div><label><input type="radio" name="q3" value="b"> La preparazione dell'ambiente fisico e relazionale</label></div>
                     </div>
                     <div id="feedback-q3" class="mt-1 text-sm font-semibold"></div>
                 </div>
                 <div class="mb-4">
                     <p class="font-medium">4. L'ice-breaking è una tecnica usata per:</p>
                     <div class="space-y-1 mt-1">
-                        <div><input type="radio" name="q4" value="a"> a) Verificare le conoscenze del gruppo</div>
-                        <div><input type="radio" name="q4" value="b"> b) "Rompere il ghiaccio" e favorire la conoscenza
-                            iniziale</div>
-                        <div><input type="radio" name="q4" value="c"> c) Concludere un'attività e salutarsi</div>
+                        <div><label><input type="radio" name="q4" value="b"> "Rompere il ghiaccio" e favorire la conoscenza iniziale</label></div>
+                        <div><label><input type="radio" name="q4" value="c"> Concludere un'attività e salutarsi</label></div>
+                        <div><label><input type="radio" name="q4" value="a"> Verificare le conoscenze del gruppo</label></div>
                     </div>
                     <div id="feedback-q4" class="mt-1 text-sm font-semibold"></div>
                 </div>
@@ -330,7 +327,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
         <section id="fase2-5" class="phase bg-white p-6 rounded-lg shadow-md hidden">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 2.5 · Giocare sul serio <span
-                    class="text-lg font-medium text-gray-500">(15 punti)</span></h2>
+                    class="text-lg font-medium text-gray-500">(15 minuti · 15 punti)</span></h2>
 
             <div class="mb-6 bg-red-50 p-4 rounded-lg border border-red-200">
                 <h3 class="text-xl font-bold text-red-800 mb-2">Focus: Inclusione</h3>
@@ -341,7 +338,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 </p>
             </div>
 
-            <div class="mb-6">
+            <div class="mb-6 es">
                 <h3 class="text-lg font-semibold text-gray-700 mb-2">Caso per la discussione</h3>
                 <p class="text-gray-600 mb-2">Durante un gioco a squadre in cui bisogna correre per afferrare un
                     oggetto, Marco, un ragazzo con una <strong>lieve difficoltà motoria</strong>, rimane sempre ultimo e la sua squadra
@@ -353,13 +350,13 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     reintegrare Marco nel gruppo.</p>
                 <textarea id="riflessione2_5" rows="5"
                     class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
-                    placeholder="Pensa a come parlare con Marco, con la squadra e a come modificare il gioco..."></textarea>
+                    placeholder="Pensa a come parlare con Marco, con la squadra e a come modificare il gioco..."></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>L’errore:</strong> il gioco premiava solo chi corre veloce. Il problema è il gioco, non Marco.</p><p><strong>Due strategie:</strong> cambiare la regola, così l’oggetto si raggiunge passandosi la palla e tutti camminano. Poi parlare con Marco da soli: «Mi sono accorto che così non funziona. Ho pensato a questa modifica, che ne dici?». Alla squadra: «Vince il gruppo in cui tutti hanno toccato la palla».</p><p>Hai fatto fare a Marco l’arbitro? Così guarda e non gioca. Chiedi prima a lui.</p></details>
             </div>
         </section>
 
         <section id="fase3" class="phase bg-white p-6 rounded-lg shadow-md hidden">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 3 · Progettiamo un'emozione <span
-                    class="text-lg font-medium text-gray-500">(35 punti)</span></h2>
+                    class="text-lg font-medium text-gray-500">(30 minuti · 35 punti)</span></h2>
 
             <div class="mb-6">
                 <h3 class="text-xl font-bold text-gray-700 mb-3">Attività guidata: creare una scheda attività</h3>
@@ -402,20 +399,20 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 </div>
             </div>
 
-            <div>
+            <div class="es">
                 <label for="produzione3" class="block text-lg font-semibold text-gray-700 mb-2">Ora tocca a te!</label>
                 <p class="text-gray-600 mb-2">Usando il modello, progetta un breve gioco di collaborazione per un
                     gruppo di <strong>8 bambini di 7-8 anni</strong>. L'obiettivo è farli lavorare insieme per risolvere un piccolo
                     problema.</p>
                 <textarea id="produzione3" rows="8"
                     class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
-                    placeholder="Dai un titolo creativo, definisci gli obiettivi, i materiali e descrivi lo svolgimento..."></textarea>
+                    placeholder="Dai un titolo creativo, definisci gli obiettivi, i materiali e descrivi lo svolgimento..."></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Titolo:</strong> Il ponte dei cuscini. <strong>Obiettivo:</strong> gli otto bambini portano tutto il gruppo dall’altra parte, aiutandosi, in 15 minuti. <strong>Materiali:</strong> 5 cuscini piatti antiscivolo. <strong>Setting:</strong> stanza sgombra, due linee di nastro a terra. <strong>Svolgimento:</strong> il pavimento è un fiume, si passa solo sui cuscini. I cuscini sono pochi: bisogna passarseli. <strong>Dopo:</strong> «Chi ti ha aiutato?».</p><p>Controlla il tuo: se un bambino solo può risolvere tutto, non è ancora un gioco di collaborazione.</p></details>
             </div>
         </section>
 
         <section id="fase3-5" class="phase bg-white p-6 rounded-lg shadow-md hidden">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 3.5 · L'arte del <em>debriefing</em> <span
-                    class="text-lg font-medium text-gray-500">(20 punti + 10 extra)</span></h2>
+                    class="text-lg font-medium text-gray-500">(20 minuti · 20 punti)</span></h2>
 
             <div class="mb-6 bg-indigo-50 p-4 rounded-lg border border-indigo-200">
                 <h3 class="text-xl font-bold text-indigo-800 mb-2">Il Debriefing</h3>
@@ -426,7 +423,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 </p>
             </div>
 
-            <div class="mb-6">
+            <div class="mb-6 es">
                 <label for="esercizio3_5" class="block text-lg font-semibold text-gray-700 mb-2">Esercizio di
                     applicazione</label>
                 <p class="text-gray-600 mb-2">Immagina di aver appena concluso un gioco di problem solving in cui un
@@ -434,7 +431,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     sull'emozione, una sul processo e una sull'apprendimento.</p>
                 <textarea id="esercizio3_5" rows="5"
                     class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
-                    placeholder="1. Emozione (es. Come vi siete sentiti quando...?)&#10;2. Processo (es. Qual è stato il momento più difficile...?)&#10;3. Apprendimento (es. Cosa avete imparato sul lavorare insieme...?)"></textarea>
+                    placeholder="1. Emozione (es. Come vi siete sentiti quando...?)&#10;2. Processo (es. Qual è stato il momento più difficile...?)&#10;3. Apprendimento (es. Che cosa avete imparato sul lavorare insieme...?)"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Emozione:</strong> «Come vi siete sentiti quando la torre è caduta?». <strong>Processo:</strong> «Come avete deciso chi faceva che cosa?». <strong>Apprendimento:</strong> «Che cosa rifareste in un altro lavoro di gruppo?».</p><p>Le tue domande cominciano con «come» o «che cosa»? Se si può rispondere solo sì o no, riscrivile.</p></details>
             </div>
 
             <div id="quiz2" class="bg-gray-50 p-4 rounded-lg border mb-6"
@@ -443,19 +440,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <div class="mb-4">
                     <p class="font-medium">1. Il debriefing serve a:</p>
                     <div class="space-y-1 mt-1">
-                        <div><input type="radio" name="q5" value="a"> a) Stabilire chi ha vinto e chi ha perso</div>
-                        <div><input type="radio" name="q5" value="b"> b) Aiutare il gruppo a riflettere sull'esperienza
-                            e a trarne un significato</div>
+                        <div><label><input type="radio" name="q5" value="a"> Stabilire chi ha vinto e chi ha perso</label></div>
+                        <div><label><input type="radio" name="q5" value="b"> Aiutare il gruppo a riflettere sull'esperienza e a trarne un significato</label></div>
                     </div>
                     <div id="feedback-q5" class="mt-1 text-sm font-semibold"></div>
                 </div>
                 <div class="mb-4">
                     <p class="font-medium">2. Durante il debriefing, il ruolo dell'animatore è quello di:</p>
                     <div class="space-y-1 mt-1">
-                        <div><input type="radio" name="q6" value="a"> a) Facilitatore che stimola la discussione con
-                            domande aperte</div>
-                        <div><input type="radio" name="q6" value="b"> b) Giudice che valuta la performance del gruppo
-                        </div>
+                        <div><label><input type="radio" name="q6" value="b"> Giudice che valuta la performance del gruppo</label></div>
+                        <div><label><input type="radio" name="q6" value="a"> Facilitatore che stimola la discussione con domande aperte</label></div>
                     </div>
                     <div id="feedback-q6" class="mt-1 text-sm font-semibold"></div>
                 </div>
@@ -464,7 +458,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             </div>
 
             <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
-                <label for="sfida_extra3_5" class="block font-bold">Sfida extra opzionale (+10 punti)</label>
+                <label for="sfida_extra3_5" class="block font-bold">Sfida in più, facoltativa</label>
                 <p class="mb-2">Ricerca e descrivi brevemente la tecnica del "Circle Time". Per quali obiettivi di
                     animazione è particolarmente indicata?</p>
                 <textarea id="sfida_extra3_5" rows="3" class="w-full p-2 border border-yellow-300 rounded-md mt-2"
@@ -474,11 +468,11 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
         <section id="fase4" class="phase bg-white p-6 rounded-lg shadow-md hidden">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 4 · Guardarsi allo specchio <span
-                    class="text-lg font-medium text-gray-500">(30 punti)</span></h2>
+                    class="text-lg font-medium text-gray-500">(20 minuti · 30 punti)</span></h2>
 
             <div class="space-y-6">
                 <div>
-                    <label for="riflessione4_1" class="block text-lg font-semibold text-gray-700 mb-2">1. Cosa ho
+                    <label for="riflessione4_1" class="block text-lg font-semibold text-gray-700 mb-2">1. Che cosa ho
                         imparato sull'importanza della progettazione nell'animazione?</label>
                     <textarea id="riflessione4_1" rows="3"
                         class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
@@ -501,7 +495,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 </div>
                 <div>
                     <label for="riflessione4_4" class="block text-lg font-semibold text-gray-700 mb-2">Confronto finale:
-                        Rileggi le tue risposte nella Fase 1. Cosa aggiungeresti o cambieresti ora sulla tua definizione
+                        Rileggi le tue risposte nella Fase 1. Che cosa aggiungeresti o cambieresti ora sulla tua definizione
                         di 'animazione'?</label>
                     <textarea id="riflessione4_4" rows="4"
                         class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
@@ -512,20 +506,20 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
         <section id="fase5" class="phase bg-white p-6 rounded-lg shadow-md hidden">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 5 · Missione centro estivo <span
-                    class="text-lg font-medium text-gray-500">(50 punti)</span></h2>
+                    class="text-lg font-medium text-gray-500">(45 minuti · 50 punti)</span></h2>
 
             <div class="mb-6 bg-gray-50 p-4 rounded-lg border">
                 <h3 class="text-xl font-bold text-gray-700 mb-2">Caso di studio</h3>
                 <p class="text-gray-600">Sei l'animatore di un gruppo di 12 bambini (età 8-10 anni) in un centro estivo.
-                    Il gruppo è eterogeneo: c'è Sofia, <strong>molto timida</strong>, che tende a isolarsi; c'è Leo, <strong>iperattivo</strong> e che
-                    fatica a rispettare le regole; e c'è Anna, una bambina con un disturbo dello spettro autistico
-                    lieve, che comunica bene ma <strong>ha bisogno di prevedibilità</strong> e non ama il contatto fisico improvviso. Hai
+                    Il gruppo è eterogeneo: c'è Sofia, <strong>molto timida</strong>, che tende a isolarsi; c'è Leo, che <strong>ha bisogno di muoversi</strong> e
+                    fatica ad aspettare il suo turno; e c'è Anna, una bambina autistica
+                    che comunica bene, ma <strong>ha bisogno di prevedibilità</strong> e non ama il contatto fisico improvviso. Hai
                     a disposizione un'ora e uno spazio all'aperto. L'obiettivo principale della settimana è 'fare
                     gruppo'.</p>
             </div>
 
             <div class="space-y-6">
-                <div>
+                <div class="es">
                     <label for="task5_1" class="block text-lg font-semibold text-gray-700 mb-2">Compito 1: Analisi e
                         Obiettivi</label>
                     <p class="text-gray-600 mb-2">Analizza le caratteristiche e i bisogni specifici di Sofia, Leo e
@@ -533,9 +527,9 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         di animazione di un'ora.</p>
                     <textarea id="task5_1" rows="5"
                         class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
-                        placeholder="Gli obiettivi devono essere coerenti con il bisogno di inclusione di tutti..."></textarea>
+                        placeholder="Gli obiettivi devono essere coerenti con il bisogno di inclusione di tutti..."></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Sofia</strong> ha bisogno di entrare piano, in un gruppo piccolo. <strong>Leo</strong> ha bisogno di muoversi e di regole brevi. <strong>Anna</strong> ha bisogno di sapere prima che cosa succede e di non essere toccata all’improvviso.</p><p><strong>Due obiettivi possibili:</strong> «Entro la fine dell’ora ogni bambino ha detto o mostrato almeno un’idea nel suo gruppo da tre». «I quattro gruppi uniscono i loro pezzi in un unico cartellone».</p></details>
                 </div>
-                <div>
+                <div class="es">
                     <label for="task5_2" class="block text-lg font-semibold text-gray-700 mb-2">Compito 2:
                         Progettazione dell'Attività</label>
                     <p class="text-gray-600 mb-2">Progetta nel dettaglio un'attività (o una sequenza di 2 brevi
@@ -543,24 +537,24 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         della Fase 3.</p>
                     <textarea id="task5_2" rows="5"
                         class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
-                        placeholder="Scegli un'attività che possa essere adattata e che valorizzi diverse abilità..."></textarea>
+                        placeholder="Scegli un'attività che possa essere adattata e che valorizzi diverse abilità..."></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>La mappa del tesoro del parco.</strong> 5 minuti: si mostra il programma con quattro disegni. 10 minuti: quattro gruppi da tre scelgono un simbolo. 25 minuti: ogni gruppo cerca foglie, sassi e colori e li disegna su un pezzo di mappa. 10 minuti: si uniscono i quattro pezzi. 10 minuti: in cerchio, chi vuole racconta. Materiali: fogli, pennarelli, un cartellone, colla.</p><p>Nessuno viene eliminato e ogni gruppo ha un pezzo che serve agli altri.</p></details>
                 </div>
-                <div>
+                <div class="es">
                     <label for="task5_3" class="block text-lg font-semibold text-gray-700 mb-2">Compito 3: Strategie
                         di Inclusione</label>
                     <p class="text-gray-600 mb-2">Descrivi le strategie concrete che adotterai <strong>prima, durante e dopo</strong>
-                        l'attività per facilitare la partecipazione di Sofia, gestire l'energia di Leo e rispettare i
+                        l'attività per facilitare la partecipazione di Sofia, dare spazio all'energia di Leo e rispettare i
                         bisogni di Anna. Come presenterai l'attività ad Anna per rassicurarla?</p>
                     <textarea id="task5_3" rows="5"
                         class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
-                        placeholder="Pensa a come dare un ruolo a Sofia, a come canalizzare Leo e a come comunicare con Anna..."></textarea>
+                        placeholder="Pensa a come dare un ruolo a Sofia, a un compito di movimento per Leo e a come comunicare con Anna..."></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Prima:</strong> ad Anna mostro i quattro disegni: «Si comincia così, poi così, e finiamo in cerchio. Se vuoi una pausa, vieni qui». <strong>Durante:</strong> Sofia lavora con due bambini tranquilli e disegna, Leo va a prendere i materiali per tutti. Nessun gioco chiede di darsi la mano. <strong>Dopo:</strong> si può raccontare a voce, con un disegno, oppure passare.</p><p>Queste attenzioni aiutano tutti e dodici, non solo tre.</p></details>
                 </div>
             </div>
         </section>
 
         <section id="fase6" class="phase bg-white p-6 rounded-lg shadow-md hidden">
             <h2 class="text-3xl font-extrabold text-gray-800 mb-4">Fase 6 · Il mio kit da animatore <span
-                    class="text-lg font-medium text-gray-500">(50 punti)</span></h2>
+                    class="text-lg font-medium text-gray-500">(15 minuti · 50 punti)</span></h2>
 
             <div class="mb-8">
                 <h3 class="text-xl font-bold text-gray-700 mb-3">Autovalutazione delle competenze</h3>
@@ -629,7 +623,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <h3 class="text-xl font-bold text-gray-700 mb-3">Piano d'azione personalizzato</h3>
                 <div class="grid md:grid-cols-3 gap-4">
                     <div>
-                        <label for="piano_cosa" class="block font-semibold text-gray-700 mb-1">COSA voglio
+                        <label for="piano_cosa" class="block font-semibold text-gray-700 mb-1">CHE COSA voglio
                             migliorare?</label>
                         <textarea id="piano_cosa" rows="3" class="w-full p-2 border border-gray-300 rounded-md"
                             placeholder="Es: La mia capacità di gestire imprevisti durante un gioco."></textarea>
@@ -642,7 +636,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     <div>
                         <label for="piano_quando" class="block font-semibold text-gray-700 mb-1">QUANDO lo farò?</label>
                         <textarea id="piano_quando" rows="3" class="w-full p-2 border border-gray-300 rounded-md"
-                            placeholder="Es: Durante il prossimo tirocinio."></textarea>
+                            placeholder="Es: Nel prossimo laboratorio a scuola."></textarea>
                     </div>
                 </div>
             </div>
@@ -652,11 +646,12 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <p class="text-5xl">🏆</p>
                 <h3 class="text-2xl font-bold text-green-800 mt-2">Complimenti! Hai ottenuto il badge:</h3>
                 <p class="text-xl font-semibold text-green-700" id="final-badge-name">Architetto di Sorrisi</p>
-                <p class="mt-2">Hai completato il percorso con successo! Salva o stampa il tuo lavoro.</p>
+                <p class="mt-2">Hai risposto a tutte le tappe. Salva o stampa il tuo lavoro.</p>
             </div>
         </section>
     </main>
 
+    <p id="avviso-tappa" class="shell no-print" role="status" style="font-weight:600;min-height:1.6em;margin:14px auto 0"></p>
     <footer class="navigazione no-print">
         <div class="flex space-x-2 mb-4 md:mb-0">
             <button id="prevBtn" onclick="navigate('prev')"
@@ -747,6 +742,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         function resetQuizzesUI() {
             document.querySelectorAll('[id^="quiz"]').forEach(quizEl => {
                 quizEl.dataset.completed = '';
+                quizEl.dataset.tentativo = '';
                 quizEl.querySelectorAll('input').forEach(input => {
                     input.disabled = false;
                 });
@@ -786,7 +782,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         function updateNavButtons() {
             prevBtn.disabled = state.currentPhaseIndex === 0;
             nextBtn.textContent = state.currentPhaseIndex === phases.length - 1 ? 'Fine' : 'Avanti';
-            nextBtn.disabled = state.currentPhaseIndex === phases.length - 1 && state.completedPhases.includes('6');
+            nextBtn.disabled = state.currentPhaseIndex === phases.length - 1 && phaseOrder.every(f => state.completedPhases.includes(f));
         }
 
         function applyProgressStyles(phaseId, { animate = false } = {}) {
@@ -812,8 +808,31 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             });
         }
 
+        // Che cosa manca in una tappa: caselle vuote, quiz da controllare, autovalutazione
+        function mancanti(phaseId) {
+            const fase = document.getElementById('fase' + phaseId);
+            const caselle = Array.from(fase.querySelectorAll('textarea')).filter(t => t.id !== 'sfida_extra3_5' && t.value.trim().length < 15).length;
+            const quiz = Array.from(fase.querySelectorAll('[data-quiz-config]')).filter(q => q.dataset.completed !== 'true').length;
+            const righe = new Set(Array.from(fase.querySelectorAll('#autovalutazione input')).map(i => i.name));
+            const voti = Array.from(righe).filter(n => !fase.querySelector(`input[name="${n}"]:checked`)).length;
+            return caselle + quiz + voti;
+        }
+
+        function avvisa(testo) {
+            const el = document.getElementById('avviso-tappa');
+            el.textContent = testo;
+        }
+
         function completePhase(phaseId, { animate = false } = {}) {
             const alreadyCompleted = state.completedPhases.includes(phaseId);
+            const nome = phaseId.replace('-', '.');
+            const n = alreadyCompleted ? 0 : mancanti(phaseId);
+            if (n) {
+                avvisa(`Nella Fase ${nome} ${n === 1 ? 'manca ancora una risposta' : `mancano ancora ${n} risposte`}. Puoi tornarci: i punti arrivano quando è completa.`);
+                persistStateToInputs();
+                return;
+            }
+            avvisa(alreadyCompleted ? '' : `Fase ${nome} completa.`);
             if (!alreadyCompleted) {
                 const points = state.phasePoints[phaseId] || 0;
                 updateScore(points, true);
@@ -823,11 +842,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
             applyProgressStyles(phaseId, { animate: animate && !alreadyCompleted });
 
-            if (phaseId === '6') {
-                toggleFinalBadge(true);
-            }
+            if (phaseId === '6') controllaFine();
 
             persistStateToInputs();
+        }
+
+        // Il traguardo finale arriva quando tutte le tappe sono complete
+        function controllaFine() {
+            const aperte = phaseOrder.filter(f => !state.completedPhases.includes(f));
+            toggleFinalBadge(!aperte.length);
+            if (aperte.length) avvisa(`Per finire completa anche: Fase ${aperte.map(f => f.replace('-', '.')).join(', Fase ')}.`);
         }
 
         function updateScore(points, animate = false) {
@@ -867,6 +891,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             q6: "Nel debriefing l'animatore non giudica e non dà le risposte: fa domande aperte e aiuta il gruppo a riflettere."
         };
 
+        // Al primo errore: un indizio, senza dire la risposta
+        const INDIZI_QUIZ = {
+            q1: 'Pensa a che cosa resta alle persone quando il gioco è finito.',
+            q2: 'Guarda la parola: «co-operare» vuol dire lavorare insieme. Chi perde, qui?',
+            q3: 'Non sono solo le cose che porti: conta anche il clima fra le persone.',
+            q4: 'Traduci: ice è ghiaccio, breaking è rompere. In quale momento serve?',
+            q5: 'Nel debriefing si parla di come è andata, non di chi è arrivato primo.',
+            q6: 'Se le persone si sentono giudicate, parlano ancora?'
+        };
+
         function checkQuiz(quizId, options = {}) {
             const { applyScore = true, force = false, persist = true } = options;
             const config = parseQuizConfig(quizId);
@@ -877,6 +911,22 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             if (!quizEl) return;
 
             if (quizEl.dataset.completed === 'true' && !force) {
+                return;
+            }
+
+            const domande = Object.keys(correctAnswers);
+            const scelta = q => quizEl.querySelector(`input[name="${q}"]:checked`);
+            const vuote = domande.filter(q => !scelta(q));
+            const sbagliate = domande.filter(q => scelta(q) && scelta(q).value !== correctAnswers[q]);
+            if (!force && (vuote.length || (sbagliate.length && quizEl.dataset.tentativo !== '1'))) {
+                domande.forEach(q => {
+                    const f = document.getElementById(`feedback-${q}`);
+                    if (!f) return;
+                    const manca = vuote.includes(q), errore = sbagliate.includes(q);
+                    f.textContent = manca ? 'Qui manca la risposta.' : vuote.length ? '' : errore ? 'Non ancora. ' + (INDIZI_QUIZ[q] || '') + ' Riprova.' : 'Corretto.';
+                    f.className = 'mt-1 text-sm font-semibold ' + (manca || errore ? 'text-red-600' : 'text-green-600');
+                });
+                if (!vuote.length) quizEl.dataset.tentativo = '1';
                 return;
             }
 
@@ -894,7 +944,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         feedbackEl.textContent = 'Corretto. ' + (PERCHE_QUIZ[question] || '');
                         feedbackEl.className = 'mt-1 text-sm font-semibold text-green-600';
                     } else {
-                        feedbackEl.textContent = `Non è questa: la risposta corretta è la ${answer.toUpperCase()}. ` + (PERCHE_QUIZ[question] || '');
+                        feedbackEl.textContent = 'Non è questa. ' + (PERCHE_QUIZ[question] || '');
                         feedbackEl.className = 'mt-1 text-sm font-semibold text-red-600';
                     }
                 } else {
@@ -922,15 +972,15 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
         function checkAndAwardBadges(phaseId) {
             if (phaseId === '2-5' && !state.badges.includes('Inclusione')) {
-                showModal('❤️', 'Cuore Inclusivo', 'Hai dimostrato di saper pensare a tutti, nessuno escluso.');
+                showModal('❤️', 'Cuore Inclusivo', 'Hai scritto come far rientrare Marco nel gioco. Confronta la tua idea con l’esempio.');
                 state.badges.push('Inclusione');
             }
             if (phaseId === '3-5' && !state.badges.includes('Regia')) {
-                showModal('🎬', 'Regista di Esperienze', 'Hai capito che dopo il gioco viene il bello: la riflessione.');
+                showModal('🎬', 'Regista di Esperienze', 'Hai preparato le domande per il dopo. Provale davvero, la prossima volta che giochi in gruppo.');
                 state.badges.push('Regia');
             }
             if (phaseId === '5' && !state.badges.includes('Pratica')) {
-                showModal('🛠️', 'Problem Solver Creativo', 'Hai gestito un caso complesso con competenza e creatività.');
+                showModal('🛠️', 'Mani in pasta', 'Hai scritto un progetto intero per Sofia, Leo e Anna. Confrontalo con l’esempio.');
                 state.badges.push('Pratica');
             }
             persistStateToInputs();
@@ -995,7 +1045,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             state.quizStatus = parseJsonObject(hiddenStateFields.quiz.value);
 
             state.completedPhases.forEach(phaseId => applyProgressStyles(phaseId));
-            toggleFinalBadge(state.completedPhases.includes('6'));
+            toggleFinalBadge(phaseOrder.every(f => state.completedPhases.includes(f)));
 
             Object.entries(state.quizStatus).forEach(([quizId, info]) => {
                 if (info && info.completed) {
@@ -1097,6 +1147,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 <script type="module" src="../../assets/progress.js?v=20261223codici"></script>
     <script type="module" src="../../assets/progress-global.js?v=20261223codici"></script>
 
+<script src="../../assets/confronto-dopo.js?v=20261229" defer></script>
 </body>
 
 </html>

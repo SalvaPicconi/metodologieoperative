@@ -4,7 +4,7 @@
     <meta name="page-id" content="attivita-materiali-biennio-operatore-sociale-percorso-completo-v2">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operatore sociale - Percorso Interattivo Gamificato</title>
+    <title>Operatore sociale - Percorso guidato</title>
     <style>
         * {
             margin: 0;
@@ -596,6 +596,10 @@
             .score-section {
                 flex-direction: column;
             }
+            .fase h2 {
+                font-size: 1.45em;
+                overflow-wrap: anywhere;
+            }
         }
 
         /* HIGHLIGHT */
@@ -754,6 +758,13 @@
             font-size: 0.9em;
         }
     </style>
+<style>
+details.approfondimento{background:#fff;border:1px solid #d5dde6;border-radius:8px;padding:4px 16px;margin:14px 0}
+details.approfondimento>summary{cursor:pointer;font-weight:700;color:#17385a;padding:11px 0;min-height:44px;box-sizing:border-box}
+details.approfondimento p{margin:0 0 12px;color:#1e293b}
+.avviso-confronto{margin:6px 0 0;font-weight:600;color:#b30d4f}.avviso-confronto:empty{display:none}
+@media print{.avviso-confronto{display:none}}
+</style>
 </head>
 <body>
 <!-- obiettivi:inizio · generato da scripts/obiettivi.py dai programmi: non modificare a mano -->
@@ -807,7 +818,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         <!-- HEADER -->
         <div class="header">
             <h1>🎓 L'Operatore sociale per la Sanità e l'Assistenza Sociale</h1>
-            <p>Percorso Interattivo Gamificato - Modello a 6 Fasi Progressive</p>
+            <p>Percorso guidato in sei tappe. Tempo: circa tre ore, da dividere in più volte</p>
         </div>
 
         <!-- SCORE SECTION -->
@@ -873,9 +884,9 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 <h2><span class="emoji">🎯</span> FASE 1: ATTIVAZIONE - Scopri cos'è l'Operatore sociale</h2>
 
                 <div class="info-box info-box-yellow">
-                    <h3><span class="emoji">⏱️</span> Cosa fai ora (5 minuti)</h3>
+                    <h3><span class="emoji">⏱️</span> Che cosa fai ora (5 minuti)</h3>
                     <ul>
-                        <li>Attiva le tue conoscenze pregresse sul tema</li>
+                        <li>Pensa a quello che sai già</li>
                         <li>Scrivi liberamente cosa sai già sull'Operatore sociale</li>
                         <li>Guarda il video introduttivo (opzionale)</li>
                         <li>Rifletti sulla domanda-stimolo finale</li>
@@ -884,7 +895,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
                 <div class="info-box info-box-green">
                     <h3><span class="emoji">💡</span> Perché lo fai</h3>
-                    <p><strong>Attivare le conoscenze pregresse</strong> rende l'apprendimento più efficace! Partire da ciò che già sai ti permette di costruire connessioni significative con i nuovi contenuti.</p>
+                    <p>Parti da quello che già sai. Alla fine rileggerai queste righe e vedrai che cosa è cambiato.</p>
                 </div>
 
                 <div class="input-area">
@@ -928,7 +939,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                 <h2><span class="emoji">📚</span> FASE 2: ESPLORAZIONE - Costruisci le basi teoriche</h2>
 
                 <div class="info-box info-box-yellow">
-                    <h3><span class="emoji">⏱️</span> Cosa fai ora (20 minuti)</h3>
+                    <h3><span class="emoji">⏱️</span> Che cosa fai ora (20 minuti)</h3>
                     <ul>
                         <li>Leggi attentamente i contenuti teorici negli info-box</li>
                         <li>Studia il modello bio-psico-sociale</li>
@@ -991,9 +1002,9 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
 
                 <div class="info-box info-box-yellow">
                     <h3><span class="emoji">⚠️</span> IL LAVORO DI RETE - Competenza fondamentale</h3>
-                    <p>L'Operatore sociale non lavora mai da solo! Il <span class="highlight">lavoro di rete</span> significa <strong>creare collegamenti e sinergie</strong> tra diverse risorse, formali e informali:</p>
+                    <p>L'Operatore sociale non lavora mai da solo! Il <span class="highlight">lavoro di rete</span> significa <strong>creare collegamenti</strong> tra diverse risorse, formali e informali:</p>
                     <ul style="margin-top: 15px;">
-                        <li><strong>Con le persone:</strong> attivando la presa in carico e coinvolgendo l'utente come protagonista</li>
+                        <li><strong>Con le persone:</strong> ascoltando la persona e facendola partecipare alle scelte che la riguardano. La presa in carico spetta all'assistente sociale del servizio sociale professionale: l'operatore collabora</li>
                         <li><strong>Nel servizio e tra i servizi:</strong> collaborando con altri professionisti (assistenti sociali, educatori, infermieri, psicologi)</li>
                         <li><strong>Sul territorio:</strong> creando sinergie tra servizi pubblici, privato sociale e terzo settore</li>
                     </ul>
@@ -1024,16 +1035,12 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                 <!-- QUIZ FASE 2 -->
                 <div class="quiz-container">
                     <h3 style="color: var(--color-fucsia); margin-bottom: 25px; font-size: 1.5em;">📝 QUIZ DI COMPRENSIONE (25 punti)</h3>
-                    <p style="margin-bottom: 25px; color: #666;">Verifica di aver compreso i concetti chiave! Ogni risposta corretta vale punti.</p>
+                    <p style="margin-bottom: 25px; color: #666;">Se sbagli leggi un indizio e riprovi. Al primo tentativo la risposta vale 5 punti, dopo ne vale 2.</p>
 
                     <!-- Domanda 1 -->
                     <div class="quiz-question">
                         <h4>1. Il modello bio-psico-sociale considera:</h4>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_1')">
-                                <input type="radio" name="q2_1" id="q2_1_a" value="a">
-                                <label for="q2_1_a">Solo gli aspetti biologici e fisici della persona</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_1')">
                                 <input type="radio" name="q2_1" id="q2_1_b" value="b" data-corretta>
                                 <label for="q2_1_b">L'interazione tra aspetti biologici, psicologici e sociali</label>
@@ -1041,6 +1048,10 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_1')">
                                 <input type="radio" name="q2_1" id="q2_1_c" value="c">
                                 <label for="q2_1_c">Principalmente il contesto sociale della persona</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_1')">
+                                <input type="radio" name="q2_1" id="q2_1_a" value="a">
+                                <label for="q2_1_a">Solo gli aspetti biologici e fisici della persona</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_1')">
                                 <input type="radio" name="q2_1" id="q2_1_d" value="d">
@@ -1058,10 +1069,6 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                                 <input type="radio" name="q2_2" id="q2_2_a" value="a">
                                 <label for="q2_2_a">Organizzare interventi socio-sanitari</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_2')">
-                                <input type="radio" name="q2_2" id="q2_2_b" value="b" data-corretta>
-                                <label for="q2_2_b">Prescrivere farmaci e terapie mediche</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_2')">
                                 <input type="radio" name="q2_2" id="q2_2_c" value="c">
                                 <label for="q2_2_c">Facilitare la comunicazione tra persone e gruppi</label>
@@ -1069,6 +1076,10 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_2')">
                                 <input type="radio" name="q2_2" id="q2_2_d" value="d">
                                 <label for="q2_2_d">Realizzare attività di animazione sociale</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_2')">
+                                <input type="radio" name="q2_2" id="q2_2_b" value="b" data-corretta>
+                                <label for="q2_2_b">Prescrivere farmaci e terapie mediche</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_q2_2"></div>
@@ -1082,13 +1093,13 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                                 <input type="radio" name="q2_3" id="q2_3_a" value="a">
                                 <label for="q2_3_a">Utilizzare principalmente internet e i social media</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_3')">
-                                <input type="radio" name="q2_3" id="q2_3_b" value="b">
-                                <label for="q2_3_b">Lavorare esclusivamente con i servizi formali pubblici</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_3')">
                                 <input type="radio" name="q2_3" id="q2_3_c" value="c" data-corretta>
                                 <label for="q2_3_c">Creare collegamenti tra risorse formali e informali del territorio</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_3')">
+                                <input type="radio" name="q2_3" id="q2_3_b" value="b">
+                                <label for="q2_3_b">Lavorare esclusivamente con i servizi formali pubblici</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_3')">
                                 <input type="radio" name="q2_3" id="q2_3_d" value="d">
@@ -1106,10 +1117,6 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                                 <input type="radio" name="q2_4" id="q2_4_a" value="a">
                                 <label for="q2_4_a">Il Servizio Sanitario Nazionale</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_4')">
-                                <input type="radio" name="q2_4" id="q2_4_b" value="b" data-corretta>
-                                <label for="q2_4_b">I vicini di casa e il gruppo di volontari del quartiere</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_4')">
                                 <input type="radio" name="q2_4" id="q2_4_c" value="c">
                                 <label for="q2_4_c">I servizi sociali del Comune</label>
@@ -1117,6 +1124,10 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_4')">
                                 <input type="radio" name="q2_4" id="q2_4_d" value="d">
                                 <label for="q2_4_d">Una cooperativa sociale accreditata</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_4')">
+                                <input type="radio" name="q2_4" id="q2_4_b" value="b" data-corretta>
+                                <label for="q2_4_b">I vicini di casa e il gruppo di volontari del quartiere</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_q2_4"></div>
@@ -1126,13 +1137,13 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                     <div class="quiz-question">
                         <h4>5. L'Operatore sociale è definito come "professionista della relazione d'aiuto" perché:</h4>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_5')">
-                                <input type="radio" name="q2_5" id="q2_5_a" value="a">
-                                <label for="q2_5_a">Fornisce aiuti economici alle persone in difficoltà</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'q2_5')">
                                 <input type="radio" name="q2_5" id="q2_5_b" value="b" data-corretta>
                                 <label for="q2_5_b">Sostiene le persone nel loro percorso di crescita e partecipazione sociale</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_5')">
+                                <input type="radio" name="q2_5" id="q2_5_a" value="a">
+                                <label for="q2_5_a">Fornisce aiuti economici alle persone in difficoltà</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'q2_5')">
                                 <input type="radio" name="q2_5" id="q2_5_c" value="c">
@@ -1162,7 +1173,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                 <h2><span class="emoji">🔍</span> FASE 2.5: APPROFONDIMENTO CRITICO - Le tipologie di utenza</h2>
 
                 <div class="info-box info-box-yellow">
-                    <h3><span class="emoji">⏱️</span> Cosa fai ora (15 minuti)</h3>
+                    <h3><span class="emoji">⏱️</span> Che cosa fai ora (15 minuti)</h3>
                     <ul>
                         <li>Esplora le diverse tipologie di utenti dei servizi socio-sanitari</li>
                         <li>Analizza i bisogni specifici di ciascuna categoria</li>
@@ -1183,7 +1194,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                     <p><strong>Gli utenti</strong> sono persone che usufruiscono di un servizio, portatrici di valori fondamentali come la <span class="highlight">libertà di agire</span>, il rispetto degli altri e la <span class="highlight">responsabilità</span> vista come <span class="highlight">consapevolezza delle proprie azioni</span>.</p>
                     <p style="margin-top: 15px;">Come Operatore sociale, eserciterai una <strong>professione in stretta relazione con gli utenti</strong>, attivando un percorso educativo che conduca all'assunzione delle loro responsabilità e consapevolezza.</p>
                     <div style="background: rgba(29, 211, 211, 0.1); padding: 15px; border-radius: 10px; margin-top: 15px; border-left: 4px solid var(--color-turchese);">
-                        <p><strong>💡 Relazione d'aiuto:</strong> percorso basato su intenti comuni, condivisione dell'interesse e presa in carico dei problemi per favorire il cambiamento. Il tuo ruolo sarà <strong>fare emergere i potenziali e le abilità sociali e personali</strong> (life skills) per incentivare l'autogestione e il ruolo attivo.</p>
+                        <p><strong>💡 Relazione d'aiuto:</strong> un percorso fatto insieme alla persona: si decide che cosa cambiare e ognuno fa la sua parte. Il tuo ruolo sarà <strong>fare emergere i potenziali e le abilità sociali e personali</strong> (life skills) per incentivare l'autogestione e il ruolo attivo.</p>
                     </div>
                 </div>
 
@@ -1221,19 +1232,19 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
 
                     <div class="card">
                         <h4>🧒 L'ADOLESCENZA (10-18 anni)</h4>
-                        <p><strong>Fase di passaggio</strong> dall'infanzia all'età adulta, molto tormentata e critica.</p>
+                        <p><strong>Fase di passaggio</strong> dall'infanzia all'età adulta. Porta domande e cambiamenti. Per la maggior parte dei ragazzi non è una tempesta.</p>
                         <ul style="margin-top: 10px;">
                             <li><strong>Pubertà (10-14 anni):</strong> cambiamenti corporei</li>
                             <li><strong>Adolescenza (fino a 18 anni)</strong></li>
                             <li><strong>Tarda adolescenza (fino a 25 anni):</strong> dipendenza economica prolungata</li>
                         </ul>
                         <div style="background: #FFEBEE; padding: 12px; border-radius: 8px; margin-top: 10px;">
-                            <strong>⚠️ Crisi adolescenziale:</strong>
+                            <strong>⚠️ Che cosa può succedere, non a tutti:</strong>
                             <ul style="margin-top: 8px;">
                                 <li>Insofferenza verso adulti</li>
                                 <li>Ribellione contro regole</li>
                                 <li>Difficoltà ad abbandonare il sé infantile</li>
-                                <li>Rischio di disadattamento</li>
+                                <li>Se il disagio dura a lungo, serve parlarne con un adulto di fiducia</li>
                             </ul>
                         </div>
                         <p style="margin-top: 10px;"><strong>🎯 Ruolo Operatore sociale:</strong> Prevenire conflitti, discutere regole, individualizzare interventi con realismo e umanità.</p>
@@ -1248,10 +1259,10 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                             <ul style="margin-top: 8px;">
                                 <li><strong>Sviluppo:</strong> nascita → età adulta</li>
                                 <li><strong>Adultità:</strong> lavoro + responsabilità</li>
-                                <li><strong>Senilità:</strong> età pensionabile in poi</li>
+                                <li><strong>Terza età:</strong> dalla pensione in poi</li>
                             </ul>
                         </div>
-                        <p style="margin-top: 10px;"><strong>⚠️ Sfide:</strong> involuzione fisica/mentale, malattie, difficoltà economica. <span class="highlight">L'anima non invecchia</span> e va mantenuta attiva!</p>
+                        <p style="margin-top: 10px;"><strong>⚠️ Sfide:</strong> possibili malattie, solitudine, poco denaro. Ma <span class="highlight">si può imparare a ogni età</span>, e ogni anziano è diverso dagli altri.</p>
                     </div>
 
                     <div class="card">
@@ -1301,7 +1312,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                 <!-- ESERCIZIO CRITICO -->
                 <div class="card" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%); margin-top: 30px;">
                     <h4 style="color: #E65100;">🤔 ESERCIZIO DI ANALISI CRITICA (15 punti)</h4>
-                    <div class="input-area">
+                    <div class="input-area es">
                         <label>1. Scegli UNA tipologia di utenza tra quelle studiate e analizza:</label>
                         <textarea 
                             id="analisi-critica-utenza" 
@@ -1312,7 +1323,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
   - Bisogno PSICOLOGICO: ...
   - Bisogno SOCIALE: ...
 • Quali criticità/difficoltà può incontrare l'Operatore sociale nel lavorare con questa utenza?
-• Perché è importante il lavoro di rete per questa specifica tipologia?" name="analisi-critica-utenza"></textarea>
+• Perché è importante il lavoro di rete per questa specifica tipologia?" name="analisi-critica-utenza"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p>Un esempio con gli anziani. <strong>Biologico:</strong> muoversi senza cadere. <strong>Psicologico:</strong> sentirsi ancora utile. <strong>Sociale:</strong> vedere qualcuno ogni giorno. <strong>Una difficoltà:</strong> aiutare troppo e togliere autonomia. <strong>La rete serve perché</strong> il medico vede il corpo, la vicina vede se la persona esce: solo insieme capiscono come sta.</p></details>
                     </div>
                 </div>
 
@@ -1331,9 +1342,9 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                 <h2><span class="emoji">🎨</span> FASE 3: SPERIMENTAZIONE - Applica le conoscenze</h2>
 
                 <div class="info-box info-box-yellow">
-                    <h3><span class="emoji">⏱️</span> Cosa fai ora (25 minuti)</h3>
+                    <h3><span class="emoji">⏱️</span> Che cosa fai ora (25 minuti)</h3>
                     <ul>
-                        <li>Analizza un caso studio reale</li>
+                        <li>Analizza un caso inventato</li>
                         <li>Applica il modello bio-psico-sociale step by step</li>
                         <li>Progetta un intervento guidato usando il template fornito</li>
                         <li>Sperimenta la tua creatività professionale</li>
@@ -1362,7 +1373,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <li>Si sente sola, stanca e ha paura di "non farcela"</li>
                     </ul>
                     <p style="margin-top: 15px; background: rgba(255,255,255,0.7); padding: 12px; border-radius: 8px;">
-                        <strong>🎯 Il tuo compito:</strong> Come Operatore sociale del servizio sociale territoriale, sei stato incaricato di seguire questa famiglia. Devi analizzare la situazione e proporre un intervento strutturato.
+                        <strong>🎯 Il tuo compito:</strong> Maria è già seguita dall'assistente sociale del servizio sociale professionale, che prepara con lei un piano personalizzato. Tu sei l'operatore sociale dell'équipe. Leggi la situazione e porta le tue osservazioni e le tue proposte.
                     </p>
                 </div>
 
@@ -1379,7 +1390,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <textarea 
                             id="step1-biologico" 
                             data-points="4"
-                            placeholder="Esempio: Maria e i bambini vivono in un appartamento piccolo, difficoltà economiche per cibo e bollette, Maria ha disturbi del sonno legati allo stress..." name="step1-biologico"></textarea>
+                            placeholder="Che cosa sai del corpo, della casa, dei soldi? Usa solo i fatti del caso." name="step1-biologico"></textarea>
                     </div>
 
                     <div class="input-area">
@@ -1388,16 +1399,16 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <textarea 
                             id="step1-psicologico" 
                             data-points="4"
-                            placeholder="Esempio: Maria soffre di ansia, bassa autostima ('non ce la faccio'), Luca manifesta aggressività a scuola, Sofia cerca il padre assente..." name="step1-psicologico"></textarea>
+                            placeholder="Che cosa provano Maria, Luca e Sofia? Da quale fatto lo capisci?" name="step1-psicologico"></textarea>
                     </div>
 
-                    <div class="input-area">
+                    <div class="input-area es">
                         <label>🌍 DIMENSIONE SOCIALE</label>
                         <p style="margin-bottom: 10px; color: #666; font-size: 0.9em;">Relazioni, reti di supporto, contesto sociale (famiglia, amici, servizi, comunità...)</p>
                         <textarea 
                             id="step1-sociale" 
                             data-points="4"
-                            placeholder="Esempio: Maria è isolata socialmente, genitori lontani, padre bambini assente, poche amicizie, scuola segnala problemi di Luca..." name="step1-sociale"></textarea>
+                            placeholder="Chi c'è intorno a loro? Chi manca?" name="step1-sociale"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Biologica:</strong> Maria dorme male; la casa è piccola e i soldi per le bollette non bastano. <strong>Psicologica:</strong> Maria ha paura di non farcela; Luca è aggressivo a scuola; Sofia chiede del papà. <strong>Sociale:</strong> pochi contatti, nonni lontani, padre assente. La scuola però c’è, e vede i bambini ogni giorno.</p><p>Le tre parti si toccano: senza lavoro Maria dorme male, e chi dorme male fa più fatica a cercare lavoro. Attenzione: che Luca sia aggressivo <em>per colpa</em> del padre non è scritto. È un’ipotesi.</p></details>
                     </div>
                 </div>
 
@@ -1411,7 +1422,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <textarea 
                             id="step2-obiettivo1" 
                             data-points="4"
-                            placeholder="Esempio: Garantire la sicurezza abitativa e alimentare della famiglia attraverso l'accesso a contributi economici e servizi di supporto materiale" name="step2-obiettivo1"></textarea>
+                            placeholder="Chi, che cosa farà, con quale aiuto, entro quando" name="step2-obiettivo1"></textarea>
                     </div>
 
                     <div class="input-area">
@@ -1419,15 +1430,15 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <textarea 
                             id="step2-obiettivo2" 
                             data-points="4"
-                            placeholder="Esempio: Sostenere Maria nel recupero della propria autostima e nella gestione dell'ansia, supportare Luca nell'elaborazione delle emozioni legate alla separazione dei genitori" name="step2-obiettivo2"></textarea>
+                            placeholder="Chi, che cosa farà, con quale aiuto, entro quando" name="step2-obiettivo2"></textarea>
                     </div>
 
-                    <div class="input-area">
+                    <div class="input-area es">
                         <label>Obiettivo 3 - Area SOCIALE</label>
                         <textarea 
                             id="step2-obiettivo3" 
                             data-points="4"
-                            placeholder="Esempio: Creare una rete di supporto attorno alla famiglia, favorire la socializzazione di Maria e l'integrazione scolastica di Luca" name="step2-obiettivo3"></textarea>
+                            placeholder="Chi, che cosa farà, con quale aiuto, entro quando" name="step2-obiettivo3"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Materiale:</strong> «Entro due settimane Maria porta i documenti all’appuntamento con l’assistente sociale; l’operatore la aiuta a preparare la cartellina». <strong>Psicologica:</strong> «Entro un mese Maria parla del sonno con il suo medico». <strong>Sociale:</strong> «Entro un mese Luca partecipa una volta alla settimana al laboratorio del doposcuola».</p><p>Hai scritto «migliorare l’autostima»? Chiediti che cosa vedresti fare a Maria.</p></details>
                     </div>
                 </div>
 
@@ -1442,27 +1453,16 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <textarea 
                             id="step3-reti-informali" 
                             data-points="5"
-                            placeholder="Esempio:
-• Contattare i nonni di Luca e Sofia per un supporto anche a distanza (videochiamate, visite)
-• Coinvolgere eventuali vicini di casa per creare una rete di vicinato solidale
-• Proporre a Maria di entrare in un gruppo di auto-aiuto per genitori single
-• ..." name="step3-reti-informali"></textarea>
+                            placeholder="Chi può dare una mano senza farlo per lavoro? Per ognuno scrivi che cosa potrebbe fare." name="step3-reti-informali"></textarea>
                     </div>
 
-                    <div class="input-area">
+                    <div class="input-area es">
                         <label>🏥 RETI FORMALI da attivare</label>
                         <p style="margin-bottom: 10px; color: #666; font-size: 0.9em;">Servizi sociali, sanitari, educativi, centri per l'impiego...</p>
                         <textarea 
                             id="step3-reti-formali" 
                             data-points="6"
-                            placeholder="Esempio:
-• Servizi Sociali Comunali: per contributo economico emergenza e sostegno al reddito
-• Centro per l'Impiego: per percorso di ricollocazione lavorativa di Maria
-• Consultorio Familiare: per supporto psicologico a Maria
-• Scuola di Luca: attivare sportello psicologico, incontri con insegnanti
-• ASL - servizi di neuropsichiatria infantile: valutazione e supporto per Luca
-• Servizio educativo territoriale: educatore domiciliare per supporto alla genitorialità
-• ..." name="step3-reti-formali"></textarea>
+                            placeholder="Quali servizi? Per ognuno scrivi a quale bisogno risponde." name="step3-reti-formali"></textarea><details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Informale:</strong> i nonni con una videochiamata fissa, un altro genitore della classe di Luca, un’associazione del quartiere. <strong>Formale:</strong> l’assistente sociale per il piano e i contributi, il centro per l’impiego per il lavoro, il medico di famiglia per il sonno, il consultorio, gli insegnanti di Luca.</p><p>Prima di chiamare qualcuno si chiede a Maria: la rete è sua, e i suoi fatti sono riservati.</p></details>
                     </div>
                 </div>
 
@@ -1477,7 +1477,7 @@ Scrivi liberamente, senza preoccuparti di essere preciso - questa è la tua base
                         <textarea 
                             id="sfida-timeline" 
                             data-points="10"
-                            placeholder="MESE 1 - URGENZE E PRESA IN CARICO:
+                            placeholder="MESE 1 - LE COSE URGENTI:
 • Settimana 1: ...
 • Settimana 2: ...
 
@@ -1501,21 +1501,21 @@ MESE 3 - AUTONOMIA E VERIFICA:
 
             <!-- FASE 4: RIFLESSIONE -->
             <div class="fase" id="fase5">
-                <h2><span class="emoji">💡</span> FASE 4: RIFLESSIONE - Metacognizione dell'apprendimento</h2>
+                <h2><span class="emoji">💡</span> FASE 4: RIFLESSIONE - Che cosa ho imparato e come</h2>
 
                 <div class="info-box info-box-yellow">
-                    <h3><span class="emoji">⏱️</span> Cosa fai ora (15 minuti)</h3>
+                    <h3><span class="emoji">⏱️</span> Che cosa fai ora (15 minuti)</h3>
                     <ul>
                         <li>Rifletti sul tuo percorso di apprendimento</li>
                         <li>Confronta le tue idee iniziali con le competenze acquisite</li>
                         <li>Identifica punti di forza e aree di miglioramento</li>
-                        <li>Rispondi alle domande metacognitive</li>
+                        <li>Rispondi alle domande sul tuo modo di imparare</li>
                     </ul>
                 </div>
 
                 <div class="info-box info-box-green">
                     <h3><span class="emoji">💡</span> Perché lo fai</h3>
-                    <p><strong>La riflessione metacognitiva</strong> consolida l'apprendimento e ti rende consapevole di come impari! Pensare sul proprio pensiero migliora la capacità di apprendere in futuro.</p>
+                    <p>Ti fermi a guardare <strong>come</strong> hai imparato: la prossima volta saprai da dove cominciare.</p>
                 </div>
 
                 <h3 style="color: var(--color-turchese); margin: 30px 0 20px;">🧠 DOMANDE RIFLESSIVE (30 punti totali)</h3>
@@ -1602,17 +1602,17 @@ In futuro potrei migliorare il mio apprendimento..." name="riflessione-6"></text
                         ← Torna alla Fase 3
                     </button>
                     <button class="button" onclick="completePhase(5, 6)">
-                        ✅ Completato! → Vai alla Fase 5 (COMPITO FINALE)
+                        ✅ Completato! → Vai alla Fase 5 (facoltativa)
                     </button>
                 </div>
             </div>
 
             <!-- FASE 5: APPLICAZIONE PROFESSIONALE -->
             <div class="fase" id="fase6">
-                <h2><span class="emoji">🏥</span> FASE 5: APPLICAZIONE - Progetto professionale completo</h2>
+                <h2><span class="emoji">🏥</span> FASE 5 (facoltativa): APPLICAZIONE - Un progetto da fare con il tutor</h2>
 
                 <div class="info-box info-box-yellow">
-                    <h3><span class="emoji">⏱️</span> Cosa fai ora (30-40 minuti)</h3>
+                    <h3><span class="emoji">⏱️</span> Che cosa fai ora (30-40 minuti)</h3>
                     <ul>
                         <li>Analizza un caso professionale complesso e realistico</li>
                         <li>Progetta un intervento articolato come Operatore sociale</li>
@@ -1623,15 +1623,17 @@ In futuro potrei migliorare il mio apprendimento..." name="riflessione-6"></text
 
                 <div class="info-box info-box-green">
                     <h3><span class="emoji">💡</span> Perché lo fai</h3>
-                    <p><strong>Questo è il momento della verità!</strong> Applicando tutte le conoscenze acquisite a un caso complesso, dimostri di aver sviluppato una vera competenza professionale. Questo è ciò che farai nella realtà lavorativa!</p>
+                    <p><strong>Questa tappa è facoltativa.</strong> È un caso da classi più grandi. Provaci insieme al tuo tutor, oppure vai subito al quiz finale: il percorso è completo lo stesso.</p>
                 </div>
+
+                <div class="button-container"><button class="button button-secondary" onclick="goToPhase(7)">Salta questa tappa → Vai al quiz finale</button></div>
 
                 <h3 style="color: var(--color-fucsia); margin: 30px 0 20px;">📋 CASO PROFESSIONALE COMPLESSO</h3>
 
                 <div class="card" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%); border-left-color: #FF9800;">
                     <h4 style="color: #E65100;">🏢 CONTESTO</h4>
                     <p>Sei Operatore sociale presso il <strong>Centro Diurno "Casa Serena"</strong> che accoglie 25 anziani (età media 78 anni) per attività di socializzazione, animazione e assistenza leggera. Il centro opera 5 giorni a settimana, dalle 9 alle 17.</p>
-                    <p style="margin-top: 15px;"><strong>L'équipe è composta da:</strong> 1 coordinatrice (assistente sociale), 2 Operatore sociale (tu e una collega), 2 OSS, 1 animatore, 1 fisioterapista part-time.</p>
+                    <p style="margin-top: 15px;"><strong>L'équipe è composta da:</strong> 1 coordinatrice (assistente sociale), 2 operatori sociali (tu e una collega), 2 OSS, 1 animatore, 1 fisioterapista part-time.</p>
                 </div>
 
                 <div class="card" style="background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%); border-left-color: #F44336;">
@@ -1696,8 +1698,8 @@ Il ruolo dell'animatore in questa situazione..." name="task1-analisi-gruppo"></t
                     <h4>TASK 2: PROGETTAZIONE INTERVENTO (20 punti)</h4>
                     
                     <div class="input-area">
-                        <label>A) Obiettivi del progetto (almeno 3 obiettivi S.M.A.R.T.)</label>
-                        <p style="margin-bottom: 10px; color: #666; font-size: 0.9em;">Specifici, Misurabili, Raggiungibili, Rilevanti, Temporizzati</p>
+                        <label>A) Obiettivi del progetto (almeno 3)</label>
+                        <p style="margin-bottom: 10px; color: #666; font-size: 0.9em;">Per ognuno: chi, che cosa farà, con quale aiuto, entro quando</p>
                         <textarea 
                             id="task2-obiettivi" 
                             data-points="6"
@@ -1727,7 +1729,7 @@ Obiettivo 3 (per il coinvolgimento famiglie): ..." name="task2-obiettivi"></text
 • ...
 
 Per il gruppo:
-• Attività di team building...
+• Attività per stare bene insieme...
 • Gestione dei conflitti...
 • Riorganizzazione spazi/tempi..." name="task2-gruppo"></textarea>
                     </div>
@@ -1816,7 +1818,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                 <h2><span class="emoji">🏆</span> FASE 6: VALUTAZIONE - Celebra il tuo apprendimento!</h2>
 
                 <div class="info-box info-box-yellow">
-                    <h3><span class="emoji">⏱️</span> Cosa fai ora (20 minuti)</h3>
+                    <h3><span class="emoji">⏱️</span> Che cosa fai ora (20 minuti)</h3>
                     <ul>
                         <li>Autovaluta le competenze acquisite</li>
                         <li>Completa il quiz finale ricapitolativo</li>
@@ -1827,7 +1829,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
 
                 <div class="info-box info-box-green">
                     <h3><span class="emoji">💡</span> Perché lo fai</h3>
-                    <p><strong>Celebrare i traguardi</strong> e pianificare il futuro consolida l'apprendimento e ti motiva a continuare! Sei arrivato/a alla fine del percorso: è tempo di raccogliere i frutti del tuo impegno.</p>
+                    <p>Controlli che cosa sai fare e scegli una cosa sola da migliorare.</p>
                 </div>
 
                 <h3 style="color: var(--color-turchese); margin: 30px 0 20px;">📊 AUTOVALUTAZIONE COMPETENZE (20 punti)</h3>
@@ -1935,7 +1937,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                 <h3 style="color: var(--color-fucsia); margin: 40px 0 20px;">📝 QUIZ FINALE RICAPITOLATIVO (30 punti)</h3>
 
                 <div class="quiz-container">
-                    <p style="margin-bottom: 25px; color: #666;">10 domande per verificare il consolidamento delle conoscenze. Ogni risposta corretta vale 3 punti!</p>
+                    <p style="margin-bottom: 25px; color: #666;">Dieci domande di ripasso. Se sbagli leggi un indizio e riprovi. Al primo tentativo vale 3 punti, dopo ne vale 1.</p>
 
                     <!-- Domanda 1 -->
                     <div class="quiz-question">
@@ -1945,13 +1947,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                                 <input type="radio" name="qf1" id="qf1_a" value="a">
                                 <label for="qf1_a">Dell'area sanitaria che si occupa di cure mediche</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf1')">
-                                <input type="radio" name="qf1" id="qf1_b" value="b" data-corretta>
-                                <label for="qf1_b">Della relazione d'aiuto che promuove benessere bio-psico-sociale</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf1')">
                                 <input type="radio" name="qf1" id="qf1_c" value="c">
                                 <label for="qf1_c">Dell'area amministrativa dei servizi sociali</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf1')">
+                                <input type="radio" name="qf1" id="qf1_b" value="b" data-corretta>
+                                <label for="qf1_b">Della relazione d'aiuto che promuove benessere bio-psico-sociale</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf1"></div>
@@ -1961,13 +1963,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                     <div class="quiz-question">
                         <h4>2. Nel caso di un anziano con diabete (biologico) che vive solo e si sente triste (psicologico) con pochi contatti sociali (sociale), l'Operatore sociale deve:</h4>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="checkAnswer(this, false, 'qf2')">
-                                <input type="radio" name="qf2" id="qf2_a" value="a">
-                                <label for="qf2_a">Concentrarsi solo sulla gestione del diabete</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf2')">
                                 <input type="radio" name="qf2" id="qf2_b" value="b" data-corretta>
                                 <label for="qf2_b">Intervenire su tutte e tre le dimensioni in modo integrato</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 'qf2')">
+                                <input type="radio" name="qf2" id="qf2_a" value="a">
+                                <label for="qf2_a">Concentrarsi solo sulla gestione del diabete</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf2')">
                                 <input type="radio" name="qf2" id="qf2_c" value="c">
@@ -1985,13 +1987,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                                 <input type="radio" name="qf3" id="qf3_a" value="a">
                                 <label for="qf3_a">È sempre composta da due genitori sposati e figli</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf3')">
-                                <input type="radio" name="qf3" id="qf3_b" value="b" data-corretta>
-                                <label for="qf3_b">Ha forme diverse: nucleare, single, ricostituita, convivenze</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf3')">
                                 <input type="radio" name="qf3" id="qf3_c" value="c">
                                 <label for="qf3_c">Non è più un'utenza rilevante dei servizi</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf3')">
+                                <input type="radio" name="qf3" id="qf3_b" value="b" data-corretta>
+                                <label for="qf3_b">Ha forme diverse: nucleare, single, ricostituita, convivenze</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf3"></div>
@@ -1999,19 +2001,19 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
 
                     <!-- Domanda 4 -->
                     <div class="quiz-question">
-                        <h4>4. La crisi adolescenziale si caratterizza principalmente per:</h4>
+                        <h4>4. Che cosa succede soprattutto nell'adolescenza?</h4>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="checkAnswer(this, false, 'qf4')">
-                                <input type="radio" name="qf4" id="qf4_a" value="a">
-                                <label for="qf4_a">Problemi esclusivamente fisici legati alla crescita</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf4')">
                                 <input type="radio" name="qf4" id="qf4_b" value="b" data-corretta>
-                                <label for="qf4_b">Difficoltà nel passaggio dall'identità infantile a quella adulta</label>
+                                <label for="qf4_b">Si passa dall'idea di sé da bambini a quella da adulti</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 'qf4')">
+                                <input type="radio" name="qf4" id="qf4_a" value="a">
+                                <label for="qf4_a">Cambia soltanto il corpo</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf4')">
                                 <input type="radio" name="qf4" id="qf4_c" value="c">
-                                <label for="qf4_c">Semplice ribellione che passa da sola senza interventi</label>
+                                <label for="qf4_c">Ci si ribella soltanto, e non serve ascoltare</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf4"></div>
@@ -2025,13 +2027,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                                 <input type="radio" name="qf5" id="qf5_a" value="a">
                                 <label for="qf5_a">È solo una condizione biologica individuale</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf5')">
-                                <input type="radio" name="qf5" id="qf5_b" value="b" data-corretta>
-                                <label for="qf5_b">È il risultato della relazione tra salute e fattori personali/ambientali</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf5')">
                                 <input type="radio" name="qf5" id="qf5_c" value="c">
                                 <label for="qf5_c">Riguarda solo le persone con disabilità fisiche gravi</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf5')">
+                                <input type="radio" name="qf5" id="qf5_b" value="b" data-corretta>
+                                <label for="qf5_b">È il risultato della relazione tra salute e fattori personali/ambientali</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf5"></div>
@@ -2041,10 +2043,6 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                     <div class="quiz-question">
                         <h4>6. Le "nuove dipendenze" includono:</h4>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="checkAnswer(this, false, 'qf6')">
-                                <input type="radio" name="qf6" id="qf6_a" value="a">
-                                <label for="qf6_a">Solo alcol e droghe</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, true, 'qf6')">
                                 <input type="radio" name="qf6" id="qf6_b" value="b" data-corretta>
                                 <label for="qf6_b">Gioco d'azzardo, videogiochi, nomofobia, shopping compulsivo</label>
@@ -2052,6 +2050,10 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf6')">
                                 <input type="radio" name="qf6" id="qf6_c" value="c">
                                 <label for="qf6_c">Solo problemi che riguardano gli adulti</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 'qf6')">
+                                <input type="radio" name="qf6" id="qf6_a" value="a">
+                                <label for="qf6_a">Solo alcol e droghe</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf6"></div>
@@ -2065,13 +2067,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                                 <input type="radio" name="qf7" id="qf7_a" value="a">
                                 <label for="qf7_a">Reti informali come la famiglia</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf7')">
-                                <input type="radio" name="qf7" id="qf7_b" value="b" data-corretta>
-                                <label for="qf7_b">Reti formali, organizzate</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf7')">
                                 <input type="radio" name="qf7" id="qf7_c" value="c">
                                 <label for="qf7_c">Non fanno parte del lavoro di rete dell'Operatore sociale</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf7')">
+                                <input type="radio" name="qf7" id="qf7_b" value="b" data-corretta>
+                                <label for="qf7_b">Reti formali, organizzate</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf7"></div>
@@ -2085,13 +2087,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                                 <input type="radio" name="qf8" id="qf8_a" value="a">
                                 <label for="qf8_a">Fornire soluzioni pronte senza coinvolgere l'utente</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf8')">
-                                <input type="radio" name="qf8" id="qf8_b" value="b" data-corretta>
-                                <label for="qf8_b">Far emergere potenziali e life skills per favorire l'autogestione</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf8')">
                                 <input type="radio" name="qf8" id="qf8_c" value="c">
                                 <label for="qf8_c">Sostituirsi completamente all'utente nelle decisioni</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf8')">
+                                <input type="radio" name="qf8" id="qf8_b" value="b" data-corretta>
+                                <label for="qf8_b">Far emergere potenziali e life skills per favorire l'autogestione</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf8"></div>
@@ -2101,13 +2103,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                     <div class="quiz-question">
                         <h4>9. Nella terza età, l'Operatore sociale deve considerare che:</h4>
                         <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf9')">
+                                <input type="radio" name="qf9" id="qf9_b" value="b" data-corretta>
+                                <label for="qf9_b">L'anziano è una persona con capacità e desideri, e può ancora imparare</label>
+                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf9')">
                                 <input type="radio" name="qf9" id="qf9_a" value="a">
                                 <label for="qf9_a">L'anziano è solo un peso per la società</label>
-                            </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf9')">
-                                <input type="radio" name="qf9" id="qf9_b" value="b" data-corretta>
-                                <label for="qf9_b">L'anziano è risorsa da valorizzare e la dimensione spirituale va mantenuta attiva</label>
                             </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf9')">
                                 <input type="radio" name="qf9" id="qf9_c" value="c">
@@ -2125,13 +2127,13 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                                 <input type="radio" name="qf10" id="qf10_a" value="a">
                                 <label for="qf10_a">Si applica lo stesso protocollo a tutti gli utenti</label>
                             </div>
-                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf10')">
-                                <input type="radio" name="qf10" id="qf10_b" value="b" data-corretta>
-                                <label for="qf10_b">È individualizzato, integra le tre dimensioni bio-psico-sociali e coinvolge la rete</label>
-                            </div>
                             <div class="quiz-option" onclick="checkAnswer(this, false, 'qf10')">
                                 <input type="radio" name="qf10" id="qf10_c" value="c">
                                 <label for="qf10_c">L'Operatore sociale lavora da solo senza collaborare con altri</label>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 'qf10')">
+                                <input type="radio" name="qf10" id="qf10_b" value="b" data-corretta>
+                                <label for="qf10_b">È individualizzato, integra le tre dimensioni bio-psico-sociali e coinvolge la rete</label>
                             </div>
                         </div>
                         <div class="quiz-feedback" id="feedback_qf10"></div>
@@ -2177,7 +2179,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
 
                 <div style="text-align: center; padding: 40px 20px; background: linear-gradient(135deg, var(--color-lime) 0%, var(--color-lime-dark) 100%); border-radius: 20px; margin: 40px 0;">
                     <div style="font-size: 4em; margin-bottom: 20px;">🎉</div>
-                    <h2 style="color: #333; font-size: 2.5em; margin-bottom: 15px;">COMPLIMENTI!</h2>
+                    <h2 style="color: #333; font-size: 2.5em; margin-bottom: 15px;">Percorso finito</h2>
                     <p style="font-size: 1.3em; color: #333; margin-bottom: 25px;">Hai completato il percorso interattivo sull'Operatore sociale!</p>
                     <div style="background: white; display: inline-block; padding: 20px 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
                         <p style="color: #666; margin-bottom: 10px;">Punteggio finale:</p>
@@ -2570,12 +2572,99 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
         // =======================
         // QUIZ
         // =======================
+        // Per ogni domanda: perché è giusta e un indizio per ogni risposta sbagliata
+        const SPIEGA = {
+            "q2_1": {
+                        "si": "Le tre parti si toccano: corpo, mente e ambiente di vita.",
+                        "a": "Il corpo è solo una delle tre parti. Leggi il nome: bio, psico, sociale.",
+                        "c": "L’ambiente conta, ma manca qualcosa. Quante parti ha il nome?",
+                        "d": "I pensieri e le emozioni sono solo una delle tre parti."
+            },
+            "q2_2": {
+                        "si": "Prescrivere farmaci è compito del medico. L’operatore sociale osserva e riferisce.",
+                        "a": "Questo lo fa. Cerca il compito che spetta a un medico.",
+                        "c": "Questo lo fa ogni giorno. Cerca il compito che spetta a un medico.",
+                        "d": "Anche l’animazione è un suo compito. Cerca quello che spetta a un medico."
+            },
+            "q2_3": {
+                        "si": "Rete vuol dire collegare: famiglia, vicini, servizi, associazioni.",
+                        "a": "La parola «rete» qui parla di persone, non di computer.",
+                        "b": "E i vicini, gli amici, i volontari? Anche loro sono rete.",
+                        "d": "La famiglia è un nodo. Una rete ne ha molti."
+            },
+            "q2_4": {
+                        "si": "Aiutano per legame o per scelta, non per lavoro.",
+                        "a": "Qui chi aiuta lo fa per lavoro: è rete formale.",
+                        "c": "I servizi del Comune sono organizzati e pagati: è rete formale.",
+                        "d": "In una cooperativa si lavora: è rete formale."
+            },
+            "q2_5": {
+                        "si": "Aiuta la persona a fare e a partecipare, senza fare al posto suo.",
+                        "a": "I contributi li decide il servizio. Che cosa fa lui, con la persona?",
+                        "c": "L’assistenza infermieristica è dell’infermiere.",
+                        "d": "Rileggi «Dove lavora»: i luoghi sono molti."
+            },
+            "qf1": {
+                        "si": "Lavora con le persone, sul loro benessere intero.",
+                        "a": "Le cure mediche sono di medici e infermieri.",
+                        "c": "Qualche dato lo raccoglie, ma il centro del suo lavoro è la relazione."
+            },
+            "qf2": {
+                        "si": "Con gli altri professionisti: il diabete lo segue il medico, lui guarda la persona intera e riferisce.",
+                        "a": "E la tristezza? E la solitudine? Guarda tutte e tre le parti.",
+                        "c": "La compagnia aiuta, ma restano fuori due parti su tre."
+            },
+            "qf3": {
+                        "si": "La famiglia ha molte forme, tutte da rispettare.",
+                        "a": "Pensa alle famiglie che conosci: sono tutte così?",
+                        "c": "Bambini, anziani e malati vivono spesso in famiglia: i servizi la incontrano ogni giorno."
+            },
+            "qf4": {
+                        "si": "È un passaggio: si cerca chi si è. Per la maggior parte dei ragazzi non è una tempesta.",
+                        "a": "Il corpo cambia, ma cambia anche l’idea che si ha di sé.",
+                        "c": "Non è solo ribellione, e chi sta male ha bisogno di qualcuno che ascolti."
+            },
+            "qf5": {
+                        "si": "Se cambia l’ambiente, cambia anche la disabilità: una rampa fa la differenza.",
+                        "a": "Pensa a una carrozzina davanti a tre gradini, e poi davanti a una rampa.",
+                        "c": "Esistono anche disabilità che non si vedono."
+            },
+            "qf6": {
+                        "si": "Non c’è una sostanza: c’è un comportamento che prende il controllo.",
+                        "a": "Queste sono le forme classiche.",
+                        "c": "Pensa ai videogiochi e al telefono: riguardano anche i ragazzi."
+            },
+            "qf7": {
+                        "si": "Chi ci lavora ha un compito preciso e un orario.",
+                        "a": "La famiglia aiuta per legame. In una cooperativa si lavora.",
+                        "c": "Molti servizi nei Comuni sono gestiti proprio da cooperative."
+            },
+            "qf8": {
+                        "si": "La persona resta protagonista: decide e fa quello che può fare.",
+                        "a": "Se la soluzione arriva già pronta, la persona che cosa ha deciso?",
+                        "c": "Aiutare non è fare o decidere al posto suo."
+            },
+            "qf9": {
+                        "si": "Un anziano ha una storia, capacità e desideri, e può ancora imparare.",
+                        "a": "È uno stereotipo. Pensa a quanti nonni si occupano dei nipoti.",
+                        "c": "Si impara e si cambia a ogni età."
+            },
+            "qf10": {
+                        "si": "Su misura, guardando la persona intera, insieme agli altri.",
+                        "a": "Ricordi la prova dello scambio? Se va bene per tutti, non è pensato per nessuno.",
+                        "c": "L’operatore sociale lavora in équipe e in rete."
+            }
+        };
+
         function checkAnswer(optionEl, isCorrect, questionName) {
             if (window.MOCorrezioneDati || optionEl.querySelector('input[type="radio"]')?.disabled) return;
             const options = optionEl.parentElement.querySelectorAll('.quiz-option');
             options.forEach(opt => {
-                opt.style.pointerEvents = 'none';
+                opt.classList.remove('correct', 'incorrect');
+                if (isCorrect) opt.style.pointerEvents = 'none';
             });
+            const primaVolta = !optionEl.parentElement.dataset.tentativo;
+            optionEl.parentElement.dataset.tentativo = '1';
 
             const radio = optionEl.querySelector('input[type="radio"]');
             if (radio) {
@@ -2585,6 +2674,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
 
             const feedback = document.getElementById('feedback_' + questionName);
             if (feedback) {
+                feedback.classList.remove('correct', 'incorrect');
                 feedback.classList.add('show');
             }
 
@@ -2592,11 +2682,12 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                 optionEl.classList.add('correct');
                 if (feedback) {
                     feedback.classList.add('correct');
-                    feedback.textContent = '✅ Corretto! Ben fatto!';
+                    feedback.textContent = '✅ Corretto. ' + SPIEGA[questionName].si;
                 }
 
                 if (!quizScores[questionName]) {
-                    const pointsPerQuestion = questionName.startsWith('qf') ? 3 : 5;
+                    const pieno = questionName.startsWith('qf') ? 3 : 5;
+                    const pointsPerQuestion = primaVolta ? pieno : Math.floor(pieno / 2);
                     quizScores[questionName] = pointsPerQuestion;
                     addPoints(pointsPerQuestion);
                     saveProgress();
@@ -2605,7 +2696,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                 optionEl.classList.add('incorrect');
                 if (feedback) {
                     feedback.classList.add('incorrect');
-                    feedback.textContent = '❌ Risposta errata. Riprova a riflettere!';
+                    feedback.textContent = 'Non ancora. ' + (SPIEGA[questionName][radio.value] || '') + ' Riprova.';
                 }
             }
         }
@@ -2704,7 +2795,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
                         L'Operatore sociale dei Servizi per la Sanità e l'Assistenza Sociale
                     </h1>
                     <h2 style="color: #FF0090; margin: 30px 0;">
-                        Percorso Interattivo Gamificato - Elaborato dello Studente
+                        Percorso guidato - Elaborato dello Studente
                     </h2>
                     <div style="margin-top: 80px; font-size: 1.3em; color: #333;">
                         <p><strong>Studente:</strong> ${nome}</p>
@@ -2726,7 +2817,7 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
 
             setTimeout(() => {
                 const cover = container.firstElementChild;
-                if (cover && cover.textContent.includes('Percorso Interattivo Gamificato')) {
+                if (cover && cover.textContent.includes('Percorso guidato')) {
                     cover.remove();
                 }
 
@@ -2798,5 +2889,6 @@ Tempi di monitoraggio: ..." name="task3-valutazione"></textarea>
     <script src="../../assets/correzione-in-pagina.js?v=20261219dialogo"></script>
 <script type="module" src="../../assets/progress.js?v=20261223codici"></script>
     <script type="module" src="../../assets/progress-global.js?v=20261223codici"></script>
+<script src="../../assets/confronto-dopo.js?v=20261229" defer></script>
 </body>
 </html>
