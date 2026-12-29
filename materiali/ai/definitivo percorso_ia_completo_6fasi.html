@@ -1193,9 +1193,9 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <h5>💡 Esempio pratico</h5>
                         <p><strong>Come l'IA riconosce un gatto in una foto:</strong></p>
                         <p>1️⃣ Gli fai vedere 1000 foto di gatti</p>
-                        <p>2️⃣ L'IA impara: "I gatti hanno orecchie a punta, baffi, 4 zampe"</p>
-                        <p>3️⃣ Quando vede una nuova foto, cerca questi elementi</p>
-                        <p>4️⃣ Se li trova, dice: "Questo è un gatto!"</p>
+                        <p>2️⃣ Da sola trova che cosa hanno in comune quelle foto. Nessuno le scrive la regola</p>
+                        <p>3️⃣ Quando vede una nuova foto, la confronta con ciò che ha imparato</p>
+                        <p>4️⃣ Dice quanto è probabile che sia un gatto. Può sbagliare: non sa che cos'è un gatto</p>
                     </div>
 
                     <div class="concept">
@@ -1498,12 +1498,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <p>1️⃣ Nel modo 1 (con le risposte giuste), il computer riceve:</p>
                         <div class="options">
                             <label>
+                                <input type="radio" name="q2_1" value="b">
+                                Dati senza nessuna indicazione
+                            </label>
+                            <label>
                                 <input type="radio" name="q2_1" value="a">
                                 Tanti dati con le risposte giuste già segnate
                             </label>
                             <label>
-                                <input type="radio" name="q2_1" value="b">
-                                Dati senza nessuna indicazione
+                                <input type="radio" name="q2_1" value="c">
+                                Un premio ogni volta che indovina
                             </label>
                         </div>
                     </div>
@@ -1530,12 +1534,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <p>3️⃣ Nel modo 3, il computer impara:</p>
                         <div class="options">
                             <label>
-                                <input type="radio" name="q2_3" value="a">
-                                Provando tante volte e imparando dagli errori
+                                <input type="radio" name="q2_3" value="b">
+                                Guardando esempi con le risposte giuste
                             </label>
                             <label>
-                                <input type="radio" name="q2_3" value="b">
-                                Guardando esempi con risposte giuste
+                                <input type="radio" name="q2_3" value="c">
+                                Mettendo insieme i dati che si somigliano
+                            </label>
+                            <label>
+                                <input type="radio" name="q2_3" value="a">
+                                Provando tante volte e correggendo gli errori
                             </label>
                         </div>
                     </div>
@@ -1592,18 +1600,17 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     <div class="concept">
                         <h5>💡 IA debole (narrow AI)</h5>
                         <p style="font-size: 1.15em;">
-                            L'<span class="highlight">IA debole</span> è un'intelligenza artificiale che sa fare 
-                            <strong>un solo compito specifico</strong> molto bene.
+                            L'<span class="highlight">IA debole</span> è un'intelligenza artificiale che è costruita per <strong>compiti precisi</strong>: a volte uno solo, a volte molti. Non capisce ciò che fa.
                         </p>
                         <p style="font-size: 1.15em; margin-top: 15px;">
                             Esempio: Alexa sa rispondere alle domande, ma <strong>non sa guidare un'auto</strong>. 
-                            È specializzata solo in una cosa!
+                            Un chatbot sa fare molte cose con il linguaggio, ma resta IA debole.
                         </p>
                     </div>
 
                     <div class="example">
                         <h5>💡 Esempi di IA debole (che usi ogni giorno):</h5>
-                        <p>📱 <strong>Siri/Alexa:</strong> Rispondono a domande vocali (ma solo quello!)</p>
+                        <p>📱 <strong>Siri/Alexa:</strong> Rispondono a domande vocali e danno comandi alla casa (ma non capiscono chi parla)</p>
                         <p>🎵 <strong>Spotify:</strong> Suggerisce canzoni (ma non può fare altro)</p>
                         <p>🚗 <strong>Assistenti alla guida:</strong> tengono l'auto nella corsia e frenano se serve, ma chi guida resta responsabile (e non sanno fare altro)</p>
                         <p>♟️ <strong>AlphaGo:</strong> gioca a Go, un antico gioco da tavolo cinese (ma non sa parlare)</p>
@@ -1651,7 +1658,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <div class="options">
                             <label>
                                 <input type="radio" name="q2_5_1" value="debole">
-                                IA debole (sa fare solo quello)
+                                IA debole
                             </label>
                             <label>
                                 <input type="radio" name="q2_5_1" value="forte">
@@ -2916,7 +2923,21 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         }
 
         // SISTEMA PUNTI (aggiornato per 6 fasi)
-        function aggiungiPunti(quantita) {
+        // Ogni attività dà punti una volta sola: prima bastava premere più volte lo stesso pulsante (29/12/2026).
+        const CAMPO_ATTIVITA = { brainstorm: 'ia_brainstorm', quiz1: 'ia_radio_q1', esempi: 'ia_es1', parole: 'ia_positive', quiz2: 'ia_radio_q2_1', quiz25: 'ia_radio_q2_5_1', bias: 'ia_bias_causa', comandi: 'ia_cmd1', riflessione: 'ia_rifl1', prompt: 'ia_prompt_r_ruolo', imparato: 'ia_prima', piano: 'ia_pianoStudio' };
+        const GIA_FATTE = Object.keys(CAMPO_ATTIVITA).filter(k => localStorage.getItem(CAMPO_ATTIVITA[k]));
+        function premiati() {
+            try { const p = JSON.parse(localStorage.getItem('ia_premiati')); if (p) return p; } catch { }
+            // Chi aveva già dei punti: le attività già fatte risultano premiate.
+            return Number(localStorage.getItem('ia_punti')) > 0 ? Object.fromEntries(GIA_FATTE.map(k => [k, 100])) : {};
+        }
+        function aggiungiPunti(valore, attivita) {
+            // Se riprovi un quiz e vai meglio, ricevi soltanto la differenza.
+            const elenco = premiati();
+            const quantita = valore - (elenco[attivita] || 0);
+            if (quantita <= 0) return;
+            elenco[attivita] = valore;
+            localStorage.setItem('ia_premiati', JSON.stringify(elenco));
             punti += quantita;
             document.getElementById('points').textContent = punti;
             aggiornaCompletamento();
@@ -2960,7 +2981,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
         }
 
         function aggiornaCompletamento() {
-            completamento = Math.min(100, Math.floor((punti / 600) * 100)); // Aggiornato per 6 fasi
+            completamento = Math.min(100, Math.floor((punti / 570) * 100)); // 570 = somma dei punti di tutte le attività
             document.getElementById('completion').textContent = completamento + '%';
         }
 
@@ -3033,8 +3054,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             }
             
             localStorage.setItem('ia_brainstorm', testo);
-            mostraFeedback('feedback1', 'success', '✅ Salvato. Alla fine del percorso rileggi che cosa pensavi all\'inizio. +20 punti.');
-            aggiungiPunti(20);
+            mostraFeedback('feedback1', 'success', '✅ Salvato. Alla fine del percorso rileggi che cosa pensavi all\'inizio. Vale 20 punti.');
+            aggiungiPunti(20, 'brainstorm');
         }
 
         function checkQuiz1() {
@@ -3054,19 +3075,19 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             let puntiDaAggiungere = 0;
             
             if(corrette === 3) {
-                msg = '✅ Tutte e 3 giuste. +50 punti.';
+                msg = '✅ Tutte e 3 giuste. Vale 50 punti.';
                 puntiDaAggiungere = 50;
             } else if(corrette === 2) {
-                msg = '👍 2 su 3 giuste. +30 punti.';
+                msg = '👍 2 su 3 giuste. Vale 30 punti.';
                 puntiDaAggiungere = 30;
             } else {
-                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. +15 punti.';
+                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. Vale 15 punti.';
                 puntiDaAggiungere = 15;
             }
             
             msg += spiegaRisposte(risposte, PERCHE_Q1);
-            mostraFeedback('feedbackQuiz1', 'success', msg);
-            aggiungiPunti(puntiDaAggiungere);
+            mostraFeedback('feedbackQuiz1', corrette === 3 ? 'success' : 'info', msg);
+            aggiungiPunti(puntiDaAggiungere, 'quiz1');
         }
 
         function saveEsempi() {
@@ -3083,8 +3104,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_es2', es2);
             localStorage.setItem('ia_es3', es3);
             
-            mostraFeedback('feedbackEsempi', 'success', '✅ Salvato. Hai riconosciuto l\'IA nella vita di ogni giorno. +30 punti. Ora passa alla Fase 2.');
-            aggiungiPunti(30);
+            mostraFeedback('feedbackEsempi', 'success', '✅ Salvato. Hai riconosciuto l\'IA nella vita di ogni giorno. Vale 30 punti. Ora passa alla Fase 2.');
+            aggiungiPunti(30, 'esempi');
             
             setTimeout(() => goToFase(2), 2000);
         }
@@ -3102,8 +3123,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_positive', pos);
             localStorage.setItem('ia_negative', neg);
             
-            mostraFeedback('feedbackAttivita2', 'success', '✅ Salvato. Le parole che hai scelto sono gli «esempi etichettati» da cui l\'IA impara. +40 punti.');
-            aggiungiPunti(40);
+            mostraFeedback('feedbackAttivita2', 'success', '✅ Salvato. Le parole che hai scelto sono gli «esempi etichettati» da cui l\'IA impara. Vale 40 punti.');
+            aggiungiPunti(40, 'parole');
         }
 
         function checkQuiz2() {
@@ -3123,19 +3144,19 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             let puntiDaAggiungere = 0;
             
             if(corrette === 3) {
-                msg = '✅ Tutte e 3 giuste. +50 punti.';
+                msg = '✅ Tutte e 3 giuste. Vale 50 punti.';
                 puntiDaAggiungere = 50;
             } else if(corrette === 2) {
-                msg = '👍 2 su 3 giuste. +30 punti.';
+                msg = '👍 2 su 3 giuste. Vale 30 punti.';
                 puntiDaAggiungere = 30;
             } else {
-                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. +15 punti.';
+                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. Vale 15 punti.';
                 puntiDaAggiungere = 15;
             }
             
             msg += spiegaRisposte(risposte, PERCHE_Q2);
-            mostraFeedback('feedbackQuiz2', 'success', msg);
-            aggiungiPunti(puntiDaAggiungere);
+            mostraFeedback('feedbackQuiz2', corrette === 3 ? 'success' : 'info', msg);
+            aggiungiPunti(puntiDaAggiungere, 'quiz2');
         }
 
         // ===== FASE 2.5 (NUOVA) =====
@@ -3156,19 +3177,19 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             let puntiDaAggiungere = 0;
             
             if(corrette === 3) {
-                msg = '✅ Tutte e 3 giuste. +50 punti.';
+                msg = '✅ Tutte e 3 giuste. Vale 50 punti.';
                 puntiDaAggiungere = 50;
             } else if(corrette === 2) {
-                msg = '👍 2 su 3 giuste. +30 punti.';
+                msg = '👍 2 su 3 giuste. Vale 30 punti.';
                 puntiDaAggiungere = 30;
             } else {
-                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. +15 punti.';
+                msg = '📚 ' + corrette + ' su 3. Leggi le spiegazioni qui sotto. Vale 15 punti.';
                 puntiDaAggiungere = 15;
             }
             
             msg += spiegaRisposte(risposte, PERCHE_Q2_5);
-            mostraFeedback('feedbackQuiz2_5', 'success', msg);
-            aggiungiPunti(puntiDaAggiungere);
+            mostraFeedback('feedbackQuiz2_5', corrette === 3 ? 'success' : 'info', msg);
+            aggiungiPunti(puntiDaAggiungere, 'quiz25');
         }
 
         function saveAttivitaBias() {
@@ -3185,8 +3206,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_bias_soluzione', soluzione);
             localStorage.setItem('ia_bias_esempio', esempio);
             
-            mostraFeedback('feedbackBias', 'success', '✅ Salvato. Controlla che la tua spiegazione dica da quali dati nasce la distorsione e chi ne viene danneggiato. +60 punti.');
-            aggiungiPunti(60);
+            mostraFeedback('feedbackBias', 'success', '✅ Salvato. Controlla che la tua spiegazione dica da quali dati nasce la distorsione e chi ne viene danneggiato. Vale 60 punti.');
+            aggiungiPunti(60, 'bias');
         }
 
         // ===== FASE 3 (INVARIATA) =====
@@ -3202,8 +3223,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_cmd1', c1);
             localStorage.setItem('ia_cmd2', c2);
             
-            mostraFeedback('feedbackComandi', 'success', '✅ Fantastico! Hai imparato a dare comandi chiari! +50 punti! 💡');
-            aggiungiPunti(50);
+            mostraFeedback('feedbackComandi', 'success', '✅ Salvato. Rileggi i due comandi: si capisce che cosa vuoi, su quale argomento e in che forma? Vale 50 punti.');
+            aggiungiPunti(50, 'comandi');
         }
 
         function saveRiflessione() {
@@ -3218,8 +3239,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_rifl1', r1);
             localStorage.setItem('ia_rifl2', r2);
             
-            mostraFeedback('feedbackRiflessione', 'success', '✅ Ottima riflessione! Hai pensato bene all\'uso responsabile! +40 punti! ⚖️');
-            aggiungiPunti(40);
+            mostraFeedback('feedbackRiflessione', 'success', '✅ Salvato. Controlla che la seconda risposta dica anche il perché. Vale 40 punti.');
+            aggiungiPunti(40, 'riflessione');
         }
 
         // ===== FASE 3.5 (NUOVA) =====
@@ -3246,8 +3267,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_prompt_r_reasoning', r_reasoning);
             localStorage.setItem('ia_prompt_r_stop', r_stop);
             
-            mostraFeedback('feedbackPromptR', 'success', '✅ ECCELLENTE! Hai costruito un prompt professionale con R.C.C.R.R.S.! +80 punti! 💼🎯');
-            aggiungiPunti(80);
+            mostraFeedback('feedbackPromptR', 'success', '✅ Salvato. Adesso controlla: non ci sono i nomi dei bambini, il compito dice quante attività vuoi e lo stop si può verificare. Vale 80 punti.');
+            aggiungiPunti(80, 'prompt');
         }
 
         // ===== FASE 4 (ADATTATA) =====
@@ -3265,8 +3286,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_imparato', imparato);
             localStorage.setItem('ia_nonCapito', nonCapito);
             
-            mostraFeedback('feedbackRiflessione4', 'success', '✅ Salvato. +40 punti.');
-            aggiungiPunti(40);
+            mostraFeedback('feedbackRiflessione4', 'success', '✅ Salvato. Vale 40 punti.');
+            aggiungiPunti(40, 'imparato');
         }
 
         function savePiano() {
@@ -3283,8 +3304,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             localStorage.setItem('ia_pianoStrumento', strumento);
             localStorage.setItem('ia_pianoGiusto', giusto);
             
-            mostraFeedback('feedbackPiano', 'success', '✅ FANTASTICO! Hai completato tutto il percorso! +60 punti! 🎉🏆');
-            aggiungiPunti(60);
+            mostraFeedback('feedbackPiano', 'success', '✅ Salvato. Hai completato il percorso. Vale 60 punti.');
+            aggiungiPunti(60, 'piano');
             
             // Mostra tutti i badge
             setTimeout(() => {
