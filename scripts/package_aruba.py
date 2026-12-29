@@ -5,6 +5,7 @@ Uso: python3 scripts/package_aruba.py --output /percorso/nuova-cartella
 L'output deve essere assente: un'esportazione non sovrascrive una precedente.
 """
 import argparse
+import functools
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -83,6 +84,32 @@ class Fields(HTMLParser):
                            or key.startswith("data-progress"))))
 
 
+PRESENTAZIONE_LIM = ('<link rel="stylesheet" href="/assets/presentazione-lim.css?v=1">\n'
+                     '<script src="/assets/presentazione-lim.js?v=1" defer></script>\n')
+
+
+@functools.lru_cache
+def pagine_teoria():
+    """Pagine HTML con "tipo": "teoria" nelle sezioni attive di materiali.json (l'archivio resta fuori)."""
+    trovate = set()
+
+    def cerca(voce):
+        if isinstance(voce, dict):
+            if voce.get("tipo") == "teoria":
+                file = (voce.get("file") or "").split("?")[0].split("#")[0]
+                if file.endswith(".html"):
+                    trovate.add(file)
+            for chiave, valore in voce.items():
+                if chiave != "archivio":
+                    cerca(valore)
+        elif isinstance(voce, list):
+            for valore in voce:
+                cerca(valore)
+
+    cerca(json.loads((ROOT / "materiali.json").read_text(encoding="utf-8")))
+    return frozenset(trovate)
+
+
 def transform(name, raw, tutor=False):
     if name.endswith(".html"):
         text = raw.decode("utf-8")
@@ -101,6 +128,9 @@ def transform(name, raw, tutor=False):
         chiusura = text.lower().find("</head>")
         if chiusura >= 0:
             text = text[:chiusura] + '<link rel="stylesheet" href="/assets/tocco.css?v=1">\n' + text[chiusura:]
+        # «Presentazione LIM» nelle pagine di teoria elencate in materiali.json (assets/presentazione-lim.js).
+        if chiusura >= 0 and name in pagine_teoria():
+            text = text[:chiusura] + PRESENTAZIONE_LIM + text[chiusura:]
         if tutor and pubblico_per_tutor(name):
             if name == "index.html":
                 # Niente pulsante «Installa App» né istruzioni di installazione in home.

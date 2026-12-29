@@ -192,6 +192,13 @@ laboratori hanno il link «← Laboratorio» in testa. Diari e annotazioni stann
 - Criterio per scegliere fra due versioni piene sullo stesso argomento: resta la più strutturata
   (fasi, attività, verifiche intermedie); la teoria di riferimento resta se non è già dentro il percorso.
 
+### Presentazione LIM delle teorie
+
+Il tasto «Presentazione LIM» lo aggiunge `scripts/package_aruba.py` a tutte le pagine HTML con `"tipo": "teoria"` in
+`materiali.json`: nelle fonti non c'è, si prova sull'esportazione. Script e stile sono `assets/presentazione-lim.js` e
+`assets/presentazione-lim.css` (se cambiano, si alza il `?v=` in `package_aruba.py`). Lo script nasconde e mostra i blocchi
+già in pagina, senza riscriverli: un componente nuovo della teoria si controlla anche in questa vista.
+
 ### Salvataggio delle risposte degli studenti
 
 Le risposte stanno nella tabella `progress` di Supabase, che **non si legge né si scrive direttamente**

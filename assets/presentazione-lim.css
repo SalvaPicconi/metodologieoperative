@@ -1,0 +1,130 @@
+/*
+ * «Presentazione LIM» delle pagine di teoria (va insieme ad assets/presentazione-lim.js).
+ * Le regole valgono solo mentre la presentazione è aperta (html.lim): la pagina normale non cambia.
+ * La misura del testo (--lim-base) la calcola lo script dall'altezza dello schermo: circa 43px su una LIM Full HD.
+ */
+.lim-avvio {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 16px;
+    border: 0; border-radius: 4px; background: #17385a; color: #fff;
+    font: 600 .95rem/1.3 'DM Sans', 'Segoe UI', system-ui, sans-serif; cursor: pointer;
+}
+.lim-avvio:hover { background: #254f75; }
+.lim-avvio:focus-visible { outline: 3px solid #d6105f; outline-offset: 3px; }
+.lim-barra, .lim-indice { display: none; }
+@media print { .lim-avvio { display: none !important; } }
+
+html.lim { font-size: calc(var(--lim-base, 40px) * var(--lim-cresce, 1)) !important; scroll-behavior: auto; background: #fff; scroll-padding: 0; }
+html.lim body { font-size: 1rem !important; line-height: 1.42 !important; background: #fff !important; color: #141d29 !important; margin: 0; padding: 0 0 76px !important; min-height: 0; }
+html.lim body > *:not(.lim-dentro):not(.lim-barra):not(.lim-indice), html.lim .lim-via { display: none !important; }
+html.lim :is(.skip, .skip-link, .barra, .topline, .indice, .strumenti, .identita, .mo-obiettivi, .biblio, .piede, main nav, header nav, footer, .rinvio) { display: none !important; }
+
+/* Tutta la larghezza della LIM, con un margine comodo */
+html.lim :is(.shell, main, main > div, section, article, header, .stretto, .studio) { width: auto; max-width: none !important; }
+html.lim body > .lim-dentro { padding-inline: 4vw; }
+html.lim :is(.shell, main, header.shell) { margin: 0 !important; }
+html.lim :is(section, .sezione, article, .capitolo, .flow-section) { margin: 0 !important; padding-block: 0 !important; border: 0 !important; }
+html.lim .shell { padding: 0; }
+html.lim body > .lim-dentro { padding-block: 3.4vh 1px; }
+html.lim :is(p, ul, ol, dl, .lead) { max-width: none !important; }
+html.lim * { animation: none !important; transition: none !important; }
+
+/* Caratteri: niente sotto gli 8 decimi del testo */
+html.lim h1 { font-size: 2.3rem !important; line-height: 1.08; max-width: 22ch; }
+html.lim h2 { font-size: 1.6rem !important; line-height: 1.12; margin: 0 0 .55em; }
+html.lim h3 { font-size: 1.2rem !important; line-height: 1.25; margin: .5em 0 .35em; }
+html.lim h4 { font-size: 1.05rem !important; line-height: 1.3; margin: .4em 0 .3em; }
+html.lim.lim-continua section > h2 { font-size: 1.1rem !important; opacity: .8; }
+html.lim :is(p, li, dd, dt, td, th, blockquote, summary, figcaption) { font-size: 1rem !important; line-height: 1.42 !important; }
+html.lim p { margin: 0 0 .6em; }
+html.lim li { margin: .22em 0; }
+html.lim :is(ul, ol) { margin-block: 0 .6em; }
+html.lim .lead { font-size: 1.25rem !important; }
+html.lim :is(.nota, figcaption, .occhiello, .etichetta, .etichetta-appr, .eyebrow, caption, small) { font-size: .8rem !important; }
+html.lim :is(.nota, figcaption, .etichetta-appr, caption) { color: #33404f; }
+html.lim cite { font-size: inherit; }
+html.lim :is(.percorso-testata, .fascia-parte) { padding: 1em !important; }
+html.lim .num { font-size: .7em; }
+
+/* Riquadri e schemi */
+html.lim :is(.riquadro, .definizione, .esempio, .attenzione, .in-breve, .essenziale, .stessa-idea, .verso-esame) { max-width: none; margin: .5em 0; padding: .55em .8em; }
+html.lim :is(.avvio, .adesso) { background: none; }
+html.lim details.approfondimento { padding: .15em .8em; margin: .5em 0; }
+html.lim details > summary { min-height: 56px; }
+html.lim ol.passi { grid-template-columns: repeat(auto-fit, minmax(8.2em, 1fr)); gap: .9em; margin: .5em 0; }
+html.lim ol.passi > li { padding: .5em .55em; font-size: .92rem !important; line-height: 1.32 !important; }
+html.lim ol.passi > li::before { width: 1.7em; height: 1.7em; font-size: .85em; }
+html.lim ol.passi > li:not(:last-child)::after { right: -.82em; font-size: 1em; }
+html.lim .confronto { grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: .7em; margin: .5em 0; }
+html.lim .confronto > * { padding: .5em .7em; }
+html.lim .linea-tempo .anno { font-size: 1.3rem; }
+html.lim .tabella-wrap { margin: .4em 0; overflow: visible; }
+html.lim :is(table, .tabella) { font-size: 1rem; width: 100%; }
+html.lim :is(td, th) { padding: .38em .5em !important; font-size: .95rem !important; line-height: 1.3 !important; overflow-wrap: break-word; }
+html.lim :is(figure, .schema) { margin: .4em 0 !important; max-width: none !important; }
+html.lim :is(img, video) { max-height: 66vh; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+/* Disegni: tutta l'altezza che resta sotto il titolo, con la didascalia a fianco */
+html.lim figure:has(> svg) { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(8em, 1fr); gap: 1em; align-items: center; padding: .4em; }
+html.lim figure > svg { width: 100% !important; max-width: none !important; height: calc(96vh - 76px - var(--lim-cala, 0px) - 3.6rem) !important; max-height: none !important; }
+html.lim figure:has(> svg) > :not(svg) { grid-column: 2; }
+html.lim figure.lim-largo:has(> svg) { grid-template-columns: 1fr; }
+html.lim figure.lim-largo:has(> svg) > :not(svg) { grid-column: 1; }
+html.lim figure.lim-largo > svg { height: calc(96vh - 76px - var(--lim-cala, 0px) - 6.6rem) !important; }
+html.lim figure:has(> svg):not(:has(> :not(svg))) { grid-template-columns: 1fr; }
+/* Video: grande a sinistra, titolo a fianco */
+html.lim :is(.film, .video-uda):has(> video) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(8em, 1fr); gap: .3em 1em; align-items: center; padding: .4em; }
+html.lim :is(.film, .video-uda) > video { grid-column: 1; grid-row: 1 / span 9; width: 100%; height: calc(96vh - 76px - var(--lim-cala, 0px) - 3.6rem); max-height: none; aspect-ratio: auto; }
+html.lim :is(.film, .video-uda) > :not(video) { grid-column: 2; }
+html.lim .film > :is(.opzioni, details) { display: none; }
+html.lim :is(.film, .mappa) :is(figcaption, small) { color: inherit; }
+html.lim .film figcaption { color: #fff; font-size: 1.1rem !important; }
+/* Mappe a riquadri e grafici a barre */
+html.lim figure.mappa { display: block; }
+html.lim .mappa figcaption { font-size: 1.05rem !important; color: #fff; padding: .4em .8em; }
+html.lim .mappa li { padding: .6em; }
+html.lim .graf { padding: .5em .8em; }
+html.lim .graf div { margin: 0 0 .32em; line-height: 1.25; }
+html.lim .ora { padding: 1em !important; }
+html.lim .ora :is(h2, p) { max-width: none; }
+/* Schede: affiancate nei servizi, una per schermata nelle opere */
+html.lim .cards-grid { grid-template-columns: repeat(auto-fill, minmax(13.5em, 1fr)); gap: .6em; }
+html.lim .card { padding: .5em .7em; font-size: 1rem; }
+html.lim .card-pillar { font-size: .8rem; }
+html.lim .card-need p { color: #33404f; }
+html.lim .vista { display: none; }
+html.lim .piramide > li { gap: .7em; }
+html.lim .art-gallery { display: block; }
+html.lim .art-card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1em; align-items: center; }
+html.lim .art-card > img { width: 100%; height: calc(96vh - 76px - var(--lim-cala, 0px) - 4rem); max-height: none; object-fit: contain; }
+html.lim .hero :is(figcaption, figcaption *) { font-size: .72rem !important; line-height: 1.3; }
+html.lim .hero img { max-height: 44vh; }
+html.lim .art-card :is(.collage-art-title, .collage-art-title *, .collage-look strong) { font-size: .85rem !important; }
+html.lim .hero .secondary { display: none; }
+html.lim .section-heading h2 { max-width: none; }
+/* La numerazione continua anche quando un elenco prosegue nella schermata dopo. */
+html.lim ol > li { counter-set: list-item var(--lim-n, 0) passo var(--lim-n, 0); }
+
+/* Comandi: in basso, grandi da toccare */
+html.lim .lim-barra {
+    display: flex; align-items: center; gap: 10px; position: fixed; inset: auto 0 0; z-index: 9999; height: 76px; padding: 8px 18px;
+    background: #17385a; color: #fff; font: 600 20px/1.2 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+}
+.lim-barra .lim-filo { position: absolute; left: 0; top: 0; height: 5px; background: #80cd29; }
+.lim-barra button {
+    flex: 0 0 auto; min-width: 60px; height: 56px; padding: 0 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 6px;
+    background: transparent; color: #fff; font: inherit; cursor: pointer;
+}
+.lim-barra button:hover:not(:disabled) { background: rgba(255,255,255,.16); }
+.lim-barra button:disabled { opacity: .35; cursor: default; }
+.lim-barra button:focus-visible { outline: 3px solid #80cd29; outline-offset: 2px; }
+.lim-barra [data-lim="avanti"], .lim-barra [data-lim="indietro"] { min-width: 92px; font-size: 30px; }
+.lim-barra [data-lim="avanti"] { background: #fff; color: #17385a; }
+.lim-barra [data-lim="avanti"]:hover:not(:disabled) { background: #e7f5f2; }
+.lim-barra.lim-altro [data-lim="avanti"] { transform: rotate(90deg); min-width: 56px; width: 56px; padding: 0; margin-inline: 18px; }
+.lim-barra .lim-dove { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 12px; font-weight: 400; }
+.lim-barra .lim-conta { flex: 0 0 auto; min-width: 92px; text-align: center; font-variant-numeric: tabular-nums; }
+html.lim .lim-indice:not([hidden]) { display: block; position: fixed; inset: 0 0 76px; z-index: 9998; overflow: auto; padding: 4vh 5vw; background: #fff; }
+.lim-indice ol { list-style: none; margin: 0 !important; padding: 0; columns: 2; column-gap: 3vw; }
+.lim-indice li { break-inside: avoid; }
+.lim-indice button { display: block; width: 100%; min-height: 60px; padding: .4em .6em; border: 1px solid #dde1e8; border-radius: 6px; background: #fff; color: #17385a; font: 600 .85rem/1.25 'DM Sans', system-ui, sans-serif; text-align: left; cursor: pointer; }
+.lim-indice button:hover, .lim-indice button:focus-visible { background: #eaf0f4; outline: 3px solid #17385a; }
+@media (max-width: 900px) { .lim-barra .lim-dove { visibility: hidden; } .lim-barra button { padding: 0 9px; min-width: 44px; font-size: 16px; } .lim-indice ol { columns: 1; } }
