@@ -3,7 +3,7 @@
  * anno scolastico. Identità e permessi stanno nel database (funzioni alunni_*): qui si mostra solo ciò
  * che il server restituisce per la sessione della scheda. Tutto il testo entra nel DOM come testo.
  */
-import { AreaAlunni } from './alunni-sessione.js?v=20261219dialogo';
+import { AreaAlunni } from './alunni-sessione.js?v=20261230gioco';
 
 
 const $ = id => document.getElementById(id);
@@ -332,11 +332,12 @@ function disegnaCompiti(profilo, lavori) {
     const metodo = $('aa-compiti-metodo');
     for (const passo of (Array.isArray(c.metodo) ? c.metodo : [])) metodo.append(elemento('li', passo));
     mostra('aa-compiti', true);
-    sorpresaCompiti(profilo, voci);
+    sorpresaCompiti(profilo, voci, lavori);
 }
 
 // Giochino del primo ingresso (richiesta del docente, 23/12/2026): un anagramma con una parola chiave
-// dell'anno; risolto, gli auguri e poi il piano delle vacanze. Una volta per alunno e browser, si può saltare.
+// dell'anno; risolto, gli auguri e poi il piano delle vacanze. Una volta sola per alunno, si può saltare: chi lo ha
+// già visto è ricordato nel browser e nel database (alunni_gioco_visto), quindi anche su un altro dispositivo.
 // Una parola per anno, dal nucleo della programmazione (programmi-src/moduli-*.json).
 const ANAGRAMMI = {
     1: { parola: 'OPERATORE', indizio: 'La figura professionale che studi in questo indirizzo: aiuta le persone nei servizi sociali e sanitari.' },
@@ -355,10 +356,30 @@ function mescola(lettere) {
     return a;
 }
 
-function sorpresaCompiti(profilo, voci) {
+// I compiti sono stati assegnati il 23/12/2026: chi ci ha già lavorato da allora è passato dal benvenuto.
+const COMPITI_ASSEGNATI = Date.parse('2026-12-23T00:00:00+01:00');
+let sorpresaInControllo = false;
+
+async function sorpresaCompiti(profilo, voci, lavori) {
     const chiave = `mo:compiti-vacanze-visti:${compitiVacanze.anno}:${String(profilo.classe).toLowerCase()}:${String(profilo.pseudonimo).toLowerCase()}`;
-    try { if (window.localStorage.getItem(chiave)) return; } catch { return; }
-    if (document.getElementById('aa-sorpresa')) return;
+    const chiaveDb = `compiti-vacanze-${compitiVacanze.anno}`;
+    const ricorda = () => { try { window.localStorage.setItem(chiave, new Date().toISOString()); } catch { } };
+    // Se il database non risponde resta il ricordo del browser.
+    const nelDatabase = segna => AreaAlunni.giocoVisto(chiaveDb, segna).catch(() => false);
+    if (sorpresaInControllo || document.getElementById('aa-sorpresa')) return;
+    let visto = false;
+    try { visto = Boolean(window.localStorage.getItem(chiave)); } catch { }
+    const percorsi = voci.flatMap(v => [v, ...(v.alternative || [])]).map(x => x.salvaCome || x.pagina);
+    const giaAlLavoro = lavori.some(l => l.school_year === profilo.anno_corrente && percorsi.includes(l.page_path)
+        && Date.parse(l.updated_at) >= COMPITI_ASSEGNATI);
+    if (visto || giaAlLavoro) { ricorda(); nelDatabase(true); return; }
+    sorpresaInControllo = true;
+    // Si segna già alla comparsa: chi chiude la pagina a metà non lo ritrova.
+    const giaVisto = await nelDatabase(true);
+    sorpresaInControllo = false;
+    if (!AreaAlunni.attiva() || $('aa-compiti').hidden) return;
+    ricorda();
+    if (giaVisto) return;
     const gioco = ANAGRAMMI[Number(profilo.anno_corso)];
     if (!gioco) return;
     const fermo = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -438,7 +459,6 @@ function sorpresaCompiti(profilo, voci) {
     }
 
     const chiudi = () => {
-        try { window.localStorage.setItem(chiave, new Date().toISOString()); } catch { }
         dialogo.close();
         dialogo.remove();
         $('aa-compiti').scrollIntoView({ behavior: fermo ? 'auto' : 'smooth', block: 'start' });

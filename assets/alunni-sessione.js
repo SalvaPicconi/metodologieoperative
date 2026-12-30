@@ -242,6 +242,9 @@ export const AreaAlunni = {
     },
 
     lavori: () => chiama('alunni_lavori'),
+    // Gioco di benvenuto: dice se l'alunno lo ha già visto (da qualunque dispositivo) e, se richiesto, lo segna.
+    giocoVisto: (chiave, segna = false) => chiama('alunni_gioco_visto',
+        { p_chiave: chiave, p_segna: segna }, { signal: AbortSignal.timeout(8000) }),
     casiAnimazione: (caso = null) => chiama('alunni_animazione_casi',
         { p_caso: caso }, { signal: AbortSignal.timeout(15000) }),
     lezioneAnzianita: () => chiama('uda9-lezione', { vista: 'studente' },
