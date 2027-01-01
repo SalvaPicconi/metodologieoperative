@@ -53,6 +53,16 @@ def pubblico_per_tutor(name):
     )
 
 
+# Riservate al docente anche se il nome non lo dice: niente «Questa pagina ti è stata utile?».
+SENZA_FEEDBACK = {"area_docente.html", "stroop_statistiche.html", "materiali/quinto/anzianita-societa-welfare.html"}
+FEEDBACK = '<script src="/assets/feedback-pagina.js?v=1" defer></script>\n'
+
+
+def con_feedback(name):
+    """Tutte le pagine per alunni e visitatori, compiti e verifiche compresi (titolare, 2/1/2027)."""
+    return pubblico_per_tutor(name) and name not in SENZA_FEEDBACK
+
+
 # Allegati che il tutor puo leggere. Il nome e solo il primo filtro: tutor_indice.py li include
 # soltanto se compaiono nel catalogo pubblico o sono collegati da una pagina pubblica inclusa.
 ESTENSIONI_ALLEGATI_TUTOR = {".pdf", ".docx", ".pptx", ".vtt", ".srt"}
@@ -131,6 +141,10 @@ def transform(name, raw, tutor=False):
         # «Presentazione LIM» nelle pagine di teoria elencate in materiali.json (assets/presentazione-lim.js).
         if chiusura >= 0 and name in pagine_teoria():
             text = text[:chiusura] + PRESENTAZIONE_LIM + text[chiusura:]
+        if con_feedback(name):
+            # Feedback anonimo in fondo alla pagina (assets/feedback-pagina.js), prima dell'ultimo </body>.
+            fine = text.lower().rfind("</body>")
+            text = text[:fine] + FEEDBACK + text[fine:] if fine >= 0 else text + FEEDBACK
         if tutor and pubblico_per_tutor(name):
             if name == "index.html":
                 # Niente pulsante «Installa App» né istruzioni di installazione in home.

@@ -7,6 +7,10 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ---
 
+## Gennaio 2027
+
+- **2027-01-02** · Claude · In fondo a tutte le pagine per alunni e visitatori, compiti delle vacanze e verifiche compresi, c'è «Questa pagina ti è stata utile?»: parere anonimo su che cosa va bene e che cosa no, senza e-mail. Il docente legge i pareri nell'Area docente, in «Feedback sulle pagine». Risposte e salvataggi degli alunni invariati. (commit di questa voce)
+
 ## Dicembre 2026
 
 - **2026-12-30** · Claude · Area alunni: il gioco di benvenuto compare una sola volta per codice alunno, anche cambiando dispositivo, e non compare a chi ha già iniziato un compito delle vacanze. (PR 60, commit 05c255a, run Aruba 52808540917)

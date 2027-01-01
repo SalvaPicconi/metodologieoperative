@@ -199,6 +199,15 @@ Il tasto «Presentazione LIM» lo aggiunge `scripts/package_aruba.py` a tutte le
 `assets/presentazione-lim.css` (se cambiano, si alza il `?v=` in `package_aruba.py`). Lo script nasconde e mostra i blocchi
 già in pagina, senza riscriverli: un componente nuovo della teoria si controlla anche in questa vista.
 
+### Feedback anonimi sulle pagine
+
+«Questa pagina ti è stata utile?» (richiesta del titolare, 2/1/2027) lo aggiunge `scripts/package_aruba.py` in fondo a tutte
+le pagine per alunni e visitatori, compiti e verifiche compresi; restano fuori le pagine del docente (`con_feedback`).
+Nelle fonti non c'è. `assets/feedback-pagina.js` sta in uno Shadow DOM, così i suoi campi non entrano nei salvataggi della
+pagina; se cambia, si alza il `?v=` in `package_aruba.py`. Si salvano solo pagina, giudizio, commento e giorno: **mai**
+classe, codice, sessione, ora o indirizzo di rete, e nessuna e-mail. I pareri si leggono solo dall'Area docente
+(`assets/docente-feedback.js`). Schema e ragioni: `supabase/migrations/20270102120000_feedback_pagine.sql`.
+
 ### Salvataggio delle risposte degli studenti
 
 Le risposte stanno nella tabella `progress` di Supabase, che **non si legge né si scrive direttamente**

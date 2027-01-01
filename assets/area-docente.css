@@ -951,3 +951,13 @@
 .docente-verifiche-password input { flex: 1 1 12rem; min-width: 0; max-width: 20rem; padding: .5rem .7rem; font: inherit; border: 1px solid #9eb2cb; border-radius: .4rem; }
 .docente-verifiche-password [data-aperta] { margin-inline-start: .3rem; padding: .1rem .55rem; border-radius: 999px; font-size: .85rem; background: #eef2f8; color: #475569; }
 .docente-verifiche-password [data-aperta="true"] { background: #e3f5ea; color: #1d6b3b; }
+
+/* Feedback anonimi sulle pagine (02/01/2027) */
+#docente-feedback-nuovi { color: #d6105f; font-weight: 700; }
+#docente-feedback-nuovi:not(:empty)::before { content: "· "; }
+.docente-feedback-corpo { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 0 1rem 1rem; }
+.docente-feedback-corpo ul { flex: 1 0 100%; display: grid; gap: .6rem; list-style: none; padding: 0; margin: 0; }
+.docente-feedback-corpo li { padding: .6rem .8rem; border: 1px solid var(--doc-line); border-radius: .5rem; }
+.docente-feedback-corpo li.docente-feedback-nuovo { background: #fff7fa; border-color: #f0c5d6; }
+.docente-feedback-corpo p { margin: .3rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.docente-feedback-corpo li .docente-button { margin-top: .5rem; }

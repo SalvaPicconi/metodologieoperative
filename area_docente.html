@@ -6,7 +6,7 @@
     <title>Area docente · Metodologie Operative</title>
     <meta name="description" content="Pannello di controllo per monitorare i progressi degli studenti nelle attività di Metodologie Operative.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/area-docente.css?v=20261224b">
+    <link rel="stylesheet" href="assets/area-docente.css?v=20270102">
     <link rel="stylesheet" href="assets/quadro-uda9.css?v=20261214">
 </head>
 <body>
@@ -87,6 +87,7 @@
                 <div id="docente-dashboard-content" class="hidden">
                     <div class="docente-scorciatoie" role="navigation" aria-label="Vai a">
                         <a href="#strumenti-valutare">Correggere e valutare</a>
+                        <a href="#strumenti-feedback">Feedback sulle pagine</a>
                         <a href="#strumenti-programmare">Programmare</a>
                     </div>
                     <section id="dashboard-dialoghi" class="docente-panel docente-dialoghi" aria-labelledby="dashboard-dialoghi-title" hidden>
@@ -267,6 +268,13 @@
                             <p role="status"></p>
                             <ul></ul>
                         </details>
+                        <h3 id="strumenti-feedback" tabindex="-1">Ascoltare chi usa il sito</h3>
+                        <details id="dashboard-feedback" class="docente-verifiche-password docente-feedback">
+                            <summary>Feedback sulle pagine <span id="docente-feedback-nuovi"></span></summary>
+                            <p>Pareri anonimi lasciati in fondo alle pagine. Li leggi solo tu. Elimina i commenti che contengono nomi o dati personali.</p>
+                            <p id="docente-feedback-stato" role="status"></p>
+                            <div id="docente-feedback-elenco"></div>
+                        </details>
                         <h3 id="strumenti-programmare" tabindex="-1">Programmare</h3>
                         <div class="docente-tool-list">
                             <a class="docente-tool" href="programmi.html">
@@ -335,6 +343,7 @@
     <script type="module" src="assets/docente-avvisi.js?v=20261130a"></script>
     <script type="module" src="assets/docente-verifiche-password.js?v=20261224"></script>
     <script type="module" src="assets/docente-dialoghi.js?v=20261219"></script>
+    <script type="module" src="assets/docente-feedback.js?v=20270102"></script>
     <script type="module" src="assets/percorso-quinquennale-docente.js?v=20261209b"></script>
 
     <dialog id="assessment-modal" class="docente-dialog" aria-label="Dettaglio del test">

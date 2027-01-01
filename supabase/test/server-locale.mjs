@@ -13,7 +13,8 @@ import { PGlite } from '@electric-sql/pglite';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 
 const qui = dirname(fileURLToPath(import.meta.url));
-const radice = normalize(join(qui, '..', '..'));
+// SITO=<cartella site dell'esportazione> serve le pagine come andranno online.
+const radice = normalize(process.env.SITO || join(qui, '..', '..'));
 const PORT = Number(process.env.PORT || 8421);
 
 const db = await PGlite.create({ extensions: { pgcrypto } });
@@ -39,6 +40,8 @@ await db.exec(readFileSync(join(qui, '..', 'area-alunni.sql'), 'utf8'));
 await db.exec(readFileSync(join(qui, '..', 'verifiche-correzione.sql'), 'utf8'));
 await db.exec(`insert into public.progress (class_code, student_code, page_path, data, school_year) values
   ('3sb','provaa','/materiali/terzo/verifica_sommativa_q1.html','{"vt_44":"Risposta inventata alla prima domanda.","vt_45":"Seconda risposta inventata."}',2026)`);
+
+await db.exec(readFileSync(join(qui, '..', 'migrations', '20270102120000_feedback_pagine.sql'), 'utf8'));
 
 // ---- PostgREST minimo ---------------------------------------------------------------------------
 const firme = new Map();
