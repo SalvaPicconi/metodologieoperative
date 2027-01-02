@@ -935,21 +935,144 @@
                 padding: .75rem;
             }
         }
+
+        /* ── Telefono e schermi piccoli (02/01/2027) ─────────────────────────────
+           La testata scorre via e resta in alto solo l'indice, su una riga.
+           Solo aspetto: campi, nomi e salvataggi non cambiano. */
+        .header { position: static; padding: 1.1rem 1rem; box-shadow: none; }
+        .header h1 { font-size: clamp(1.35rem, 1rem + 1.8vw, 2.1rem); line-height: 1.25; margin-bottom: .3rem; }
+        .header .subtitle { font-size: clamp(.95rem, .9rem + .3vw, 1.1rem); line-height: 1.45; margin: 0; }
+
+        nav.nav-buttons {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            margin: 0;
+            padding: .5rem 1rem;
+            gap: .5rem;
+            flex-wrap: nowrap;
+            justify-content: safe center;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+            background: #14291f;
+            box-shadow: 0 3px 8px rgba(0,0,0,.35);
+        }
+        nav.nav-buttons .nav-btn {
+            flex: 0 0 auto;
+            min-height: 2.75rem;
+            padding: .4rem .95rem;
+            border-radius: 999px;
+            background: #fff;
+            color: #17402b;
+            font: 700 .95rem/1.2 inherit;
+            font-family: inherit;
+            white-space: nowrap;
+            box-shadow: none;
+        }
+        nav.nav-buttons .nav-btn:hover { transform: none; background: #e3f0e8; }
+        nav.nav-buttons .nav-btn[aria-current] { background: #c41e3a; color: #fff; }
+        .nav-btn:focus-visible, .passo:focus-visible, .save-btn:focus-visible, .scroll-to-top:focus-visible { outline: 3px solid #ffc107; outline-offset: 2px; }
+
+        .container { margin-top: 1.25rem; }
+        .section { padding: clamp(1.1rem, 3.5vw, 3rem); overflow-wrap: break-word; }
+        .section-title { font-size: clamp(1.35rem, 1.1rem + 1.3vw, 2rem); line-height: 1.3; }
+
+        .info-box ol { margin-left: 1.5rem; }
+        .connection-box.need { flex-direction: column; gap: .35rem; }
+        .connection-box.need br { display: none; }
+        @media print { .passi { display: none !important; } }
+
+        .passi { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.5rem; }
+        .passo { min-height: 3rem; padding: .6rem 1.2rem; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+        .passo-dopo { margin-left: auto; background: #fff; color: #17402b; }
+        .passo[hidden] { display: none; }
+
+        .save-buttons { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1rem 1.1rem; border: 1px solid #5d6b63; border-radius: 12px; }
+        .save-buttons p { flex: 1 0 100%; font-weight: 700; }
+        .save-btn { min-height: 2.75rem; padding: .5rem 1.2rem; background: #1a5c3a; font: inherit; font-weight: 700; box-shadow: none; }
+        .save-btn--reset { margin-left: auto; background: #5a5a5a; }
+        .save-btn--reset:hover { background: #c41e3a; }
+
+        .save-status { bottom: 6.5rem; pointer-events: none; }
+        .site-footer a { color: #b9e3c9; }
+        .site-footer a:hover { color: #fff; }
+
+        @media screen and (max-width: 1024px) {
+            .scroll-to-top { bottom: 5.5rem; left: 1rem; width: 46px; height: 46px; }
+
+            /* La piramide resta a gradini, ma con il testo leggibile. */
+            .pyramid-level:nth-child(n) { width: calc(100% - (var(--gradino, 0) * 1.5%)); }
+            .pyramid-level:nth-child(2) { --gradino: 1; }
+            .pyramid-level:nth-child(3) { --gradino: 2; }
+            .pyramid-level:nth-child(4) { --gradino: 3; }
+            .pyramid-level:nth-child(5) { --gradino: 4; }
+            .pyramid-level:nth-child(6) { --gradino: 5; }
+            .pyramid-level:nth-child(7) { --gradino: 6; }
+            .pyramid-level:nth-child(8) { --gradino: 7; }
+
+            /* Lavoro di gruppo: ogni servizio diventa una scheda, con il nome del campo sopra la risposta. */
+            .work-table, .work-table tbody, .work-table tr, .work-table td { display: block; width: 100%; }
+            .work-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            .work-table tr { margin-bottom: 1.25rem; padding: .9rem; border: 2px solid #1a5c3a; border-radius: 10px; background: #fff; }
+            .work-table td { padding: 0 0 .8rem; border: 0; }
+            .work-table td::before { display: block; margin-bottom: .25rem; font-weight: 700; color: #1a5c3a; line-height: 1.4; }
+            .work-table td:nth-child(1)::before { content: "Servizio"; }
+            .work-table td:nth-child(2)::before { content: "Bisogno Maslow"; }
+            .work-table td:nth-child(3)::before { content: "Pilastro"; }
+            .work-table td:nth-child(4)::before { content: "Bisogno specifico"; }
+            .work-table td:nth-child(5)::before { content: "Beneficiari"; }
+            .work-table td:nth-child(6)::before { content: "Perché essenziale"; }
+            .work-table td.actions-cell { padding: 0; text-align: right; }
+            .work-table .delete-row-btn { min-width: 2.75rem; min-height: 2.75rem; margin: 0; }
+            .work-table .delete-row-btn::after { content: " Elimina servizio"; }
+        }
+
+        @media screen and (min-width: 701px) and (max-width: 1024px) {
+            .work-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+            .work-table td.actions-cell { grid-column: 1 / -1; }
+        }
+
+        @media screen and (max-width: 768px) {
+            body { line-height: 1.65; }
+            .container { padding: 0 .6rem; }
+            nav.nav-buttons { padding: .45rem .6rem; }
+            .teoria-content h3 { font-size: 1.3rem; line-height: 1.35; }
+            .teoria-content h4 { font-size: 1.12rem; line-height: 1.4; }
+            .teoria-content p, .teoria-content li { line-height: 1.65; }
+            .teoria-content ol, .teoria-content ul, .info-box ul, .guiding-questions ul { margin-left: 1.15rem; }
+            .info-box, .guiding-questions, .form-group, .card, .connection-item, .characteristic-card { padding: 1rem; }
+            .help-characteristics { grid-template-columns: 1fr; gap: 1rem; }
+            .cards-grid { gap: 1rem; }
+            .card-title { font-size: 1.2rem; margin-bottom: .5rem; }
+            .connection-box { min-height: 0; padding: .8rem; }
+            .connection-arrow { line-height: 1; font-size: 1.5rem; text-align: center; }
+            .rating-group { flex-direction: column; gap: .25rem; padding: .5rem; }
+            .rating-option { min-height: 2.75rem; }
+            .rating-option label { flex: 1; }
+            .slider-controls { flex-wrap: wrap; justify-content: center; gap: .75rem; }
+            .slider-counter { order: -1; flex: 1 0 100%; }
+            .slider-btn { padding: .7rem 1.2rem; }
+            .passo { flex: 1 1 100%; }
+            .passo-dopo { order: -1; }
+            .save-btn--reset { margin-left: 0; }
+        }
     </style>
 </head>
 <body>
     <div class="header">
         <h1>🧠 Il Welfare: dai Bisogni alle Risposte</h1>
         <div class="subtitle">Comprendere i collegamenti tra bisogni umani e servizi sociosanitari</div>
-        <div class="nav-buttons">
-            <button class="nav-btn teoria" onclick="showSection('teoria')">📘 Teoria Welfare</button>
-            <button class="nav-btn ripasso" onclick="showSection('ripasso')">📚 Ripasso Operatore</button>
-            <button class="nav-btn carte" onclick="showSection('carte')">🃏 Carte Servizio</button>
-            <button class="nav-btn collegamenti" onclick="showSection('collegamenti')">🔗 Mappa Collegamenti</button>
-            <button class="nav-btn gruppo" onclick="showSection('gruppo')">📋 Lavoro Gruppo</button>
-            <button class="nav-btn riflessione" onclick="showSection('riflessione')">📝 Riflessione</button>
-        </div>
     </div>
+
+    <nav class="nav-buttons" aria-label="Parti della pagina">
+        <button class="nav-btn teoria" onclick="showSection('teoria')">📘 Teoria Welfare</button>
+        <button class="nav-btn ripasso" onclick="showSection('ripasso')">📚 Ripasso Operatore</button>
+        <button class="nav-btn carte" onclick="showSection('carte')">🃏 Carte Servizio</button>
+        <button class="nav-btn collegamenti" onclick="showSection('collegamenti')">🔗 Mappa Collegamenti</button>
+        <button class="nav-btn gruppo" onclick="showSection('gruppo')">📋 Lavoro Gruppo</button>
+        <button class="nav-btn riflessione" onclick="showSection('riflessione')">📝 Riflessione</button>
+    </nav>
 
     <div class="container">
         <!-- SEZIONE 1: SCHEDA TEORICA WELFARE -->
@@ -960,7 +1083,7 @@
                 <h4>💡 Come salvare il tuo lavoro</h4>
                 <ul>
                     <li><strong>Salvataggio automatico:</strong> Il lavoro si salva mentre scrivi</li>
-                    <li><strong>💾 Salva HTML:</strong> Scarica una copia completa (consigliato!)</li>
+                    <li><strong>📥 HTML, in fondo alla pagina:</strong> Scarica una copia completa (consigliato!)</li>
                     <li><strong>📥 Scarica Word/PDF:</strong> A fine attività</li>
                     <li><strong>⚠️ IMPORTANTE:</strong> Scarica l'HTML prima di chiudere!</li>
                 </ul>
@@ -1230,7 +1353,7 @@
                     <li><strong>SERVIZIO</strong> (cosa offre il welfare)</li>
                     <li><strong>PILASTRO</strong> (quale area del welfare interviene)</li>
                 </ol>
-                <p style="margin-top: 1rem;">Completa gli esercizi selezionando le opzioni corrette. Clicca "Verifica" per controllare!</p>
+                <p style="margin-top: 1rem;">Completa gli esercizi selezionando le opzioni corrette. Il controllo è automatico: il risultato compare appena scegli servizio e pilastro.</p>
             </div>
 
             <div class="connections-container" id="connections-container"></div>
@@ -1290,7 +1413,7 @@
             <h2 class="section-title">📝 Scheda di Riflessione Individuale</h2>
             
             <div class="info-box success">
-                <p><strong>✅ Completa questa riflessione finale!</strong> Ricorda di salvare cliccando su "💾 Salva HTML Completo".</p>
+                <p><strong>✅ Completa questa riflessione finale!</strong> Ricorda di scaricare una copia del lavoro con «📥 HTML», in fondo alla pagina.</p>
             </div>
             
             <form class="reflection-form" id="reflection-form">
@@ -1353,19 +1476,25 @@
                 </div>
             </form>
         </div>
+
+        <div class="passi" id="passi">
+            <button type="button" class="passo" id="passo-prima"></button>
+            <button type="button" class="passo passo-dopo" id="passo-dopo"></button>
+        </div>
+
+        <div class="save-buttons">
+            <p>Scarica una copia del tuo lavoro</p>
+            <button class="save-btn" onclick="downloadCompleteHTML()" title="Scarica una copia completa della pagina">📥 HTML</button>
+            <button class="save-btn" onclick="downloadWord()" title="Scarica Word">📥 Word</button>
+            <button class="save-btn" onclick="downloadPDF()" title="Scarica PDF">📥 PDF</button>
+            <button class="save-btn save-btn--reset" onclick="resetData()" title="Cancella tutto">🔄 Cancella tutto</button>
+        </div>
     </div>
 
     <!-- Pulsanti Salvataggio -->
-    <div class="save-buttons">
-        <button class="save-btn" onclick="downloadCompleteHTML()" style="background: #1a5c3a;" title="Scarica una copia completa della pagina">📥 HTML</button>
-        <button class="save-btn" onclick="downloadWord()" title="Scarica Word">📥 Word</button>
-        <button class="save-btn" onclick="downloadPDF()" title="Scarica PDF">📥 PDF</button>
-        <button class="save-btn" onclick="resetData()" style="background: #888;" title="Cancella tutto">🔄 Reset</button>
-    </div>
-
     <div class="save-status" id="save-status">✓ Salvato</div>
 
-    <button class="scroll-to-top" id="scroll-to-top" onclick="scrollToTop()">⬆️</button>
+    <button class="scroll-to-top" id="scroll-to-top" onclick="scrollToTop()" aria-label="Torna su">⬆️</button>
 
     <script>
         // Dati delle carte servizio con pilastri e bisogni
@@ -1685,21 +1814,36 @@
                 section.classList.remove('active');
             });
             
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.style.opacity = '0.8';
-            });
-            
             const targetSection = document.getElementById(sectionId);
             if (targetSection) {
                 targetSection.classList.add('active');
             }
-            
-            const activeBtn = document.querySelector(`.nav-btn.${sectionId}`);
-            if (activeBtn) {
-                activeBtn.style.opacity = '1';
-            }
-            
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            segnaParte(sectionId);
+
+            // Si riparte dall'inizio della parte scelta, con l'indice in vista, senza risalire alla testata.
+            const inizio = document.querySelector('.header').getBoundingClientRect().bottom + window.scrollY;
+            if (window.scrollY > inizio) window.scrollTo({ top: inizio, behavior: 'auto' });
+        }
+
+        // Indice: parte aperta in evidenza e portata in vista; in fondo i pulsanti per la parte prima e dopo.
+        function segnaParte(sectionId) {
+            const bottoni = [...document.querySelectorAll('.nav-btn')];
+            const attivo = bottoni.findIndex(btn => btn.classList.contains(sectionId));
+            bottoni.forEach((btn, i) => {
+                if (i === attivo) btn.setAttribute('aria-current', 'true');
+                else btn.removeAttribute('aria-current');
+            });
+            const indice = document.querySelector('.nav-buttons');
+            const btn = bottoni[attivo];
+            if (btn) indice.scrollLeft = btn.offsetLeft - (indice.clientWidth - btn.offsetWidth) / 2;
+            [['passo-prima', bottoni[attivo - 1], '← '], ['passo-dopo', bottoni[attivo + 1], '']].forEach(([id, vicino, freccia]) => {
+                const passo = document.getElementById(id);
+                passo.hidden = !vicino;
+                if (!vicino) return;
+                passo.textContent = freccia + vicino.textContent.trim() + (freccia ? '' : ' →');
+                passo.onclick = () => vicino.click();
+            });
         }
 
         const maslowOptions = [
@@ -2152,10 +2296,7 @@
             loadData();
             attachInputListeners();
             
-            document.querySelector('.nav-btn.teoria').style.opacity = '1';
-            document.querySelectorAll('.nav-btn:not(.teoria)').forEach(btn => {
-                btn.style.opacity = '0.8';
-            });
+            segnaParte('teoria');
             
             const saved = localStorage.getItem('welfareActivity');
             if (saved) {

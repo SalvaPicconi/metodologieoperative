@@ -9,6 +9,7 @@ Formato: `- **AAAA-MM-GG** · chi · che cosa è cambiato. (commit)`
 
 ## Gennaio 2027
 
+- **2027-01-02** · Claude · «Il welfare: dai bisogni alle risposte» si legge bene su telefono, tablet e portatile piccolo: la testata scorre via e resta l'indice su una riga, i pulsanti per scaricare stanno in fondo invece che sul testo, il lavoro di gruppo è a schede, in fondo a ogni parte c'è il pulsante per la successiva. Campi e risposte salvate invariati. Correzione chiesta dal titolare prima del 7 gennaio. (commit di questa voce)
 - **2027-01-02** · Claude · In fondo a tutte le pagine per alunni e visitatori, compiti delle vacanze e verifiche compresi, c'è «Questa pagina ti è stata utile?»: parere anonimo su che cosa va bene e che cosa no, senza e-mail. Il docente legge i pareri nell'Area docente, in «Feedback sulle pagine». Risposte e salvataggi degli alunni invariati. (commit di questa voce)
 
 ## Dicembre 2026
