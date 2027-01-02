@@ -299,7 +299,9 @@ function disegnaCompiti(profilo, lavori) {
         const spiega = elemento('p', v.spiega || '', 'aa-compito-spiega');
         const stato = elemento('p', fatto ? `✔ ${statoLavoro(lavoro)}` : lavoro ? statoLavoro(lavoro) : 'Da iniziare',
             `aa-compito-stato ${fatto ? 'aa-compito-stato-fatto' : lavoro ? 'aa-compito-stato-corso' : ''}`);
-        testo.append(nome, spiega, stato);
+        testo.append(nome, spiega);
+        if (v.avviso) testo.append(elemento('p', v.avviso, 'aa-compito-avviso'));      // facoltativo, da compiti-vacanze.json
+        testo.append(stato);
         const numero = elemento('span', fatto ? '✔' : String(elenco.children.length + 1), 'aa-compito-numero');
         numero.setAttribute('aria-hidden', 'true');
         const azioni = document.createElement('div');
