@@ -196,12 +196,29 @@ function completo() {
     return false;
 }
 
-function correggi(q) {
+// Al primo errore un indizio legato alla scelta; la risposta attesa arriva dopo due scelte sbagliate diverse.
+const INDIZI = {
+    "Ognuno racconta che cosa ha provato.": "Qui ciascuno parla di sé. Quale frase descrive una decisione presa insieme?",
+    "A coppie ci si racconta un interesse.": "Così ci si conosce meglio. Ma che cosa decide il gruppo intero?",
+    "Lo specchio": "Lo specchio ripete le parole dell’altro. Qui l’operatore ripete o chiede?",
+    "Un rilancio di una proposta precedente": "Il rilancio riprende una domanda o una proposta già fatta. Qui ce n’è una prima?",
+    "Di stimolazione": "Questa funzione richiama l’attenzione del gruppo. Qui la persona che cosa racconta?",
+    "Di contatto sociale": "Questa funzione crea un legame con gli altri. Qui la persona parla degli altri o di come si sente?",
+    "Le persone che restano fino alla fine": "Chi resta fino alla fine ha per forza scelto? Cerca il dato che parla della decisione.",
+    "Le preferenze espresse in totale": "Una sola persona può esprimere tante preferenze. Che cosa devi contare?"
+};
+const sbagliate = new Map();
+
+function correggi(q, rivela = docente || consegnato) {
     const c = q.querySelector('[name]');
     if (!c.value.trim()) { c.reportValidity(); c.focus(); return; }
     const box = q.querySelector('.riscontro');
     const attesa = box.dataset.risposta;
-    box.querySelector('strong').textContent = !attesa ? 'Confronta il ragionamento' :
+    const errore = attesa && c.value !== attesa;
+    if (errore) sbagliate.set(c.name, (sbagliate.get(c.name) || new Set()).add(c.value));
+    const indizio = errore && !rivela && sbagliate.get(c.name).size < 2 ? INDIZI[c.value] : '';
+    box.querySelector('p').hidden = Boolean(indizio);
+    box.querySelector('strong').textContent = indizio ? 'Non ancora. ' + indizio : !attesa ? 'Confronta il ragionamento' :
         c.value === attesa ? 'Corretto' : 'Rivedi la scelta. Risposta attesa · ' + attesa;
     box.hidden = false;
 }

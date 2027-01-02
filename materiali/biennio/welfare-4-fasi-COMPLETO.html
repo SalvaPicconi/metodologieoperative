@@ -787,6 +787,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <option value="ASL">ASL</option>
                         <option value="Comune">Comune</option>
                     </select></p>
+                    <div class="feedback" id="feedback-ente1" role="status"></div>
                     
                     <p style="margin-top: 1rem;">2. Un anziano che ha bisogno di assistenza a casa → 
                     <select id="ente-ex2" name="ente-ex2" class="input-field" style="width: auto; display: inline-block; margin-left: 0.5rem;">
@@ -795,6 +796,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <option value="ASL">ASL</option>
                         <option value="Comune">Comune</option>
                     </select></p>
+                    <div class="feedback" id="feedback-ente2" role="status"></div>
                     
                     <p style="margin-top: 1rem;">3. Una persona che deve fare una visita specialistica → 
                     <select id="ente-ex3" name="ente-ex3" class="input-field" style="width: auto; display: inline-block; margin-left: 0.5rem;">
@@ -803,6 +805,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                         <option value="ASL">ASL</option>
                         <option value="Comune">Comune</option>
                     </select></p>
+                    <div class="feedback" id="feedback-ente3" role="status"></div>
                 </div>
 
                 <!-- NUOVO: LEGGI FONDAMENTALI -->
@@ -1793,6 +1796,38 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             }
             saveData();
         }
+
+        // ========== ENTI E LEGGI: esito e indizio ==========
+        // Solo lettura delle scelte già fatte: non cambia i campi né ciò che si salva.
+        const RISCONTRI_ENTI_LEGGI = {
+            ente1: { giusta: 'INPS', perche: 'L\'indennità di disoccupazione (NASpI) la paga l\'INPS a chi ha lavorato e perde il lavoro.',
+                ASL: 'L\'ASL si occupa della salute. Qui manca lo stipendio: chi paga la NASpI?',
+                Comune: 'Il Comune può aiutare con i servizi sociali, ma chi paga l\'indennità a chi ha perso il lavoro?' },
+            ente2: { giusta: 'Comune', perche: 'L\'assistenza domiciliare la organizza il Comune. Se servono anche cure a casa, interviene pure l\'ASL.',
+                ASL: 'L\'ASL manda a casa le cure sanitarie, per esempio l\'infermiere. Qui serve aiuto nella vita di ogni giorno: chi gestisce l\'assistenza domiciliare?',
+                INPS: 'L\'INPS paga prestazioni in denaro. Qui serve una persona che vada a casa: quale ente la manda?' },
+            ente3: { giusta: 'ASL', perche: 'I servizi specialistici li gestiscono le ASL, con l\'impegnativa del medico.',
+                INPS: 'L\'INPS si occupa di pensioni e indennità. Chi gestisce medici e visite?',
+                Comune: 'Il Comune gestisce i servizi sociali. Chi gestisce medici e visite?' },
+            legge1: { giusta: 'B', perche: 'La legge 68/1999 riserva posti di lavoro alle persone con disabilità: è il collocamento mirato.',
+                A: 'La legge 833/1978 ha istituito il Servizio sanitario nazionale. Marco cerca lavoro, non una cura.',
+                C: 'La legge 180/1978 ha chiuso i manicomi. Nella tabella cerca la legge che parla di lavoro.' }
+        };
+        function riscontroEnteLegge(chiave, scelta) {
+            const voce = RISCONTRI_ENTI_LEGGI[chiave];
+            const feedback = document.getElementById('feedback-' + chiave);
+            const giusta = scelta === voce.giusta;
+            feedback.className = 'feedback' + (scelta ? (giusta ? ' correct' : ' incorrect') : '');
+            feedback.textContent = !scelta ? '' : giusta ? '✅ Giusto. ' + voce.perche : '❌ Non ancora. ' + voce[scelta];
+        }
+        function riscontriEntiLeggi() {
+            for (let i = 1; i <= 3; i++) riscontroEnteLegge('ente' + i, document.getElementById('ente-ex' + i).value);
+            riscontroEnteLegge('legge1', document.querySelector('input[name="quiz-legge1"]:checked')?.value || '');
+        }
+        document.addEventListener('change', e => {
+            if (e.target.matches('#ente-ex1, #ente-ex2, #ente-ex3, input[name="quiz-legge1"]')) riscontriEntiLeggi();
+        });
+        window.addEventListener('mo:progress-restored', riscontriEntiLeggi);
 
         // ========== TABELLA LAVORO ==========
         function addWorkRow() {

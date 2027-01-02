@@ -242,6 +242,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     <textarea id="cp_manca_fatti" name="cp_manca_fatti"></textarea>
     <label class="campo" for="cp_manca_info">Quali informazioni mancano per poter decidere? Indica anche chi potrebbe fornirle.</label>
     <textarea id="cp_manca_info" name="cp_manca_info"></textarea>
+    <details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p><strong>Fatti riferiti:</strong> l'età, vive da sola al primo piano, il marito è morto l'anno scorso, è caduta in cortile la settimana scorsa e la vicina l'ha aiutata. <strong>Impressioni della vicina:</strong> «mi sembra che non mangi bene», «credo che si sentano poco». Il disordine è un fatto visto da lei, ma va verificato.</p><p><strong>Mancano, per esempio:</strong> che cosa vuole Teresa (lo dice lei), le condizioni di salute dopo la caduta (il medico di famiglia), i rapporti con il figlio (Teresa e il figlio), la situazione economica. La prima persona da ascoltare è Teresa.</p></details>
   </div>
 
   <div class="es">
@@ -263,6 +264,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     </div>
     <label class="campo" for="cp_cronologia">Schema cronologico: metti in fila gli eventi che conosci, con la loro data, anche approssimativa.</label>
     <textarea id="cp_cronologia" name="cp_cronologia"></textarea>
+    <details class="approfondimento"><summary>Confronta dopo aver risposto</summary><ul><li>In ogni area hai separato ciò che la segnalazione dice da ciò che va chiesto?</li><li>Sulle risorse economiche la vicina non dice niente: lì ci dev'essere una domanda, non un'ipotesi.</li><li>La vicina sta nella rete informale. Ha detto anche il suo limite: non può occuparsene tutti i giorni.</li><li>Nella cronologia ci sono almeno tre momenti: la morte del marito (l'anno scorso), le uscite più rare (da allora), la caduta (la settimana scorsa).</li></ul></details>
   </div>
 
   <div class="es">
@@ -274,6 +276,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     <textarea id="cp_ipotesi_b" name="cp_ipotesi_b"></textarea>
     <label class="campo" for="cp_scelta">Quale proposta porteresti all'unità di valutazione, e perché?</label>
     <textarea id="cp_scelta" name="cp_scelta"></textarea>
+    <details class="approfondimento"><summary>Confronta dopo aver risposto</summary><ul><li>Ogni obiettivo dice che cosa cambia per Teresa, e non soltanto che cosa fa il servizio?</li><li>Per ogni ipotesi hai scritto chi fa che cosa, da quando e quando si controlla?</li><li>Le due ipotesi rispondono alle stesse difficoltà, cioè i pasti e la casa? Solo così si possono confrontare.</li><li>La scelta è motivata con i fatti del caso, compresa la spesa che il figlio può sostenere? Teresa è stata ascoltata?</li></ul><p>Le due ipotesi possono essere entrambe valide: conta come motivi la scelta.</p></details>
   </div>
 
   <div class="es">
@@ -283,6 +286,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
     <textarea id="cp_rifiuto_proposta" name="cp_rifiuto_proposta"></textarea>
     <label class="campo" for="cp_rifiuto_verbale">Scrivi la frase da mettere a verbale su ciò che, con questa scelta, non è possibile garantire.</label>
     <textarea id="cp_rifiuto_verbale" name="cp_rifiuto_verbale" style="min-height:4rem"></textarea>
+    <details class="approfondimento"><summary>Confronta dopo aver risposto</summary><p>La nuova proposta resta dentro la scelta di Teresa, a casa sua, e usa le risorse che ci sono. <strong>Un modo di scrivere il verbale:</strong> «La signora Teresa, informata delle alternative, sceglie di restare a casa. Con gli aiuti previsti non è possibile garantire la presenza di una persona di notte e nei giorni festivi». La frase dice un limite preciso e non giudica la scelta.</p></details>
   </div>
 
   <h3>Per ripassare</h3>
@@ -303,11 +307,16 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
 
 <script>
 const TIPO = [
-  { t: "Consegna a domicilio del pasto, ogni giorno, a un anziano che non riesce più a cucinare.", a: "assistenza", why: "Risponde a un bisogno immediato sostituendosi alla persona: è necessario, ma da solo non cambia la sua situazione." },
-  { t: "Un percorso di tre mesi con un educatore per imparare a usare i mezzi pubblici, con l'obiettivo di andare da solo al centro diurno.", a: "integrazione", why: "Ha un obiettivo di autonomia, un attore con un compito, un tempo definito e un esito verificabile." },
-  { t: "Il pagamento straordinario di una bolletta della luce a una famiglia in difficoltà.", a: "assistenza", why: "È un aiuto economico immediato, utile nell'urgenza: non prevede obiettivi di cambiamento né verifiche." },
-  { t: "L'inserimento lavorativo di una persona seguita dal centro di salute mentale in una cooperativa, con un tutor e una verifica dopo sei mesi.", a: "integrazione", why: "Punta alla partecipazione attraverso il lavoro, con attori, tempi e verifica dichiarati." },
-  { t: "Un posto letto per una notte in una struttura di accoglienza per una persona senza dimora.", a: "assistenza", why: "È una risposta di pronto intervento: protegge la persona, ma non costruisce ancora un percorso." }
+  { t: "Consegna a domicilio del pasto, ogni giorno, a un anziano che non riesce più a cucinare.", a: "assistenza", why: "Risponde a un bisogno immediato sostituendosi alla persona: è necessario, ma da solo non cambia la sua situazione.",
+    no: "Il pasto arriva ogni giorno: ma l'anziano, fra tre mesi, che cosa saprà fare in più? C'è un obiettivo scritto?" },
+  { t: "Un percorso di tre mesi con un educatore per imparare a usare i mezzi pubblici, con l'obiettivo di andare da solo al centro diurno.", a: "integrazione", why: "Ha un obiettivo di autonomia, un attore con un compito, un tempo definito e un esito verificabile.",
+    no: "Conta gli elementi: c'è un tempo, un educatore e qualcosa che la persona impara a fare da sola." },
+  { t: "Il pagamento straordinario di una bolletta della luce a una famiglia in difficoltà.", a: "assistenza", why: "È un aiuto economico immediato, utile nell'urgenza: non prevede obiettivi di cambiamento né verifiche.",
+    no: "Pagata questa bolletta, che cosa cambia per la prossima? Cerca se l'intervento prevede una verifica." },
+  { t: "L'inserimento lavorativo di una persona seguita dal centro di salute mentale in una cooperativa, con un tutor e una verifica dopo sei mesi.", a: "integrazione", why: "Punta alla partecipazione attraverso il lavoro, con attori, tempi e verifica dichiarati.",
+    no: "Guarda il tutor e la verifica dopo sei mesi: servono solo a coprire un'urgenza?" },
+  { t: "Un posto letto per una notte in una struttura di accoglienza per una persona senza dimora.", a: "assistenza", why: "È una risposta di pronto intervento: protegge la persona, ma non costruisce ancora un percorso.",
+    no: "Dura una notte. Che cosa è previsto per il giorno dopo?" }
 ];
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 document.getElementById('cp-tipo-voci').innerHTML = TIPO.map((v,i)=>`<div class="voce"><p>${i+1}. ${esc(v.t)}</p><select id="cp_tipo_${i+1}" name="cp_tipo_${i+1}" data-i="${i}" aria-label="Intervento ${i+1}"><option value="">— scegli —</option><option value="assistenza">Risposta assistenziale</option><option value="integrazione">Progetto di integrazione</option></select><div class="riscontro" id="cp_r_${i}" role="status"></div></div>`).join('');
@@ -316,7 +325,7 @@ function valuta(sel){
   if(sel.value===''){r.className='riscontro';r.textContent='';return;}
   const giusto=sel.value===TIPO[i].a;
   r.className='riscontro '+(giusto?'ok':'ko');
-  r.textContent=(giusto?'✅ Giusto. ':'❌ Non ancora. ')+(giusto?TIPO[i].why:'Chiediti se l\'intervento ha obiettivi di cambiamento, tempi e verifiche, o se risponde solo al bisogno di oggi.');
+  r.textContent=(giusto?'✅ Giusto. ':'❌ Non ancora. ')+(giusto?TIPO[i].why:TIPO[i].no);
 }
 document.addEventListener('change',e=>{ if(e.target.matches('select[id^="cp_tipo_"]')) valuta(e.target); });
 window.addEventListener('mo:progress-restored',e=>{
@@ -353,5 +362,6 @@ window.MO_IDENTITY_CONFIG = {
 <script src="../../assets/correzione-in-pagina.js?v=20261219dialogo"></script>
 <script type="module" src="../../assets/progress.js?v=20261223codici"></script>
 <script type="module" src="../../assets/progress-global.js?v=20261223codici"></script>
+<script src="../../assets/confronto-dopo.js?v=20261229" defer></script>
 </body>
 </html>

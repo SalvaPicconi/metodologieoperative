@@ -470,6 +470,18 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             { id: 5, person: '🧓 Anziano solo', help: '🤝 Assistenza a casa', emoji: '🧓', correct: '🤝' }
         ];
 
+        // Chi è malato può andare sia dal medico di famiglia sia in ospedale: le due scelte valgono entrambe.
+        const SCAMBIABILI = [1, 3];
+        const abbinamentoGiusto = (persona, aiuto) => persona === aiuto
+            || (SCAMBIABILI.includes(persona) && SCAMBIABILI.includes(aiuto));
+        const INDIZI = {
+            1: 'Questa signora non sta bene. Chi cura le persone malate?',
+            2: 'È un bambino piccolo. Dove va mentre i genitori lavorano?',
+            3: 'Questa persona sta male. Chi la può curare?',
+            4: 'A questa famiglia mancano i soldi. Quale aiuto serve per primo?',
+            5: 'Questo signore vive da solo. Quale aiuto va a casa sua?'
+        };
+
         let selectedPerson = null;
         let completedMatches = new Set();
         let correctMatches = 0;
@@ -576,8 +588,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 return;
             }
 
-            if (selectedPerson === id) {
-                const personEl = document.querySelector(`[data-type="person"][data-id="${id}"]`);
+            if (abbinamentoGiusto(selectedPerson, id)) {
+                const personEl = document.querySelector(`[data-type="person"][data-id="${selectedPerson}"]`);
                 if (personEl) {
                     personEl.classList.add('correct');
                     personEl.classList.remove('selected');
@@ -586,10 +598,12 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 element.classList.add('correct');
                 element.style.pointerEvents = 'none';
 
-                completedMatches.add(id);
+                completedMatches.add(selectedPerson);
                 correctMatches = completedMatches.size;
 
-                showFeedback('✅ BRAVO! Abbinamento corretto! 🎉', 'correct');
+                showFeedback(SCAMBIABILI.includes(id)
+                    ? '✅ Giusto! Il primo da chiamare è il medico di famiglia. In ospedale si va se è grave.'
+                    : '✅ BRAVO! Abbinamento corretto! 🎉', 'correct');
 
                 if (completedMatches.size === matchingPairs.length) {
                     setTimeout(() => {
@@ -601,7 +615,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     }, 300);
                 }
             } else {
-                showFeedback('❌ Ops! Riprova! 💪', 'try-again');
+                showFeedback('🤔 Non ancora. ' + INDIZI[selectedPerson], 'try-again');
             }
 
             selectedPerson = null;
@@ -617,11 +631,6 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
             feedback.className = `feedback ${type}`;
             feedback.style.display = 'block';
 
-            if (type === 'try-again') {
-                setTimeout(() => {
-                    feedback.style.display = 'none';
-                }, 2000);
-            }
         }
 
         function renderRating(value) {

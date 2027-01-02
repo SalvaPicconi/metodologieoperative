@@ -2140,6 +2140,8 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                 const c = u.dq.querySelector('input[type="radio"]:checked');
                 return c ? c.value : '';
             }
+            // L'etichetta può contenere il pallino oppure stargli accanto, come nella micro-tappa 3.1.
+            const etichetta = radio => radio.closest('label') || radio.labels?.[0];
             function pulisciDomanda(dq) {
                 dq.classList.remove('ok', 'ko', 'mancante');
                 dq.querySelectorAll('.giusta, .sbagliata, .corretta').forEach(n => n.classList.remove('giusta', 'sbagliata', 'corretta'));
@@ -2211,7 +2213,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     const r = righe[0];
                     dq.classList.add(r.ok ? 'ok' : 'ko');
                     const scelto = dq.querySelector('input[type="radio"]:checked');
-                    const lab = scelto && scelto.closest('label');
+                    const lab = scelto && etichetta(scelto);
                     if (lab) lab.classList.add(r.ok ? 'giusta' : 'sbagliata');
                     const fbScelta = scelto && scelto.dataset.fb ? scelto.dataset.fb : '';
                     if (r.ok) {
@@ -2219,7 +2221,7 @@ aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
                     } else {
                         if (rivela) {
                             const giusta = Array.from(dq.querySelectorAll('input[type="radio"]')).find(i => i.value === dq.dataset.giusta);
-                            if (giusta) giusta.closest('label').classList.add('corretta');
+                            if (giusta) etichetta(giusta)?.classList.add('corretta');
                         }
                         const testo = fbScelta ? '🤔 ' + fbScelta : '❌ Non ancora.';
                         scrivi(es, testo, rivela ? 'Ecco perché: ' + spiega : suggerimento);

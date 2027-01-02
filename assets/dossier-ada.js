@@ -1,4 +1,4 @@
-import { aggiungiTutor } from './dossier-ada-tutor.js?v=20261213chat2';
+import { aggiungiTutor } from './dossier-ada-tutor.js?v=20270102';
 import { Progress } from './progress.js?v=20261223codici';
 import { consegnaProgressi } from './progress-global.js?v=20261223codici';
 

@@ -4,57 +4,27 @@ const aiuti = {
     ada_mappa: {
         consegna: 'Rileggi la scheda e trova il bisogno a cui dare priorità e la preferenza di Ada. Scrivi quale risultato vorresti osservare. Spiega poi chi contribuisce, quale regola della Carta dei servizi entra in gioco e come si può verificare il risultato.',
         esempio: 'In un altro caso, Marco fatica ad aprire una bottiglia e preferisce provare da sé. «Dargli un apribottiglie» indica un aiuto. «Marco apre la bottiglia con l’apribottiglie» descrive un risultato osservabile. Nel dossier, prova a distinguere nello stesso modo il sostegno e l’obiettivo.',
-        verifica: 'Rileggi la mappa. Puoi sottolineare un bisogno, una preferenza e un risultato osservabile collegato al bisogno? Controlla poi ruoli, regola e verifica.',
-        riscontri: {
-            evidenza: 'Riesci a distinguere il bisogno che emerge dai fatti dalla preferenza espressa dalla persona? Cerca un elemento della scheda per ciascuno.',
-            obiettivo: 'Rileggi l’obiettivo che hai scritto. Quale azione concreta vedresti fare se l’aiuto funzionasse? Prova a descriverla con un verbo.',
-            ruoli: 'Accanto a ogni persona coinvolta, scrivi quale contributo può dare. Quale regola della Carta dei servizi orienta queste scelte?',
-            verifica: 'Quando rileggi la mappa, controlla la verifica dell’esito: chi osserva, quando e che cosa cerca?'
-        }
+        verifica: 'Rileggi la mappa. Puoi sottolineare un bisogno, una preferenza e un risultato osservabile collegato al bisogno? Controlla poi ruoli, regola e verifica.'
     },
     ada_autonomia: {
         consegna: 'Esamina separatamente vestirsi e andare a colazione. Per ciascuna attività scrivi ciò che accade, quale parte Ada riesce a fare e in quale punto chiede o usa un aiuto. Spiega che cosa le lasci continuare a fare da sé.',
         esempio: 'In un altro caso, Nora versa da sola l’acqua nel bicchiere ma chiede aiuto per aprire il tappo. Aprire il tappo le consente di continuare a versare da sé. Usa la stessa distinzione tra azione autonoma e aiuto mirato nelle due attività del dossier.',
-        verifica: 'Per ciascuna delle due attività, riesci a trovare nella tua risposta un fatto, una capacità e un aiuto? Spiega quale capacità il sostegno permette di conservare.',
-        riscontri: {
-            evidenza: 'Individua nel testo una frase per ciascuna attività. Per quale delle due ti serve ancora un fatto osservabile tratto dalla scheda?',
-            distinzione: 'Nelle attività che hai descritto, indica il punto preciso in cui termina ciò che la persona fa da sé e comincia l’aiuto.',
-            sostegno: 'Rileggi il sostegno proposto. Quale parte dell’attività può ancora svolgere la persona? Aggiungi questa spiegazione.',
-            verifica: 'Confronta i due sostegni. Come ti accorgeresti se in una delle attività stai offrendo più aiuto del necessario?'
-        }
+        verifica: 'Per ciascuna delle due attività, riesci a trovare nella tua risposta un fatto, una capacità e un aiuto? Spiega quale capacità il sostegno permette di conservare.'
     },
     ada_ambiente: {
         consegna: 'Segna in ordine i punti del tragitto. Collega l’ostacolo al momento in cui Ada usa l’ausilio. Proponi al referente un cambiamento concreto e spiega come favorirebbe il passaggio in sicurezza e l’autonomia.',
         esempio: 'In un altro caso, un cavo attraversa il percorso verso il tavolo del laboratorio. Una persona che usa il bastone rallenta proprio lì. Uno studente segnala il punto e propone al referente di spostare il cavo lungo la parete. Individua nel dossier lo stesso legame tra luogo, difficoltà e modifica.',
-        verifica: 'Nella tua risposta riesci a seguire il tragitto e localizzare l’ostacolo? Controlla che la modifica riguardi proprio il punto in cui l’ausilio e lo spazio rendono difficile il passaggio.',
-        riscontri: {
-            tragitto: 'Rileggi il tragitto come se dovessi seguirlo. In quale punto preciso chi legge dovrebbe fermarsi per osservare l’ostacolo?',
-            ausilio: 'Metti in relazione lo spazio e l’ausilio. Quale manovra diventa difficile in quel punto e per quale motivo?',
-            modifica: 'Controlla la modifica che proponi. Quale problema concreto risolve e che cosa renderebbe più autonomo o sicuro il passaggio?',
-            verifica: 'Pensa a una breve prova con il referente. Che cosa osservereste per capire se la modifica facilita davvero il passaggio?'
-        }
+        verifica: 'Nella tua risposta riesci a seguire il tragitto e localizzare l’ostacolo? Controlla che la modifica riguardi proprio il punto in cui l’ausilio e lo spazio rendono difficile il passaggio.'
     },
     ada_procedura: {
         consegna: 'Rileggi il promemoria e metti in ordine i passaggi. Nell’imprevisto, scrivi che cosa diresti ad Ada, che cosa comunicheresti al referente e che cosa puoi fare come studente sotto supervisione.',
         esempio: 'In un altro caso, una persona preferisce rimandare un’attività di gruppo perché il locale è rumoroso. Lo studente ascolta, riferisce la scelta e il motivo al referente e può proporre un orario più tranquillo. Il referente porta la proposta all’équipe. Nel dossier, controlla chi svolge ciascun passaggio.',
-        verifica: 'Nella tua risposta riesci a riconoscere tre momenti distinti? Ascolti la persona, descrivi il fatto e lo riferisci al referente. Controlla chi prende la decisione successiva.',
-        riscontri: {
-            scelta: 'Rileggi la frase che diresti alla persona. Come puoi mostrare di aver ascoltato la sua preferenza prima di avanzare una proposta?',
-            segnalazione: 'Prova a individuare la frase da riferire al referente. Si capisce che cosa è successo, che cosa chiede la persona e a chi lo comunichi?',
-            ruoli: 'Accanto a ogni azione che hai scritto, indica chi può svolgerla. Dove serve la supervisione e chi concorda la decisione con la persona?',
-            procedura: 'Rileggi l’ordine dei passaggi. Quale passaggio cambieresti di fronte all’imprevisto e perché?'
-        }
+        verifica: 'Nella tua risposta riesci a riconoscere tre momenti distinti? Ascolti la persona, descrivi il fatto e lo riferisci al referente. Controlla chi prende la decisione successiva.'
     },
     ada_relazione: {
         consegna: 'Scrivi prima i fatti del caso e poi la tua proposta. Indica che cosa hai rivisto dopo l’imprevisto o il confronto e perché. Concludi indicando chi controllerà il risultato, quando e che cosa osserverà.',
         esempio: 'In un altro caso, dopo il confronto un gruppo sposta un’attività in una stanza più tranquilla. Chi scrive spiega quale osservazione ha motivato il cambio e propone che alla prossima attività il referente verifichi se la persona riesce a partecipare dall’inizio. Nel dossier, collega allo stesso modo riscontro, revisione e verifica.',
-        verifica: 'Sottolinea nella relazione un fatto, la proposta finale e il motivo per cui l’hai rivista. Chiudi indicando chi osserva, quando e con quale evidenza.',
-        riscontri: {
-            fatti: 'Prova a separare in due frasi ciò che risulta dal caso e ciò che tu proponi. Quale osservazione sostiene la tua scelta?',
-            revisione: 'Cerca il punto in cui spieghi che cosa hai cambiato. Quale contributo o imprevisto ti ha fatto rivedere la scelta?',
-            evidenza: 'Rileggi come pensi di verificare il risultato. Che cosa si deve poter vedere o registrare per dire che la proposta funziona?',
-            verifica: 'Controlla l’ultima parte della relazione. Hai detto chi compie la verifica, in quale momento e come raccoglie l’evidenza?'
-        }
+        verifica: 'Sottolinea nella relazione un fatto, la proposta finale e il motivo per cui l’hai rivista. Chiudi indicando chi osserva, quando e con quale evidenza.'
     }
 };
 
@@ -67,38 +37,93 @@ const concetti = [
     [/\b(bisogn\w*|preferen\w*)\b/i, 'Il bisogno è la difficoltà a cui vuoi dare risposta. La preferenza è ciò che la persona dice di volere. Cerca nella scheda un elemento che ti aiuti a distinguere i due.']
 ];
 
-const controlli = {
+/* «Rivedi il mio tentativo»: legge la risposta qui nel browser, senza inviarla a nessuno.
+   Cerca gli elementi chiesti dalla consegna, riporta la frase in cui li trova e dà un indizio sul primo che manca.
+   Riconosce le parole, non giudica se la risposta è giusta: lo dice anche all'alunno. */
+const elementi = {
     ada_mappa: [
-        [/\b(bisogn\w*|preferen\w*|fatto)\b/i, 'evidenza'],
-        [/\b(obiettiv\w*|risultat\w*)\b/i, 'obiettivo'],
-        [/\b(chi|ruol\w*|famigli\w*|regol\w*)\b/i, 'ruoli'],
-        [/\b(verific\w*|esito)\b/i, 'verifica']
+        ['il bisogno', /bisogn|difficolt|fatica|ha problemi|non riesce|le serve|ha necessita/, 'Quale difficoltà di Ada metti al primo posto? Cercala nei fatti della scheda di osservazione.'],
+        ['la preferenza di Ada', /prefer|vuole|vorrebbe|le piace|desider|sceglie|scelta|da sola/, 'Che cosa dice di volere Ada? La scheda riporta le sue parole per tutte e due le attività.'],
+        ['un obiettivo', /obiettiv|risultat|riesca|riusci|in modo che|affinche|\bentro |deve arrivare a/, 'Che cosa vedresti fare ad Ada se l’aiuto funzionasse? Scrivilo con un verbo, non con il nome dell’aiuto.'],
+        ['le persone coinvolte', /equipe|figlia|famigli|operator|referent|infermier|fisioterapist/, 'Chi contribuisce, oltre ad Ada? Accanto a ogni persona scrivi che cosa fa.'],
+        ['una regola della Carta dei servizi', /carta dei servizi|carta |regol|annot|raccogli\w* la preferenza/, 'Rileggi l’estratto della Carta dei servizi: quale regola riguarda la tua proposta?'],
+        ['la verifica', /verific|controll|osserv|dopo (una|due|tre|un) |settiman/, 'Come ti accorgi che l’obiettivo è raggiunto? Indica chi osserva, quando e che cosa guarda.']
     ],
     ada_autonomia: [
-        [/\b(vestir\w*|colazione|fatt\w*)\b/i, 'evidenza'],
-        [/\b(capacit\w*|autonom\w*)\b/i, 'distinzione'],
-        [/\b(aiut\w*|sostegn\w*)\b/i, 'sostegno'],
-        [/\b(verific\w*|confront\w*)\b/i, 'verifica']
+        ['il vestirsi', /vest|golfin|botton|maglion/, 'Manca la prima attività. Che cosa succede quando Ada si veste?'],
+        ['la colazione', /colazion|deambulat|sala|tragitt|sedia/, 'Manca la seconda attività. Che cosa succede quando Ada va a colazione?'],
+        ['che cosa fa da sola', /da sol|da se|riesce|sa fare|autonom|capac|sceglie|cammina|indossa/, 'Quale parte dell’attività Ada svolge senza aiuto? Nella scheda c’è un fatto preciso.'],
+        ['l’aiuto che chiede o usa', /aiut|chied|chiama|deambulat|serve/, 'In quale punto Ada si ferma e chiede qualcosa? Scrivi che cosa chiede, o quale ausilio usa.'],
+        ['il sostegno che proponi', /propo|sosteg|potre|si puo|lascia|permett|cosi |botton\w* (piu )?grand/, 'Che cosa proponi tu? Scegli un sostegno che lasci ad Ada una parte da fare, e di’ quale.']
     ],
     ada_ambiente: [
-        [/\b(tragitt\w*|ostacol\w*|percorso)\b/i, 'tragitto'],
-        [/\b(ausil\w*|deambulator\w*|manovr\w*)\b/i, 'ausilio'],
-        [/\b(modific\w*|sicurezz\w*)\b/i, 'modifica'],
-        [/\b(verific\w*|prov\w*)\b/i, 'verifica']
+        ['il tragitto', /camera|corridoi|sala|percors|tragitt/, 'Scrivi i punti del tragitto in ordine, dalla partenza all’arrivo.'],
+        ['l’ostacolo e il suo posto', /sedia|ostacol|ingomb|restring|stretto/, 'Che cosa ferma Ada, e in quale punto preciso? Rileggi la parte «Andare a colazione».'],
+        ['l’uso del deambulatore', /deambulat|ausil/, 'Collega l’ostacolo all’ausilio: quale movimento diventa difficile, e perché?'],
+        ['la modifica', /spost|togli|liber|modific|propo|allarg|sistem|mett/, 'Che cosa cambieresti in quel punto? Scrivi un’azione precisa da proporre al referente.'],
+        ['il motivo della scelta', /perche|cosi |sicur|autonom|in modo|cad|permett/, 'Perché la modifica serve? Spiega l’effetto sulla sicurezza e su ciò che Ada fa da sola.'],
+        ['il referente', /referent|segnal|rifer|supervis|tutor/, 'Da studente la modifica si propone, non si decide. A chi la riferisci?']
     ],
     ada_procedura: [
-        [/\b(scelt\w*|preferen\w*|diresti)\b/i, 'scelta'],
-        [/\b(segnal\w*|rifer\w*)\b/i, 'segnalazione'],
-        [/\b(ruol\w*|supervision\w*|referent\w*)\b/i, 'ruoli'],
-        [/\b(passagg\w*|procedur\w*|imprevist\w*)\b/i, 'procedura']
+        ['le parole che diresti ad Ada', /[«"“]|\bdirei\b|\bdico\b|le dir|chieder|risponder/, 'Scrivi la frase che diresti ad Ada, come in un dialogo.'],
+        ['la sua scelta', /scelt|prefer|aspett|rispett|ascolt|vuole/, 'Che cosa chiede Ada il giorno dell’imprevisto? Mostra che ne tieni conto.'],
+        ['il fatto da riferire', /corridoi|gente|affoll|confusion|fatto/, 'Che cosa è successo, e quale motivo dà Ada? Riferisci il fatto senza interpretarlo.'],
+        ['a chi lo riferisci', /referent|tutor|supervis/, 'Nel promemoria c’è una persona che riceve la segnalazione: chi è?'],
+        ['i passaggi dopo la segnalazione', /equipe|concord|poi|infine|dopo/, 'Chi porta la proposta avanti, e con chi si prende la decisione? Il promemoria lo dice in ordine.'],
+        ['che cosa puoi fare tu', /student|tirocin|mio ruolo|posso|propo|sotto supervis/, 'Che cosa puoi fare da studente, e che cosa spetta ad altri? Rileggi «Il tuo ruolo di studente».']
     ],
     ada_relazione: [
-        [/\b(fatt\w*|propost\w*)\b/i, 'fatti'],
-        [/\b(revision\w*|cambiat\w*|contribut\w*)\b/i, 'revisione'],
-        [/\b(evidenz\w*|indicator\w*|risultat\w*)\b/i, 'evidenza'],
-        [/\b(verific\w*|quando)\b/i, 'verifica']
+        ['i fatti del caso', /golfin|botton|sedia|deambulat|corridoi|colazion|vest/, 'Parti da un fatto della scheda: che cosa fa Ada e dove si ferma?'],
+        ['la proposta', /propo|potre|suggeri|intervent|sosteg/, 'Qual è la tua proposta finale? Tienila separata dai fatti.'],
+        ['il motivo', /perche|motiv|dato che|poiche|siccome|cosi /, 'Spiega perché la proposta risponde a quel fatto e alla preferenza di Ada.'],
+        ['che cosa hai cambiato', /cambi|rivist|rived|modific|aggiorn|invece|prima .* (ora|poi|adesso)/, 'Dopo l’imprevisto o il confronto, che cosa hai cambiato? Scrivi com’era prima e com’è adesso.'],
+        ['chi controlla il risultato', /(operator|referent|equipe|figlia|\bada\b|infermier|tutor)[^.]*(verific|controll|osserv|guard|annot)|(verific|controll|osserv|annot)[^.]*(operator|referent|equipe|figlia|infermier|tutor)/, 'Chi controllerà il risultato? Nomina la persona o la figura.'],
+        ['quando', /dopo (una|due|tre|un|qualche|alcun)|settiman|giorn[oi]|mese|\bentro\b|domani|ogni /, 'Quando si fa il controllo? Indica un momento preciso.']
     ]
 };
+
+// Espressioni da ricontrollare: la domanda rimanda ai documenti del caso, senza dare la soluzione.
+const attenzioni = {
+    ada_autonomia: [[/(la|le) (vest|infil|abbotton)\w*|al posto (di ada|suo)|faccio (tutto )?io/, 'Hai scritto «{frase}». Quale parte resta da fare ad Ada? Che cosa dice di preferire?']],
+    ada_ambiente: [[/carrozzin|sedia a rotelle|bastone/, 'Hai scritto «{frase}». Controlla nella scheda quale ausilio usa Ada.']],
+    ada_procedura: [[/(?<!non )(?<!non la )(?<!senza )(decido|obblig\w*|costring\w*|la convinc\w*|insist\w*)/, 'Hai scritto «{frase}». Nel promemoria, chi concorda la decisione? E che cosa puoi fare tu da studente?']]
+};
+
+const semplifica = testo => testo.toLowerCase().replace(/’/g, "'").normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+// La frase dell'alunno che contiene l'elemento, accorciata attorno alla parola trovata.
+function fraseCon(testo, pattern) {
+    for (const frase of testo.split(/(?<=[.!?;])\s+|\n+/)) {
+        const trovato = pattern.exec(semplifica(frase));
+        if (!trovato) continue;
+        const parole = frase.trim().split(/\s+/);
+        if (parole.length <= 14) return parole.join(' ');
+        const inizio = semplifica(frase.trim()).slice(0, trovato.index).split(/\s+/).length - 1;
+        const da = Math.max(0, Math.min(inizio - 4, parole.length - 12));
+        return (da ? '… ' : '') + parole.slice(da, da + 12).join(' ') + (da + 12 < parole.length ? ' …' : '');
+    }
+    return '';
+}
+
+export function rivedi(nome, risposta) {
+    const testo = risposta.normalize('NFC').trim();
+    if (!testo) return ['Scrivi una o due frasi nella casella della risposta. Poi chiedimi di rivederle.'];
+    const esito = elementi[nome].map(([cosa, pattern, indizio]) => ({ cosa, indizio, frase: fraseCon(testo, pattern) }));
+    const presenti = esito.filter(e => e.frase);
+    const mancanti = esito.filter(e => !e.frase);
+    const righe = [];
+    if (presenti.length) righe.push('Nella tua risposta ho trovato:', ...presenti.map(e => `• ${e.cosa}: «${e.frase}»`));
+    for (const [pattern, domanda] of attenzioni[nome] || []) {
+        const frase = fraseCon(testo, pattern);
+        if (frase) righe.push('Da ricontrollare. ' + domanda.replace('{frase}', () => frase));
+    }
+    if (mancanti.length) {
+        righe.push((presenti.length ? 'Non trovo ancora: ' : 'Nella tua risposta non trovo ancora: ') + mancanti.map(e => e.cosa).join(', ') + '.');
+        righe.push('Comincia da qui. ' + mancanti[0].indizio);
+    } else righe.push('Ho trovato tutte le parti della consegna. Ultimo controllo. ' + aiuti[nome].verifica);
+    righe.push('Riconosco le parole, non do un giudizio: se hai detto la stessa cosa in un altro modo, va bene. Rileggi con la rubrica.');
+    return righe;
+}
 
 const chat = [];
 let inAttesa = false;
@@ -170,13 +195,7 @@ export function aggiungiTutor(campo) {
             aggiungiMessaggio('Tu', domanda);
             if (input.value.trim() === domanda) input.value = '';
             const chiedeRevisione = /\b(rived\w*|controll\w*|corregg\w*|tentativ\w*|va bene|riscontro)\b/i.test(domanda);
-            const controllo = chiedeRevisione && controlli[campo.name].find(([pattern]) => pattern.test(domanda))?.[1];
-            let risposta = guida(domanda, scheda);
-            if (chiedeRevisione) {
-                risposta = campo.value.trim()
-                    ? (scheda.riscontri[controllo] || scheda.verifica)
-                    : 'Scrivi una o due frasi nella casella della risposta. Poi chiedimi di rivederle.';
-            }
+            const risposta = chiedeRevisione ? rivedi(campo.name, campo.value).join('\n') : guida(domanda, scheda);
             aggiungiMessaggio('Tutor', risposta);
         } catch (errore) {
             if (errore.hint === 'limite') {
