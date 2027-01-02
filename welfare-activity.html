@@ -978,6 +978,8 @@
         .section { padding: clamp(1.1rem, 3.5vw, 3rem); overflow-wrap: break-word; }
         .section-title { font-size: clamp(1.35rem, 1.1rem + 1.3vw, 2rem); line-height: 1.3; }
 
+        .posto-commento { height: 0; margin: 0; overflow: hidden; font-weight: 700; color: #1a5c3a; }
+        .posto-commento:has(+ .mo-corr-box) { height: auto; margin-top: 1rem; }
         .info-box ol { margin-left: 1.5rem; }
         .connection-box.need { flex-direction: column; gap: .35rem; }
         .connection-box.need br { display: none; }
@@ -1060,6 +1062,16 @@
     </style>
 </head>
 <body>
+<!-- valutazione:inizio · generato da scripts/valutazione.py dal catalogo dei pesi: non modificare a mano -->
+<aside class="valutazione-avviso" data-peso="1" data-competenza="C1" aria-label="Come viene valutata questa attività"><p class="valutazione-tit">📋 Questa attività viene valutata</p><p>Il voto di questa attività entra, insieme alle attività di laboratorio e alle verifiche, in una <strong>media ponderata</strong>: serve ad assegnare il livello della <strong>competenza C1</strong> e la valutazione finale. Le attività più impegnative pesano di più: questa è <strong>un’attività semplice (peso 1 su 3)</strong>.</p><p class="valutazione-nota">La media è una proposta: il voto finale lo decide il docente, guardando tutto il tuo percorso.</p></aside>
+<style>
+aside.valutazione-avviso{box-sizing:border-box;max-width:min(900px,calc(100% - 1.5rem));margin:1rem auto;padding:.8rem 1.1rem;border-radius:12px;background:#f4f7fb;border:1px solid #d5deea;border-left:6px solid #17385a;color:#1e293b;font-size:1rem;line-height:1.5;text-align:left}
+aside.valutazione-avviso p{margin:.35rem 0}
+aside.valutazione-avviso .valutazione-tit{margin-top:0;font-weight:700;color:#17385a;font-size:1.05rem}
+aside.valutazione-avviso .valutazione-nota{font-size:.92rem;color:#475569}
+@media print{aside.valutazione-avviso{break-inside:avoid}}
+</style>
+<!-- valutazione:fine -->
     <div class="header">
         <h1>🧠 Il Welfare: dai Bisogni alle Risposte</h1>
         <div class="subtitle">Comprendere i collegamenti tra bisogni umani e servizi sociosanitari</div>
@@ -1394,6 +1406,7 @@
             <div style="text-align: center; margin-top: 1rem; color: #1a5c3a; font-weight: bold; font-size: 1.1rem;">
                 <span id="service-counter">Servizi analizzati: 0</span>
             </div>
+            <div id="posti-commento"></div>
 
             <div class="guiding-questions">
                 <h4>🔍 Domande-guida per il ragionamento logico:</h4>
@@ -1701,6 +1714,7 @@
                 const item = document.createElement('div');
                 item.className = 'connection-item';
                 item.id = `connection-${index}`;
+                item.dataset.blocco = `collegamento${index + 1}`;
                 
                 item.innerHTML = `
                     <h3 style="color: #1a5c3a; margin-bottom: 1.5rem;">Esercizio ${index + 1}</h3>
@@ -1752,7 +1766,6 @@
                     feedback.className = 'feedback correct';
                     feedback.textContent = '✅ Perfetto! Hai fatto il collegamento corretto tra bisogno, servizio e pilastro!';
                     item.classList.add('completed');
-                    saveData();
                 } else {
                     feedback.className = 'feedback incorrect';
                     let message = '❌ Non è corretto. ';
@@ -1761,7 +1774,12 @@
                     feedback.textContent = message;
                     item.classList.remove('completed');
                 }
+            } else {
+                feedback.className = 'feedback';
+                feedback.textContent = '';
+                item.classList.remove('completed');
             }
+            saveData();
         }
 
         // Gestione vista carte
@@ -2019,9 +2037,146 @@
                 helpfulAspect: document.getElementById('helpful-aspect')?.value || ''
             };
 
+            datiWelfare = data;
+            aggiornaPostiCommento(data.workTable);
+            if (soloLettura) return;
             localStorage.setItem('welfareActivity', JSON.stringify(data));
             showSaveStatus();
         }
+
+        // ---- Salvataggio online e correzione (2/1/2027) ----
+        // Mappa e lavoro di gruppo viaggiano con le altre risposte: «_welfare» serve a ricostruire la pagina,
+        // «blocco» è la versione leggibile che il docente commenta (assets/verifiche-correzione.json).
+        let datiWelfare = null;
+        let soloLettura = new URLSearchParams(location.search).get('docente') === '1';
+        const CHIAVE_DI_CHI = 'welfareActivity:di';
+        const pieno = v => typeof v === 'string' && v.trim() !== '';
+        const rigaPiena = r => Object.values(r || {}).some(pieno);
+        // Il database può restituire le chiavi in un altro ordine: si confronta il contenuto, senza le righe vuote.
+        const impronta = righe => JSON.stringify((righe || []).map((r, i) => [i, Object.entries(r || {}).filter(([, v]) => pieno(v)).sort()]).filter(x => x[1].length));
+        const haMappa = d => (d?.connections || []).some(rigaPiena);
+        const haGruppo = d => (d?.workTable || []).some(rigaPiena);
+
+        function aggiornaPostiCommento(righe) {
+            const zona = document.getElementById('posti-commento');
+            if (!zona) return;
+            righe.forEach((riga, i) => {
+                let posto = zona.querySelector(`[data-blocco="servizio${i + 1}"]`);
+                if (!posto) {
+                    posto = document.createElement('p');
+                    posto.className = 'posto-commento';
+                    posto.dataset.blocco = `servizio${i + 1}`;
+                    zona.appendChild(posto);
+                }
+                const testo = `Servizio ${i + 1}${pieno(riga.servizio) ? ` · ${riga.servizio.trim()}` : ''}`;
+                if (posto.textContent !== testo) posto.textContent = testo;
+            });
+        }
+
+        function bloccoLeggibile(d) {
+            const blocco = {};
+            d.connections.forEach((c, i) => {
+                if (!rigaPiena(c)) return;
+                const e = connectionExercises[i];
+                const esito = !c.service || !c.pillar ? 'incompleto'
+                    : c.service === e.correctService && c.pillar === e.correctPillar ? 'corretto' : 'da rivedere';
+                blocco[`collegamento${i + 1}`] = `Bisogno: ${e.need} → Servizio: ${c.service || '—'} → Pilastro: ${c.pillar || '—'} (${esito})`;
+            });
+            d.workTable.forEach((r, i) => {
+                if (!rigaPiena(r)) return;
+                blocco[`servizio${i + 1}`] = [['Servizio', r.servizio], ['Bisogno di Maslow', r.bisogno_maslow], ['Pilastro', r.pilastro],
+                    ['Bisogno specifico', r.bisogno], ['Beneficiari', r.beneficiari], ['Perché è essenziale', r.essenziale]]
+                    .filter(([, v]) => pieno(v)).map(([n, v]) => `${n}: ${v.trim()}`).join(' · ');
+            });
+            return blocco;
+        }
+
+        function mostraMappaEGruppo(d) {
+            const righe = d.workTable?.length ? d.workTable : [{}];
+            document.getElementById('work-tbody').replaceChildren(...righe.map(r => createWorkRow(r)));
+            document.getElementById('posti-commento')?.replaceChildren();
+            attachInputListeners();
+            connectionExercises.forEach((_, i) => {
+                const c = d.connections?.[i] || {};
+                document.querySelector(`select[data-index="${i}"][data-type="service"]`).value = c.service || '';
+                document.querySelector(`select[data-index="${i}"][data-type="pillar"]`).value = c.pillar || '';
+                checkConnection(i);
+            });
+        }
+
+        function svuotaRiflessione() {
+            document.querySelectorAll('#reflection-form :is(input[type="text"], textarea)').forEach(n => { n.value = ''; });
+            document.querySelectorAll('input[name="participation"]').forEach(n => { n.checked = false; });
+        }
+
+        function chiLavora() {
+            try {
+                const area = JSON.parse(sessionStorage.getItem('mo:alunno-profilo') || 'null');
+                const id = window.MODebug?.getCurrentIdentity();
+                if (id?.isGuest) return '';
+                return String(id?.studentCode || area?.pseudonimo || '').trim().toLowerCase();
+            } catch { return ''; }
+        }
+
+        function copiaDiSicurezza(testo) {
+            try { localStorage.setItem(`welfareActivity:copia:${Date.now()}`, testo); } catch { }
+        }
+
+        window.addEventListener('mo:area-alunni', e => { if (e.detail) soloLettura = soloLettura || e.detail.modificabile === false; });
+
+        let daInviare = false;
+        window.MO_PROGRESS_CONFIG = {
+            onBeforeSave(data) {
+                saveData();
+                data._welfare = { workTable: datiWelfare.workTable, connections: datiWelfare.connections };
+                data.blocco = bloccoLeggibile(datiWelfare);
+                return data;
+            },
+            onRestore(saved) {
+                const online = saved?._welfare || null;
+                if (soloLettura || window.MOCorrezioneDati) {
+                    soloLettura = true;
+                    svuotaRiflessione();
+                    mostraMappaEGruppo(online || {});
+                    return undefined;
+                }
+                const testo = localStorage.getItem('welfareActivity');
+                let locale = null;
+                try { locale = JSON.parse(testo || 'null'); } catch { }
+                const io = chiLavora();
+                if (!io) return undefined;                       // ospite: niente va online
+                const r = locale?.reflection || {};
+                const inLinea = { learned1: 'learned1', learned2: 'learned2', learned3: 'learned3', misconception: 'misconception',
+                    maslowDifficulty: 'maslow-difficulty', operatorExample: 'operator-example',
+                    networkCollaboration: 'network-collaboration', helpfulAspect: 'helpful-aspect' };
+                const stessaRiflessione = Object.entries(inLinea).some(([a, b]) => pieno(r[a]) && r[a].trim().length > 7 && r[a] === saved?.[b]);
+                // Il lavoro sul dispositivo non ha nome: su un computer condiviso può essere di un compagno.
+                let mio = localStorage.getItem(CHIAVE_DI_CHI) === io || stessaRiflessione;
+                const qualcosa = haMappa(locale) || haGruppo(locale) || (!saved && rigaPiena(r));
+                if (!mio && qualcosa && !online) {
+                    mio = confirm('Su questo dispositivo c’è già del lavoro su questa attività (mappa dei collegamenti, lavoro di gruppo o riflessione).\n\nÈ tuo?\n\nOK: sì, aggiungilo al mio lavoro.\nAnnulla: no, è di un’altra persona.');
+                }
+                const finale = {
+                    connections: (online?.connections?.length ? online.connections : Array(connectionExercises.length).fill({}))
+                        .map((c, i) => rigaPiena(c) || !mio ? c : locale?.connections?.[i] || c),
+                    workTable: haGruppo(online) || !mio ? online?.workTable || [] : locale?.workTable || []
+                };
+                daInviare = mio && ((haMappa(locale) && impronta(finale.connections) !== impronta(online?.connections))
+                    || (haGruppo(finale) && !haGruppo(online)) || (!saved && rigaPiena(r)));
+                if (qualcosa && (!mio || (haMappa(locale) && impronta(finale.connections) !== impronta(locale.connections))
+                    || (haGruppo(locale) && impronta(finale.workTable) !== impronta(locale.workTable)))) copiaDiSicurezza(testo);
+                if (!mio) svuotaRiflessione();
+                mostraMappaEGruppo(finale);
+                localStorage.setItem(CHIAVE_DI_CHI, io);
+                return saved || mio ? undefined : {};
+            }
+        };
+        window.addEventListener('mo:progress-restored', () => setTimeout(() => {
+            saveData();
+            if (!daInviare) return;
+            daInviare = false;
+            document.getElementById('learned1').dispatchEvent(new Event('input', { bubbles: true }));
+        }, 0));
 
         function loadData() {
             const saved = localStorage.getItem('welfareActivity');
@@ -2124,7 +2279,7 @@
         function downloadWord() {
             saveData();
             
-            const data = JSON.parse(localStorage.getItem('welfareActivity') || '{}');
+            const data = datiWelfare;
             
             let content = `IL WELFARE: DAI BISOGNI ALLE RISPOSTE - LAVORO COMPLETATO\n`;
             content += `${'='.repeat(80)}\n\n`;
@@ -2217,8 +2372,13 @@
         function resetData() {
             if (confirm('⚠️ ATTENZIONE! Cancellare tutti i dati?\n\nSei sicuro?')) {
                 if (confirm('Conferma definitivamente? NON si può annullare!')) {
-                    localStorage.removeItem('welfareActivity');
-                    location.reload();
+                    if (soloLettura) return;
+                    copiaDiSicurezza(JSON.stringify(datiWelfare));
+                    svuotaRiflessione();
+                    mostraMappaEGruppo({});
+                    saveData();
+                    document.getElementById('learned1').dispatchEvent(new Event('input', { bubbles: true }));
+                    showSaveStatus('🔄 Lavoro cancellato');
                 }
             }
         }
@@ -2226,7 +2386,7 @@
         function downloadCompleteHTML() {
             saveData();
             
-            const savedData = localStorage.getItem('welfareActivity') || '{}';
+            const savedData = JSON.stringify(datiWelfare);
             
             const encodeForEmbedding = (value) => {
                 try {
@@ -2305,6 +2465,7 @@
         });
 
         window.addEventListener('beforeunload', (e) => {
+            if (soloLettura || chiLavora()) return;          // chi è entrato salva online: avvisa già la barra
             const saved = localStorage.getItem('welfareActivity');
             if (saved && saved !== '{}') {
                 const data = JSON.parse(saved);
@@ -2327,6 +2488,7 @@
     <footer class="site-footer">
       <a href="https://salvapicconi.github.io/metodologieoperative/">🏠 Torna alla Home</a>
     </footer>
+    <script src="assets/correzione-in-pagina.js?v=20270102percorsi"></script>
     <script type="module" src="assets/progress.js?v=20261223codici"></script>
     <script type="module" src="assets/progress-global.js?v=20261223codici"></script>
 </body>

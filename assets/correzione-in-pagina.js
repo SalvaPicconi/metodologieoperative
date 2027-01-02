@@ -692,11 +692,15 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
         if (!codice) return null;
         const v = await verificaDellaPagina();
         if (!v) return null;
-        for (const c of [...new Set([codice.toLowerCase(), codice])]) {
-            try {
-                const dati = await rpcPubblica('progress_correzione', { p_student_code: c, p_page_path: percorsoPagina() });
-                if (dati && typeof dati === 'object') return { dati, v, canale: canaleCodice(c) };
-            } catch { }
+        // Qualche pagina salva con il suo page-id e non con il percorso: sta fra gli «alias» della configurazione.
+        const percorsi = [...new Set([percorsoPagina(), ...(v.alias || []).map(p => '/' + String(p).replace(/^\//, ''))])];
+        for (const percorso of percorsi) {
+            for (const c of [...new Set([codice.toLowerCase(), codice])]) {
+                try {
+                    const dati = await rpcPubblica('progress_correzione', { p_student_code: c, p_page_path: percorso });
+                    if (dati && typeof dati === 'object') return { dati, v, canale: canaleCodice(c, percorso) };
+                } catch { }
+            }
         }
         return null;
     }
@@ -721,11 +725,11 @@ body[data-mo-correzione="docente"] #mo-salva,body[data-mo-correzione="docente"] 
     // ---------- dialogo sulla correzione [CLAUDE 2026-12-19] ----------
     // L'alunno commenta o chiede una spiegazione su ogni commento e sul commento finale (campo «_nota»).
     // Risponde subito il correttore automatico; il docente legge e risponde dall'Area docente o da qui.
-    function canaleCodice(codice) {
+    function canaleCodice(codice, percorso) {
         return {
-            carica: () => rpcPubblica('progress_dialogo', { p_student_code: codice, p_page_path: percorsoPagina() }),
+            carica: () => rpcPubblica('progress_dialogo', { p_student_code: codice, p_page_path: percorso }),
             scrivi: (campo, testo) => rpcPubblica('progress_dialogo_scrivi',
-                { p_student_code: codice, p_page_path: percorsoPagina(), p_campo: campo, p_testo: testo })
+                { p_student_code: codice, p_page_path: percorso, p_campo: campo, p_testo: testo })
         };
     }
     function canaleArea(modulo, id) {

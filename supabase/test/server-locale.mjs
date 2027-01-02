@@ -42,6 +42,12 @@ await db.exec(`insert into public.progress (class_code, student_code, page_path,
   ('3sb','provaa','/materiali/terzo/verifica_sommativa_q1.html','{"vt_44":"Risposta inventata alla prima domanda.","vt_45":"Seconda risposta inventata."}',2026)`);
 
 await db.exec(readFileSync(join(qui, '..', 'migrations', '20270102120000_feedback_pagine.sql'), 'utf8'));
+// «tipo» arriva con compiti-correzione.sql, che qui non si applica per intero.
+await db.exec(`alter table private.verifiche_elenco add column if not exists tipo text not null default 'verifica'`);
+await db.exec(readFileSync(join(qui, '..', 'migrations', '20270102160000_welfare_bisogni_correzione.sql'), 'utf8'));
+await db.exec(readFileSync(join(qui, '..', 'correzione-in-pagina.sql'), 'utf8'));
+await db.exec(`insert into private.alunni_pagine (page_path, titolo, abilitata) values
+  ('/attivita-welfare-activity-01', 'Il welfare: dai bisogni alle risposte', true) on conflict (page_path) do nothing`);
 
 // ---- PostgREST minimo ---------------------------------------------------------------------------
 const firme = new Map();

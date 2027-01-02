@@ -58,6 +58,7 @@ function formatData(valore) {
 }
 
 function titolo(path) {
+    if (path === '/attivita-welfare-activity-01') return 'Il welfare: dai bisogni alle risposte';
     if (titoli.has(path)) return titoli.get(path);
     const nome = String(path || '').split('/').pop().replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
     return nome ? nome.charAt(0).toUpperCase() + nome.slice(1) : 'Attività';
@@ -85,6 +86,7 @@ function prontoOCorretto(lavoro) {
 
 // Si apre solo un indirizzo vero del sito; gli identificativi interni restano consultabili dal docente.
 function hrefPagina(path) {
+    if (path === '/attivita-welfare-activity-01') return 'welfare-activity.html';      // salva con il suo page-id
     return /^\/(?!\/)[A-Za-z0-9_./%-]+\.html$/.test(path || '') ? path.slice(1) : null;
 }
 
