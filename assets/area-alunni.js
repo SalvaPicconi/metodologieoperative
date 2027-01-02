@@ -3,7 +3,7 @@
  * anno scolastico. Identità e permessi stanno nel database (funzioni alunni_*): qui si mostra solo ciò
  * che il server restituisce per la sessione della scheda. Tutto il testo entra nel DOM come testo.
  */
-import { AreaAlunni } from './alunni-sessione.js?v=20261230gioco';
+import { AreaAlunni } from './alunni-sessione.js?v=20270102consegna';
 
 
 const $ = id => document.getElementById(id);
@@ -68,6 +68,8 @@ function titolo(path) {
 function statoLavoro(lavoro) {
     const meta = lavoro.meta || {};
     if (meta.origine === 'avviso_docente' && lavoro.compilati === 0) return 'Da iniziare';
+    if (meta.daConsegnare === true) return 'Completato · da consegnare';
+    if (meta.consegnato === true) return 'Consegnato · in attesa del voto';
     if (STATI_LAVORO[meta.statoLavoro]) return STATI_LAVORO[meta.statoLavoro];
     if (meta.statoLavoro === 'senza_valutazione') return 'Lavoro salvato';
     const p = meta.percentuale;
@@ -269,6 +271,44 @@ function svolto(lavoro) {
     return p !== null && p >= 85;
 }
 
+// Consegna (decisione del docente, 02/01/2027): il voto arriva solo dopo che l'alunno ha premuto «Consegna».
+function bottoneConsegna(lavoro, conNome = false) {
+    const nome = titolo(lavoro.page_path);
+    const b = elemento('button', conNome ? `Consegna · ${nome}` : 'Consegna', 'aa-azione aa-consegna');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Consegna: ${nome}`);
+    b.addEventListener('click', async () => {
+        if (!window.confirm(`Vuoi consegnare «${nome}»?\n\nRileggi le risposte prima di confermare: dopo la consegna il professore può dare il voto.`)) return;
+        b.disabled = true;
+        b.textContent = 'Consegno…';
+        let esito = `Hai consegnato «${nome}». Troverai qui il voto quando sarà pronto.`;
+        try {
+            await AreaAlunni.consegna(lavoro.id);
+        } catch (errore) {
+            esito = errore.hint === 'incompleto' ? `«${nome}» non si può consegnare: completa prima le risposte che mancano.`
+                : errore.hint === 'sessione' ? '' : 'La consegna non è riuscita. Controlla la connessione e riprova.';
+        }
+        firmaElenco = '';
+        await caricaArea(true);
+        if ($('aa-area').hidden) return;
+        messaggio(esito);
+        $('aa-stato').scrollIntoView({ block: 'center' });
+    });
+    return b;
+}
+
+function disegnaConsegne(lavori) {
+    const pronti = lavori.filter(l => l.meta?.daConsegnare === true);
+    if (!pronti.length) return;
+    $('aa-consegne-titolo').textContent = pronti.length === 1 ? 'Hai 1 attività completata da consegnare' : `Hai ${pronti.length} attività completate da consegnare`;
+    $('aa-consegne-elenco').replaceChildren(...pronti.map(l => {
+        const li = elemento('li', null);
+        li.append(elemento('span', titolo(l.page_path), 'aa-lavoro-nome'), bottoneConsegna(l));
+        return li;
+    }));
+    mostra('aa-consegne', true);
+}
+
 function disegnaCompiti(profilo, lavori) {
     const voci = compitiDellaClasse(profilo);
     if (!voci) return;
@@ -324,13 +364,16 @@ function disegnaCompiti(profilo, lavori) {
             if (!suo || suo.modificabile) a.addEventListener('click', () => AreaAlunni.preparaApertura(suo ? suo.id : null, percorso));
             azioni.append(a);
         }
+        const pronti = suoi.filter(l => l.meta?.daConsegnare === true);
+        for (const l of pronti) azioni.append(bottoneConsegna(l, pronti.length > 1));
         li.append(numero, testo, azioni);
         elenco.append(li);
     }
     $('aa-compiti-conto').textContent = `Hai completato ${fatti} ${fatti === 1 ? 'compito' : 'compiti'} su ${voci.length}`;
     const quota = Math.round(100 * fatti / voci.length);
     $('aa-compiti-anello').replaceChildren(anello(quota, `${fatti} compiti completati su ${voci.length}`, 64));
-    $('aa-compiti-incoraggia').textContent = fatti === voci.length ? 'Tutto fatto: complimenti! Controlla le correzioni quando arrivano.'
+    $('aa-compiti-incoraggia').textContent = fatti === voci.length && lavori.some(l => l.meta?.daConsegnare === true) ? 'Hai completato tutto: ora premi «Consegna» sulle attività finite.'
+        : fatti === voci.length ? 'Tutto fatto: complimenti! Controlla le correzioni quando arrivano.'
         : fatti === 0 ? 'Comincia dal primo compito: un passo alla volta.'
         : quota >= 50 ? 'Sei oltre la metà: continua così!' : 'Buon inizio: vai avanti con il prossimo compito.';
     const metodo = $('aa-compiti-metodo');
@@ -494,7 +537,7 @@ function svuotaArea() {
     $('aa-compiti-elenco').replaceChildren();
     $('aa-compiti-metodo').replaceChildren();
     $('aa-compiti-anello').replaceChildren();
-    for (const id of ['aa-compiti', 'aa-animazione', 'aa-lezione-anzianita', 'aa-riprendi', 'aa-vuoto', 'aa-archivio', 'aa-competenze']) mostra(id, false);
+    for (const id of ['aa-consegne', 'aa-compiti', 'aa-animazione', 'aa-lezione-anzianita', 'aa-riprendi', 'aa-vuoto', 'aa-archivio', 'aa-competenze']) mostra(id, false);
     $('aa-comp-griglia').replaceChildren();
     messaggio('');
 }
@@ -595,6 +638,7 @@ function disegna(profilo, lavori) {
     mostra('aa-animazione', Number(profilo?.anno_corso) === 4);
     mostra('aa-lezione-anzianita', Number(profilo?.anno_corso) === 5);
     disegnaCompetenze(profilo);
+    disegnaConsegne(lavori);
     disegnaCompiti(profilo, lavori);
 
     const riprendibile = lavori.find(l => l.modificabile && !prontoOCorretto(l) && hrefPagina(l.page_path));
